@@ -245,3 +245,37 @@ export async function updateChatHistory(chatId, messagesArray) {
     console.error('❌ Error updating chat history:', error);
   }
 }
+
+// ✏️ Rename chat history
+export async function renameChatHistory(chatId, newTitle) {
+  if (!chatId || !newTitle?.trim()) return false;
+
+  const { error } = await supabaseGoogle
+    .from('AX_chat')
+    .update({ role: newTitle.trim().slice(0, 60) })
+    .eq('id', chatId);
+
+  if (error) {
+    console.error('❌ Error renaming chat history:', error);
+    return false;
+  }
+
+  return true;
+}
+
+// 🗑️ Delete chat history
+export async function deleteChatHistory(chatId) {
+  if (!chatId) return false;
+
+  const { error } = await supabaseGoogle
+    .from('AX_chat')
+    .delete()
+    .eq('id', chatId);
+
+  if (error) {
+    console.error('❌ Error deleting chat history:', error);
+    return false;
+  }
+
+  return true;
+}

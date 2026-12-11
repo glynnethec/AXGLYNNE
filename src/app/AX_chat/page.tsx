@@ -2,20 +2,33 @@
 
 import React, { useState, useEffect, useRef } from 'react';
 import { useRouter } from 'next/navigation';
-import { getCurrentUser, fetchChatList, fetchChatMessages, createChatHistory, updateChatHistory } from '@/lib/supabaseClient';
-import { backendFetch, usePageAbort } from '@/lib/backendFetch';
+import {
+  getCurrentUser,
+  getAuthToken,
+  fetchChatList,
+  fetchChatMessages,
+  createChatHistory,
+  updateChatHistory,
+  renameChatHistory,
+  deleteChatHistory,
+} from '@/lib/supabaseClient';
+import { usePageAbort } from '@/lib/backendFetch';
 import BackgroundWrapper from '@/components/BackgroundWrapper';
 import MessageList from './components/MessageList';
 import ChatInput from './components/ChatInput';
 import ChatSidebar from './components/ChatSidebar';
 import { useTheme } from '@/lib/ThemeContext';
+import type { ChatAttachment, ChatMessage, ChatStreamEvent, CodeModeTrace } from './types';
 
 export default function AXChatPage() {
-  const [messages, setMessages] = useState<{ role: 'user' | 'ai', content: string }[]>([]);
+  const [messages, setMessages] = useState<ChatMessage[]>([]);
   const { theme } = useTheme();
   const [inputValue, setInputValue] = useState('');
   const [hasStarted, setHasStarted] = useState(false);
   const [isTyping, setIsTyping] = useState(false);
+  const [statusLabel, setStatusLabel] = useState<string>('');
+  const [codeModeEnabled, setCodeModeEnabled] = useState(true);
+  const [attachments, setAttachments] = useState<ChatAttachment[]>([]);
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   const [userProfile, setUserProfile] = useState<any>(null);
   const [showExitModal, setShowExitModal] = useState(false);
@@ -26,6 +39,7 @@ export default function AXChatPage() {
 
   const router = useRouter();
   const pageSignal = usePageAbort();
+  const activeAbortRef = useRef<AbortController | null>(null);
 
   // 🔒 PROTECCIÓN DE RUTA PARA USUARIOS LOGUEADOS
   useEffect(() => {
@@ -87,16 +101,47 @@ export default function AXChatPage() {
 
   // 📝 ACTIONS DE LA BARRA LATERAL
   const handleNewChat = () => {
+    activeAbortRef.current?.abort();
     setMessages([]);
     setCurrentChatId(null);
     setHasStarted(false);
+    setIsTyping(false);
+    setStatusLabel('');
+    setAttachments([]);
   };
 
   const handleSelectChat = async (chatId: number) => {
+    activeAbortRef.current?.abort();
     setCurrentChatId(chatId);
     const history = await fetchChatMessages(chatId);
     setMessages(history);
     setHasStarted(true);
+    setIsTyping(false);
+    setStatusLabel('');
+  };
+
+  const handleDeleteChat = async (chatId: number) => {
+    const ok = await deleteChatHistory(chatId);
+    if (!ok) return;
+    setChatList((prev) => prev.filter((c) => c.id !== chatId));
+    if (currentChatId === chatId) {
+      handleNewChat();
+    }
+  };
+
+  const handleRenameChat = async (chatId: number, newTitle: string) => {
+    const ok = await renameChatHistory(chatId, newTitle);
+    if (!ok) return;
+    setChatList((prev) =>
+      prev.map((c) => (c.id === chatId ? { ...c, role: newTitle.slice(0, 60) } : c))
+    );
+  };
+
+  const handleStop = () => {
+    activeAbortRef.current?.abort();
+    activeAbortRef.current = null;
+    setIsTyping(false);
+    setStatusLabel('');
   };
 
   useEffect(() => {
@@ -110,83 +155,213 @@ export default function AXChatPage() {
     }
   }, []);
 
-  const handleSend = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!inputValue.trim()) return;
+  const streamConversation = async (conversationMessages: ChatMessage[], existingChatId: number | null) => {
+    activeAbortRef.current?.abort();
+    const requestController = new AbortController();
+    activeAbortRef.current = requestController;
 
-    const userMsg = inputValue.trim();
-    setInputValue('');
-    if (!hasStarted) setHasStarted(true);
+    const onPageAbort = () => requestController.abort();
+    pageSignal?.addEventListener('abort', onPageAbort, { once: true });
 
-    const newMessages = [...messages, { role: 'user' as const, content: userMsg }];
-    setMessages(newMessages);
     setIsTyping(true);
+    setStatusLabel('Connecting to AX Core...');
 
-    // 🚀 Start AI request immediately in parallel to prevent delays
-    const aiRequest = backendFetch('/api/chat', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({
-        messages: newMessages,
-        user_name: userProfile?.full_name || userProfile?.name || undefined,
-      }),
-      signal: pageSignal,
-    });
-
-    // 💾 Manejar base de datos
-    let activeChatId = currentChatId;
-
+    let activeChatId = existingChatId;
     if (userProfile?.id) {
       if (!activeChatId) {
-        // Esperamos la creación solo para tener el ID a la hora de guardar la respuesta de la IA
-        const newId = await createChatHistory(userProfile.id, newMessages);
+        const newId = await createChatHistory(userProfile.id, conversationMessages);
         if (newId) {
           activeChatId = newId;
           setCurrentChatId(newId);
-          // Refrescar lista de la barra lateral EN SEGUNDO PLANO (sin await)
-          fetchChatList(userProfile.id).then(list => setChatList(list));
+          fetchChatList(userProfile.id).then((list) => setChatList(list));
         }
       } else {
-        // Actualizar chat existente en segundo plano
-        updateChatHistory(activeChatId, newMessages);
+        updateChatHistory(activeChatId, conversationMessages);
       }
     }
 
-    try {
-      // ⏳ Esperar la respuesta de la IA que ya se estaba procesando
-      const response = await aiRequest;
-      const data = await response.json();
+    // Add placeholder AI message that streams in real-time
+    setMessages([...conversationMessages, { role: 'ai', content: '', traces: [] }]);
 
-      if (data.status === 'success') {
-        const aiResponse = data.reply;
-        setMessages(prev => {
-          const finalMessages = [...prev, { role: 'ai' as const, content: aiResponse }];
-          // 💾 Guardar TODO el historial (ahora con la respuesta de la IA)
-          if (activeChatId) {
-            updateChatHistory(activeChatId, finalMessages);
+    let accumulatedText = '';
+    let accumulatedTraces: CodeModeTrace[] = [];
+
+    try {
+      const token = await getAuthToken().catch(() => null);
+      const response = await fetch('/api/ax-chat', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          ...(token ? { Authorization: `Bearer ${token}` } : {}),
+        },
+        body: JSON.stringify({
+          messages: conversationMessages,
+          user_name: userProfile?.full_name || userProfile?.name || undefined,
+          code_mode: codeModeEnabled,
+        }),
+        signal: requestController.signal,
+      });
+
+      if (!response.ok || !response.body) {
+        throw new Error(`HTTP ${response.status}`);
+      }
+
+      const reader = response.body.getReader();
+      const decoder = new TextDecoder();
+      let buffer = '';
+
+      while (true) {
+        const { value, done } = await reader.read();
+        if (done) break;
+
+        buffer += decoder.decode(value, { stream: true });
+        const events = buffer.split('\n\n');
+        buffer = events.pop() || '';
+
+        for (const rawEvent of events) {
+          const line = rawEvent
+            .split('\n')
+            .find((l) => l.startsWith('data:'));
+          if (!line) continue;
+
+          let parsed: ChatStreamEvent;
+          try {
+            parsed = JSON.parse(line.slice(5).trim());
+          } catch {
+            continue;
           }
-          return finalMessages;
-        });
-      } else {
-        setMessages(prev => [...prev, {
-          role: 'ai',
-          content: "System Error: AX Intelligence Core is currently offline or unreachable."
-        }]);
+
+          if (parsed.type === 'status') {
+            setStatusLabel(parsed.label);
+          } else if (parsed.type === 'trace') {
+            const idx = accumulatedTraces.findIndex((t) => t.id === parsed.trace.id);
+            if (idx >= 0) {
+              accumulatedTraces = accumulatedTraces.map((t, i) => (i === idx ? parsed.trace : t));
+            } else {
+              accumulatedTraces = [...accumulatedTraces, parsed.trace];
+            }
+            setMessages((prev) => {
+              const updated = [...prev];
+              const last = updated[updated.length - 1];
+              if (last?.role === 'ai') {
+                updated[updated.length - 1] = { ...last, traces: accumulatedTraces };
+              }
+              return updated;
+            });
+          } else if (parsed.type === 'delta') {
+            accumulatedText += parsed.text;
+            setStatusLabel('');
+            setMessages((prev) => {
+              const updated = [...prev];
+              const last = updated[updated.length - 1];
+              if (last?.role === 'ai') {
+                updated[updated.length - 1] = { ...last, content: accumulatedText };
+              }
+              return updated;
+            });
+          } else if (parsed.type === 'error') {
+            accumulatedText = parsed.message;
+            setMessages((prev) => {
+              const updated = [...prev];
+              const last = updated[updated.length - 1];
+              if (last?.role === 'ai') {
+                updated[updated.length - 1] = { ...last, content: accumulatedText };
+              }
+              return updated;
+            });
+          }
+        }
+      }
+
+      if (activeChatId && accumulatedText) {
+        const finalMessages: ChatMessage[] = [
+          ...conversationMessages,
+          {
+            role: 'ai',
+            content: accumulatedText,
+            ...(accumulatedTraces.length > 0 ? { traces: accumulatedTraces } : {}),
+          },
+        ];
+        updateChatHistory(activeChatId, finalMessages);
       }
     } catch (error: any) {
       if (error?.name === 'AbortError') {
-        // Petición cancelada intencionalmente por navegación a otra página
+        if (activeChatId && accumulatedText.trim()) {
+          const partialMessages: ChatMessage[] = [
+            ...conversationMessages,
+            {
+              role: 'ai',
+              content: accumulatedText,
+              ...(accumulatedTraces.length > 0 ? { traces: accumulatedTraces } : {}),
+            },
+          ];
+          updateChatHistory(activeChatId, partialMessages);
+        }
         return;
       }
-      setMessages(prev => [...prev, {
-        role: 'ai',
-        content: "Network Error: Could not connect to AX Core."
-      }]);
+      setMessages((prev) => {
+        const updated = [...prev];
+        const last = updated[updated.length - 1];
+        const fallbackText = accumulatedText || 'Network Error: Could not connect to AX Core.';
+        if (last?.role === 'ai') {
+          updated[updated.length - 1] = { ...last, content: fallbackText };
+        }
+        return updated;
+      });
     } finally {
+      pageSignal?.removeEventListener('abort', onPageAbort);
+      if (activeAbortRef.current === requestController) {
+        activeAbortRef.current = null;
+      }
       setIsTyping(false);
+      setStatusLabel('');
     }
+  };
+
+  const handleSend = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if ((!inputValue.trim() && attachments.length === 0) || isTyping) return;
+
+    const userMsg = inputValue.trim() || 'Analyze the attached file(s).';
+    const currentAttachments = attachments;
+
+    setInputValue('');
+    setAttachments([]);
+    if (!hasStarted) setHasStarted(true);
+
+    const newMessages: ChatMessage[] = [
+      ...messages,
+      {
+        role: 'user',
+        content: userMsg,
+        ...(currentAttachments.length > 0 ? { attachments: currentAttachments } : {}),
+      },
+    ];
+    setMessages(newMessages);
+
+    await streamConversation(newMessages, currentChatId);
+  };
+
+  const handleRegenerate = async () => {
+    if (isTyping || messages.length === 0) return;
+    const lastIndex = messages.length - 1;
+    const trimmed = messages[lastIndex]?.role === 'ai' ? messages.slice(0, lastIndex) : messages;
+    if (trimmed.length === 0) return;
+    setMessages(trimmed);
+    await streamConversation(trimmed, currentChatId);
+  };
+
+  const handleEditMessage = async (index: number, newContent: string) => {
+    if (isTyping || index < 0 || index >= messages.length) return;
+    const target = messages[index];
+    if (!target || target.role !== 'user') return;
+
+    const branched: ChatMessage[] = [
+      ...messages.slice(0, index),
+      { ...target, content: newContent },
+    ];
+    setMessages(branched);
+    await streamConversation(branched, currentChatId);
   };
 
   if (!userProfile) return null;
@@ -203,6 +378,8 @@ export default function AXChatPage() {
             chatList={chatList}
             onNewChat={handleNewChat}
             onSelectChat={handleSelectChat}
+            onDeleteChat={handleDeleteChat}
+            onRenameChat={handleRenameChat}
             currentChatId={currentChatId}
             onExit={() => setShowExitModal(true)}
           />
@@ -246,7 +423,10 @@ export default function AXChatPage() {
             <MessageList
               messages={messages}
               isTyping={isTyping}
+              statusLabel={statusLabel}
               hasStarted={hasStarted}
+              onRegenerate={handleRegenerate}
+              onEditMessage={handleEditMessage}
             />
 
             <ChatInput
@@ -254,6 +434,12 @@ export default function AXChatPage() {
               setInputValue={setInputValue}
               handleSend={handleSend}
               hasStarted={hasStarted}
+              isTyping={isTyping}
+              onStop={handleStop}
+              codeModeEnabled={codeModeEnabled}
+              setCodeModeEnabled={setCodeModeEnabled}
+              attachments={attachments}
+              setAttachments={setAttachments}
             />
           </div>
         </div>
@@ -308,6 +494,39 @@ export default function AXChatPage() {
         }
         [data-theme="light"] .chat-subtext {
           color: #64748b !important;
+        }
+        [data-theme="light"] .ax-code-block {
+          background-color: #f8fafc !important;
+          border-color: rgba(15, 23, 42, 0.14) !important;
+        }
+        [data-theme="light"] .ax-code-block pre {
+          color: #0f172a !important;
+        }
+        [data-theme="light"] .ax-code-header {
+          background-color: rgba(15, 23, 42, 0.05) !important;
+          border-bottom-color: rgba(15, 23, 42, 0.1) !important;
+          color: #475569 !important;
+        }
+        [data-theme="light"] .ax-code-header button {
+          color: #0f172a !important;
+        }
+        [data-theme="light"] .ax-trace-card {
+          background-color: rgba(15, 23, 42, 0.04) !important;
+          border-color: rgba(15, 23, 42, 0.12) !important;
+          color: #1e293b !important;
+        }
+        [data-theme="light"] .ax-md-table,
+        [data-theme="light"] .ax-md-table th,
+        [data-theme="light"] .ax-md-table td {
+          border-color: rgba(15, 23, 42, 0.14) !important;
+        }
+        [data-theme="light"] .ax-md-table th {
+          background-color: rgba(15, 23, 42, 0.05) !important;
+        }
+        [data-theme="light"] .ax-md-blockquote {
+          background-color: rgba(15, 23, 42, 0.04) !important;
+          border-left-color: rgba(15, 23, 42, 0.35) !important;
+          color: #334155 !important;
         }
         @keyframes typingBounce {
           0%, 60%, 100% { transform: translateY(0); }
