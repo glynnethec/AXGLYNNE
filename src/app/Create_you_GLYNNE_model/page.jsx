@@ -357,8 +357,8 @@ export default function CreateYourGlynneModelPage() {
     }, 600);
   };
 
-  const [selectedModel, setSelectedModel] = useState('unsloth/Qwen2.5-0.5B-Instruct');
-  const [modelIndex, setModelIndex] = useState(0);
+  const [selectedModel, setSelectedModel] = useState('unsloth/Qwen2.5-1.5B-Instruct');
+  const [modelIndex, setModelIndex] = useState(1);
 
   const handlePrevModel = () => {
     const nextIdx = (modelIndex - 1 + PRESET_MODELS.length) % PRESET_MODELS.length;
@@ -615,7 +615,11 @@ export default function CreateYourGlynneModelPage() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           prompt: textToSend,
-          instruction: dataset[0]?.instruction || 'Answer customer inquiries.'
+          instruction: dataset[0]?.instruction || 'Answer customer inquiries.',
+          history: chatMessages.map(m => ({
+            role: m.sender === 'user' ? 'user' : 'assistant',
+            content: m.text
+          }))
         })
       });
       const data = await res.json();
@@ -1721,10 +1725,32 @@ export default function CreateYourGlynneModelPage() {
                 {/* ── TAB 3: BUFFER DE DATASET ── */}
                 {activeKnowledgeTab === 'dataset' && (
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', height: '100%' }}>
-                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                      <span style={{ fontSize: '9.5px', fontWeight: 700, fontFamily: 'monospace', opacity: 0.7 }}>
-                        {dataset.length} PARES Q&A EN MEMORIA
-                      </span>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '6px' }}>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap' }}>
+                        <span style={{ fontSize: '9.5px', fontWeight: 700, fontFamily: 'monospace', opacity: 0.8 }}>
+                          {dataset.length} EJEMPLOS
+                        </span>
+                        <span style={{
+                          fontSize: '8.5px',
+                          fontFamily: 'monospace',
+                          padding: '1px 5px',
+                          borderRadius: '4px',
+                          border: theme === 'light' ? '1px solid rgba(15,23,42,0.12)' : '1px solid rgba(255,255,255,0.12)',
+                          opacity: 0.75
+                        }}>
+                          MULTI-TURNO: {dataset.filter(d => Array.isArray(d?.history) && d.history.length > 0).length}
+                        </span>
+                        <span style={{
+                          fontSize: '8.5px',
+                          fontFamily: 'monospace',
+                          padding: '1px 5px',
+                          borderRadius: '4px',
+                          border: theme === 'light' ? '1px solid rgba(15,23,42,0.12)' : '1px solid rgba(255,255,255,0.12)',
+                          opacity: 0.75
+                        }}>
+                          SPLIT: {dataset.length >= 20 ? '90% TRAIN / 10% EVAL' : '100% TRAIN'}
+                        </span>
+                      </div>
                       <div style={{ display: 'flex', gap: '4px' }}>
                         <button
                           type="button"
@@ -2331,6 +2357,45 @@ export default function CreateYourGlynneModelPage() {
                 }}
               />
             </div>
+
+            {/* Detailed Pipeline Telemetry Strip */}
+            {(() => {
+              const allLogs = (trainingState.logs || []).join('\n');
+              const trainLossMatch = allLogs.match(/train_loss:\s*([0-9.]+)/);
+              const evalLossMatch = allLogs.match(/eval_loss:\s*([0-9.]+)/);
+              let stageLabel = 'STANDBY';
+              if (trainingState.status === 'completed') stageLabel = 'MODELO EXPORTADO (LORA + GGUF)';
+              else if (trainingState.status === 'running') {
+                if (allLogs.includes('Exportando modelo a formato GGUF')) stageLabel = 'EXPORTANDO GGUF Q4_K_M';
+                else if (allLogs.includes('Ejecutando SFTTrainer')) stageLabel = 'ENTRENANDO SFT (RESPONSE-ONLY)';
+                else if (allLogs.includes('Inyectando adaptadores')) stageLabel = 'INYECTANDO RSLoRA r=32';
+                else if (allLogs.includes('Cargando modelo base')) stageLabel = 'CARGANDO BASE 4-BIT EN GPU T4';
+                else stageLabel = 'INICIALIZANDO CONTENEDOR MODAL';
+              }
+              return (
+                <div style={{
+                  padding: '6px 12px',
+                  display: 'flex',
+                  flexWrap: 'wrap',
+                  alignItems: 'center',
+                  justifyContent: 'space-between',
+                  gap: '8px',
+                  fontSize: '9.5px',
+                  fontFamily: 'monospace',
+                  borderBottom: theme === 'light' ? '1px solid rgba(15, 23, 42, 0.1)' : '1px solid rgba(255, 255, 255, 0.08)',
+                  backgroundColor: theme === 'light' ? 'rgba(15, 23, 42, 0.025)' : 'rgba(255, 255, 255, 0.025)',
+                  color: theme === 'light' ? '#334155' : '#94a3b8'
+                }}>
+                  <span>FASE: <strong style={{ color: theme === 'light' ? '#0f172a' : '#f8fafc' }}>{stageLabel}</strong></span>
+                  <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
+                    <span>RSLoRA r=32 · 4-bit</span>
+                    <span>MASK: RESPONSE-ONLY</span>
+                    {trainLossMatch && <span>TRAIN LOSS: <strong style={{ color: theme === 'light' ? '#0f172a' : '#f8fafc' }}>{Number(trainLossMatch[1]).toFixed(3)}</strong></span>}
+                    {evalLossMatch && <span>EVAL LOSS: <strong style={{ color: theme === 'light' ? '#0f172a' : '#f8fafc' }}>{Number(evalLossMatch[1]).toFixed(3)}</strong></span>}
+                  </div>
+                </div>
+              );
+            })()}
 
             {/* Terminal Body & Logs (55% Height) */}
             <div style={{ height: '55%', minHeight: '200px', display: 'flex', flexDirection: 'column', overflow: 'hidden' }}>
