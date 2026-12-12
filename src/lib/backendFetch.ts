@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { useEffect, useState } from 'react';
 import { getAuthToken } from './supabaseClient';
 import { getBackendUrl } from './backendUrl';
 
@@ -44,26 +44,27 @@ export async function backendFetch(endpoint: string, options: BackendFetchOption
  * o el usuario navega a otra ruta. Garantiza que ningún proceso continúe en segundo plano.
  */
 export function usePageAbort() {
-  const controllerRef = useRef<AbortController | null>(null);
-
-  if (!controllerRef.current) {
-    controllerRef.current = new AbortController();
-  }
+  const [controller, setController] = useState<AbortController>(() => new AbortController());
 
   useEffect(() => {
-    const controller = controllerRef.current;
+    let activeController = controller;
+    if (activeController.signal.aborted) {
+      activeController = new AbortController();
+      setController(activeController);
+    }
+
     return () => {
-      if (controller) {
+      if (!activeController.signal.aborted) {
         try {
-          controller.abort();
+          activeController.abort('PAGE_UNMOUNTED');
         } catch {
           // Silent
         }
       }
     };
-  }, []);
+  }, [controller]);
 
-  return controllerRef.current?.signal;
+  return controller.signal;
 }
 
 /**
