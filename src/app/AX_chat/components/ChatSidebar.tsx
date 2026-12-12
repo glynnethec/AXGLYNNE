@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import Image from 'next/image';
 import './ChatSidebar.css';
 import BackButton from './BackButton';
@@ -10,11 +10,15 @@ interface ChatSidebarProps {
   chatList: { id: number, role: string, created_at: string }[];
   onNewChat: () => void;
   onSelectChat: (chatId: number) => void;
+  onRenameChat?: (chatId: number, newTitle: string) => void;
+  onDeleteChat?: (chatId: number) => void;
   currentChatId: number | null;
   onExit: () => void;
 }
 
-export default function ChatSidebar({ isOpen, setIsOpen, userProfile, chatList, onNewChat, onSelectChat, currentChatId, onExit }: ChatSidebarProps) {
+export default function ChatSidebar({ isOpen, setIsOpen, userProfile, chatList, onNewChat, onSelectChat, onRenameChat, onDeleteChat, currentChatId, onExit }: ChatSidebarProps) {
+  const [editingId, setEditingId] = useState<number | null>(null);
+  const [draftTitle, setDraftTitle] = useState('');
 
 
   return (
@@ -49,19 +53,100 @@ export default function ChatSidebar({ isOpen, setIsOpen, userProfile, chatList, 
           <div>
             <div className="ax-sidebar-section-title">Your Conversations</div>
             {chatList.map(conv => (
-              <button 
-                key={conv.id} 
-                className={`ax-conversation-btn ${currentChatId === conv.id ? 'active' : ''}`}
-                onClick={() => { onSelectChat(conv.id); setIsOpen(false); }}
+              <div
+                key={conv.id}
                 style={{
-                  background: currentChatId === conv.id ? 'rgba(255,255,255,0.1)' : 'transparent'
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '4px',
+                  borderRadius: '8px',
+                  background: currentChatId === conv.id ? 'rgba(255,255,255,0.1)' : 'transparent',
                 }}
               >
-                <svg stroke="currentColor" fill="none" strokeWidth="2" viewBox="0 0 24 24" strokeLinecap="round" strokeLinejoin="round" height="16" width="16" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
-                </svg>
-                <span className="ax-conversation-title">{conv.role || 'Chat'}</span>
-              </button>
+                {editingId === conv.id ? (
+                  <form
+                    onSubmit={(e) => {
+                      e.preventDefault();
+                      if (draftTitle.trim() && onRenameChat) {
+                        onRenameChat(conv.id, draftTitle.trim());
+                      }
+                      setEditingId(null);
+                    }}
+                    style={{ flex: 1, padding: '6px 10px' }}
+                  >
+                    <input
+                      autoFocus
+                      value={draftTitle}
+                      onChange={(e) => setDraftTitle(e.target.value)}
+                      onBlur={() => setEditingId(null)}
+                      style={{
+                        width: '100%',
+                        background: 'rgba(255,255,255,0.08)',
+                        border: '1px solid rgba(255,255,255,0.2)',
+                        borderRadius: '6px',
+                        color: '#fff',
+                        fontSize: '13px',
+                        padding: '4px 8px',
+                        outline: 'none',
+                      }}
+                    />
+                  </form>
+                ) : (
+                  <>
+                    <button
+                      className={`ax-conversation-btn ${currentChatId === conv.id ? 'active' : ''}`}
+                      onClick={() => { onSelectChat(conv.id); setIsOpen(false); }}
+                      style={{ flex: 1, background: 'transparent' }}
+                    >
+                      <svg stroke="currentColor" fill="none" strokeWidth="2" viewBox="0 0 24 24" strokeLinecap="round" strokeLinejoin="round" height="16" width="16" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                      </svg>
+                      <span className="ax-conversation-title">{conv.role || 'Chat'}</span>
+                    </button>
+                    {onRenameChat && (
+                      <button
+                        type="button"
+                        title="Renombrar"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          setEditingId(conv.id);
+                          setDraftTitle(conv.role || 'Chat');
+                        }}
+                        style={{
+                          background: 'transparent',
+                          border: 'none',
+                          color: '#71717a',
+                          cursor: 'pointer',
+                          padding: '6px 4px',
+                          fontSize: '12px',
+                        }}
+                      >
+                        ✎
+                      </button>
+                    )}
+                    {onDeleteChat && (
+                      <button
+                        type="button"
+                        title="Eliminar"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          onDeleteChat(conv.id);
+                        }}
+                        style={{
+                          background: 'transparent',
+                          border: 'none',
+                          color: '#71717a',
+                          cursor: 'pointer',
+                          padding: '6px 8px 6px 4px',
+                          fontSize: '12px',
+                        }}
+                      >
+                        ✕
+                      </button>
+                    )}
+                  </>
+                )}
+              </div>
             ))}
             {chatList.length === 0 && (
               <div style={{ padding: '0 20px', color: '#666', fontSize: 13, marginTop: 10 }}>No previous chats found.</div>

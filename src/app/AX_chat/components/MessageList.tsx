@@ -1,4 +1,5 @@
-import React, { useRef, useEffect } from 'react';
+import React, { useRef, useEffect, useState } from 'react';
+import Link from 'next/link';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 
@@ -11,10 +12,98 @@ interface MessageListProps {
   messages: Message[];
   isTyping: boolean;
   hasStarted: boolean;
+  onRegenerate?: () => void;
 }
 
-export default function MessageList({ messages, isTyping, hasStarted }: MessageListProps) {
+const INTERNAL_ROUTES = new Set([
+  '/Panel',
+  '/models_provider',
+  '/Create_you_GLYNNE_model',
+  '/Librarymodel',
+  '/AX_voice',
+  '/AX_chat',
+]);
+
+function CodeBlock({ className, children }: { className?: string; children: React.ReactNode }) {
+  const [copied, setCopied] = useState(false);
+  const match = /language-(\w+)/.exec(className || '');
+  const language = match ? match[1] : 'code';
+  const codeText = String(children).replace(/\n$/, '');
+
+  const handleCopy = async () => {
+    try {
+      await navigator.clipboard.writeText(codeText);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1800);
+    } catch {
+      // Silent
+    }
+  };
+
+  return (
+    <div style={{
+      margin: '0.85em 0',
+      borderRadius: '12px',
+      overflow: 'hidden',
+      border: '1px solid rgba(255,255,255,0.12)',
+      backgroundColor: '#0d0e12',
+    }}>
+      <div style={{
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'space-between',
+        padding: '6px 12px',
+        backgroundColor: 'rgba(255,255,255,0.05)',
+        borderBottom: '1px solid rgba(255,255,255,0.08)',
+        fontSize: '11px',
+        color: '#9ca3af',
+        fontFamily: 'monospace',
+      }}>
+        <span>{language}</span>
+        <button
+          type="button"
+          onClick={handleCopy}
+          style={{
+            background: 'transparent',
+            border: 'none',
+            color: copied ? '#34d399' : '#d1d5db',
+            cursor: 'pointer',
+            fontSize: '11px',
+            padding: '2px 6px',
+            borderRadius: '4px',
+          }}
+        >
+          {copied ? 'Copiado' : 'Copiar'}
+        </button>
+      </div>
+      <pre style={{
+        margin: 0,
+        padding: '12px 14px',
+        overflowX: 'auto',
+        fontSize: '13px',
+        lineHeight: 1.55,
+        color: '#e5e7eb',
+        fontFamily: 'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace',
+      }}>
+        <code>{codeText}</code>
+      </pre>
+    </div>
+  );
+}
+
+export default function MessageList({ messages, isTyping, hasStarted, onRegenerate }: MessageListProps) {
   const messagesEndRef = useRef<HTMLDivElement>(null);
+  const [copiedIndex, setCopiedIndex] = useState<number | null>(null);
+
+  const handleCopyMessage = async (content: string, index: number) => {
+    try {
+      await navigator.clipboard.writeText(content);
+      setCopiedIndex(index);
+      setTimeout(() => setCopiedIndex(null), 1800);
+    } catch {
+      // Silent
+    }
+  };
 
   const scrollToBottom = () => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
@@ -75,12 +164,82 @@ export default function MessageList({ messages, isTyping, hasStarted }: MessageL
                      h2: ({node, ...props}) => <h2 style={{ fontSize: '1.3em', fontWeight: '600', margin: '1em 0 0.5em', color: '#fff' }} {...props} />,
                      h3: ({node, ...props}) => <h3 style={{ fontSize: '1.1em', fontWeight: '600', margin: '1em 0 0.5em', color: '#fff' }} {...props} />,
                      strong: ({node, ...props}) => <strong style={{ fontWeight: 600, color: '#fff' }} {...props} />,
-                     code: ({node, ...props}) => <code style={{ backgroundColor: 'rgba(255,255,255,0.1)', padding: '0.2em 0.4em', borderRadius: '4px', fontFamily: 'monospace', fontSize: '0.9em' }} {...props} />,
-                     a: ({node, ...props}) => <a style={{ color: '#60a5fa', textDecoration: 'underline' }} target="_blank" rel="noopener noreferrer" {...props} />
+                     code: ({node, className, children, ...props}) => {
+                       const isBlock = Boolean(className) || String(children).includes('\n');
+                       if (isBlock) {
+                         return <CodeBlock className={className}>{children}</CodeBlock>;
+                       }
+                       const text = String(children).trim();
+                       if (INTERNAL_ROUTES.has(text)) {
+                         return (
+                           <Link
+                             href={text}
+                             style={{
+                               display: 'inline-flex',
+                               alignItems: 'center',
+                               gap: '4px',
+                               backgroundColor: 'rgba(96, 165, 250, 0.14)',
+                               border: '1px solid rgba(96, 165, 250, 0.35)',
+                               color: '#93c5fd',
+                               padding: '1px 8px',
+                               borderRadius: '999px',
+                               fontFamily: 'monospace',
+                               fontSize: '0.86em',
+                               textDecoration: 'none',
+                             }}
+                           >
+                             {text} ↗
+                           </Link>
+                         );
+                       }
+                       return <code style={{ backgroundColor: 'rgba(255,255,255,0.1)', padding: '0.2em 0.4em', borderRadius: '4px', fontFamily: 'monospace', fontSize: '0.9em' }} {...props}>{children}</code>;
+                     },
+                     a: ({node, href, ...props}) => {
+                       if (href && INTERNAL_ROUTES.has(href)) {
+                         return <Link href={href} style={{ color: '#93c5fd', textDecoration: 'underline' }} {...props} />;
+                       }
+                       return <a href={href} style={{ color: '#60a5fa', textDecoration: 'underline' }} target="_blank" rel="noopener noreferrer" {...props} />;
+                     }
                    }}
                  >
                    {m.content}
                  </ReactMarkdown>
+               )}
+               {m.role === 'ai' && m.content && !(isTyping && i === messages.length - 1) && (
+                 <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginTop: '6px' }}>
+                   <button
+                     type="button"
+                     onClick={() => handleCopyMessage(m.content, i)}
+                     style={{
+                       background: 'transparent',
+                       border: '1px solid rgba(255,255,255,0.12)',
+                       color: copiedIndex === i ? '#34d399' : '#9ca3af',
+                       fontSize: '11px',
+                       padding: '3px 9px',
+                       borderRadius: '999px',
+                       cursor: 'pointer',
+                     }}
+                   >
+                     {copiedIndex === i ? 'Copiado' : 'Copiar'}
+                   </button>
+                   {onRegenerate && i === messages.length - 1 && (
+                     <button
+                       type="button"
+                       onClick={onRegenerate}
+                       style={{
+                         background: 'transparent',
+                         border: '1px solid rgba(255,255,255,0.12)',
+                         color: '#9ca3af',
+                         fontSize: '11px',
+                         padding: '3px 9px',
+                         borderRadius: '999px',
+                         cursor: 'pointer',
+                       }}
+                     >
+                       Regenerar
+                     </button>
+                   )}
+                 </div>
                )}
              </div>
            </div>

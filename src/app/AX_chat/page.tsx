@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect, useRef } from 'react';
 import { useRouter } from 'next/navigation';
-import { getCurrentUser, fetchChatList, fetchChatMessages, createChatHistory, updateChatHistory } from '@/lib/supabaseClient';
+import { getCurrentUser, fetchChatList, fetchChatMessages, createChatHistory, updateChatHistory, renameChatHistory, deleteChatHistory } from '@/lib/supabaseClient';
 import { backendFetch, usePageAbort } from '@/lib/backendFetch';
 import BackgroundWrapper from '@/components/BackgroundWrapper';
 import MessageList from './components/MessageList';
@@ -110,9 +110,134 @@ export default function AXChatPage() {
     }
   }, []);
 
+  const streamOrFetchReply = async (
+    conversationMessages: { role: 'user' | 'ai'; content: string }[],
+    activeChatId: number | null
+  ) => {
+    const payload = JSON.stringify({
+      messages: conversationMessages,
+      user_name: userProfile?.full_name || userProfile?.name || undefined,
+    });
+
+    const appendFinalMessage = (aiText: string) => {
+      setMessages(prev => {
+        const finalMessages = [...prev, { role: 'ai' as const, content: aiText }];
+        if (activeChatId) updateChatHistory(activeChatId, finalMessages);
+        return finalMessages;
+      });
+    };
+
+    try {
+      const streamRes = await backendFetch('/api/chat/stream', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: payload,
+        signal: pageSignal,
+      });
+
+      if (streamRes.ok && streamRes.body && streamRes.headers.get('content-type')?.includes('text/event-stream')) {
+        const reader = streamRes.body.getReader();
+        const decoder = new TextDecoder();
+        let buffer = '';
+        let accumulated = '';
+        let placeholderAdded = false;
+
+        while (true) {
+          const { value, done } = await reader.read();
+          if (done) break;
+          buffer += decoder.decode(value, { stream: true });
+          const events = buffer.split('\n\n');
+          buffer = events.pop() || '';
+
+          for (const rawEvent of events) {
+            const line = rawEvent.trim();
+            if (!line.startsWith('data:')) continue;
+            try {
+              const evt = JSON.parse(line.slice(5).trim());
+              if (evt.type === 'delta' && evt.text) {
+                accumulated += evt.text;
+                if (!placeholderAdded) {
+                  placeholderAdded = true;
+                  setIsTyping(false);
+                  setMessages(prev => [...prev, { role: 'ai' as const, content: accumulated }]);
+                } else {
+                  setMessages(prev => {
+                    const updated = [...prev];
+                    updated[updated.length - 1] = { role: 'ai' as const, content: accumulated };
+                    return updated;
+                  });
+                }
+              } else if (evt.type === 'error' && !accumulated) {
+                appendFinalMessage(`System Error: ${evt.message || 'AX Core error'}`);
+                return;
+              }
+            } catch {
+              // Ignore malformed SSE chunk
+            }
+          }
+        }
+
+        if (accumulated) {
+          if (activeChatId) {
+            updateChatHistory(activeChatId, [...conversationMessages, { role: 'ai' as const, content: accumulated }]);
+          }
+          return;
+        }
+      }
+
+      // Fallback to non-streaming /api/chat if /api/chat/stream is unavailable (e.g. 404)
+      const response = await backendFetch('/api/chat', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: payload,
+        signal: pageSignal,
+      });
+      const data = await response.json();
+
+      if (data.status === 'success') {
+        appendFinalMessage(data.reply);
+      } else {
+        appendFinalMessage("System Error: AX Intelligence Core is currently offline or unreachable.");
+      }
+    } catch (error: any) {
+      if (error?.name === 'AbortError' || error === 'PAGE_UNMOUNTED') {
+        return;
+      }
+      appendFinalMessage("Network Error: Could not connect to AX Core.");
+    } finally {
+      setIsTyping(false);
+    }
+  };
+
+  const handleRenameChat = async (chatId: number, newTitle: string) => {
+    const ok = await renameChatHistory(chatId, newTitle);
+    if (ok) {
+      setChatList(prev => prev.map(c => (c.id === chatId ? { ...c, role: newTitle } : c)));
+    }
+  };
+
+  const handleDeleteChat = async (chatId: number) => {
+    const ok = await deleteChatHistory(chatId);
+    if (ok) {
+      setChatList(prev => prev.filter(c => c.id !== chatId));
+      if (currentChatId === chatId) {
+        handleNewChat();
+      }
+    }
+  };
+
+  const handleRegenerate = async () => {
+    if (isTyping || messages.length === 0) return;
+    const trimmed = messages[messages.length - 1].role === 'ai' ? messages.slice(0, -1) : messages;
+    if (trimmed.length === 0) return;
+    setMessages(trimmed);
+    setIsTyping(true);
+    await streamOrFetchReply(trimmed, currentChatId);
+  };
+
   const handleSend = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!inputValue.trim()) return;
+    if (!inputValue.trim() || isTyping) return;
 
     const userMsg = inputValue.trim();
     setInputValue('');
@@ -122,71 +247,22 @@ export default function AXChatPage() {
     setMessages(newMessages);
     setIsTyping(true);
 
-    // 🚀 Start AI request immediately in parallel to prevent delays
-    const aiRequest = backendFetch('/api/chat', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({
-        messages: newMessages,
-        user_name: userProfile?.full_name || userProfile?.name || undefined,
-      }),
-      signal: pageSignal,
-    });
-
-    // 💾 Manejar base de datos
     let activeChatId = currentChatId;
 
     if (userProfile?.id) {
       if (!activeChatId) {
-        // Esperamos la creación solo para tener el ID a la hora de guardar la respuesta de la IA
         const newId = await createChatHistory(userProfile.id, newMessages);
         if (newId) {
           activeChatId = newId;
           setCurrentChatId(newId);
-          // Refrescar lista de la barra lateral EN SEGUNDO PLANO (sin await)
           fetchChatList(userProfile.id).then(list => setChatList(list));
         }
       } else {
-        // Actualizar chat existente en segundo plano
         updateChatHistory(activeChatId, newMessages);
       }
     }
 
-    try {
-      // ⏳ Esperar la respuesta de la IA que ya se estaba procesando
-      const response = await aiRequest;
-      const data = await response.json();
-
-      if (data.status === 'success') {
-        const aiResponse = data.reply;
-        setMessages(prev => {
-          const finalMessages = [...prev, { role: 'ai' as const, content: aiResponse }];
-          // 💾 Guardar TODO el historial (ahora con la respuesta de la IA)
-          if (activeChatId) {
-            updateChatHistory(activeChatId, finalMessages);
-          }
-          return finalMessages;
-        });
-      } else {
-        setMessages(prev => [...prev, {
-          role: 'ai',
-          content: "System Error: AX Intelligence Core is currently offline or unreachable."
-        }]);
-      }
-    } catch (error: any) {
-      if (error?.name === 'AbortError') {
-        // Petición cancelada intencionalmente por navegación a otra página
-        return;
-      }
-      setMessages(prev => [...prev, {
-        role: 'ai',
-        content: "Network Error: Could not connect to AX Core."
-      }]);
-    } finally {
-      setIsTyping(false);
-    }
+    await streamOrFetchReply(newMessages, activeChatId);
   };
 
   if (!userProfile) return null;
@@ -203,6 +279,8 @@ export default function AXChatPage() {
             chatList={chatList}
             onNewChat={handleNewChat}
             onSelectChat={handleSelectChat}
+            onRenameChat={handleRenameChat}
+            onDeleteChat={handleDeleteChat}
             currentChatId={currentChatId}
             onExit={() => setShowExitModal(true)}
           />
@@ -247,6 +325,7 @@ export default function AXChatPage() {
               messages={messages}
               isTyping={isTyping}
               hasStarted={hasStarted}
+              onRegenerate={handleRegenerate}
             />
 
             <ChatInput
