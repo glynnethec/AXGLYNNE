@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Script from 'next/script';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://axglynne.com'),
@@ -88,7 +89,8 @@ export default function MethodologyLayout({ children }: { children: React.ReactN
 
   return (
     <>
-      <script
+      <Script
+        id="methodology-jsonld"
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />

@@ -9,6 +9,7 @@
     "lint": "eslint"
   },
   "dependencies": {
+    "@lucasmarkes/hairline": "^0.5.1",
     "@remotion/player": "^4.0.543",
     "@remotion/transitions": "^4.0.543",
     "@supabase/supabase-js": "^2.116.0",

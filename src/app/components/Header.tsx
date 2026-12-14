@@ -87,7 +87,7 @@ const NAV_CATEGORIES: NavCategory[] = [
         icon: <FaBriefcase size={14} />
       },
       {
-        href: '/Industries',
+        href: '/Methodology',
         label: 'Industry-Tailored AI',
         badge: 'TAILORED',
         desc: 'Custom strategies and solutions tailored for your industry: Healthcare, Finance, Legal, Commerce, and Smart Manufacturing.',

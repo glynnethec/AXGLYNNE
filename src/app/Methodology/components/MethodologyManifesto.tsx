@@ -90,7 +90,7 @@ export default function MethodologyManifesto() {
 
       <div style={{
         minHeight: '100vh',
-        padding: '160px 40px 80px 40px',
+        padding: '48px 40px 80px 40px',
         display: 'flex',
         position: 'relative',
         zIndex: 10,
@@ -106,7 +106,7 @@ export default function MethodologyManifesto() {
         }}>
 
           {/* Left Spacer - Reserves space for the fixed sidebar */}
-          <div className="desktop-only-sidebar" style={{ flex: '0 0 64px' }}></div>
+          <div className="desktop-only-sidebar" style={{ flex: '0 0 54px' }}></div>
 
           {/* Fixed Island Sidebar - Expands on hover */}
           <aside
@@ -116,83 +116,116 @@ export default function MethodologyManifesto() {
             style={{
               position: 'fixed',
               top: '50%',
-              left: '40px',
+              left: '24px',
               transform: 'translateY(-50%)',
-              width: isSidebarOpen ? '280px' : '64px',
+              width: isSidebarOpen ? '276px' : '54px',
               height: 'fit-content',
-              maxHeight: 'calc(100vh - 160px)',
+              maxHeight: 'calc(100vh - 140px)',
               overflowY: 'auto',
               overflowX: 'hidden',
-              backgroundColor: isDark ? 'rgba(20, 20, 26, 0.85)' : 'rgba(255, 255, 255, 0.85)',
-              backdropFilter: 'blur(30px)',
-              WebkitBackdropFilter: 'blur(30px)',
-              borderRadius: '24px',
-              padding: isSidebarOpen ? '24px 16px' : '24px 0',
-              border: isDark ? '1px solid rgba(255,255,255,0.12)' : '1px solid rgba(0,0,0,0.06)',
-              boxShadow: isSidebarOpen ? (isDark ? '0 24px 80px rgba(0,0,0,0.6)' : '0 24px 80px rgba(0,0,0,0.1)') : (isDark ? '0 12px 40px rgba(0,0,0,0.4)' : '0 12px 40px rgba(0,0,0,0.04)'),
+              backgroundColor: isDark ? 'rgba(10, 10, 14, 0.86)' : 'rgba(255, 255, 255, 0.88)',
+              backdropFilter: 'blur(20px)',
+              WebkitBackdropFilter: 'blur(20px)',
+              borderRadius: '18px',
+              padding: isSidebarOpen ? '16px 12px' : '14px 0',
+              border: isDark ? '1px solid rgba(255,255,255,0.12)' : '1px solid rgba(0,0,0,0.08)',
+              boxShadow: isSidebarOpen
+                ? (isDark ? '0 24px 64px rgba(0,0,0,0.65)' : '0 24px 64px rgba(0,0,0,0.12)')
+                : (isDark ? '0 10px 32px rgba(0,0,0,0.45)' : '0 10px 32px rgba(0,0,0,0.06)'),
               display: 'flex',
               flexDirection: 'column',
-              alignItems: isSidebarOpen ? 'flex-start' : 'center',
-              gap: '6px',
-              transition: 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)',
-              zIndex: 100 // Ensure it overlaps the content
+              alignItems: isSidebarOpen ? 'stretch' : 'center',
+              gap: '4px',
+              transition: 'all 0.28s cubic-bezier(0.16, 1, 0.3, 1)',
+              zIndex: 100,
             }}
           >
-            {SECTIONS.map((section) => (
-              <button
-                key={section.id}
-                onClick={() => scrollToSection(section.id)}
-                title={!isSidebarOpen ? section.title : ''}
+            {isSidebarOpen && (
+              <div
                 style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: isSidebarOpen ? 'flex-start' : 'center',
-                  width: isSidebarOpen ? '100%' : '40px',
-                  minHeight: '40px',
-                  background: 'transparent',
-                  border: 'none',
-                  padding: isSidebarOpen ? '8px 12px' : '0',
-                  borderRadius: '12px',
-                  fontSize: '13px',
-                  fontWeight: activeSection === section.id ? 500 : 300,
-                  color: activeSection === section.id ? (isDark ? '#ffffff' : '#111111') : (isDark ? '#a1a1aa' : '#86868b'),
-                  backgroundColor: activeSection === section.id ? (isDark ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.04)') : 'transparent',
-                  cursor: 'pointer',
-                  transition: 'all 0.2s ease',
-                  whiteSpace: 'nowrap'
-                }}
-                onMouseOver={(e) => {
-                  if (activeSection !== section.id) e.currentTarget.style.color = isDark ? '#ffffff' : '#111111';
-                  if (activeSection !== section.id) e.currentTarget.style.backgroundColor = isDark ? 'rgba(255,255,255,0.05)' : 'rgba(0,0,0,0.02)';
-                }}
-                onMouseOut={(e) => {
-                  if (activeSection !== section.id) e.currentTarget.style.color = isDark ? '#a1a1aa' : '#86868b';
-                  if (activeSection !== section.id) e.currentTarget.style.backgroundColor = 'transparent';
+                  fontFamily: "'SF Mono', Monaco, 'Courier New', monospace",
+                  fontSize: '10px',
+                  fontWeight: 600,
+                  letterSpacing: '0.14em',
+                  textTransform: 'uppercase',
+                  color: isDark ? '#71717a' : '#71717a',
+                  padding: '2px 10px 8px 10px',
+                  borderBottom: isDark ? '1px solid rgba(255,255,255,0.08)' : '1px solid rgba(0,0,0,0.06)',
+                  marginBottom: '4px',
+                  whiteSpace: 'nowrap',
                 }}
               >
-                <span style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  fontSize: '16px',
-                  marginRight: isSidebarOpen ? '12px' : '0',
-                  transition: 'margin 0.3s ease'
-                }}>
-                  {section.icon}
-                </span>
+                METHODOLOGY // INDEX
+              </div>
+            )}
+            {SECTIONS.map((section) => {
+              const isActive = activeSection === section.id;
+              return (
+                <button
+                  key={section.id}
+                  onClick={() => scrollToSection(section.id)}
+                  title={!isSidebarOpen ? section.title : ''}
+                  style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: isSidebarOpen ? 'flex-start' : 'center',
+                    width: isSidebarOpen ? '100%' : '38px',
+                    minHeight: '38px',
+                    border: isActive
+                      ? (isDark ? '1px solid rgba(255,255,255,0.14)' : '1px solid rgba(0,0,0,0.08)')
+                      : '1px solid transparent',
+                    padding: isSidebarOpen ? '8px 10px' : '0',
+                    borderRadius: '10px',
+                    fontSize: '12.5px',
+                    fontWeight: isActive ? 500 : 400,
+                    color: isActive
+                      ? (isDark ? '#ffffff' : '#111111')
+                      : (isDark ? '#a1a1aa' : '#6b7280'),
+                    backgroundColor: isActive
+                      ? (isDark ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.05)')
+                      : 'transparent',
+                    cursor: 'pointer',
+                    transition: 'all 0.2s ease',
+                    whiteSpace: 'nowrap',
+                  }}
+                  onMouseOver={(e) => {
+                    if (!isActive) {
+                      e.currentTarget.style.color = isDark ? '#ffffff' : '#111111';
+                      e.currentTarget.style.backgroundColor = isDark ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.03)';
+                    }
+                  }}
+                  onMouseOut={(e) => {
+                    if (!isActive) {
+                      e.currentTarget.style.color = isDark ? '#a1a1aa' : '#6b7280';
+                      e.currentTarget.style.backgroundColor = 'transparent';
+                    }
+                  }}
+                >
+                  <span style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    fontSize: '15px',
+                    flexShrink: 0,
+                    marginRight: isSidebarOpen ? '10px' : '0',
+                    transition: 'margin 0.25s ease',
+                  }}>
+                    {section.icon}
+                  </span>
 
-                <span style={{
-                  opacity: isSidebarOpen ? 1 : 0,
-                  width: isSidebarOpen ? 'auto' : 0,
-                  overflow: 'hidden',
-                  transition: 'opacity 0.2s ease, width 0.3s ease',
-                  textAlign: 'left',
-                  lineHeight: 1.4
-                }}>
-                  {section.title}
-                </span>
-              </button>
-            ))}
+                  <span style={{
+                    opacity: isSidebarOpen ? 1 : 0,
+                    width: isSidebarOpen ? 'auto' : 0,
+                    overflow: 'hidden',
+                    transition: 'opacity 0.2s ease, width 0.25s ease',
+                    textAlign: 'left',
+                    lineHeight: 1.35,
+                  }}>
+                    {section.title}
+                  </span>
+                </button>
+              );
+            })}
           </aside>
 
           {/* Content Container (Perfectly Centered) */}
