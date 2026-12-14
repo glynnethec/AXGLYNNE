@@ -2,7 +2,6 @@
 
 import React from 'react';
 import PcCardSolutions from './PcCardSolutions';
-import ServexCaseStudy from './ServexCaseStudy';
 import { useTheme } from '@/lib/ThemeContext';
 
 export default function SolutionsManifesto() {
@@ -12,7 +11,6 @@ export default function SolutionsManifesto() {
   return (
     <div style={{ width: '100%', minHeight: '100vh', display: 'flex', flexDirection: 'column', alignItems: 'center', backgroundColor: 'transparent', color: isDark ? '#ffffff' : '#111111' }}>
       <PcCardSolutions />
-      <ServexCaseStudy />
 
       {/* Motivational Closing Section */}
       <section style={{ width: '100%', paddingTop: '80px', paddingBottom: '160px', textAlign: 'center', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
