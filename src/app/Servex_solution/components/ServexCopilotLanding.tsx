@@ -2,7 +2,7 @@
 
 import React, { useEffect, useRef, useState } from 'react';
 import { AbsoluteFill } from 'remotion';
-import { Player } from '@remotion/player';
+import { Player, Thumbnail } from '@remotion/player';
 import { useTheme } from '@/lib/ThemeContext';
 
 import { AlysaRevealScene } from './servex_alysa_video/compositions/elevenlabs/AlysaRevealScene';
@@ -10,8 +10,6 @@ import { AlysaArchitectureScene } from './servex_alysa_video/compositions/eleven
 import { AlysaWorkflowWheelScene } from './servex_alysa_video/compositions/elevenlabs/AlysaWorkflowWheelScene';
 import { ServexCopilotHeroScene } from './servex_alysa_video/compositions/elevenlabs/ServexCopilotHeroScene';
 import { ServexLoginScene } from './servex_alysa_video/compositions/elevenlabs/ServexLoginScene';
-import { CopilotWhyScene } from './servex_alysa_video/compositions/elevenlabs/CopilotWhyScene';
-import { AlysaChatDemoScene } from './servex_alysa_video/compositions/elevenlabs/AlysaChatDemoScene';
 import { AlysaXmlIngestionScene } from './servex_alysa_video/compositions/elevenlabs/AlysaXmlIngestionScene';
 import { AlysaMatrixTableScene } from './servex_alysa_video/compositions/elevenlabs/AlysaMatrixPreviewScene';
 import { AlysaExcelOrChatScene } from './servex_alysa_video/compositions/elevenlabs/AlysaExcelOrChatScene';
@@ -24,334 +22,99 @@ import { AlysaProcessLibraryScene } from './servex_alysa_video/compositions/elev
 import { CetXmlInjectedDarkScene } from './servex_alysa_video/compositions/elevenlabs/CetXmlInjectedDarkScene';
 import { CopilotPhilosophyScene } from './servex_alysa_video/compositions/elevenlabs/CopilotPhilosophyScene';
 
-interface StepItem {
-  step: string;
-  tag: string;
-  title: string;
-  description: string;
-  highlights: string[];
-  bg: string;
-  durationInFrames: number;
-  SceneComponent: React.FC;
-  ctaLabel?: string;
-  ctaHref?: string;
-}
-
-const LANDING_STEPS: StepItem[] = [
-  {
-    step: '01',
-    tag: 'AI Engineering Talent',
-    title: 'Meet ALYSA — Built for Contract Furniture Catalogs',
-    description:
-      'Behind every SERVEX project are hours of precision catalog engineering. ALYSA joins the team to absorb repetitive XML manipulation and heavy data audits so engineers can operate at a higher strategic level.',
-    highlights: [
-      'Purpose-built for OFDA XML & Configura CET workflows',
-      'Eliminates manual row-by-row .db3 bottlenecks',
-      'Always-on operational partner inside SERVEXcopilot',
-    ],
-    bg: '#070709',
-    durationInFrames: 508,
-    SceneComponent: AlysaRevealScene,
-  },
-  {
-    step: '02',
-    tag: 'MCP Architecture',
-    title: 'Multi-Model AI Wired to Deterministic Tools',
-    description:
-      'ALYSA is not a generic chatbot that guesses catalog values. Under the hood, it runs on Model Context Protocol (MCP), connecting multiple AI models directly to real XML parsers, pricing math, and validation engines.',
-    highlights: [
-      'Exact code execution over live catalog trees',
-      'Zero hallucinated SKUs, prices, or option codes',
-      'Strict schema & cross-reference integrity protection',
-    ],
-    bg: '#070709',
-    durationInFrames: 672,
-    SceneComponent: AlysaArchitectureScene,
-  },
-  {
-    step: '03',
-    tag: '4-Stage Pipeline',
-    title: 'From Request to Clean Compiled XML',
-    description:
-      'You describe the operational goal in natural language. ALYSA unpacks the OFDA XML, runs an end-to-end structural audit, applies changes safely in memory, and compiles a verified file ready for CET Designer.',
-    highlights: [
-      '1. Unpack & index full XML node hierarchy',
-      '2. Audit pricing, options, and structural health',
-      '3. Mutate in memory & compile clean output',
-    ],
-    bg: '#070709',
-    durationInFrames: 485,
-    SceneComponent: AlysaWorkflowWheelScene,
-  },
-  {
-    step: '04',
-    tag: 'Unified Workspace',
-    title: 'SERVEXcopilot — Next-Gen Command Engine',
-    description:
-      'Every tool, parser, matrix view, and audit pipeline lives inside one unified web platform engineered specifically for SERVEX US.',
-    highlights: [
-      'Centralized workspace at servexcopilot.com',
-      'Real-time streaming telemetry & process logs',
-      'Built for speed, clarity, and zero local setup',
-    ],
-    bg: '#FFFFFF',
-    durationInFrames: 474,
-    SceneComponent: ServexCopilotHeroScene,
-    ctaLabel: 'Open SERVEXcopilot',
-    ctaHref: 'https://servexcopilot.com',
-  },
-  {
-    step: '05',
-    tag: 'Enterprise Security',
-    title: 'Locked-Down @servex-us.com Microsoft SSO',
-    description:
-      'Team members sign straight in with their corporate Microsoft SSO account. No extra passwords, no unmanaged exports, and full environment isolation for SERVEX.',
-    highlights: [
-      'Native @servex-us.com Microsoft Entra / SSO',
-      'Row-Level Security (RLS) per workspace & process',
-      'Zero unauthorized external access to client catalogs',
-    ],
-    bg: '#E5E7EA',
-    durationInFrames: 453,
-    SceneComponent: ServexLoginScene,
-  },
-  {
-    step: '06',
-    tag: 'Human-in-the-Loop',
-    title: 'Why It Is Called Copilot — You Stay in Control',
-    description:
-      'This is not about pushing a magic button and hoping nothing breaks. ALYSA proposes each step in chat, surfaces every affected node, and waits for your confirmation before committing changes.',
-    highlights: [
-      'Transparent step-by-step execution',
-      'Inspectable diffs before XML injection',
-      'Full engineering oversight at every stage',
-    ],
-    bg: '#070709',
-    durationInFrames: 484,
-    SceneComponent: CopilotWhyScene,
-  },
-  {
-    step: '07',
-    tag: 'Conversational Ingestion',
-    title: 'Drop the XML in Chat & Inspect Instantly',
-    description:
-      'Start by dropping any OFDA XML file directly into the ALYSA chat—just like messaging a senior teammate. Ask for a diagnostic before touching a single line.',
-    highlights: [
-      'Instant file ingestion inside conversational UI',
-      'No manual opening of massive multi-megabyte XMLs',
-      'Immediate structural & pricing summary',
-    ],
-    bg: '#060608',
-    durationInFrames: 570,
-    SceneComponent: AlysaChatDemoScene,
-  },
-  {
-    step: '08',
-    tag: '7-Step MCP Audit',
-    title: 'Universal CET Desctructuring & Diagnostic',
-    description:
-      'As the seven MCP steps run, ALYSA reads every node, cross-checks the entire catalog tree, breaks down product categories, verifies pricing rules, and flags anomalies automatically.',
-    highlights: [
-      '7-step automated MCP ingestion pipeline',
-      '5-section comprehensive catalog diagnostic',
-      'Knows every anomaly before any edit begins',
-    ],
-    bg: '#060608',
-    durationInFrames: 840,
-    SceneComponent: AlysaXmlIngestionScene,
-  },
-  {
-    step: '09',
-    tag: 'Live Vector Matrix',
-    title: 'From Raw XML Tags to Live Editable Matrix',
-    description:
-      'One click on Preview XML in Matrix turns thousands of nested XML lines into a high-speed, structured in-memory table—without exporting or corrupting source files.',
-    highlights: [
-      'Powered by /exportCETcsv in-memory engine',
-      'Instant filtering across thousands of SKUs & features',
-      'Zero risk of unclosed tags or broken references',
-    ],
-    bg: '#060608',
-    durationInFrames: 465,
-    SceneComponent: AlysaMatrixTableScene,
-  },
-  {
-    step: '10',
-    tag: 'Dual-Mode Editing',
-    title: 'Operate Like Excel — Or Simply Tell ALYSA',
-    description:
-      'Work directly in the spreadsheet-style matrix or instruct ALYSA in plain English to filter, calculate, and update hundreds of rows simultaneously.',
-    highlights: [
-      'Familiar grid editing for precision manual tweaks',
-      'Natural-language commands for bulk operations',
-      'Seamless switching between UI and AI chat',
-    ],
-    bg: '#070709',
-    durationInFrames: 398,
-    SceneComponent: AlysaExcelOrChatScene,
-  },
-  {
-    step: '11',
-    tag: 'Mass Adjustments',
-    title: 'Live MCP Filters & Bulk Price Updates in Seconds',
-    description:
-      'Filter SKUs by suffix (such as -FG) or price threshold (>$600), apply +8% or +$3 USD adjustments across dozens of products at once, and track every modified row in real time.',
-    highlights: [
-      'Precision multi-criteria MCP filtering',
-      'Deterministic bulk math with zero rounding drift',
-      'Live counter of modified SKUs & option prices',
-    ],
-    bg: '#060608',
-    durationInFrames: 1020,
-    SceneComponent: AlysaLiveEditFlowScene,
-  },
-  {
-    step: '12',
-    tag: 'Pre-Audit Gate',
-    title: 'Pre-Audit Confirmation Before Injection',
-    description:
-      'Before anything is written back to XML, SERVEXcopilot runs a Pre-Audit comparison modal summarizing every List Price and Option Price change so nothing slips through.',
-    highlights: [
-      'Side-by-side baseline vs. modified comparison',
-      'Exact count of List Price & Option Price deltas',
-      'Explicit human sign-off before final compilation',
-    ],
-    bg: '#060608',
-    durationInFrames: 481,
-    SceneComponent: AlysaPreAuditScene,
-  },
-  {
-    step: '13',
-    tag: 'Certified Injection',
-    title: 'Comparative Audit & 100% Safe XML Injection',
-    description:
-      'Once confirmed, /executeProcess validates discrepancies, certifies a 100% Safe Catalog, and deterministically injects every approved change back into the OFDA XML structure.',
-    highlights: [
-      'Automated discrepancy & reference verification',
-      '100% Safe Catalog certification badge',
-      'Zero-corruption XML tree reconstruction',
-    ],
-    bg: '#060608',
-    durationInFrames: 690,
-    SceneComponent: AlysaXmlInjectionFinalScene,
-  },
-  {
-    step: '14',
-    tag: '4 Certified Deliverables',
-    title: 'Production XML, Excel, CSV & Executive PDF',
-    description:
-      'Every completed run produces four ready-to-deliver artifacts: the updated CET XML catalog, working XLSX, client-facing CSV changelog, and a polished executive audit report.',
-    highlights: [
-      '.XML — Ready for Configura CET Designer',
-      '.XLSX & .CSV — Full item-level change traceability',
-      '.PDF — Executive audit report for stakeholders',
-    ],
-    bg: '#060608',
-    durationInFrames: 600,
-    SceneComponent: AlysaDeliverablesScene,
-  },
-  {
-    step: '15',
-    tag: 'Executive Reporting',
-    title: '8-Page Audit Report Ready for Stakeholders',
-    description:
-      'Automatically generate a multi-page executive PDF documenting scope, pricing deltas, anomaly checks, and catalog certification—ready to share with manufacturers and internal leads.',
-    highlights: [
-      'Consistent, client-ready PDF formatting',
-      'Complete breakdown of verified catalog metrics',
-      'Eliminates manual post-update documentation',
-    ],
-    bg: '#0B0C10',
-    durationInFrames: 600,
-    SceneComponent: AlysaMacPdfReviewScene,
-  },
-  {
-    step: '16',
-    tag: 'Process Vault',
-    title: 'Persistent Process History & RLS Catalog Vault',
-    description:
-      'Every run is archived in a persistent, RLS-protected Process Library—preserving exact catalog states, audit dossiers, and deliverables for instant rollback or future updates.',
-    highlights: [
-      'Full historical traceability per catalog & process ID',
-      'Instant access to previous states and reports',
-      'Built-in governance for enterprise teams',
-    ],
-    bg: '#060608',
-    durationInFrames: 540,
-    SceneComponent: AlysaProcessLibraryScene,
-  },
-  {
-    step: '17',
-    tag: 'CET Ready',
-    title: 'Structured XML Injection Ready for CET Designer',
-    description:
-      'The final output preserves every OFDA tag, cross-reference, and finish code required by Configura CET Designer—moving from hours of manual .db3 editing to minutes of verified automation.',
-    highlights: [
-      '100% compatible with Configura & CET Designer',
-      'Verified cross-references and tag closure',
-      'Immediate drop-in for production catalog builds',
-    ],
-    bg: '#070709',
-    durationInFrames: 540,
-    SceneComponent: CetXmlInjectedDarkScene,
-    ctaLabel: 'Visit SERVEX US',
-    ctaHref: 'https://servex-us.com',
-  },
-  {
-    step: '18',
-    tag: 'Philosophy',
-    title: 'Not a Replacement — Your Exclusive Copilot',
-    description:
-      'AI absorbs the operational noise, repetitive validation, and tedious XML math. Your engineers retain the judgment, precision, and creative vision that define SERVEX.',
-    highlights: [
-      'Built by GLYNNE Enterprise AI Engineering',
-      'Engineered around real SERVEX workflows since 2004',
-      'Scale catalog capacity without scaling manual overhead',
-    ],
-    bg: '#070709',
-    durationInFrames: 453,
-    SceneComponent: CopilotPhilosophyScene,
-  },
-];
-
-const ScenePreviewComposition: React.FC<{
+const SceneFrame: React.FC<{
   SceneComponent: React.FC;
   bg: string;
-}> = ({ SceneComponent, bg }) => {
-  return (
-    <AbsoluteFill
+}> = ({ SceneComponent, bg }) => (
+  <AbsoluteFill
+    style={{
+      backgroundColor: bg,
+      justifyContent: 'center',
+      alignItems: 'center',
+      overflow: 'hidden',
+    }}
+  >
+    <div
       style={{
-        backgroundColor: bg,
-        justifyContent: 'center',
-        alignItems: 'center',
+        width: 1920,
+        height: 1080,
+        position: 'relative',
         overflow: 'hidden',
       }}
     >
-      <div
-        style={{
-          width: 1920,
-          height: 1080,
-          position: 'relative',
-          overflow: 'hidden',
-        }}
-      >
-        <SceneComponent />
-      </div>
-    </AbsoluteFill>
-  );
-};
+      <SceneComponent />
+    </div>
+  </AbsoluteFill>
+);
 
-function LazyScenePreview({
+function SceneSnapshot({
   SceneComponent,
   bg,
   durationInFrames,
+  frameToDisplay,
+  borderRadius = '16px',
 }: {
   SceneComponent: React.FC;
   bg: string;
   durationInFrames: number;
+  frameToDisplay: number;
+  borderRadius?: string;
+}) {
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  return (
+    <div
+      translate="no"
+      className="notranslate"
+      style={{
+        width: '100%',
+        aspectRatio: '16 / 9',
+        borderRadius,
+        overflow: 'hidden',
+        backgroundColor: bg,
+        position: 'relative',
+      }}
+    >
+      {mounted ? (
+        <Thumbnail
+          component={SceneFrame}
+          inputProps={{ SceneComponent, bg }}
+          durationInFrames={durationInFrames}
+          fps={30}
+          compositionWidth={1920}
+          compositionHeight={1080}
+          frameToDisplay={frameToDisplay}
+          style={{
+            width: '100%',
+            height: '100%',
+            display: 'block',
+          }}
+        />
+      ) : (
+        <div style={{ width: '100%', height: '100%', backgroundColor: bg }} />
+      )}
+    </div>
+  );
+}
+
+function CrucialLiveProcess({
+  SceneComponent,
+  bg,
+  durationInFrames,
+  badge,
+}: {
+  SceneComponent: React.FC;
+  bg: string;
+  durationInFrames: number;
+  badge: string;
 }) {
   const containerRef = useRef<HTMLDivElement>(null);
-  const [isVisible, setIsVisible] = useState(false);
+  const playerRef = useRef<React.ComponentRef<typeof Player>>(null);
+  const [hasEntered, setHasEntered] = useState(false);
 
   useEffect(() => {
     const el = containerRef.current;
@@ -359,13 +122,15 @@ function LazyScenePreview({
 
     const observer = new IntersectionObserver(
       (entries) => {
-        if (entries[0]?.isIntersecting) {
-          setIsVisible(true);
+        const intersecting = Boolean(entries[0]?.isIntersecting);
+        if (intersecting) {
+          setHasEntered(true);
+          playerRef.current?.play();
         } else {
-          setIsVisible(false);
+          playerRef.current?.pause();
         }
       },
-      { rootMargin: '280px 0px' }
+      { rootMargin: '240px 0px' }
     );
 
     observer.observe(el);
@@ -375,6 +140,8 @@ function LazyScenePreview({
   return (
     <div
       ref={containerRef}
+      translate="no"
+      className="notranslate"
       style={{
         width: '100%',
         aspectRatio: '16 / 9',
@@ -382,11 +149,47 @@ function LazyScenePreview({
         overflow: 'hidden',
         backgroundColor: bg,
         position: 'relative',
+        border: '1px solid rgba(255, 255, 255, 0.12)',
       }}
     >
-      {isVisible ? (
+      <div
+        style={{
+          position: 'absolute',
+          top: '14px',
+          left: '14px',
+          zIndex: 20,
+          display: 'inline-flex',
+          alignItems: 'center',
+          gap: '7px',
+          padding: '5px 11px',
+          borderRadius: '999px',
+          backgroundColor: 'rgba(10, 10, 14, 0.78)',
+          backdropFilter: 'blur(8px)',
+          WebkitBackdropFilter: 'blur(8px)',
+          border: '1px solid rgba(255, 255, 255, 0.16)',
+          color: '#ffffff',
+          fontSize: '10px',
+          fontWeight: 600,
+          letterSpacing: '0.1em',
+          textTransform: 'uppercase',
+          pointerEvents: 'none',
+        }}
+      >
+        <span
+          style={{
+            width: '6px',
+            height: '6px',
+            borderRadius: '50%',
+            backgroundColor: '#22c55e',
+          }}
+        />
+        {badge}
+      </div>
+
+      {hasEntered ? (
         <Player
-          component={ScenePreviewComposition}
+          ref={playerRef}
+          component={SceneFrame}
           inputProps={{ SceneComponent, bg }}
           durationInFrames={durationInFrames}
           fps={30}
@@ -414,422 +217,806 @@ export default function ServexCopilotLanding() {
   const { theme } = useTheme();
   const isDark = theme === 'dark';
 
+  const textMain = isDark ? '#ffffff' : '#111111';
+  const textMuted = isDark ? '#a1a1aa' : '#52525b';
+  const borderSubtle = isDark ? 'rgba(255, 255, 255, 0.12)' : 'rgba(0, 0, 0, 0.08)';
+  const cardSurface = isDark ? 'rgba(255, 255, 255, 0.03)' : 'rgba(255, 255, 255, 0.72)';
+  const monoFont = "'SF Mono', Monaco, 'Courier New', monospace";
+
   return (
-    <section
-      className="servex-landing-section"
+    <div
       style={{
-        width: '90vw',
-        maxWidth: 'none',
-        margin: '0 auto',
-        padding: '48px 0 24px 0',
+        width: '100%',
         display: 'flex',
         flexDirection: 'column',
-        gap: '64px',
-        boxSizing: 'border-box',
+        gap: '0px',
       }}
     >
       <style>{`
-        .servex-step-row {
+        .glynne-grid-2 {
           display: grid;
-          grid-template-columns: 0.9fr 1.4fr;
+          grid-template-columns: 1fr 1.25fr;
           gap: 48px;
           align-items: center;
         }
-        .servex-step-row > * {
+        .glynne-grid-2-equal {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 28px;
+        }
+        .glynne-grid-3 {
+          display: grid;
+          grid-template-columns: repeat(3, 1fr);
+          gap: 24px;
+        }
+        .glynne-grid-4 {
+          display: grid;
+          grid-template-columns: repeat(4, 1fr);
+          gap: 20px;
+        }
+        .glynne-grid-2 > *,
+        .glynne-grid-2-equal > *,
+        .glynne-grid-3 > *,
+        .glynne-grid-4 > * {
           min-width: 0;
         }
-        .servex-step-row.reverse .servex-step-visual {
-          order: -1;
+        @media (max-width: 1024px) {
+          .glynne-grid-3,
+          .glynne-grid-4 {
+            grid-template-columns: 1fr 1fr !important;
+          }
         }
-        @media (max-width: 960px) {
-          .servex-step-row {
+        @media (max-width: 860px) {
+          .glynne-grid-2,
+          .glynne-grid-2-equal,
+          .glynne-grid-3,
+          .glynne-grid-4 {
             grid-template-columns: 1fr !important;
             gap: 24px !important;
           }
-          .servex-step-row.reverse .servex-step-visual {
-            order: 0 !important;
-          }
-        }
-        @media (max-width: 640px) {
-          .servex-landing-section {
+          .glynne-w90 {
             width: 94vw !important;
-            padding: 28px 0 16px 0 !important;
-            gap: 36px !important;
+            padding-top: 48px !important;
+            padding-bottom: 48px !important;
           }
-          .servex-steps-list {
-            gap: 28px !important;
+          .glynne-full-banner {
+            padding: 56px 3vw !important;
           }
-          .servex-step-card {
-            padding: 18px !important;
-            border-radius: 20px !important;
-          }
-          .servex-cta-group {
+          .glynne-cta-row {
             width: 100%;
             flex-direction: column !important;
           }
-          .servex-cta-btn {
-            width: 100%;
-            text-align: center;
-            box-sizing: border-box;
-          }
-          .servex-bottom-banner {
-            padding: 28px 18px !important;
-            border-radius: 20px !important;
+          .glynne-cta-btn {
+            width: 100% !important;
+            text-align: center !important;
+            box-sizing: border-box !important;
           }
         }
       `}</style>
 
-      {/* Editorial Landing Header */}
-      <div
+      {/* 1. COMMERCIAL FLAGSHIP STATEMENT — REWRITING INDUSTRY RULES */}
+      <section
+        className="glynne-w90"
         style={{
+          width: '90vw',
+          margin: '0 auto',
+          padding: '84px 0 72px 0',
           display: 'flex',
           flexDirection: 'column',
           alignItems: 'center',
           textAlign: 'center',
-          gap: '20px',
-          padding: '16px 12px 24px',
+          gap: '24px',
         }}
       >
         <span
           style={{
+            fontFamily: monoFont,
             fontSize: '11px',
-            fontWeight: 600,
-            letterSpacing: '0.18em',
+            letterSpacing: '0.16em',
             textTransform: 'uppercase',
-            color: isDark ? '#a1a1aa' : '#6b7280',
+            color: textMuted,
             padding: '6px 14px',
             borderRadius: '999px',
-            border: isDark
-              ? '1px solid rgba(255,255,255,0.12)'
-              : '1px solid rgba(0,0,0,0.08)',
-            backgroundColor: isDark
-              ? 'rgba(255,255,255,0.04)'
-              : 'rgba(0,0,0,0.03)',
+            border: `1px solid ${borderSubtle}`,
           }}
         >
-          SERVEXCOPILOT × ALYSA × GLYNNE
+          01 // GLYNNE × SERVEX US — INDUSTRY DISRUPTION CASE STUDY
         </span>
 
         <h1
           style={{
-            fontSize: 'clamp(32px, 4.5vw, 56px)',
+            fontSize: 'clamp(32px, 5vw, 66px)',
             fontWeight: 400,
             letterSpacing: '-0.03em',
-            lineHeight: 1.08,
+            lineHeight: 1.05,
             margin: 0,
-            maxWidth: '900px',
-            color: isDark ? '#ffffff' : '#111111',
+            maxWidth: '1120px',
+            color: textMain,
           }}
         >
-          Every Stage of Autonomous CET Catalog Engineering
+          Legacy CET tools hit a wall. GLYNNE built the AI harness that automates over 90% of the work.
         </h1>
 
         <p
           style={{
-            fontSize: 'clamp(15px, 1.5vw, 18px)',
+            fontSize: 'clamp(15px, 1.5vw, 19px)',
             fontWeight: 300,
-            lineHeight: 1.6,
+            lineHeight: 1.65,
             margin: 0,
-            maxWidth: '760px',
-            color: isDark ? '#a1a1aa' : '#6b7280',
+            maxWidth: '880px',
+            color: textMuted,
           }}
         >
-          Explore the complete workflow shown above—step by step. From MCP-powered OFDA XML ingestion to live matrix editing, pre-audit validation, and certified multi-format deliverables.
+          Across the contract furniture industry where <strong style={{ color: textMain, fontWeight: 500 }}>SERVEX US (servex-us.com)</strong> operates, massive catalog updates have always been trapped in obsolete, manual .db3 tools and fragile OFDA XML trees. GLYNNE did not patch the workflow—we engineered an end-to-end process management platform and deterministic <strong style={{ color: textMain, fontWeight: 500 }}>MCP Tool Harness</strong> so an AI model (<strong style={{ color: textMain, fontWeight: 500 }}>ALYSA</strong>) executes the entire operational pipeline autonomously.
         </p>
 
         <div
-          className="servex-cta-group"
+          className="glynne-cta-row"
           style={{
             display: 'flex',
             flexWrap: 'wrap',
             justifyContent: 'center',
             gap: '14px',
-            marginTop: '8px',
+            marginTop: '6px',
           }}
         >
           <a
-            className="servex-cta-btn"
+            className="glynne-cta-btn"
             href="https://servexcopilot.com"
             target="_blank"
             rel="noopener noreferrer"
             style={{
-              padding: '14px 28px',
+              padding: '15px 30px',
               borderRadius: '999px',
-              backgroundColor: isDark ? '#ffffff' : '#111111',
+              backgroundColor: textMain,
               color: isDark ? '#111111' : '#ffffff',
               fontSize: '14px',
               fontWeight: 600,
               textDecoration: 'none',
-              transition: 'transform 0.2s ease, opacity 0.2s ease',
             }}
           >
-            Launch SERVEXcopilot →
+            Experience servexcopilot.com →
           </a>
           <a
-            className="servex-cta-btn"
+            className="glynne-cta-btn"
             href="https://servex-us.com"
             target="_blank"
             rel="noopener noreferrer"
             style={{
-              padding: '14px 28px',
+              padding: '15px 30px',
               borderRadius: '999px',
               backgroundColor: 'transparent',
-              color: isDark ? '#ffffff' : '#111111',
-              border: isDark
-                ? '1px solid rgba(255,255,255,0.22)'
-                : '1px solid rgba(0,0,0,0.2)',
+              color: textMain,
+              border: `1px solid ${borderSubtle}`,
               fontSize: '14px',
               fontWeight: 600,
               textDecoration: 'none',
-              transition: 'transform 0.2s ease, background-color 0.2s ease',
             }}
           >
-            Visit servex-us.com
+            About SERVEX US (servex-us.com)
           </a>
         </div>
-      </div>
 
-      {/* Step-by-Step Interactive Architecture Breakdown */}
-      <div className="servex-steps-list" style={{ display: 'flex', flexDirection: 'column', gap: '56px' }}>
-        {LANDING_STEPS.map((item, idx) => {
-          const isReverse = idx % 2 === 1;
-          return (
-            <article
-              key={item.step}
-              className={`servex-step-row servex-step-card ${isReverse ? 'reverse' : ''}`}
+        {/* Executive KPI & Bottleneck Disruption Strip */}
+        <div
+          className="glynne-grid-4"
+          style={{
+            width: '100%',
+            marginTop: '36px',
+            textAlign: 'left',
+          }}
+        >
+          {[
+            {
+              metric: '>90%',
+              label: 'Process Automated',
+              detail: 'Eliminates repetitive row-by-row .db3 editing and manual XML tag validation.',
+            },
+            {
+              metric: '100%',
+              label: 'Safe Catalog Guarantee',
+              detail: 'Deterministic MCP parsers verify every cross-reference before XML injection.',
+            },
+            {
+              metric: 'Hours → Min',
+              label: 'Turnaround Velocity',
+              detail: 'Massive price, suffix, and option updates executed across thousands of SKUs in seconds.',
+            },
+            {
+              metric: '4 Artifacts',
+              label: 'Instant Deliverables',
+              detail: 'Production .XML, working .XLSX, client .CSV changelog, and 8-page executive .PDF.',
+            },
+          ].map((kpi) => (
+            <div
+              key={kpi.label}
               style={{
-                padding: '32px',
-                borderRadius: '28px',
-                border: isDark
-                  ? '1px solid rgba(255,255,255,0.09)'
-                  : '1px solid rgba(0,0,0,0.06)',
-                backgroundColor: isDark
-                  ? 'rgba(255, 255, 255, 0.03)'
-                  : 'rgba(255, 255, 255, 0.7)',
-                backdropFilter: 'blur(16px)',
-                WebkitBackdropFilter: 'blur(16px)',
-                boxShadow: isDark
-                  ? '0 16px 48px rgba(0,0,0,0.35)'
-                  : '0 16px 48px rgba(0,0,0,0.04)',
+                padding: '24px',
+                borderRadius: '20px',
+                border: `1px solid ${borderSubtle}`,
+                backgroundColor: cardSurface,
+                display: 'flex',
+                flexDirection: 'column',
+                gap: '8px',
               }}
             >
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '16px', textAlign: 'left' }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                  <span
-                    style={{
-                      fontSize: '12px',
-                      fontWeight: 700,
-                      letterSpacing: '0.08em',
-                      padding: '4px 10px',
-                      borderRadius: '999px',
-                      backgroundColor: isDark ? '#ffffff' : '#111111',
-                      color: isDark ? '#111111' : '#ffffff',
-                    }}
-                  >
-                    STEP {item.step}
-                  </span>
-                  <span
-                    style={{
-                      fontSize: '11px',
-                      fontWeight: 600,
-                      textTransform: 'uppercase',
-                      letterSpacing: '0.1em',
-                      color: isDark ? '#a1a1aa' : '#6b7280',
-                    }}
-                  >
-                    {item.tag}
-                  </span>
-                </div>
-
-                <h2
-                  style={{
-                    fontSize: 'clamp(22px, 2.4vw, 30px)',
-                    fontWeight: 400,
-                    letterSpacing: '-0.02em',
-                    lineHeight: 1.2,
-                    margin: 0,
-                    color: isDark ? '#ffffff' : '#111111',
-                  }}
-                >
-                  {item.title}
-                </h2>
-
-                <p
-                  style={{
-                    fontSize: '15px',
-                    fontWeight: 300,
-                    lineHeight: 1.65,
-                    margin: 0,
-                    color: isDark ? '#a1a1aa' : '#52525b',
-                  }}
-                >
-                  {item.description}
-                </p>
-
-                <ul
-                  style={{
-                    listStyle: 'none',
-                    padding: 0,
-                    margin: '4px 0 0 0',
-                    display: 'flex',
-                    flexDirection: 'column',
-                    gap: '8px',
-                  }}
-                >
-                  {item.highlights.map((bullet) => (
-                    <li
-                      key={bullet}
-                      style={{
-                        display: 'flex',
-                        alignItems: 'center',
-                        gap: '10px',
-                        fontSize: '13.5px',
-                        color: isDark ? '#d4d4d8' : '#27272a',
-                      }}
-                    >
-                      <span
-                        style={{
-                          width: '6px',
-                          height: '6px',
-                          borderRadius: '50%',
-                          flexShrink: 0,
-                          backgroundColor: isDark ? '#ffffff' : '#111111',
-                        }}
-                      />
-                      {bullet}
-                    </li>
-                  ))}
-                </ul>
-
-                {item.ctaHref && item.ctaLabel && (
-                  <div style={{ paddingTop: '8px' }}>
-                    <a
-                      href={item.ctaHref}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      style={{
-                        display: 'inline-block',
-                        padding: '10px 20px',
-                        borderRadius: '999px',
-                        fontSize: '13px',
-                        fontWeight: 600,
-                        textDecoration: 'none',
-                        backgroundColor: isDark ? '#ffffff' : '#111111',
-                        color: isDark ? '#111111' : '#ffffff',
-                      }}
-                    >
-                      {item.ctaLabel} →
-                    </a>
-                  </div>
-                )}
-              </div>
-
               <div
-                className="servex-step-visual"
                 style={{
-                  borderRadius: '18px',
-                  overflow: 'hidden',
-                  border: isDark
-                    ? '1px solid rgba(255,255,255,0.12)'
-                    : '1px solid rgba(0,0,0,0.08)',
-                  boxShadow: isDark
-                    ? '0 12px 32px rgba(0,0,0,0.45)'
-                    : '0 12px 32px rgba(0,0,0,0.08)',
+                  fontSize: 'clamp(28px, 3vw, 38px)',
+                  fontWeight: 500,
+                  letterSpacing: '-0.03em',
+                  color: textMain,
                 }}
               >
-                <LazyScenePreview
-                  SceneComponent={item.SceneComponent}
-                  bg={item.bg}
-                  durationInFrames={item.durationInFrames}
-                />
+                {kpi.metric}
               </div>
-            </article>
-          );
-        })}
-      </div>
+              <div
+                style={{
+                  fontSize: '13px',
+                  fontWeight: 600,
+                  textTransform: 'uppercase',
+                  letterSpacing: '0.06em',
+                  color: textMain,
+                }}
+              >
+                {kpi.label}
+              </div>
+              <p style={{ fontSize: '13.5px', fontWeight: 300, lineHeight: 1.55, margin: 0, color: textMuted }}>
+                {kpi.detail}
+              </p>
+            </div>
+          ))}
+        </div>
+      </section>
 
-      {/* Final Landing CTA Banner */}
-      <div
-        className="servex-bottom-banner"
+      {/* 2. FULL-BLEED 100VW DARK BRANDING BANNER — THE HARNESS ARCHITECTURE */}
+      <section
+        className="glynne-full-banner"
         style={{
-          padding: '48px 32px',
-          borderRadius: '28px',
-          border: isDark
-            ? '1px solid rgba(255,255,255,0.12)'
-            : '1px solid rgba(0,0,0,0.08)',
-          backgroundColor: isDark
-            ? 'rgba(255,255,255,0.04)'
-            : 'rgba(255,255,255,0.8)',
-          textAlign: 'center',
-          display: 'flex',
-          flexDirection: 'column',
-          alignItems: 'center',
-          gap: '18px',
+          width: '100vw',
+          marginLeft: 'calc(50% - 50vw)',
+          marginRight: 'calc(50% - 50vw)',
+          backgroundColor: '#070709',
+          color: '#ffffff',
+          padding: '88px 5vw',
+          boxSizing: 'border-box',
+          borderTop: '1px solid rgba(255,255,255,0.08)',
+          borderBottom: '1px solid rgba(255,255,255,0.08)',
         }}
       >
-        <h3
-          style={{
-            fontSize: 'clamp(24px, 3vw, 34px)',
-            fontWeight: 400,
-            letterSpacing: '-0.02em',
-            margin: 0,
-            color: isDark ? '#ffffff' : '#111111',
-          }}
-        >
-          Built for SERVEX US. Powered by ALYSA.
-        </h3>
-        <p
-          style={{
-            fontSize: '15px',
-            fontWeight: 300,
-            maxWidth: '640px',
-            lineHeight: 1.6,
-            margin: 0,
-            color: isDark ? '#a1a1aa' : '#52525b',
-          }}
-        >
-          Access the live workspace at servexcopilot.com or learn more about SERVEX US digital catalog engineering at servex-us.com.
-        </p>
-        <div className="servex-cta-group" style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '14px' }}>
+        <div style={{ maxWidth: '1500px', margin: '0 auto', display: 'flex', flexDirection: 'column', gap: '48px' }}>
+          <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'flex-end', gap: '24px' }}>
+            <div style={{ maxWidth: '780px' }}>
+              <span style={{ fontFamily: monoFont, fontSize: '11px', letterSpacing: '0.16em', color: '#a1a1aa', textTransform: 'uppercase' }}>
+                02 // SYSTEMS BUILT FOR AI TO OPERATE
+              </span>
+              <h2 style={{ fontSize: 'clamp(28px, 3.8vw, 48px)', fontWeight: 400, letterSpacing: '-0.025em', lineHeight: 1.1, margin: '12px 0 0 0', color: '#ffffff' }}>
+                How GLYNNE Turns Obsolescence into Autonomous Scale
+              </h2>
+            </div>
+            <p style={{ maxWidth: '480px', fontSize: '15px', fontWeight: 300, lineHeight: 1.6, margin: 0, color: '#a1a1aa' }}>
+              Generic AI fails in enterprise engineering because it guesses. GLYNNE builds the custom tool harness around the model—giving ALYSA deterministic control over SERVEX&apos;s hardest operational bottleneck.
+            </p>
+          </div>
+
+          <div className="glynne-grid-3">
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
+              <div style={{ borderRadius: '16px', overflow: 'hidden', border: '1px solid rgba(255,255,255,0.12)' }}>
+                <SceneSnapshot
+                  SceneComponent={AlysaRevealScene}
+                  bg="#070709"
+                  durationInFrames={508}
+                  frameToDisplay={270}
+                />
+              </div>
+              <div style={{ padding: '0 4px' }}>
+                <div style={{ fontFamily: monoFont, fontSize: '11px', color: '#71717a', marginBottom: '4px' }}>01 / SPECIALIZED AI WORKFORCE</div>
+                <div style={{ fontSize: '17px', fontWeight: 500, color: '#ffffff' }}>Meet ALYSA — Built for SERVEX</div>
+                <p style={{ fontSize: '13.5px', color: '#a1a1aa', margin: '6px 0 0 0', lineHeight: 1.55 }}>
+                  Trained around real Configura CET &amp; OFDA XML constraints to replace exhausting manual catalog maintenance.
+                </p>
+              </div>
+            </div>
+
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
+              <div style={{ borderRadius: '16px', overflow: 'hidden', border: '1px solid rgba(255,255,255,0.12)' }}>
+                <SceneSnapshot
+                  SceneComponent={AlysaArchitectureScene}
+                  bg="#070709"
+                  durationInFrames={672}
+                  frameToDisplay={420}
+                />
+              </div>
+              <div style={{ padding: '0 4px' }}>
+                <div style={{ fontFamily: monoFont, fontSize: '11px', color: '#71717a', marginBottom: '4px' }}>02 / PROPRIETARY MCP HARNESS</div>
+                <div style={{ fontSize: '17px', fontWeight: 500, color: '#ffffff' }}>Zero-Hallucination Execution</div>
+                <p style={{ fontSize: '13.5px', color: '#a1a1aa', margin: '6px 0 0 0', lineHeight: 1.55 }}>
+                  Multi-model reasoning wired directly to exact XML parsers, pricing math engines, and schema validators.
+                </p>
+              </div>
+            </div>
+
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
+              <div style={{ borderRadius: '16px', overflow: 'hidden', border: '1px solid rgba(255,255,255,0.12)' }}>
+                <SceneSnapshot
+                  SceneComponent={AlysaWorkflowWheelScene}
+                  bg="#070709"
+                  durationInFrames={485}
+                  frameToDisplay={320}
+                />
+              </div>
+              <div style={{ padding: '0 4px' }}>
+                <div style={{ fontFamily: monoFont, fontSize: '11px', color: '#71717a', marginBottom: '4px' }}>03 / CLOSED-LOOP PIPELINE</div>
+                <div style={{ fontSize: '17px', fontWeight: 500, color: '#ffffff' }}>Unpack. Audit. Mutate. Compile.</div>
+                <p style={{ fontSize: '13.5px', color: '#a1a1aa', margin: '6px 0 0 0', lineHeight: 1.55 }}>
+                  From raw OFDA XML upload to production-ready CET file—without opening a single legacy desktop interface.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 3. WORKSPACE & ENTERPRISE SSO (90VW BENTO WITH STATIC SNAPSHOTS) */}
+      <section
+        className="glynne-w90"
+        style={{
+          width: '90vw',
+          margin: '0 auto',
+          padding: '88px 0',
+          display: 'flex',
+          flexDirection: 'column',
+          gap: '36px',
+        }}
+      >
+        <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'flex-end', gap: '24px' }}>
+          <div style={{ maxWidth: '760px' }}>
+            <span style={{ fontFamily: monoFont, fontSize: '11px', letterSpacing: '0.16em', color: textMuted, textTransform: 'uppercase' }}>
+              03 // ENTERPRISE COMMAND ENGINE — SERVEXCOPILOT.COM
+            </span>
+            <h2 style={{ fontSize: 'clamp(26px, 3.6vw, 44px)', fontWeight: 400, letterSpacing: '-0.025em', lineHeight: 1.12, margin: '10px 0 0 0', color: textMain }}>
+              A sovereign AI operating system built exclusively for @servex-us.com.
+            </h2>
+          </div>
           <a
-            className="servex-cta-btn"
             href="https://servexcopilot.com"
             target="_blank"
             rel="noopener noreferrer"
             style={{
-              padding: '14px 28px',
+              padding: '12px 24px',
               borderRadius: '999px',
-              backgroundColor: isDark ? '#ffffff' : '#111111',
+              backgroundColor: textMain,
               color: isDark ? '#111111' : '#ffffff',
-              fontSize: '14px',
+              fontSize: '13px',
               fontWeight: 600,
               textDecoration: 'none',
             }}
           >
-            Go to servexcopilot.com →
-          </a>
-          <a
-            className="servex-cta-btn"
-            href="https://servex-us.com"
-            target="_blank"
-            rel="noopener noreferrer"
-            style={{
-              padding: '14px 28px',
-              borderRadius: '999px',
-              backgroundColor: 'transparent',
-              color: isDark ? '#ffffff' : '#111111',
-              border: isDark
-                ? '1px solid rgba(255,255,255,0.22)'
-                : '1px solid rgba(0,0,0,0.2)',
-              fontSize: '14px',
-              fontWeight: 600,
-              textDecoration: 'none',
-            }}
-          >
-            Go to servex-us.com →
+            Open servexcopilot.com →
           </a>
         </div>
-      </div>
-    </section>
+
+        <div className="glynne-grid-2-equal">
+          <div
+            style={{
+              padding: '24px',
+              borderRadius: '24px',
+              border: `1px solid ${borderSubtle}`,
+              backgroundColor: cardSurface,
+              display: 'flex',
+              flexDirection: 'column',
+              gap: '16px',
+            }}
+          >
+            <div style={{ borderRadius: '14px', overflow: 'hidden', border: `1px solid ${borderSubtle}` }}>
+              <SceneSnapshot
+                SceneComponent={ServexCopilotHeroScene}
+                bg="#FFFFFF"
+                durationInFrames={474}
+                frameToDisplay={240}
+                borderRadius="14px"
+              />
+            </div>
+            <div>
+              <h3 style={{ fontSize: '18px', fontWeight: 500, margin: '0 0 6px 0', color: textMain }}>
+                Full Process Lifecycle Management
+              </h3>
+              <p style={{ fontSize: '14px', fontWeight: 300, lineHeight: 1.6, margin: 0, color: textMuted }}>
+                GLYNNE replaced fragmented desktop scripts and manual spreadsheets with a unified cloud command center—built to scale SERVEX&apos;s catalog capacity without expanding manual headcount.
+              </p>
+            </div>
+          </div>
+
+          <div
+            style={{
+              padding: '24px',
+              borderRadius: '24px',
+              border: `1px solid ${borderSubtle}`,
+              backgroundColor: cardSurface,
+              display: 'flex',
+              flexDirection: 'column',
+              gap: '16px',
+            }}
+          >
+            <div style={{ borderRadius: '14px', overflow: 'hidden', border: `1px solid ${borderSubtle}` }}>
+              <SceneSnapshot
+                SceneComponent={ServexLoginScene}
+                bg="#E5E7EA"
+                durationInFrames={453}
+                frameToDisplay={260}
+                borderRadius="14px"
+              />
+            </div>
+            <div>
+              <h3 style={{ fontSize: '18px', fontWeight: 500, margin: '0 0 6px 0', color: textMain }}>
+                Enterprise-Grade Microsoft SSO &amp; RLS
+              </h3>
+              <p style={{ fontSize: '14px', fontWeight: 300, lineHeight: 1.6, margin: 0, color: textMuted }}>
+                Locked to @servex-us.com corporate identities with Row-Level Security (RLS), protecting proprietary manufacturer pricing, finishes, and catalog IP at every step.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 4. CRUCIAL LIVE PROCESS #1 — 7-STEP MCP INGESTION */}
+      <section
+        className="glynne-w90"
+        style={{
+          width: '90vw',
+          margin: '0 auto',
+          padding: '32px 0 88px 0',
+        }}
+      >
+        <div
+          className="glynne-grid-2"
+          style={{
+            padding: '36px',
+            borderRadius: '28px',
+            border: `1px solid ${borderSubtle}`,
+            backgroundColor: cardSurface,
+          }}
+        >
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+            <span style={{ fontFamily: monoFont, fontSize: '11px', letterSpacing: '0.14em', color: textMuted, textTransform: 'uppercase' }}>
+              04 // LIVE PROCESS — AUTONOMOUS XML DIAGNOSTIC
+            </span>
+            <h2 style={{ fontSize: 'clamp(24px, 2.8vw, 36px)', fontWeight: 400, letterSpacing: '-0.02em', lineHeight: 1.15, margin: 0, color: textMain }}>
+              What used to take hours of manual inspection now resolves in seconds.
+            </h2>
+            <p style={{ fontSize: '15px', fontWeight: 300, lineHeight: 1.65, margin: 0, color: textMuted }}>
+              Drop any OFDA XML file into chat. ALYSA triggers a 7-step MCP pipeline that maps every node, validates pricing structures, and delivers a 5-section diagnostic before a single line is altered.
+            </p>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', paddingTop: '6px' }}>
+              {['7-Step MCP Pipeline', '5-Section Diagnostic', 'Zero Blind Edits'].map((chip) => (
+                <span
+                  key={chip}
+                  style={{
+                    fontFamily: monoFont,
+                    fontSize: '11px',
+                    padding: '6px 12px',
+                    borderRadius: '999px',
+                    border: `1px solid ${borderSubtle}`,
+                    color: textMain,
+                  }}
+                >
+                  {chip}
+                </span>
+              ))}
+            </div>
+          </div>
+
+          <CrucialLiveProcess
+            SceneComponent={AlysaXmlIngestionScene}
+            bg="#060608"
+            durationInFrames={840}
+            badge="Live Process · 7-Step Audit"
+          />
+        </div>
+      </section>
+
+      {/* 5. IN-MEMORY MATRIX & DUAL-MODE CONTROL (STATIC SNAPSHOTS) */}
+      <section
+        className="glynne-w90"
+        style={{
+          width: '90vw',
+          margin: '0 auto',
+          padding: '0 0 88px 0',
+          display: 'flex',
+          flexDirection: 'column',
+          gap: '32px',
+        }}
+      >
+        <div style={{ maxWidth: '820px' }}>
+          <span style={{ fontFamily: monoFont, fontSize: '11px', letterSpacing: '0.16em', color: textMuted, textTransform: 'uppercase' }}>
+            05 // REPLACING LEGACY .DB3 INTERFACES
+          </span>
+          <h2 style={{ fontSize: 'clamp(26px, 3.6vw, 44px)', fontWeight: 400, letterSpacing: '-0.025em', lineHeight: 1.12, margin: '10px 0 0 0', color: textMain }}>
+            Obsolete CET tables replaced by an in-memory AI Vector Matrix.
+          </h2>
+        </div>
+
+        <div className="glynne-grid-2-equal">
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+            <div style={{ borderRadius: '18px', overflow: 'hidden', border: `1px solid ${borderSubtle}` }}>
+              <SceneSnapshot
+                SceneComponent={AlysaMatrixTableScene}
+                bg="#060608"
+                durationInFrames={465}
+                frameToDisplay={300}
+                borderRadius="18px"
+              />
+            </div>
+            <p style={{ fontSize: '14px', color: textMuted, margin: 0, lineHeight: 1.55 }}>
+              <strong style={{ color: textMain, fontWeight: 500 }}>Instant In-Memory Vectorization:</strong> <code style={{ fontFamily: monoFont }}>/exportCETcsv</code> turns massive XML hierarchies into an instant editable matrix—eliminating manual .db3 row-by-row clicking forever.
+            </p>
+          </div>
+
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+            <div style={{ borderRadius: '18px', overflow: 'hidden', border: `1px solid ${borderSubtle}` }}>
+              <SceneSnapshot
+                SceneComponent={AlysaExcelOrChatScene}
+                bg="#070709"
+                durationInFrames={398}
+                frameToDisplay={230}
+                borderRadius="18px"
+              />
+            </div>
+            <p style={{ fontSize: '14px', color: textMuted, margin: 0, lineHeight: 1.55 }}>
+              <strong style={{ color: textMain, fontWeight: 500 }}>Human Precision + AI Scale:</strong> Engineers can edit cells like Excel or instruct ALYSA in plain English to execute complex cross-catalog updates.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* 6. CRUCIAL LIVE PROCESS #2 & #3 — MASS EDITS & CERTIFIED INJECTION */}
+      <section
+        className="glynne-w90"
+        style={{
+          width: '90vw',
+          margin: '0 auto',
+          padding: '0 0 88px 0',
+          display: 'flex',
+          flexDirection: 'column',
+          gap: '40px',
+        }}
+      >
+        <div
+          className="glynne-grid-2"
+          style={{
+            padding: '36px',
+            borderRadius: '28px',
+            border: `1px solid ${borderSubtle}`,
+            backgroundColor: cardSurface,
+          }}
+        >
+          <CrucialLiveProcess
+            SceneComponent={AlysaLiveEditFlowScene}
+            bg="#060608"
+            durationInFrames={1020}
+            badge="Live Process · MCP Bulk Edit"
+          />
+
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+            <span style={{ fontFamily: monoFont, fontSize: '11px', letterSpacing: '0.14em', color: textMuted, textTransform: 'uppercase' }}>
+              06 // LIVE PROCESS — DETERMINISTIC BULK EXECUTION
+            </span>
+            <h2 style={{ fontSize: 'clamp(24px, 2.8vw, 36px)', fontWeight: 400, letterSpacing: '-0.02em', lineHeight: 1.15, margin: 0, color: textMain }}>
+              44+ SKUs repriced across complex filters in seconds.
+            </h2>
+            <p style={{ fontSize: '15px', fontWeight: 300, lineHeight: 1.65, margin: 0, color: textMuted }}>
+              ALYSA chains MCP filters (-FG suffix → +8%, &gt;$600 threshold → +$3 USD) directly over the live catalog matrix—guaranteeing exact math and full visibility on every modified List Price and Option Price.
+            </p>
+          </div>
+        </div>
+
+        <div
+          className="glynne-grid-2"
+          style={{
+            padding: '36px',
+            borderRadius: '28px',
+            border: `1px solid ${borderSubtle}`,
+            backgroundColor: cardSurface,
+          }}
+        >
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+            <span style={{ fontFamily: monoFont, fontSize: '11px', letterSpacing: '0.14em', color: textMuted, textTransform: 'uppercase' }}>
+              07 // LIVE PROCESS — ZERO-RISK XML CERTIFICATION
+            </span>
+            <h2 style={{ fontSize: 'clamp(24px, 2.8vw, 36px)', fontWeight: 400, letterSpacing: '-0.02em', lineHeight: 1.15, margin: 0, color: textMain }}>
+              Audited, verified, and 100% Safe Catalog certified.
+            </h2>
+            <p style={{ fontSize: '15px', fontWeight: 300, lineHeight: 1.65, margin: 0, color: textMuted }}>
+              Before touching the production XML, SERVEXcopilot runs a Pre-Audit diff modal and <code style={{ fontFamily: monoFont }}>/executeProcess</code> discrepancy check—certifying structural integrity so CET Designer builds never break.
+            </p>
+            <div style={{ borderRadius: '14px', overflow: 'hidden', border: `1px solid ${borderSubtle}`, marginTop: '6px' }}>
+              <SceneSnapshot
+                SceneComponent={AlysaPreAuditScene}
+                bg="#060608"
+                durationInFrames={481}
+                frameToDisplay={320}
+                borderRadius="14px"
+              />
+            </div>
+          </div>
+
+          <CrucialLiveProcess
+            SceneComponent={AlysaXmlInjectionFinalScene}
+            bg="#060608"
+            durationInFrames={690}
+            badge="Live Process · Certified Injection"
+          />
+        </div>
+      </section>
+
+      {/* 7. FULL-BLEED 100VW DARK DELIVERABLES & GOVERNANCE BANNER */}
+      <section
+        className="glynne-full-banner"
+        style={{
+          width: '100vw',
+          marginLeft: 'calc(50% - 50vw)',
+          marginRight: 'calc(50% - 50vw)',
+          backgroundColor: '#060608',
+          color: '#ffffff',
+          padding: '88px 5vw',
+          boxSizing: 'border-box',
+          borderTop: '1px solid rgba(255,255,255,0.08)',
+          borderBottom: '1px solid rgba(255,255,255,0.08)',
+        }}
+      >
+        <div style={{ maxWidth: '1500px', margin: '0 auto', display: 'flex', flexDirection: 'column', gap: '48px' }}>
+          <div style={{ maxWidth: '820px' }}>
+            <span style={{ fontFamily: monoFont, fontSize: '11px', letterSpacing: '0.16em', color: '#a1a1aa', textTransform: 'uppercase' }}>
+              08 // PRODUCTION OUTPUT &amp; ENTERPRISE GOVERNANCE
+            </span>
+            <h2 style={{ fontSize: 'clamp(28px, 3.8vw, 48px)', fontWeight: 400, letterSpacing: '-0.025em', lineHeight: 1.1, margin: '12px 0 0 0', color: '#ffffff' }}>
+              Client-ready deliverables generated automatically.
+            </h2>
+          </div>
+
+          <div className="glynne-grid-3">
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
+              <div style={{ borderRadius: '16px', overflow: 'hidden', border: '1px solid rgba(255,255,255,0.12)' }}>
+                <SceneSnapshot
+                  SceneComponent={AlysaDeliverablesScene}
+                  bg="#060608"
+                  durationInFrames={600}
+                  frameToDisplay={380}
+                />
+              </div>
+              <div style={{ fontSize: '16px', fontWeight: 500 }}>4 Certified Formats (.XML · .XLSX · .CSV · .PDF)</div>
+              <p style={{ fontSize: '13.5px', color: '#a1a1aa', margin: 0, lineHeight: 1.55 }}>
+                Production CET XML, working Excel matrix, manufacturer CSV changelog, and executive PDF compiled in one pass.
+              </p>
+            </div>
+
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
+              <div style={{ borderRadius: '16px', overflow: 'hidden', border: '1px solid rgba(255,255,255,0.12)' }}>
+                <SceneSnapshot
+                  SceneComponent={AlysaMacPdfReviewScene}
+                  bg="#0B0C10"
+                  durationInFrames={600}
+                  frameToDisplay={320}
+                />
+              </div>
+              <div style={{ fontSize: '16px', fontWeight: 500 }}>8-Page Executive Audit Report</div>
+              <p style={{ fontSize: '13.5px', color: '#a1a1aa', margin: 0, lineHeight: 1.55 }}>
+                Board-ready audit documentation proving every price delta, validation check, and catalog certification.
+              </p>
+            </div>
+
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
+              <div style={{ borderRadius: '16px', overflow: 'hidden', border: '1px solid rgba(255,255,255,0.12)' }}>
+                <SceneSnapshot
+                  SceneComponent={AlysaProcessLibraryScene}
+                  bg="#060608"
+                  durationInFrames={540}
+                  frameToDisplay={340}
+                />
+              </div>
+              <div style={{ fontSize: '16px', fontWeight: 500 }}>Persistent RLS Process Vault</div>
+              <p style={{ fontSize: '13.5px', color: '#a1a1aa', margin: 0, lineHeight: 1.55 }}>
+                Every catalog version and audit dossier stays archived under Row-Level Security for instant traceability.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 8. CLOSING BRANDING — REVOLUTIONIZING INDUSTRIES */}
+      <section
+        className="glynne-w90"
+        style={{
+          width: '90vw',
+          margin: '0 auto',
+          padding: '88px 0 40px 0',
+          display: 'flex',
+          flexDirection: 'column',
+          gap: '48px',
+        }}
+      >
+        <div className="glynne-grid-2-equal">
+          <div style={{ borderRadius: '20px', overflow: 'hidden', border: `1px solid ${borderSubtle}` }}>
+            <SceneSnapshot
+              SceneComponent={CetXmlInjectedDarkScene}
+              bg="#070709"
+              durationInFrames={540}
+              frameToDisplay={340}
+              borderRadius="20px"
+            />
+          </div>
+          <div style={{ borderRadius: '20px', overflow: 'hidden', border: `1px solid ${borderSubtle}` }}>
+            <SceneSnapshot
+              SceneComponent={CopilotPhilosophyScene}
+              bg="#070709"
+              durationInFrames={453}
+              frameToDisplay={280}
+              borderRadius="20px"
+            />
+          </div>
+        </div>
+
+        <div
+          style={{
+            padding: '52px 32px',
+            borderRadius: '28px',
+            border: `1px solid ${borderSubtle}`,
+            backgroundColor: cardSurface,
+            textAlign: 'center',
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'center',
+            gap: '18px',
+          }}
+        >
+          <span style={{ fontFamily: monoFont, fontSize: '11px', letterSpacing: '0.16em', color: textMuted, textTransform: 'uppercase' }}>
+            GLYNNE — REDEFINING ENTERPRISE INDUSTRIES
+          </span>
+          <h3 style={{ fontSize: 'clamp(26px, 3.4vw, 42px)', fontWeight: 400, letterSpacing: '-0.025em', margin: 0, maxWidth: '860px', color: textMain }}>
+            When an industry hits a manual ceiling, GLYNNE builds the AI system that breaks it.
+          </h3>
+          <p style={{ fontSize: '15.5px', fontWeight: 300, maxWidth: '720px', lineHeight: 1.65, margin: 0, color: textMuted }}>
+            SERVEXcopilot proves what happens when deep domain engineering meets a deterministic AI tool harness: over 90% automation, zero compromise on precision, and a new operational standard for the contract furniture ecosystem.
+          </p>
+          <div className="glynne-cta-row" style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '14px', marginTop: '8px' }}>
+            <a
+              className="glynne-cta-btn"
+              href="https://servexcopilot.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{
+                padding: '15px 30px',
+                borderRadius: '999px',
+                backgroundColor: textMain,
+                color: isDark ? '#111111' : '#ffffff',
+                fontSize: '14px',
+                fontWeight: 600,
+                textDecoration: 'none',
+              }}
+            >
+              Launch servexcopilot.com →
+            </a>
+            <a
+              className="glynne-cta-btn"
+              href="https://servex-us.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{
+                padding: '15px 30px',
+                borderRadius: '999px',
+                backgroundColor: 'transparent',
+                color: textMain,
+                border: `1px solid ${borderSubtle}`,
+                fontSize: '14px',
+                fontWeight: 600,
+                textDecoration: 'none',
+              }}
+            >
+              Explore servex-us.com →
+            </a>
+          </div>
+        </div>
+      </section>
+    </div>
   );
 }

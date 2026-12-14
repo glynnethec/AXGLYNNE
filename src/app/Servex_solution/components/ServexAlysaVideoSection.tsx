@@ -82,6 +82,8 @@ export default function ServexAlysaVideoSection() {
   return (
     <>
       <main
+        translate="no"
+        className="notranslate"
         style={{
           position: 'relative',
           zIndex: 10,
