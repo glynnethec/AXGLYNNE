@@ -283,7 +283,7 @@ export default function AXVoicePage() {
         }
       };
 
-      recorder.start(200);
+      recorder.start();
       mediaRecorderRef.current = recorder;
     } catch (err) {
       console.warn('Error starting mobile MediaRecorder:', err);
@@ -320,7 +320,7 @@ export default function AXVoicePage() {
       }
 
       try {
-        const ext = mime.includes('mp4') || mime.includes('aac') ? 'm4a' : mime.includes('ogg') ? 'ogg' : 'webm';
+        const ext = mime.includes('mp4') ? 'mp4' : mime.includes('aac') ? 'm4a' : mime.includes('ogg') ? 'ogg' : 'webm';
         const formData = new FormData();
         formData.append('file', blob, `voice.${ext}`);
         formData.append('language', languageRef.current || 'es');
