@@ -45,31 +45,45 @@ const NAV_CATEGORIES: NavCategory[] = [
     icon: <FaRobot size={13} />,
     items: [
       {
-        href: '/TrainModel',
-        label: 'Custom QLoRA Fine-Tuning',
-        badge: 'COMPUTE SAVINGS',
-        desc: 'Adapt open-weights models with proprietary business knowledge, reducing compute expenses by up to 90% through efficient fine-tuning.',
-        icon: <FaBrain size={14} />
-      },
-      {
-        href: '/AX_chat',
-        label: 'AX Conversational Assistant',
-        badge: 'LIVE DEMO',
-        desc: 'Test our real-time conversational chat: inspect reasoning, query operational data, and interact immediately.',
+        href: '/AX_chat_public',
+        label: 'AX Conversational Advisor',
+        badge: 'LIVE SANDBOX',
+        desc: 'Experience our strategic AI core in real time—stress-test enterprise reasoning, explore B2B automation, and get instant architectural answers.',
         icon: <FaComments size={14} />
       },
       {
         href: '/AX_voice',
-        label: 'Live Real-Time Voice Agent',
-        badge: 'NATURAL VOICE',
-        desc: 'Ultra-low latency spoken dialogues with natural tone to test voice interactions directly with autonomous AI.',
+        label: 'AX Real-Time Voice Core',
+        badge: 'ZERO-LATENCY VOICE',
+        desc: 'Hold natural, sub-second spoken conversations with our autonomous voice advisor—built for executive briefings and live platform guidance.',
         icon: <FaMicrophone size={14} />
+      },
+      {
+        href: '/models_provider',
+        label: 'Unified AI API Gateway',
+        badge: 'FREE SUB-API',
+        desc: 'Generate production-ready Sub-API keys in one click. Connect frontier open-weights LLMs to your apps with zero infrastructure overhead.',
+        icon: <FaBolt size={14} />
+      },
+      {
+        href: '/TrainModel',
+        label: 'Custom QLoRA Fine-Tuning Studio',
+        badge: 'UP TO 90% SAVINGS',
+        desc: 'Turn private company manuals and workflows into a 100% owned custom model—trained fast with 4-bit QLoRA and zero vendor lock-in.',
+        icon: <FaBrain size={14} />
+      },
+      {
+        href: '/Librarymodel',
+        label: 'Open-Weights Model Library',
+        badge: 'AIR-GAPPED / GGUF',
+        desc: 'Download quantized GGUF, FP16, and EXL2 weights to deploy sovereign AI on your own servers or offline hardware with total privacy.',
+        icon: <FaBook size={14} />
       },
       {
         href: '/ia_vailable',
         label: 'Model Catalog & Benchmarks',
-        badge: 'BENCHMARK',
-        desc: 'Compare technical specs, throughput, latency, and resource footprint across all available models for your project.',
+        badge: 'PERFORMANCE MATRIX',
+        desc: 'Benchmark latency, throughput, context windows, and VRAM footprints side by side to pick the exact engine for your workload.',
         icon: <FaCubes size={14} />
       }
     ]
@@ -237,7 +251,7 @@ export default function Header() {
     setOpenMobileAccordion(openMobileAccordion === catId ? null : catId);
   };
 
-  if (pathname === '/AX_chat' || pathname === '/Panel' || pathname?.startsWith('/models_provider')) {
+  if (pathname === '/AX_chat' || pathname === '/AX_chat_public' || pathname === '/Panel') {
     return null;
   }
 
