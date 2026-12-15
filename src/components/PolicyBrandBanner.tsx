@@ -30,7 +30,7 @@ export default function PolicyBrandBanner({
   contactHeader = "CORPORATE INFORMATION",
   companyName = "GLYNNE S.A.S. — Frontier AI Labs",
   companyAddress = "Madrid, Cundinamarca · Bogotá, Colombia",
-  companyContact = "NIT: 901966512 | alexglynne7@gmail.com",
+  companyContact = "NIT: 901966512 | gateway@axglynne.com",
   titleLine1 = "Privacy",
   titleLine2 = "Policies",
   badgeText = "AX",
@@ -70,8 +70,8 @@ export default function PolicyBrandBanner({
         /* Home Metallic Gradient Style */
         .home-style-title {
           background: ${isDark
-            ? 'linear-gradient(180deg, #ffffff 0%, #d4d4d8 100%)'
-            : 'linear-gradient(180deg, #111111 0%, #3f3f46 100%)'};
+          ? 'linear-gradient(180deg, #ffffff 0%, #d4d4d8 100%)'
+          : 'linear-gradient(180deg, #111111 0%, #3f3f46 100%)'};
           -webkit-background-clip: text;
           -webkit-text-fill-color: transparent;
         }

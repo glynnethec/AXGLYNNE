@@ -48,6 +48,7 @@ export default function ServexAlysaBanner() {
   return (
     <section
       id="servex-alysa-case"
+      className="servex-banner-section"
       style={{
         width: '100vw',
         maxWidth: '100vw',
@@ -65,6 +66,7 @@ export default function ServexAlysaBanner() {
       }}
     >
       <div
+        className="servex-banner-inner"
         style={{
           width: '100%',
           maxWidth: '100%',
@@ -216,6 +218,7 @@ export default function ServexAlysaBanner() {
             </div>
 
             <h2
+              className="servex-editorial-title"
               style={{
                 margin: 0,
                 fontSize: 'clamp(28px, 3.4vw, 44px)',
@@ -229,6 +232,7 @@ export default function ServexAlysaBanner() {
             </h2>
 
             <p
+              className="servex-editorial-desc"
               style={{
                 margin: 0,
                 fontSize: 'clamp(14.5px, 1.2vw, 16px)',
@@ -301,6 +305,28 @@ export default function ServexAlysaBanner() {
           @media (max-width: 900px) {
             .servex-editorial-grid {
               grid-template-columns: 1fr !important;
+            }
+          }
+          @media (max-width: 700px) {
+            .servex-banner-section {
+              padding: 3rem 1.15rem 3.25rem 1.15rem !important;
+            }
+            .servex-banner-inner {
+              gap: 1.75rem !important;
+            }
+            .servex-editorial-title {
+              font-size: clamp(22px, 6.2vw, 28px) !important;
+              line-height: 1.18 !important;
+            }
+            .servex-editorial-desc {
+              font-size: 13.5px !important;
+              line-height: 1.55 !important;
+            }
+            .servex-banner-section img[alt="Servex US"] {
+              max-width: 210px !important;
+            }
+            .servex-banner-section img[alt="ALYSA"] {
+              height: 24px !important;
             }
           }
         `}</style>

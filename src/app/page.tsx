@@ -24,7 +24,7 @@ export default function Home() {
   const { theme } = useTheme();
   const isDark = theme === 'dark';
   return (
-    <>
+    <div className="home-root-shell" style={{ overflowX: 'hidden', width: '100%' }}>
       <SplashScreen />
       <BackgroundWrapper>
         {/* 1. WHAT IS GLYNNE? */}
@@ -42,8 +42,14 @@ export default function Home() {
         {/* 2.5 SERVEX × ALYSA MARKETING BANNER */}
         <ServexAlysaBanner />
 
+        {/* GRAPHITE PLATFORM SHOWCASE SECTION */}
+        <GraphitePlatformSection />
+
+        {/* NVIDIA DIRECT COMPUTE & ACCELERATED INFRASTRUCTURE (APIs & FINE-TUNING) */}
+        <HomeNvidiaInfraSection />
+
         {/* ORB SECTION (VOICE CALL) */}
-        <div style={{
+        <div className="home-section-container home-orb-wrapper" style={{
           width: '80vw',
           maxWidth: '80vw',
           minHeight: '60vh',
@@ -56,14 +62,8 @@ export default function Home() {
           <OrbCardSection />
         </div>
 
-        {/* GRAPHITE PLATFORM SHOWCASE SECTION */}
-        <GraphitePlatformSection />
-
-        {/* NVIDIA DIRECT COMPUTE & ACCELERATED INFRASTRUCTURE (APIs & FINE-TUNING) */}
-        <HomeNvidiaInfraSection />
-
         {/* 3. HOW DOES IT WORK? */}
-        <div style={{
+        <div className="home-section-container" style={{
           width: '80vw',
           maxWidth: '80vw',
           margin: '4rem auto 0',
@@ -80,7 +80,7 @@ export default function Home() {
         <VideoEcosystemSection />
 
         {/* 6. DOES IT WORK IN PRACTICE? */}
-        <div style={{
+        <div className="home-section-container" style={{
           width: '80vw',
           maxWidth: '80vw',
           margin: '0 auto',
@@ -91,7 +91,7 @@ export default function Home() {
         </div>
 
         {/* 7. WHO BUILDS IT? & PROVEN AT */}
-        <div style={{
+        <div className="home-section-container" style={{
           width: '80vw',
           maxWidth: '80vw',
           margin: '0 auto',
@@ -103,7 +103,7 @@ export default function Home() {
         <ClientLogosSection />
 
         {/* 8. WHAT CAN I DO NEXT? */}
-        <div style={{
+        <div className="home-section-container" style={{
           width: '80vw',
           maxWidth: '80vw',
           margin: '4rem auto 4rem',
@@ -140,8 +140,19 @@ export default function Home() {
               100% { transform: translate(0, 0) scale(1) rotate(0deg); opacity: 0.4; }
             }
             @media (max-width: 700px) {
+              .home-section-container {
+                width: 92vw !important;
+                max-width: 92vw !important;
+                margin-top: 2.25rem !important;
+                margin-bottom: 2.25rem !important;
+              }
+              .home-orb-wrapper {
+                min-height: auto !important;
+              }
               .banner-main-container {
-                height: 100vh !important;
+                height: auto !important;
+                min-height: 58vh !important;
+                padding: 4rem 1.25rem !important;
               }
               .banner-text-container {
                 align-items: center !important;
@@ -150,10 +161,16 @@ export default function Home() {
               .banner-title {
                 text-align: center !important;
                 max-width: 100% !important;
+                font-size: clamp(32px, 8.5vw, 44px) !important;
+                margin-bottom: 28px !important;
               }
               .banner-button-container {
                 justify-content: center !important;
                 width: 100% !important;
+              }
+              .banner-button-container a {
+                padding: 12px 24px !important;
+                font-size: 12px !important;
               }
             }
           `}</style>
@@ -229,6 +246,6 @@ export default function Home() {
 
         <Footer />
       </BackgroundWrapper>
-    </>
+    </div>
   );
 }

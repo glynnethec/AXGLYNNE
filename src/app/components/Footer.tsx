@@ -8,7 +8,7 @@ import "./Footer.css";
 export default function Footer() {
   return (
     <footer className="footer">
-      
+
       {/* Corporate Info Pre-Footer */}
       <div className="footer-pre">
         <div className="footer-pre-title">GLYNNE S.A.S.</div>
@@ -16,20 +16,25 @@ export default function Footer() {
         <p className="footer-pre-text">Tax ID (NIT): 901966512</p>
         <p className="footer-pre-text">Carrera 2 A 1 24 Sur — Madrid, Cundinamarca · Colombia</p>
         <p className="footer-pre-text">Phone: +57 312 345 5328</p>
-        <p className="footer-pre-text">Email: alexglynne7@gmail.com</p>
+        <p className="footer-pre-text">
+          Email:{' '}
+          <a href="mailto:gateway@axglynne.com" style={{ color: 'inherit', textDecoration: 'underline' }}>
+            gateway@axglynne.com
+          </a>
+        </p>
         <p className="footer-pre-text" style={{ marginTop: '8px' }}>Registered activity: Engineering activities and other related technical consulting activities.</p>
-        
-        <a 
-          href="https://www.informacolombia.com/directorio-empresas/informacion-empresa/glynne-sas" 
-          target="_blank" 
+
+        <a
+          href="https://www.informacolombia.com/directorio-empresas/informacion-empresa/glynne-sas"
+          target="_blank"
           rel="noopener noreferrer"
           className="footer-pre-text"
-          style={{ 
-            marginTop: '12px', 
-            display: 'inline-block', 
-            textDecoration: 'underline', 
+          style={{
+            marginTop: '12px',
+            display: 'inline-block',
+            textDecoration: 'underline',
             color: '#1d1d1f',
-            fontWeight: 500 
+            fontWeight: 500
           }}
         >
           Verify all our registration data ↗
@@ -45,17 +50,17 @@ export default function Footer() {
       </div>
 
       <div className="footer-content">
-        
+
         {/* Brand Section */}
         <div className="footer-brand">
           <div className="footer-logo-container">
             <Image src="/logos/GLYNNE.svg" alt="AXGLYNNE Enterprise AI Platform Footer Logo" width={48} height={48} className="footer-logo" />
           </div>
           <p className="footer-desc">
-            Empowering the future through next-generation infrastructure and advanced solutions. 
+            Empowering the future through next-generation infrastructure and advanced solutions.
             We build the tools that shape tomorrow's technology landscape.
           </p>
-          
+
           <div className="footer-socials">
             <a
               href="https://www.linkedin.com/company/glynne/posts/"
@@ -126,9 +131,9 @@ export default function Footer() {
             Subscribe to our newsletter for the latest news and updates.
           </p>
           <div className="footer-form">
-            <input 
-              type="email" 
-              placeholder="Enter your email" 
+            <input
+              type="email"
+              placeholder="Enter your email"
               className="footer-input"
             />
             <button className="footer-submit">

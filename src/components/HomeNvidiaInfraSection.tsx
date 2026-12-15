@@ -50,6 +50,7 @@ export default function HomeNvidiaInfraSection() {
   return (
     <section
       id="nvidia-infrastructure"
+      className="nvidia-infra-section"
       style={{
         width: '100vw',
         maxWidth: '100vw',
@@ -66,7 +67,7 @@ export default function HomeNvidiaInfraSection() {
         overflow: 'hidden'
       }}
     >
-      <div style={{
+      <div className="nvidia-infra-inner" style={{
         width: '100%',
         maxWidth: '100%',
         margin: '0 auto',
@@ -75,6 +76,24 @@ export default function HomeNvidiaInfraSection() {
         gap: '3rem',
         boxSizing: 'border-box'
       }}>
+        <style>{`
+          @media (max-width: 700px) {
+            .nvidia-infra-section {
+              padding: 3rem 1.15rem 3.25rem 1.15rem !important;
+            }
+            .nvidia-infra-inner {
+              gap: 1.75rem !important;
+            }
+            .nvidia-infra-section h2 {
+              font-size: clamp(22px, 6.2vw, 28px) !important;
+              line-height: 1.18 !important;
+            }
+            .nvidia-infra-section p {
+              font-size: 13px !important;
+              line-height: 1.55 !important;
+            }
+          }
+        `}</style>
 
         {/* 01. NVIDIA VECTOR BRANDING HEADER (SIN FONDO) */}
         <div style={{

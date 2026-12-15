@@ -232,7 +232,7 @@ export default function CookiePolicy() {
                   <ul style={{ listStyle: 'none', padding: 0, margin: '16px 0 0 0', display: 'flex', flexDirection: 'column', gap: '8px' }}>
                     <li><strong>Corporate Name:</strong> GLYNNE S.A.S.</li>
                     <li><strong>Tax ID (NIT):</strong> 901966512</li>
-                    <li><strong>Email:</strong> alexglynne7@gmail.com</li>
+                    <li><strong>Email:</strong> gateway@axglynne.com</li>
                     <li><strong>Website:</strong> <a href="https://glynneai.com" style={{ color: '#111', textDecoration: 'underline' }}>https://glynneai.com</a></li>
                     <li><strong>Last Updated:</strong> {currentDate}</li>
                   </ul>

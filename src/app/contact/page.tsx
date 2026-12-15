@@ -58,7 +58,7 @@ export default function ContactPage() {
                 <div>
                   <strong style={{ display: 'block', fontSize: '16px', fontWeight: 500, marginBottom: '16px', color: isDark ? '#ffffff' : '#111111' }}>Email</strong>
                   <div style={{ color: isDark ? '#a1a1aa' : '#86868b', fontSize: 'clamp(14px, 1.5vw, 16px)', lineHeight: 1.6 }}>
-                    alexglynne7@gmail.com
+                    gateway@axglynne.com
                   </div>
                 </div>
 

@@ -3,11 +3,6 @@
 import React, { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { useTheme } from '@/lib/ThemeContext';
-import {
-  FiSearch,
-  FiMic,
-  FiArrowUp,
-} from 'react-icons/fi';
 
 interface LinPromptSectionProps {
   hideCard?: boolean;
@@ -400,35 +395,29 @@ export default function LinPromptSection({
           {customDescription}
         </p>
 
-        {/* Minimalist AI Input Box */}
+        {/* AI Input Box matching AX Chat Input */}
         <form
           onSubmit={handleSend}
           className="prompt-input-form"
           style={{
-            width: '100%',
-            maxWidth: '600px',
-            backgroundColor: isDark ? 'rgba(22, 23, 27, 0.92)' : '#ffffff',
-            borderRadius: '18px',
-            padding: '14px 16px',
-            border: isDark ? '1px solid rgba(255, 255, 255, 0.1)' : '1px solid rgba(0, 0, 0, 0.09)',
-            boxShadow: isDark
-              ? '0 16px 40px rgba(0, 0, 0, 0.45)'
-              : '0 12px 32px rgba(0, 0, 0, 0.06)',
             display: 'flex',
-            alignItems: 'center',
-            gap: '12px',
+            flexDirection: 'column',
+            width: '100%',
+            maxWidth: '700px',
+            backgroundColor: isDark ? '#111111' : '#ffffff',
+            backdropFilter: 'blur(20px)',
+            WebkitBackdropFilter: 'blur(20px)',
+            borderRadius: '24px',
+            padding: '16px',
+            boxShadow: isDark
+              ? '0 12px 40px rgba(0,0,0,0.6), 0 1px 3px rgba(0,0,0,0.4)'
+              : '0 12px 40px rgba(0,0,0,0.08), 0 1px 3px rgba(0,0,0,0.05)',
+            border: isDark ? '1px solid rgba(255,255,255,0.1)' : '1px solid rgba(0,0,0,0.09)',
             textAlign: 'left',
             boxSizing: 'border-box',
-            transition: 'border-color 0.2s ease, box-shadow 0.2s ease'
+            transition: 'all 0.3s ease'
           }}
         >
-          <FiSearch
-            size={17}
-            style={{
-              color: isDark ? 'rgba(255, 255, 255, 0.4)' : 'rgba(0, 0, 0, 0.4)',
-              flexShrink: 0
-            }}
-          />
           <textarea
             value={inputValue}
             onChange={(e) => setInputValue(e.target.value)}
@@ -439,73 +428,140 @@ export default function LinPromptSection({
               }
             }}
             placeholder={t.placeholder}
-            rows={1}
+            rows={3}
             className="prompt-textarea"
             style={{
               border: 'none',
               outline: 'none',
-              fontSize: '14.5px',
-              color: textColor,
+              fontSize: '15px',
+              color: isDark ? '#f5f5f7' : '#111111',
               width: '100%',
+              padding: '4px',
+              fontWeight: 300,
               backgroundColor: 'transparent',
               fontFamily: 'inherit',
               resize: 'none',
-              lineHeight: 1.45,
-              fontWeight: 400,
+              lineHeight: 1.5,
               letterSpacing: '0.01em',
-              padding: 0
+              transition: 'all 0.3s ease'
             }}
           />
 
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexShrink: 0 }}>
-            <button
-              type="button"
-              onClick={() => router.push('/AX_voice')}
-              style={{
-                background: 'transparent',
-                border: 'none',
-                color: isDark ? 'rgba(255, 255, 255, 0.45)' : 'rgba(0, 0, 0, 0.45)',
-                cursor: 'pointer',
-                padding: '4px',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                transition: 'color 0.2s ease'
-              }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.color = textColor;
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.color = isDark ? 'rgba(255, 255, 255, 0.45)' : 'rgba(0, 0, 0, 0.45)';
-              }}
-              title="AX Voice"
-            >
-              <FiMic size={16} />
-            </button>
+          {/* Tools Row */}
+          <div style={{
+            display: 'flex',
+            justifyContent: 'space-between',
+            alignItems: 'center',
+            marginTop: '12px',
+          }}>
+            {/* Left Tools */}
+            <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
+              <button
+                type="button"
+                onClick={() => router.push('/AX_chat')}
+                title="AX Chat"
+                style={{
+                  background: 'transparent',
+                  border: 'none',
+                  padding: '6px',
+                  cursor: 'pointer',
+                  color: isDark ? '#a1a1a6' : '#6b7280',
+                  display: 'flex'
+                }}
+              >
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48" />
+                </svg>
+              </button>
 
-            <button
-              type="submit"
-              disabled={!inputValue.trim()}
-              style={{
-                width: '32px',
-                height: '32px',
-                borderRadius: '50%',
-                backgroundColor: inputValue.trim()
-                  ? (isDark ? '#ffffff' : '#111111')
-                  : (isDark ? '#2a2a30' : '#e4e4e7'),
-                color: inputValue.trim()
-                  ? (isDark ? '#000000' : '#ffffff')
-                  : (isDark ? 'rgba(255, 255, 255, 0.3)' : 'rgba(0, 0, 0, 0.3)'),
-                border: 'none',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                cursor: inputValue.trim() ? 'pointer' : 'default',
-                transition: 'all 0.2s ease'
-              }}
-            >
-              <FiArrowUp size={15} style={{ strokeWidth: 2.2 }} />
-            </button>
+              {/* AX Voice Pill Switch */}
+              <button
+                type="button"
+                onClick={() => router.push('/AX_voice')}
+                title="Ir a AX Voice"
+                style={{
+                  background: isDark ? '#2c2c2e' : '#e5e7eb',
+                  border: isDark ? '1px solid rgba(255,255,255,0.05)' : '1px solid rgba(0,0,0,0.06)',
+                  height: '24px',
+                  padding: '0 10px 0 26px',
+                  borderRadius: '16px',
+                  cursor: 'pointer',
+                  position: 'relative',
+                  display: 'flex',
+                  alignItems: 'center',
+                  marginLeft: '6px',
+                  transition: 'background 0.3s ease',
+                  fontSize: '11px',
+                  fontWeight: 600,
+                  color: isDark ? '#8e8e93' : '#4b5563',
+                  letterSpacing: '0.02em',
+                  userSelect: 'none'
+                }}
+              >
+                <div style={{
+                  width: '20px',
+                  height: '20px',
+                  borderRadius: '50%',
+                  backgroundColor: '#ffffff',
+                  boxShadow: '0 1px 3px rgba(0,0,0,0.15)',
+                  position: 'absolute',
+                  left: '1px',
+                  transition: 'transform 0.3s ease'
+                }} />
+                AX Voice
+              </button>
+            </div>
+
+            {/* Right Tools */}
+            <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
+              <button
+                type="button"
+                onClick={() => router.push('/AX_voice')}
+                title="AX Voice"
+                style={{
+                  background: 'transparent',
+                  border: 'none',
+                  padding: '6px',
+                  cursor: 'pointer',
+                  color: isDark ? '#a1a1a6' : '#6b7280',
+                  display: 'flex'
+                }}
+              >
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z" />
+                  <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+                  <line x1="12" y1="19" x2="12" y2="23" />
+                  <line x1="8" y1="23" x2="16" y2="23" />
+                </svg>
+              </button>
+
+              <button
+                type="submit"
+                disabled={!inputValue.trim()}
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  width: '32px',
+                  height: '32px',
+                  backgroundColor: inputValue.trim()
+                    ? (isDark ? '#ffffff' : '#111111')
+                    : (isDark ? '#3a3a3c' : '#e4e4e7'),
+                  borderRadius: '50%',
+                  color: inputValue.trim()
+                    ? (isDark ? '#111111' : '#ffffff')
+                    : (isDark ? '#8e8e93' : '#9ca3af'),
+                  cursor: inputValue.trim() ? 'pointer' : 'default',
+                  border: 'none',
+                  transition: 'all 0.3s ease'
+                }}
+              >
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ transform: 'translateX(-1px)' }}>
+                  <line x1="12" y1="19" x2="12" y2="5" />
+                  <polyline points="5 12 12 5 19 12" />
+                </svg>
+              </button>
+            </div>
           </div>
         </form>
 

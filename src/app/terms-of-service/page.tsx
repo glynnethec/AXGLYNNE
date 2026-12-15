@@ -249,8 +249,8 @@ export default function TermsOfService() {
                     <li><strong>Tax ID (NIT):</strong> 901966512</li>
                     <li><strong>Country:</strong> Colombia</li>
                     <li><strong>Website:</strong> <a href="https://glynneai.com" >https://glynneai.com</a></li>
-                    <li><strong>Contact Email:</strong> alexglynne7@gmail.com</li>
-                    <li><strong>Privacy Inquiries:</strong> alexglynne7@gmail.com</li>
+                    <li><strong>Contact Email:</strong> gateway@axglynne.com</li>
+                    <li><strong>Privacy Inquiries:</strong> gateway@axglynne.com</li>
                     <li><strong>Address:</strong> Carrera 2 A 1 24 Sur — Madrid, Cundinamarca · Colombia</li>
                   </ul>
                   <p>GLYNNE develops technological solutions oriented toward software architecture, process automation, artificial intelligence integration, enterprise system development, and the creation of custom technological infrastructure.</p>
@@ -455,7 +455,7 @@ export default function TermsOfService() {
                   <ul style={{ listStyle: 'none', padding: 0, margin: '16px 0 0 0', display: 'flex', flexDirection: 'column', gap: '8px' }}>
                     <li><strong>GLYNNE S.A.S.</strong></li>
                     <li><strong>Tax ID (NIT):</strong> 901966512</li>
-                    <li><strong>Email:</strong> alexglynne7@gmail.com</li>
+                    <li><strong>Email:</strong> gateway@axglynne.com</li>
                     <li><strong>Web:</strong> <a href="https://glynneai.com" >https://glynneai.com</a></li>
                     <li><strong>Last Updated:</strong> {currentDate}</li>
                   </ul>

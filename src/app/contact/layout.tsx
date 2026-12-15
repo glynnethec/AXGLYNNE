@@ -54,7 +54,7 @@ export default function ContactLayout({ children }: { children: React.ReactNode 
       "legalName": "GLYNNE S.A.S.",
       "alternateName": ["AXGLYNNE Frontier AI Labs", "AXGLYNNE Open-Weights AI Research"],
       "url": "https://axglynne.com",
-      "email": "alexglynne7@gmail.com",
+      "email": "gateway@axglynne.com",
       "sameAs": [
         "https://www.linkedin.com/company/glynne/",
         "https://www.linkedin.com/company/glynne/posts/",

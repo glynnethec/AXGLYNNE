@@ -248,7 +248,7 @@ export default function PrivacyPolicy() {
                     <li><strong>Tax ID (NIT):</strong> 901966512</li>
                     <li><strong>Country:</strong> Colombia</li>
                     <li><strong>Address:</strong> Carrera 2 A 1 24 Sur — Madrid, Cundinamarca · Colombia</li>
-                    <li><strong>Privacy Inquiries:</strong> alexglynne7@gmail.com</li>
+                    <li><strong>Privacy Inquiries:</strong> gateway@axglynne.com</li>
                     <li><strong>Website:</strong> <a href="https://glynneai.com">https://glynneai.com</a></li>
                   </ul>
                 </section>
@@ -490,7 +490,7 @@ export default function PrivacyPolicy() {
                 <section id="procedimiento">
                   <h2>15. Procedure to Exercise Rights</h2>
                   <p>Data subjects may submit requests to the email:</p>
-                  <p style={{ fontWeight: 500, color: isDark ? '#ffffff' : '#111111' }}>alexglynne7@gmail.com</p>
+                  <p style={{ fontWeight: 500, color: isDark ? '#ffffff' : '#111111' }}>gateway@axglynne.com</p>
                   <p style={{ marginTop: '16px' }}>The request must contain, at a minimum:</p>
                   <ul style={{ paddingLeft: '20px', margin: '16px 0', display: 'flex', flexDirection: 'column', gap: '8px' }}>
                     <li>Name of the data subject.</li>
@@ -555,7 +555,7 @@ export default function PrivacyPolicy() {
                   <ul style={{ listStyle: 'none', padding: 0, margin: '16px 0 0 0', display: 'flex', flexDirection: 'column', gap: '8px' }}>
                     <li><strong>Corporate Name:</strong> GLYNNE S.A.S.</li>
                     <li><strong>Tax ID (NIT):</strong> 901966512</li>
-                    <li><strong>Privacy Email:</strong> alexglynne7@gmail.com</li>
+                    <li><strong>Privacy Email:</strong> gateway@axglynne.com</li>
                     <li><strong>Website:</strong> <a href="https://glynneai.com">https://glynneai.com</a></li>
                     <li><strong>Last Updated:</strong> {currentDate}</li>
                   </ul>

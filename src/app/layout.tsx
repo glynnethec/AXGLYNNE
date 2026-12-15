@@ -139,7 +139,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         "contactPoint": {
           "@type": "ContactPoint",
           "telephone": "+57-312-345-5328",
-          "email": "alexglynne7@gmail.com",
+          "email": "gateway@axglynne.com",
           "contactType": "customer service",
           "availableLanguage": ["Spanish", "English"],
           "areaServed": ["US", "LATAM", "ES", "Global"]
