@@ -4,7 +4,7 @@ import React, { useEffect, useState, useRef } from 'react';
 import { useRouter } from 'next/navigation';
 import { getCurrentUser } from '@/lib/supabaseClient';
 import { backendFetch, usePageAbort } from '@/lib/backendFetch';
-import BackgroundWrapper from '@/components/BackgroundWrapper';
+import Topography from './components/Topography';
 import VoiceOrb from './components/VoiceOrb';
 import { useTheme } from '@/lib/ThemeContext';
 
@@ -1656,21 +1656,53 @@ export default function AXVoicePage() {
       </div>
 
       <div style={{
-        position: 'absolute', top: 0, left: 0, right: 0, bottom: 0,
-        zIndex: 10
+        position: 'fixed', top: 0, left: 0, right: 0, bottom: 0,
+        zIndex: 0,
+        backgroundColor: theme === 'light' ? '#fafafa' : '#050507',
       }}>
-        <BackgroundWrapper theme={theme}>
-          {/* Centered Content */}
-          <div className="ax-voice-inner" style={{
-            display: 'flex',
-            flexDirection: 'column',
-            alignItems: 'center',
-            justifyContent: 'center',
-            width: '100%',
-            height: '100dvh',
-            position: 'relative',
-            zIndex: 10
-          }}>
+        <Topography
+          color={theme === 'light' ? '#27272a' : '#d4d4d8'}
+          lineCount={17}
+          lineWidth={1}
+          elevation={0.7}
+          foreground={0.2}
+          tilt={32}
+          speed={0.2}
+          direction="forward"
+          glow={0.15}
+          depthOfField={0}
+          fog={0.35}
+          hoverEffect="lift"
+          clickEffect="pulse"
+          majorLines={false}
+          scale={1.4}
+          detail={0.25}
+          morph={0.23}
+          brightness={1.1}
+          opacity={0.4}
+          mouseStrength={0.5}
+          parallax={0.3}
+          lightMode={theme === 'light'}
+        />
+      </div>
+
+      <div style={{
+        position: 'absolute', top: 0, left: 0, right: 0, bottom: 0,
+        zIndex: 10,
+        pointerEvents: 'none',
+      }}>
+        {/* Centered Content */}
+        <div className="ax-voice-inner" style={{
+          display: 'flex',
+          flexDirection: 'column',
+          alignItems: 'center',
+          justifyContent: 'center',
+          width: '100%',
+          height: '100dvh',
+          position: 'relative',
+          zIndex: 10,
+          pointerEvents: 'auto',
+        }}>
             {/* Subtle Pre-loader Spinner */}
             <div style={{
               position: 'absolute',
@@ -1725,7 +1757,6 @@ export default function AXVoicePage() {
               />
             </div>
           </div>
-        </BackgroundWrapper>
       </div>
 
       {/* MODAL DE CONFIRMACIÓN DE SALIDA */ }
