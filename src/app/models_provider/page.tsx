@@ -1022,11 +1022,13 @@ export default function ModelsProviderPage() {
 
   const [isAuthenticated, setIsAuthenticated] = useState(false);
 
-  // 🔒 DETECCIÓN DE SESIÓN (Permite indexación pública SEO y solicita login al ejecutar acciones privadas)
+  // 🔒 DETECCIÓN DE SESIÓN (Requiere login para acceder a la herramienta del Panel)
   useEffect(() => {
     const checkAuth = async () => {
       const user = await getCurrentUser();
-      if (user) {
+      if (!user) {
+        router.replace('/login');
+      } else {
         setIsAuthenticated(true);
         setCurrentUserObj(user);
         if (user.email) {
@@ -1035,7 +1037,7 @@ export default function ModelsProviderPage() {
       }
     };
     checkAuth();
-  }, []);
+  }, [router]);
 
   const [isLoadingDbKeys, setIsLoadingDbKeys] = useState(false);
   const [currentUserObj, setCurrentUserObj] = useState<any>(null);
@@ -1411,6 +1413,8 @@ run();`;
     "stream": false
   }'`;
   };
+
+  if (!isAuthenticated) return null;
 
   return (
     <BackgroundWrapper>

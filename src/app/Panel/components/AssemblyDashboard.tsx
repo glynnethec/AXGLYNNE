@@ -111,11 +111,11 @@ export default function AssemblyDashboard() {
       label: 'AX-FIT · Hardware & LLM CLI Evaluator',
       tag: 'CLI Utility · Local Hardware & Quantization Sizing',
       category: 'engines',
-      badge: 'CLI · PUBLIC',
+      badge: 'CLI UTILITY',
       desc: 'Command-line utility to audit your local GPU, VRAM, RAM, and bandwidth, and match exact GGUF quantizations.',
       model: 'glynne-ax-fit',
       details: 'Pipx-isolated CLI utility for local hardware profiling, tok/s estimation, and GGUF sizing.',
-      metrics: { latency: '<1s Scan', security: 'Local CLI', status: 'Public' },
+      metrics: { latency: '<1s Scan', security: 'Local CLI', status: 'Operational' },
       icon: <FiTerminal size={14} />
     }
   ];

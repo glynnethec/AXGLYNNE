@@ -252,16 +252,18 @@ export default function LibraryModelPage() {
   const [selectedCategory, setSelectedCategory] = useState('All');
   const [isAuthenticated, setIsAuthenticated] = useState(false);
 
-  // 🔒 DETECCIÓN DE SESIÓN (Permite indexación pública del catálogo y solicita login al descargar pesos)
+  // 🔒 DETECCIÓN DE SESIÓN (Requiere login para acceder a la herramienta del Panel)
   useEffect(() => {
     const checkAuth = async () => {
       const user = await getCurrentUser();
-      if (user) {
+      if (!user) {
+        router.replace('/login');
+      } else {
         setIsAuthenticated(true);
       }
     };
     checkAuth();
-  }, []);
+  }, [router]);
 
   // Modal de confirmación al intentar salir
   const [showExitModal, setShowExitModal] = useState(false);
@@ -342,6 +344,8 @@ export default function LibraryModelPage() {
     const matchesCategory = selectedCategory === 'All' || m.category === selectedCategory;
     return matchesSearch && matchesCategory;
   });
+
+  if (!isAuthenticated) return null;
 
   return (
     <>
