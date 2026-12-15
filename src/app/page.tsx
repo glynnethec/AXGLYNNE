@@ -8,6 +8,7 @@ import HeroSection from '@/components/HeroSection';
 import LinPromptSection from '@/components/LinPromptSection';
 import ServexAlysaBanner from '@/components/ServexAlysaBanner';
 import HomeNvidiaInfraSection from '@/components/HomeNvidiaInfraSection';
+import HomeAxFitBanner from '@/components/HomeAxFitBanner';
 import GraphitePlatformSection from '@/components/GraphitePlatformSection';
 import HomeAuditSection from '@/components/HomeAuditSection';
 import ClientLogosSection from '@/components/ClientLogosSection';
@@ -47,6 +48,9 @@ export default function Home() {
 
         {/* NVIDIA DIRECT COMPUTE & ACCELERATED INFRASTRUCTURE (APIs & FINE-TUNING) */}
         <HomeNvidiaInfraSection />
+
+        {/* AX-FIT HARDWARE EVALUATOR PROMO BANNER */}
+        <HomeAxFitBanner />
 
         {/* ORB SECTION (VOICE CALL) */}
         <div className="home-section-container home-orb-wrapper" style={{
