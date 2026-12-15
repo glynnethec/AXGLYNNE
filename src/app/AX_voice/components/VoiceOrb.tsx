@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useEffect, useRef } from 'react';
-import Dither from './Dither';
+import LightRays from './LightRays';
 
 interface VoiceOrbProps {
   orbState?: 'idle' | 'listening' | 'thinking' | 'speaking';
@@ -14,7 +14,7 @@ export default function VoiceOrb({
   theme = 'dark',
   audioRef,
 }: VoiceOrbProps) {
-  const circleRef = useRef<HTMLDivElement>(null);
+  const coreRef = useRef<HTMLDivElement>(null);
   const audioLevelRef = useRef(0);
   const speakingStartRef = useRef<number>(0);
   const audioCtxRef = useRef<AudioContext | null>(null);
@@ -27,11 +27,9 @@ export default function VoiceOrb({
   useEffect(() => {
     if (!isSpeaking) {
       audioLevelRef.current = 0;
-      if (circleRef.current) {
-        circleRef.current.style.transform = 'scale(1)';
-        circleRef.current.style.boxShadow = isLight
-          ? '0 20px 50px rgba(0, 0, 0, 0.1)'
-          : '0 20px 60px rgba(0, 0, 0, 0.65)';
+      if (coreRef.current) {
+        coreRef.current.style.transform = 'scale(1)';
+        coreRef.current.style.opacity = orbState === 'listening' ? '0.85' : '0.55';
       }
       return;
     }
@@ -94,12 +92,10 @@ export default function VoiceOrb({
       smoothed += (target - smoothed) * 0.25;
       audioLevelRef.current = smoothed;
 
-      if (circleRef.current) {
-        const scale = 1 + smoothed * 0.085;
-        circleRef.current.style.transform = `scale(${scale.toFixed(4)})`;
-        circleRef.current.style.boxShadow = isLight
-          ? `0 24px 64px rgba(0, 0, 0, ${(0.14 + smoothed * 0.16).toFixed(3)})`
-          : `0 0 ${Math.round(32 + smoothed * 48)}px rgba(188, 188, 188, ${(0.16 + smoothed * 0.24).toFixed(3)})`;
+      if (coreRef.current) {
+        const scale = 1 + smoothed * 0.28;
+        coreRef.current.style.transform = `scale(${scale.toFixed(4)})`;
+        coreRef.current.style.opacity = (0.65 + smoothed * 0.35).toFixed(3);
       }
 
       raf = requestAnimationFrame(tick);
@@ -107,54 +103,70 @@ export default function VoiceOrb({
 
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
-  }, [isSpeaking, isLight, audioRef]);
+  }, [isSpeaking, orbState, audioRef]);
 
   return (
     <div
       style={{
         width: '100%',
         height: '100%',
+        position: 'relative',
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
       }}
     >
+      {/* Subtle central light flare — no hard circle border */}
       <div
-        ref={circleRef}
         style={{
-          width: '82%',
-          height: '82%',
-          borderRadius: '50%',
-          overflow: 'hidden',
+          width: '100%',
+          height: '100%',
           position: 'relative',
-          transform: 'scale(1)',
-          willChange: 'transform',
-          transition: isSpeaking ? 'border-color 0.25s ease' : 'transform 0.35s ease, box-shadow 0.35s ease',
-          border: isLight
-            ? '1px solid rgba(0, 0, 0, 0.14)'
-            : '1px solid rgba(255, 255, 255, 0.16)',
-          boxShadow: isLight
-            ? '0 20px 50px rgba(0, 0, 0, 0.1)'
-            : '0 20px 60px rgba(0, 0, 0, 0.65)',
+          WebkitMaskImage:
+            'radial-gradient(circle at 50% 42%, rgba(0,0,0,1) 0%, rgba(0,0,0,0.7) 38%, rgba(0,0,0,0) 72%)',
+          maskImage:
+            'radial-gradient(circle at 50% 42%, rgba(0,0,0,1) 0%, rgba(0,0,0,0.7) 38%, rgba(0,0,0,0) 72%)',
         }}
       >
-        <Dither
-          waveColor={isLight ? '#27272a' : '#bcbcbc'}
-          backgroundColor={isLight ? '#f4f4f5' : '#120f17'}
-          ditherMode="bayer"
-          colorNum={4}
-          pixelSize={2}
-          waveSpeed={0.05}
-          waveFrequency={3}
-          waveAmplitude={0.3}
-          mouseEffect="erase"
-          mouseRadius={0.3}
-          disableAnimation={!isSpeaking}
-          enableMouseInteraction={false}
-          clickRipple={false}
+        <LightRays
+          raysOrigin="top-center"
+          raysColor={isLight ? '#27272a' : '#ffffff'}
+          raysSpeed={isSpeaking ? 0.9 : 0.2}
+          lightSpread={0.5}
+          rayLength={1.3}
+          glow={0.42}
+          haze={0.25}
+          intensity={0.52}
+          opacity={0.48}
+          followMouse
+          mouseInfluence={0.1}
+          raySharpness={0.45}
+          atmosphere={0.75}
+          lightMode={isLight}
+          intro={false}
           audioLevelRef={audioLevelRef}
+          style={{ width: '100%', height: '100%' }}
         />
       </div>
+
+      {/* Soft central luminous core */}
+      <div
+        ref={coreRef}
+        aria-hidden="true"
+        style={{
+          position: 'absolute',
+          width: '84px',
+          height: '84px',
+          borderRadius: '50%',
+          pointerEvents: 'none',
+          opacity: orbState === 'listening' ? 0.85 : 0.55,
+          transition: isSpeaking ? 'none' : 'transform 0.35s ease, opacity 0.35s ease',
+          background: isLight
+            ? 'radial-gradient(circle, rgba(24,24,27,0.28) 0%, rgba(24,24,27,0.08) 45%, rgba(24,24,27,0) 75%)'
+            : 'radial-gradient(circle, rgba(255,255,255,0.42) 0%, rgba(255,255,255,0.1) 45%, rgba(255,255,255,0) 75%)',
+          filter: 'blur(8px)',
+        }}
+      />
     </div>
   );
 }

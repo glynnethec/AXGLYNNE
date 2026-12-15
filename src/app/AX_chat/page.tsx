@@ -4,7 +4,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { useRouter } from 'next/navigation';
 import { getCurrentUser, fetchChatList, fetchChatMessages, createChatHistory, updateChatHistory, renameChatHistory, deleteChatHistory } from '@/lib/supabaseClient';
 import { backendFetch, usePageAbort } from '@/lib/backendFetch';
-import BackgroundWrapper from '@/components/BackgroundWrapper';
+import GhostFibers from './components/GhostFibers';
 import MessageList from './components/MessageList';
 import ChatInput from './components/ChatInput';
 import ChatSidebar from './components/ChatSidebar';
@@ -268,8 +268,35 @@ export default function AXChatPage() {
   if (!userProfile) return null;
 
   return (
-    <div data-theme={theme}>
-      <BackgroundWrapper theme={theme}>
+    <div data-theme={theme} style={{ position: 'relative', minHeight: '100vh', width: '100vw', overflowX: 'hidden' }}>
+      <div style={{
+        position: 'fixed',
+        inset: 0,
+        zIndex: 0,
+        backgroundColor: theme === 'light' ? '#fafafa' : '#050507',
+      }}>
+        <GhostFibers
+          glowColor={theme === 'light' ? '#52525b' : '#d4d4d8'}
+          layers={3}
+          twist={1.5}
+          threads={54}
+          fiberStyle="dots"
+          depthOfField={0.6}
+          hoverEffect="focus"
+          intro={true}
+          mouseInteraction={true}
+          lineColor={theme === 'light' ? '#18181b' : '#ffffff'}
+          secondaryColor={theme === 'light' ? '#71717a' : '#a1a1aa'}
+          volume={0.4}
+          foldGlow={1.5}
+          particles={0.15}
+          sparkle={0.35}
+          glow={0.6}
+          lightMode={theme === 'light'}
+          style={{ width: '100%', height: '100%' }}
+        />
+      </div>
+      <div style={{ position: 'relative', zIndex: 10 }}>
         <div style={{ display: 'flex', minHeight: '100vh', width: '100vw' }}>
 
           <ChatSidebar
@@ -517,7 +544,7 @@ export default function AXChatPage() {
           transform: translateY(-1px);
         }
       `}} />
-      </BackgroundWrapper>
+      </div>
     </div>
   );
 }

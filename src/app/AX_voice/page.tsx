@@ -4,7 +4,7 @@ import React, { useEffect, useState, useRef } from 'react';
 import { useRouter } from 'next/navigation';
 import { getCurrentUser } from '@/lib/supabaseClient';
 import { backendFetch, usePageAbort } from '@/lib/backendFetch';
-import Topography from './components/Topography';
+import GhostFibers from '@/app/AX_chat/components/GhostFibers';
 import VoiceOrb from './components/VoiceOrb';
 import { useTheme } from '@/lib/ThemeContext';
 
@@ -1660,29 +1660,25 @@ export default function AXVoicePage() {
         zIndex: 0,
         backgroundColor: theme === 'light' ? '#fafafa' : '#050507',
       }}>
-        <Topography
-          color={theme === 'light' ? '#27272a' : '#d4d4d8'}
-          lineCount={17}
-          lineWidth={1}
-          elevation={0.7}
-          foreground={0.2}
-          tilt={32}
-          speed={0.2}
-          direction="forward"
-          glow={0.15}
-          depthOfField={0}
-          fog={0.35}
-          hoverEffect="lift"
-          clickEffect="pulse"
-          majorLines={false}
-          scale={1.4}
-          detail={0.25}
-          morph={0.23}
-          brightness={1.1}
-          opacity={0.4}
-          mouseStrength={0.5}
-          parallax={0.3}
+        <GhostFibers
+          glowColor={theme === 'light' ? '#52525b' : '#d4d4d8'}
+          layers={3}
+          twist={1.5}
+          threads={54}
+          fiberStyle="dots"
+          depthOfField={0.6}
+          hoverEffect="focus"
+          intro={true}
+          mouseInteraction={true}
+          lineColor={theme === 'light' ? '#18181b' : '#ffffff'}
+          secondaryColor={theme === 'light' ? '#71717a' : '#a1a1aa'}
+          volume={0.4}
+          foldGlow={1.5}
+          particles={0.15}
+          sparkle={0.35}
+          glow={0.6}
           lightMode={theme === 'light'}
+          style={{ width: '100%', height: '100%' }}
         />
       </div>
 
