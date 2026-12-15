@@ -43,7 +43,7 @@ export function useVoiceSession() {
   const [isSessionActive, setIsSessionActive] = useState(false);
   const [isMuted, setIsMuted] = useState(false);
   const [micError, setMicError] = useState<string | null>(null);
-  const [micLevel, setMicLevel] = useState(0);
+  const micLevelRef = useRef(0);
 
   const [activeEngine, setActiveEngine] = useState<VoiceEngine>('elevenlabs');
   const [charsUsed, setCharsUsed] = useState(0);
@@ -210,7 +210,7 @@ export function useVoiceSession() {
     isProcessingRef.current = true;
     stopRecorderSilently();
     setOrb('thinking');
-    setMicLevel(0);
+    micLevelRef.current = 0;
 
     const nextMessages: VoiceMessage[] = [...messagesRef.current, { role: 'user', content: cleanText }];
     messagesRef.current = nextMessages;
@@ -379,7 +379,7 @@ export function useVoiceSession() {
     isTranscribingRef.current = true;
     discardOnStopRef.current = false;
     setOrb('thinking');
-    setMicLevel(0);
+    micLevelRef.current = 0;
 
     const mimeType = rec.mimeType || 'audio/webm';
     const blob = await new Promise<Blob | null>((resolve) => {
@@ -525,7 +525,7 @@ export function useVoiceSession() {
   useEffect(() => {
     if (!isSessionActive) {
       stopRecorderSilently();
-      setMicLevel(0);
+      micLevelRef.current = 0;
       if (vadIntervalRef.current) {
         clearInterval(vadIntervalRef.current);
         vadIntervalRef.current = null;
@@ -569,13 +569,19 @@ export function useVoiceSession() {
         const ctx = ensureMicAudioContext();
         if (!ctx) return;
 
-        const source = ctx.createMediaStreamSource(stream);
-        const analyser = ctx.createAnalyser();
-        analyser.fftSize = 512;
-        analyser.smoothingTimeConstant = 0.25;
-        source.connect(analyser);
-        micSourceRef.current = source;
-        micAnalyserRef.current = analyser;
+        let analyser: AnalyserNode;
+        try {
+          const source = ctx.createMediaStreamSource(stream);
+          analyser = ctx.createAnalyser();
+          analyser.fftSize = 512;
+          analyser.smoothingTimeConstant = 0.25;
+          source.connect(analyser);
+          micSourceRef.current = source;
+          micAnalyserRef.current = analyser;
+        } catch (audioErr) {
+          console.warn('[AX Voice] WebAudio analyser fallback:', audioErr);
+          return;
+        }
 
         const timeData = new Uint8Array(analyser.fftSize);
         const freqData = new Uint8Array(analyser.frequencyBinCount);
@@ -607,7 +613,7 @@ export function useVoiceSession() {
 
             const rmsThreshold = Math.max(0.014, noiseRmsRef.current * 2.1 + 0.006);
             const normalizedLevel = Math.min(1, Math.max(0, (rms - noiseRmsRef.current) / 0.12));
-            setMicLevel(normalizedLevel);
+            micLevelRef.current = normalizedLevel;
 
             if (rms >= rmsThreshold) {
               speechFramesRef.current += 1;
@@ -626,7 +632,7 @@ export function useVoiceSession() {
               }
             }
           } else if (orbStateRef.current === 'speaking' || orbStateRef.current === 'thinking') {
-            setMicLevel(0);
+            micLevelRef.current = 0;
             if (orbStateRef.current === 'speaking' && Date.now() - speechStartTimeRef.current < 300) {
               bargeInHits = 0;
               return;
@@ -653,7 +659,7 @@ export function useVoiceSession() {
             }
           } else {
             bargeInHits = 0;
-            setMicLevel(0);
+            micLevelRef.current = 0;
           }
         }, 30);
       } catch (err: unknown) {
@@ -670,12 +676,15 @@ export function useVoiceSession() {
       }
     };
 
-    startMic();
+    const startTimer = setTimeout(() => {
+      if (!cancelled) startMic();
+    }, 60);
 
     return () => {
       cancelled = true;
+      clearTimeout(startTimer);
       stopRecorderSilently();
-      setMicLevel(0);
+      micLevelRef.current = 0;
       if (vadIntervalRef.current) {
         clearInterval(vadIntervalRef.current);
         vadIntervalRef.current = null;
@@ -697,7 +706,6 @@ export function useVoiceSession() {
 
   const selectLanguage = useCallback((lang: VoiceLanguage) => {
     unlockAudio();
-    ensureMicAudioContext();
     languageRef.current = lang;
     setLanguage(lang);
     try {
@@ -709,11 +717,10 @@ export function useVoiceSession() {
     isSessionActiveRef.current = true;
     setIsSessionActive(true);
     setOrb('listening');
-  }, [ensureMicAudioContext, setOrb, unlockAudio]);
+  }, [setOrb, unlockAudio]);
 
   const handleOrbTap = useCallback(() => {
     unlockAudio();
-    ensureMicAudioContext();
     if (!isSessionActiveRef.current) {
       isProcessingRef.current = false;
       isSessionActiveRef.current = true;
@@ -726,7 +733,7 @@ export function useVoiceSession() {
     } else if (recordedChunksRef.current.length > 0 && !isTranscribingRef.current) {
       finishTurnAndTranscribe();
     }
-  }, [ensureMicAudioContext, finishTurnAndTranscribe, interruptImmediately, setOrb, unlockAudio]);
+  }, [finishTurnAndTranscribe, interruptImmediately, setOrb, unlockAudio]);
 
   const toggleMute = useCallback(() => {
     const next = !isMutedRef.current;
@@ -739,7 +746,7 @@ export function useVoiceSession() {
     }
     if (next) {
       stopRecorderSilently();
-      setMicLevel(0);
+      micLevelRef.current = 0;
     } else if (isSessionActiveRef.current && orbStateRef.current === 'listening') {
       startTurnRecording();
     }
@@ -758,7 +765,7 @@ export function useVoiceSession() {
     isSessionActiveRef.current = false;
     isProcessingRef.current = false;
     setIsSessionActive(false);
-    setMicLevel(0);
+    micLevelRef.current = 0;
     setOrb('idle');
     if (micAudioCtxRef.current && micAudioCtxRef.current.state !== 'closed') {
       micAudioCtxRef.current.close().catch(() => {});
@@ -773,7 +780,7 @@ export function useVoiceSession() {
     isSessionActive,
     isMuted,
     micError,
-    micLevel,
+    micLevelRef,
     activeEngine,
     charsUsed,
     maxChars,

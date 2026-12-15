@@ -81,16 +81,6 @@ export function useAudioQueue({
     } catch {
       // ignore
     }
-
-    if (window.speechSynthesis) {
-      try {
-        const u = new SpeechSynthesisUtterance('');
-        u.volume = 0;
-        window.speechSynthesis.speak(u);
-      } catch {
-        // ignore
-      }
-    }
   }, []);
 
   const playNext = useCallback((epoch: number) => {
