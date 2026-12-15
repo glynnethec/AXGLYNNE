@@ -8,6 +8,42 @@ import MessageList from '../AX_chat/components/MessageList';
 import ChatInput from '../AX_chat/components/ChatInput';
 import { useTheme } from '@/lib/ThemeContext';
 
+const MemoGhostFibers = React.memo(function MemoGhostFibers({ theme }: { theme: string }) {
+  const isLight = theme === 'light';
+  return (
+    <div
+      style={{
+        position: 'fixed',
+        inset: 0,
+        zIndex: 0,
+        backgroundColor: isLight ? '#fafafa' : '#020203',
+      }}
+    >
+      <GhostFibers
+        glowColor={isLight ? '#52525b' : '#d4d4d8'}
+        layers={2}
+        twist={1.2}
+        threads={26}
+        fiberStyle="dots"
+        depthOfField={0.5}
+        hoverEffect="focus"
+        intro={false}
+        mouseInteraction={false}
+        lineColor={isLight ? '#18181b' : '#e4e4e7'}
+        secondaryColor="#71717a"
+        volume={0.35}
+        foldGlow={0.8}
+        particles={0}
+        sparkle={0.14}
+        glow={0.3}
+        brightness={0.62}
+        lightMode={isLight}
+        style={{ width: '100%', height: '100%', opacity: isLight ? 0.55 : 0.7 }}
+      />
+    </div>
+  );
+});
+
 const PUBLIC_CHAT_MAX_CHARS = 20000;
 const PUBLIC_CHAT_STORAGE_KEY = 'ax_public_chat_chars_v1';
 const PUBLIC_CHAT_MESSAGES_KEY = 'ax_public_chat_messages_v1';
@@ -145,36 +181,7 @@ export default function AXChatPublicPage() {
 
   return (
     <div data-theme={theme} style={{ position: 'relative', minHeight: '100vh', width: '100vw', overflowX: 'hidden' }}>
-      <div
-        style={{
-          position: 'fixed',
-          inset: 0,
-          zIndex: 0,
-          backgroundColor: theme === 'light' ? '#fafafa' : '#020203',
-        }}
-      >
-        <GhostFibers
-          glowColor={theme === 'light' ? '#52525b' : '#d4d4d8'}
-          layers={2}
-          twist={1.2}
-          threads={26}
-          fiberStyle="dots"
-          depthOfField={0.5}
-          hoverEffect="focus"
-          intro={false}
-          mouseInteraction={false}
-          lineColor={theme === 'light' ? '#18181b' : '#e4e4e7'}
-          secondaryColor={theme === 'light' ? '#71717a' : '#71717a'}
-          volume={0.35}
-          foldGlow={0.8}
-          particles={0}
-          sparkle={0.14}
-          glow={0.3}
-          brightness={0.62}
-          lightMode={theme === 'light'}
-          style={{ width: '100%', height: '100%', opacity: theme === 'light' ? 0.55 : 0.7 }}
-        />
-      </div>
+      <MemoGhostFibers theme={theme} />
 
       {/* Top Bar: Quota Pill (Left) + Home/Login (Right) — Sin Sidebar */}
       <div

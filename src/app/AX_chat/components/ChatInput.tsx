@@ -63,15 +63,20 @@ export default function ChatInput({ inputValue, setInputValue, handleSend, hasSt
           className="chat-textarea"
           value={inputValue}
           onChange={(e) => {
-            setInputValue(e.target.value);
-            e.target.style.height = 'auto';
-            e.target.style.height = `${Math.min(160, e.target.scrollHeight)}px`;
+            const val = e.target.value;
+            setInputValue(val);
+            const el = e.currentTarget;
+            if (!val) {
+              el.style.height = '';
+            } else if (el.scrollHeight > el.clientHeight) {
+              el.style.height = `${Math.min(160, el.scrollHeight)}px`;
+            }
           }}
           onKeyDown={(e) => {
             if (e.key === 'Enter' && !e.shiftKey) {
               e.preventDefault();
               handleSend(e as unknown as React.FormEvent);
-              e.currentTarget.style.height = 'auto';
+              e.currentTarget.style.height = '';
             }
           }}
           placeholder="Ask about GLYNNE, our methodology, or how to use the Panel tools..."
@@ -91,7 +96,6 @@ export default function ChatInput({ inputValue, setInputValue, handleSend, hasSt
             maxHeight: '160px',
             overflowY: 'auto',
             letterSpacing: '0.01em',
-            transition: 'all 0.2s ease'
           }}
         />
 
