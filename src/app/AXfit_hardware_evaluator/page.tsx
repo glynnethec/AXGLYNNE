@@ -5,7 +5,7 @@ import Link from 'next/link';
 import Header from '@/app/components/Header';
 import Footer from '@/app/components/Footer';
 import BackgroundWrapper from '@/components/BackgroundWrapper';
-import { useTheme } from '@/lib/ThemeContext';
+import LinPromptSection from '@/components/LinPromptSection';
 import { getBackendUrl } from '@/lib/backendFetch';
 import {
   FiTerminal,
@@ -20,7 +20,9 @@ import {
   FiDownloadCloud,
   FiHardDrive,
   FiInfo,
+  FiActivity,
 } from 'react-icons/fi';
+import './AXfit.css';
 
 type OsTab = 'macos' | 'windows' | 'linux';
 
@@ -36,37 +38,35 @@ interface SetupStep {
 const CLI_COMMANDS = [
   {
     cmd: 'glynne-ax-fit',
-    desc: 'Audits your local CPU, RAM, GPU/VRAM, and memory bandwidth, and prints the GLYNNE diagnostic report with compatible GGUF models.',
+    desc: 'Audita tu CPU, RAM libre, GPU/VRAM y ancho de banda; evalúa 30 modelos open-source con su % de memoria y muestra el diagnóstico completo.',
   },
   {
     cmd: 'glynne-ax-fit recommend --use-case coding',
-    desc: 'Filters recommendations by workload specialization (--use-case coding | reasoning | chat).',
+    desc: 'Filtra recomendaciones por especialidad (--use-case coding | reasoning | chat).',
   },
   {
     cmd: 'glynne-ax-fit search deepseek',
-    desc: 'Searches live GGUF repositories through the GLYNNE Open-Weights Bridge.',
+    desc: 'Busca repositorios GGUF en tiempo real a través del puente GLYNNE Bridge.',
   },
   {
     cmd: 'glynne-ax-fit download qwen2.5-coder-7b-instruct-q8_0.gguf',
-    desc: 'Downloads the recommended .gguf weight directly via GLYNNE high-speed proxy.',
+    desc: 'Descarga el archivo .gguf óptimo directamente desde el proxy de alta velocidad de GLYNNE.',
   },
   {
     cmd: 'glynne-ax-fit open',
-    desc: 'Opens https://axglynne.com/Librarymodel directly in your browser to inspect all repositories and weights.',
+    desc: 'Abre https://axglynne.com/Librarymodel directamente en tu navegador.',
   },
   {
     cmd: 'glynne-ax-fit doctor',
-    desc: 'Displays a focused hardware, SIMD instruction, memory bandwidth, and local runtime (Ollama / llama.cpp) report.',
+    desc: 'Muestra el reporte técnico de hardware, instrucciones SIMD, ancho de banda y runtimes detectados (Ollama / llama.cpp).',
   },
   {
     cmd: 'glynne-ax-fit --json',
-    desc: 'Exports hardware profile, model scores, and diagnostic recommendations in structured JSON.',
+    desc: 'Exporta perfil de hardware, puntajes de modelos y diagnóstico en formato JSON.',
   },
 ];
 
 export default function AXFitHardwareEvaluatorPage() {
-  const { theme } = useTheme();
-  const isDark = theme === 'dark';
   const [osTab, setOsTab] = useState<OsTab>('macos');
   const [copiedId, setCopiedId] = useState<string | null>(null);
 
@@ -78,93 +78,93 @@ export default function AXFitHardwareEvaluatorPage() {
       {
         id: 'mac-1',
         stepNum: '01',
-        title: 'Install pipx (isolated CLI manager)',
+        title: 'Instalar pipx (gestor aislado de herramientas CLI)',
         command: 'brew install pipx',
-        why: 'pipx creates an isolated sandbox for glynne-ax-fit so its dependencies never conflict with your system Python or other projects.',
-        extraNote: 'No Homebrew? Run: python3 -m pip install --user pipx',
+        why: 'pipx crea una burbuja aislada para glynne-ax-fit para que sus librerías nunca choquen ni ensucien el Python de tu Mac ni otros proyectos.',
+        extraNote: '¿Sin Homebrew? Ejecuta: python3 -m pip install --user pipx',
       },
       {
         id: 'mac-2',
         stepNum: '02',
-        title: 'Register PATH & reload terminal',
+        title: 'Registrar el comando en tu sistema y recargar la terminal',
         command: 'pipx ensurepath && source ~/.zshrc',
-        why: 'pipx ensurepath adds ~/.local/bin (where glynne-ax-fit is saved) to your ~/.zshrc file so macOS recognizes the command anywhere. source ~/.zshrc reloads that configuration immediately without restarting your terminal.',
+        why: 'pipx ensurepath guarda la ruta ~/.local/bin (donde se guarda glynne-ax-fit) dentro de tu archivo ~/.zshrc para que macOS reconozca el comando desde cualquier carpeta. source ~/.zshrc recarga esa configuración al instante sin tener que cerrar y abrir la terminal.',
       },
       {
         id: 'mac-3',
         stepNum: '03',
-        title: 'Install glynne-ax-fit from GLYNNE Core',
+        title: 'Instalar glynne-ax-fit desde GLYNNE Core',
         command: `pipx install ${pkgUrl}`,
-        why: 'Downloads the lightweight GLYNNE CLI package (~12 KB) from our server directly to your Mac so it can inspect your physical hardware locally.',
+        why: 'Descarga el paquete ligero de GLYNNE (~12 KB) directamente desde nuestro servidor hacia tu Mac para que pueda inspeccionar tu hardware físico localmente.',
       },
       {
         id: 'mac-4',
         stepNum: '04',
-        title: 'Run the hardware & LLM evaluator',
+        title: 'Ejecutar el evaluador de hardware y modelos',
         command: 'glynne-ax-fit',
-        why: 'Scans your Apple Silicon / CPU, RAM, unified Metal VRAM, and memory bandwidth, then matches the exact .gguf weights from /Librarymodel.',
+        why: 'Escanea tu chip Apple Silicon / CPU, RAM libre, memoria unificada Metal y ancho de banda, y te dice exactamente qué modelos de /Librarymodel corren y en qué cuantización .gguf.',
       },
     ],
     windows: [
       {
         id: 'win-1',
         stepNum: '01',
-        title: 'Install pipx via Python pip (PowerShell)',
+        title: 'Instalar pipx usando Python pip (PowerShell)',
         command: 'py -m pip install --user pipx',
-        why: 'Installs pipx using Python’s package manager so glynne-ax-fit runs in its own isolated environment without touching your system Python.',
-        extraNote: 'Requires Python 3.9+ from python.org (check "Add Python to PATH").',
+        why: 'Instala pipx usando pip de Python para que glynne-ax-fit viva en su propio entorno aislado sin afectar el resto de tu sistema.',
+        extraNote: 'Requiere Python 3.9+ instalado desde python.org (marcando "Add Python to PATH").',
       },
       {
         id: 'win-2',
         stepNum: '02',
-        title: 'Register PATH & reload PowerShell',
+        title: 'Registrar el comando en PATH y reiniciar PowerShell',
         command: 'py -m pipx ensurepath',
-        why: 'Adds the pipx Scripts folder to your Windows user PATH so PowerShell recognizes glynne-ax-fit globally. Close and reopen PowerShell after running this.',
+        why: 'Agrega la carpeta Scripts de pipx al PATH de Windows para que reconozca glynne-ax-fit en cualquier terminal. Cierra y vuelve a abrir PowerShell después de ejecutarlo para que tome efecto.',
       },
       {
         id: 'win-3',
         stepNum: '03',
-        title: 'Install glynne-ax-fit from GLYNNE Core',
+        title: 'Instalar glynne-ax-fit desde GLYNNE Core',
         command: `pipx install ${pkgUrl}`,
-        why: 'Downloads the lightweight GLYNNE CLI package (~12 KB) from our server to your PC so it can audit your NVIDIA/AMD GPU, VRAM, and RAM locally.',
+        why: 'Descarga el paquete ligero de GLYNNE (~12 KB) desde nuestro servidor a tu PC para auditar localmente tu GPU NVIDIA/AMD, VRAM y RAM.',
       },
       {
         id: 'win-4',
         stepNum: '04',
-        title: 'Run the hardware & LLM evaluator',
+        title: 'Ejecutar el evaluador de hardware y modelos',
         command: 'glynne-ax-fit',
-        why: 'Inspects your local GPU (nvidia-smi / ROCm), free RAM, and bandwidth, and outputs the optimal .gguf quantizations and estimated tok/s.',
+        why: 'Inspecciona tu GPU (nvidia-smi / ROCm), RAM libre y ancho de banda, y calcula qué .gguf caben, cuánto porcentaje de memoria ocupan y su velocidad estimada.',
       },
     ],
     linux: [
       {
         id: 'lin-1',
         stepNum: '01',
-        title: 'Install pipx (isolated CLI manager)',
+        title: 'Instalar pipx (gestor aislado de herramientas CLI)',
         command: 'python3 -m pip install --user pipx',
-        why: 'Installs pipx so glynne-ax-fit and its libraries stay isolated from your Linux distribution’s system Python.',
-        extraNote: 'On Ubuntu/Debian you can also run: sudo apt update && sudo apt install -y pipx',
+        why: 'Instala pipx para mantener glynne-ax-fit y sus dependencias completamente aisladas del Python de tu distribución Linux.',
+        extraNote: 'En Ubuntu/Debian también puedes usar: sudo apt update && sudo apt install -y pipx',
       },
       {
         id: 'lin-2',
         stepNum: '02',
-        title: 'Register PATH & reload bash',
+        title: 'Registrar el comando en PATH y recargar la sesión',
         command: 'pipx ensurepath && source ~/.bashrc',
-        why: 'pipx ensurepath registers ~/.local/bin in your shell profile so glynne-ax-fit is globally available. source ~/.bashrc applies it immediately in the current terminal (use ~/.zshrc if using zsh).',
+        why: 'pipx ensurepath agrega ~/.local/bin a tu perfil de terminal para que glynne-ax-fit sea global. source ~/.bashrc recarga la configuración al instante sin cerrar la terminal (usa ~/.zshrc si usas Zsh).',
       },
       {
         id: 'lin-3',
         stepNum: '03',
-        title: 'Install glynne-ax-fit from GLYNNE Core',
+        title: 'Instalar glynne-ax-fit desde GLYNNE Core',
         command: `pipx install ${pkgUrl}`,
-        why: 'Downloads the lightweight GLYNNE CLI package (~12 KB) from our backend to your Linux workstation or server.',
+        why: 'Descarga el paquete ligero de GLYNNE (~12 KB) desde nuestro backend hacia tu workstation o servidor Linux.',
       },
       {
         id: 'lin-4',
         stepNum: '04',
-        title: 'Run the hardware & LLM evaluator',
+        title: 'Ejecutar el evaluador de hardware y modelos',
         command: 'glynne-ax-fit',
-        why: 'Audits your CPU flags (AVX2/AVX-512), RAM, NVIDIA/AMD VRAM, and memory bandwidth, and recommends compatible GGUF models from /Librarymodel.',
+        why: 'Audita instrucciones CPU (AVX2/AVX-512), RAM libre, VRAM NVIDIA/AMD y ancho de banda, devolviendo los modelos compatibles de /Librarymodel.',
       },
     ],
   };
@@ -179,159 +179,126 @@ export default function AXFitHardwareEvaluatorPage() {
     }
   };
 
-  const surfaceStyle = isDark
-    ? 'bg-black/75 border-white/10 text-[#f5f5f7]'
-    : 'bg-white/90 border-black/10 text-[#1d1d1f]';
-  const subSurfaceStyle = isDark
-    ? 'bg-white/[0.03] border-white/10'
-    : 'bg-black/[0.025] border-black/10';
-  const mutedText = isDark ? 'text-[#86868b]' : 'text-[#6e6e73]';
-  const terminalStyle = 'bg-[#09090b] border-white/15 text-zinc-100';
-
   return (
     <BackgroundWrapper>
-      <div className="min-h-screen flex flex-col">
+      <div className="axfit-shell">
         <Header />
 
-        <main className="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-8 pt-28 pb-24 space-y-10">
-          {/* Top Navigation Bar */}
-          <div className="flex flex-wrap items-center justify-between gap-4">
-            <div className="flex flex-wrap items-center gap-3">
-              <Link
-                href="/Panel"
-                className={`inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest px-3.5 py-2 rounded-full border transition ${
-                  isDark
-                    ? 'border-white/15 bg-black/60 text-zinc-300 hover:border-white/40 hover:text-white'
-                    : 'border-black/15 bg-white text-zinc-700 hover:border-black/40 hover:text-black'
-                }`}
-              >
+        <main className="axfit-main">
+          {/* Top Navigation */}
+          <div className="axfit-topbar">
+            <div className="axfit-topbar-left">
+              <Link href="/Panel" className="axfit-pill-btn">
                 <FiArrowLeft size={13} />
                 <span>Panel</span>
               </Link>
-              <span
-                className={`inline-flex items-center gap-1.5 text-[11px] font-mono uppercase tracking-widest px-3.5 py-1.5 rounded-full border ${
-                  isDark
-                    ? 'border-white/15 bg-white/[0.04] text-zinc-300'
-                    : 'border-black/15 bg-black/[0.04] text-zinc-700'
-                }`}
-              >
+              <span className="axfit-pill-btn">
                 <FiShield size={12} />
-                <span>Public CLI Utility · No Login Required</span>
+                <span>Utilidad CLI Pública · Sin Login</span>
               </span>
             </div>
 
-            <Link
-              href="/Librarymodel"
-              className={`inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest px-5 py-2.5 rounded-full transition ${
-                isDark
-                  ? 'bg-[#f5f5f7] text-black hover:bg-white'
-                  : 'bg-[#1d1d1f] text-white hover:bg-black'
-              }`}
-            >
+            <Link href="/Librarymodel" className="axfit-cta-primary">
               <FiDownloadCloud size={14} />
               <span>Open-Weights Library</span>
               <FiArrowUpRight size={13} />
             </Link>
           </div>
 
-          {/* Editorial Hero */}
-          <section className={`rounded-3xl border p-7 sm:p-12 backdrop-blur-xl ${surfaceStyle}`}>
-            <div className="flex flex-col gap-6">
-              <div className="flex items-center gap-3">
-                <div
-                  className={`w-11 h-11 rounded-2xl flex items-center justify-center border ${
-                    isDark ? 'bg-white/[0.05] border-white/15 text-white' : 'bg-black/[0.04] border-black/10 text-black'
-                  }`}
-                >
-                  <FiTerminal size={20} />
+          {/* Hero estilo Servex Specification */}
+          <LinPromptSection
+            hideCard={true}
+            hideOrbCard={true}
+            customTitle="AX-FIT Hardware Evaluator"
+            customDescription="Herramienta de respaldo por línea de comandos (CLI) desarrollada con tecnología propia de GLYNNE para auditar tu computadora física—CPU, RAM libre, GPU/VRAM y ancho de banda real—y determinar exactamente qué modelos de /Librarymodel funcionan en tu sistema, cuánto porcentaje de memoria ocupan y en qué cuantización .gguf."
+            primaryButtonText="Explorar Open-Weights Library"
+            primaryButtonUrl="/Librarymodel"
+          />
+
+          {/* Cómo funciona (Frosted Glass Card estilo Servex) */}
+          <section className="axfit-card">
+            <div className="axfit-status-row">
+              <div className="axfit-status-dot" />
+              <p className="axfit-eyebrow">GLYNNE Autonomous Hardware Audit</p>
+            </div>
+            <h2 className="axfit-section-title">Qué es y cómo funciona</h2>
+            <p className="axfit-subtitle">
+              Antes de descargar gigabytes de pesos o sufrir errores de memoria (OOM),{' '}
+              <code style={{ fontFamily: 'monospace' }}>glynne-ax-fit</code> analiza tu hardware localmente y cruza tu
+              capacidad real contra 30 modelos open-source del mercado (de 1B a 123B, densos y MoE).
+            </p>
+
+            <div className="axfit-grid-4">
+              <div className="axfit-subcard">
+                <div className="axfit-subcard-head">
+                  <FiCpu size={16} />
+                  <span>1. Escaneo Local</span>
                 </div>
-                <div>
-                  <p className={`text-[11px] font-mono uppercase tracking-[0.2em] ${mutedText}`}>
-                    GLYNNE TECHNOLOGY · HARDWARE &amp; LOCAL INFERENCE ENGINE
-                  </p>
-                  <h1 className="text-3xl sm:text-5xl font-bold tracking-tight mt-1">
-                    AX-FIT Hardware Evaluator
-                  </h1>
-                </div>
+                <p className="axfit-subcard-text">
+                  Inspecciona CPU, extensiones SIMD, RAM libre real, GPU/VRAM (NVIDIA, AMD, Apple Silicon) y mide el
+                  ancho de banda efectivo de memoria en GB/s.
+                </p>
               </div>
-
-              <p className={`max-w-3xl text-sm sm:text-base leading-relaxed ${mutedText}`}>
-                Proprietary GLYNNE command-line engine engineered to evaluate local compute capacity—CPU architecture,
-                SIMD vector extensions, available RAM, dedicated or unified VRAM, and real memory bandwidth—to determine
-                which open-weights models from{' '}
-                <Link href="/Librarymodel" className="underline underline-offset-4 hover:opacity-80">
-                  /Librarymodel
-                </Link>{' '}
-                run on your machine, at which exact GGUF quantization, and at what projected <code className="font-mono">tok/s</code>.
-              </p>
-
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
-                <div className={`rounded-2xl border p-5 ${subSurfaceStyle}`}>
-                  <div className="flex items-center gap-2 font-semibold text-sm mb-2">
-                    <FiCpu size={15} />
-                    <span>Deep System Audit</span>
-                  </div>
-                  <p className={`text-xs leading-relaxed ${mutedText}`}>
-                    Reads real free RAM, NVIDIA/AMD VRAM, Apple Silicon unified memory, and effective GB/s bandwidth directly on your machine.
-                  </p>
+              <div className="axfit-subcard">
+                <div className="axfit-subcard-head">
+                  <FiLayers size={16} />
+                  <span>2. 30+ Modelos</span>
                 </div>
-                <div className={`rounded-2xl border p-5 ${subSurfaceStyle}`}>
-                  <div className="flex items-center gap-2 font-semibold text-sm mb-2">
-                    <FiLayers size={15} />
-                    <span>Exact GGUF Sizing</span>
-                  </div>
-                  <p className={`text-xs leading-relaxed ${mutedText}`}>
-                    Evaluates <code className="font-mono">Q8_0 → Q4_K_M → IQ4_XS → IQ2_M → IQ1_M</code> factoring KV cache and context length before you download.
-                  </p>
+                <p className="axfit-subcard-text">
+                  Cruza tu hardware contra 30 modelos open-source (1B a 123B, densos y MoE) y sus archivos{' '}
+                  <code style={{ fontFamily: 'monospace' }}>.gguf</code> reales de{' '}
+                  <Link href="/Librarymodel" style={{ textDecoration: 'underline' }}>/Librarymodel</Link>.
+                </p>
+              </div>
+              <div className="axfit-subcard">
+                <div className="axfit-subcard-head">
+                  <FiActivity size={16} />
+                  <span>3. Cálculo de % y Bits</span>
                 </div>
-                <div className={`rounded-2xl border p-5 ${subSurfaceStyle}`}>
-                  <div className="flex items-center gap-2 font-semibold text-sm mb-2">
-                    <FiZap size={15} />
-                    <span>Cross-Platform Parity</span>
-                  </div>
-                  <p className={`text-xs leading-relaxed ${mutedText}`}>
-                    Identical workflow and output across macOS, Windows, and Linux—isolated via <code className="font-mono">pipx</code> with zero system pollution.
-                  </p>
+                <p className="axfit-subcard-text">
+                  Calcula <code style={{ fontFamily: 'monospace' }}>Peso + KV Cache + Overhead</code>, muestra el{' '}
+                  <strong>Mem%</strong> exacto y selecciona la cuantización óptima sin causar OOM.
+                </p>
+              </div>
+              <div className="axfit-subcard">
+                <div className="axfit-subcard-head">
+                  <FiZap size={16} />
+                  <span>4. Ecosistema GLYNNE</span>
                 </div>
+                <p className="axfit-subcard-text">
+                  Permite descargar el <code style={{ fontFamily: 'monospace' }}>.gguf</code> directo, integrarlo con
+                  nuestra API gratuita o reentrenarlo con <strong>QLoRA GLYNNE</strong>.
+                </p>
               </div>
             </div>
           </section>
 
-          {/* Step-by-step OS Setup */}
-          <section className={`rounded-3xl border p-7 sm:p-10 backdrop-blur-xl space-y-8 ${surfaceStyle}`}>
-            <div className="flex flex-wrap items-end justify-between gap-4">
+          {/* Paso a Paso por Sistema Operativo */}
+          <section className="axfit-card">
+            <div className="axfit-os-header">
               <div>
-                <p className={`text-[11px] font-mono uppercase tracking-[0.2em] ${mutedText}`}>
-                  STEP-BY-STEP DEPLOYMENT
-                </p>
-                <h2 className="text-2xl sm:text-3xl font-bold tracking-tight mt-1">
-                  Install &amp; Run on Your System
-                </h2>
-                <p className={`text-xs sm:text-sm mt-1 ${mutedText}`}>
-                  Select your operating system. Every step explains what the command does and why it is required.
+                <p className="axfit-eyebrow">INSTALACIÓN PASO A PASO</p>
+                <h2 className="axfit-section-title">Cómo instalar y ejecutar en tu sistema</h2>
+                <p className="axfit-subcard-text">
+                  Funciona exactamente igual en macOS, Windows y Linux. Selecciona tu sistema operativo:
                 </p>
               </div>
 
-              <div className={`inline-flex rounded-full p-1 border ${subSurfaceStyle}`}>
+              <div className="axfit-os-tabs" role="tablist" aria-label="Sistema operativo">
                 {(['macos', 'windows', 'linux'] as OsTab[]).map((tab) => {
                   const labels: Record<OsTab, string> = {
                     macos: 'macOS',
                     windows: 'Windows',
                     linux: 'Linux',
                   };
-                  const active = osTab === tab;
                   return (
                     <button
                       key={tab}
                       type="button"
+                      role="tab"
+                      aria-selected={osTab === tab}
                       onClick={() => setOsTab(tab)}
-                      className={`px-4 py-1.5 text-xs font-mono uppercase tracking-wider rounded-full transition ${
-                        active
-                          ? isDark
-                            ? 'bg-[#f5f5f7] text-black font-semibold'
-                            : 'bg-[#1d1d1f] text-white font-semibold'
-                          : `${mutedText} hover:opacity-80`
-                      }`}
+                      className={`axfit-os-tab ${osTab === tab ? 'is-active' : ''}`}
                     >
                       {labels[tab]}
                     </button>
@@ -340,40 +307,34 @@ export default function AXFitHardwareEvaluatorPage() {
               </div>
             </div>
 
-            <div className="space-y-4">
+            <div className="axfit-steps">
               {stepsByOs[osTab].map((step) => (
-                <div key={step.id} className={`rounded-2xl border p-5 sm:p-6 space-y-3 ${subSurfaceStyle}`}>
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <div className="flex items-center gap-3">
-                      <span
-                        className={`text-xs font-mono px-2.5 py-0.5 rounded-full border ${
-                          isDark ? 'border-white/15 bg-white/[0.06] text-white' : 'border-black/15 bg-black/[0.06] text-black'
-                        }`}
-                      >
-                        STEP {step.stepNum}
-                      </span>
-                      <h3 className="text-sm sm:text-base font-semibold">{step.title}</h3>
-                    </div>
+                <div key={step.id} className="axfit-step-card">
+                  <div className="axfit-step-head">
+                    <span className="axfit-step-badge">PASO {step.stepNum}</span>
+                    <h3 className="axfit-step-title">{step.title}</h3>
                   </div>
 
-                  <div className={`flex items-center justify-between gap-3 rounded-xl border px-4 py-3 font-mono text-xs sm:text-sm ${terminalStyle}`}>
-                    <code className="overflow-x-auto whitespace-nowrap">{step.command}</code>
+                  <div className="axfit-code-bar">
+                    <code>{step.command}</code>
                     <button
                       type="button"
                       onClick={() => handleCopy(step.id, step.command)}
-                      className="shrink-0 p-1.5 rounded-lg hover:bg-white/10 text-zinc-300 transition"
-                      title="Copy command"
+                      className="axfit-copy-btn"
+                      title="Copiar comando"
                     >
-                      {copiedId === step.id ? <FiCheck size={15} className="text-white" /> : <FiCopy size={15} />}
+                      {copiedId === step.id ? <FiCheck size={15} /> : <FiCopy size={15} />}
                     </button>
                   </div>
 
-                  <div className={`flex items-start gap-2 text-xs leading-relaxed ${mutedText}`}>
-                    <FiInfo size={14} className="shrink-0 mt-0.5" />
+                  <div className="axfit-why">
+                    <FiInfo size={15} style={{ flexShrink: 0, marginTop: '2px' }} />
                     <div>
                       <span>{step.why}</span>
                       {step.extraNote && (
-                        <span className="block mt-1 font-mono opacity-85">{step.extraNote}</span>
+                        <span style={{ display: 'block', marginTop: '4px', fontFamily: 'monospace', opacity: 0.85 }}>
+                          {step.extraNote}
+                        </span>
                       )}
                     </div>
                   </div>
@@ -382,67 +343,71 @@ export default function AXFitHardwareEvaluatorPage() {
             </div>
           </section>
 
-          {/* CLI Reference & Terminal Preview */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-            <section className={`lg:col-span-5 rounded-3xl border p-6 sm:p-8 backdrop-blur-xl space-y-5 ${surfaceStyle}`}>
-              <div className="flex items-center gap-2.5">
-                <FiHardDrive size={17} />
-                <h2 className="text-lg font-bold tracking-tight">CLI Subcommands</h2>
+          {/* Subcomandos + Salida Real */}
+          <div className="axfit-grid-2">
+            <section className="axfit-card">
+              <div className="axfit-subcard-head" style={{ fontSize: '18px' }}>
+                <FiHardDrive size={18} />
+                <span>Comandos disponibles</span>
               </div>
-              <div className="space-y-3">
+              <p className="axfit-subcard-text" style={{ marginTop: '6px' }}>
+                Una vez instalado <code style={{ fontFamily: 'monospace' }}>glynne-ax-fit</code>, puedes usar cualquiera de
+                estos comandos:
+              </p>
+
+              <div className="axfit-cmd-list">
                 {CLI_COMMANDS.map((item) => (
-                  <div key={item.cmd} className={`rounded-xl border p-3.5 ${subSurfaceStyle}`}>
-                    <div className="flex items-center justify-between gap-2 mb-1">
-                      <code className="font-mono text-xs font-medium break-all">{item.cmd}</code>
+                  <div key={item.cmd} className="axfit-cmd-item">
+                    <div className="axfit-cmd-top">
+                      <code>{item.cmd}</code>
                       <button
                         type="button"
                         onClick={() => handleCopy(item.cmd, item.cmd)}
-                        className={`shrink-0 p-1 rounded transition ${
-                          isDark ? 'hover:bg-white/10 text-zinc-400' : 'hover:bg-black/10 text-zinc-600'
-                        }`}
-                        title="Copy command"
+                        className="axfit-copy-btn"
+                        title="Copiar comando"
                       >
                         {copiedId === item.cmd ? <FiCheck size={13} /> : <FiCopy size={13} />}
                       </button>
                     </div>
-                    <p className={`text-xs leading-relaxed ${mutedText}`}>{item.desc}</p>
+                    <p className="axfit-subcard-text">{item.desc}</p>
                   </div>
                 ))}
               </div>
             </section>
 
-            <section className={`lg:col-span-7 rounded-3xl border p-6 sm:p-8 backdrop-blur-xl space-y-5 ${surfaceStyle}`}>
-              <div className="flex items-center justify-between gap-2">
-                <div className="flex items-center gap-2.5">
-                  <FiTerminal size={17} />
-                  <h2 className="text-lg font-bold tracking-tight">Live Terminal Output</h2>
-                </div>
-                <span className={`text-[11px] font-mono uppercase tracking-widest ${mutedText}`}>
-                  glynne-ax-fit v0.1.0
-                </span>
+            <section className="axfit-card">
+              <div className="axfit-subcard-head" style={{ fontSize: '18px', marginBottom: '16px' }}>
+                <FiTerminal size={18} />
+                <span>Ejemplo de salida en terminal</span>
               </div>
 
-              <pre className={`rounded-2xl border p-5 font-mono text-[11px] leading-relaxed overflow-x-auto ${terminalStyle}`}>
+              <pre className="axfit-terminal-pre">
 {`╭─────────── GLYNNE AX-FIT v0.1.0 · INSPECTOR DE HARDWARE ───────────╮
 │ Sistema: Darwin arm64 | CPU: Apple M5 Pro (18C/18T · NEON)         │
-│ RAM: 24.0 GB total (5.5 GB libres) | Ancho de banda RAM: ~25 GB/s  │
+│ RAM: 24.0 GB total (5.5 GB libres) | BW RAM: ~25.3 GB/s            │
 │ GPU: Apple M5 Pro (Unified Metal) · 18.0 GB (~100 GB/s)            │
 │ Runtimes locales: ollama                                           │
 ╰────────────────────────────────────────────────────────────────────╯
-Modelo                        .gguf    Peso      Modo  Ctx  tok/s  Estado
+Evaluación Open-Weights (30 modelos · 8 Óptimos · 19 Ajustados · 3 OOM)
+Modelo               Cuant.   Peso   Mem%  Modo  Ctx  tok/s Score Estado
 ─────────────────────────────────────────────────────────────────────────
-Qwen 2.5 Coder 7B Instruct    Q8_0     8.10 GB   VRAM  8K    6.8   AJUSTADO
-Llama 3.2 3B Instruct         Q8_0     3.42 GB   VRAM  8K   16.1   ÓPTIMO
-Phi-4 14B Reasoning           Q8_0    15.60 GB   VRAM  8K    3.5   AJUSTADO
-Qwen 2.5 Coder 32B Instruct   Q3_K_M  15.90 GB   VRAM  8K    3.5   AJUSTADO
-Llama 3.3 70B Instruct        IQ1_M   15.60 GB   VRAM  8K    3.5   AJUSTADO
-Qwen 2.5 72B Instruct         Q3_K_M  35.10 GB   OOM   4K     -    NO CABE
+DeepSeek V2 Lite MoE Q8_0    16.7G   100%  VRAM  8K    21.5   84  ÓPTIMO
+Qwen 2.5 Coder 7B    Q8_0     8.1G    49%  VRAM  8K     6.8   77  AJUSTADO
+Llama 3.2 3B         Q8_0     3.4G    23%  VRAM  8K    16.1   76  ÓPTIMO
+Phi-4 14B Reasoning  Q8_0    15.6G    91%  VRAM  8K     3.5   74  AJUSTADO
+Qwen 2.5 Coder 32B   Q3_K_M  15.9G    96%  VRAM  8K     3.5   69  AJUSTADO
+Llama 3.3 70B        IQ1_M   15.6G    97%  VRAM  8K     3.5   59  AJUSTADO
+Qwen 2.5 72B         Q3_K_M  35.1G   202%  OOM   4K      -     -  NO CABE
 
 ╭────────────────── DIAGNÓSTICO INTELIGENTE GLYNNE ──────────────────╮
-│ Tu mejor opción equilibrada hoy es Qwen 2.5 Coder 7B Instruct en   │
-│ cuantización Q8_0 (8.10 GB), logrando ~6.8 tok/s (8192 ctx).       │
-│ 1. glynne-ax-fit download qwen2.5-coder-7b-instruct-q8_0.gguf      │
+│ Tu mejor opción equilibrada hoy es DeepSeek V2 Lite (16B MoE) en   │
+│ Q8_0 (16.70 GB), logrando ~21.5 tok/s con contexto de 8192 tokens. │
+│ 1. glynne-ax-fit download DeepSeek-V2-Lite-Chat-Q8_0.gguf          │
 │ 2. ollama create glynne-local -f Modelfile && ollama run ...       │
+╰────────────────────────────────────────────────────────────────────╯
+╭─────── ECOSISTEMA GLYNNE · API GRATUITA & REENTRENAMIENTO QLORA ───╮
+│ • API Gratuita: https://axglynne.com/models_provider               │
+│ • QLoRA GLYNNE: https://axglynne.com/Create_you_GLYNNE_model       │
 ╰────────────────────────────────────────────────────────────────────╯
 ╭────────────────── BIBLIOTECA OPEN-WEIGHTS GLYNNE ──────────────────╮
 │ https://axglynne.com/Librarymodel    [  ↗ ABRIR LIBRARYMODEL  ]    │
