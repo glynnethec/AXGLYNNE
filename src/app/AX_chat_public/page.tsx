@@ -10,6 +10,7 @@ import { useTheme } from '@/lib/ThemeContext';
 
 const PUBLIC_CHAT_MAX_CHARS = 20000;
 const PUBLIC_CHAT_STORAGE_KEY = 'ax_public_chat_chars_v1';
+const PUBLIC_CHAT_MESSAGES_KEY = 'ax_public_chat_messages_v1';
 
 export default function AXChatPublicPage() {
   const [messages, setMessages] = useState<{ role: 'user' | 'ai'; content: string }[]>([]);
@@ -23,7 +24,7 @@ export default function AXChatPublicPage() {
   const router = useRouter();
   const pageSignal = usePageAbort();
 
-  // Cargar cuota de la pestaña actual (sessionStorage es aislado por pestaña)
+  // Cargar cuota e historial de la pestaña actual (persiste mientras no cierre la pestaña/ventana)
   useEffect(() => {
     try {
       const saved = Number(sessionStorage.getItem(PUBLIC_CHAT_STORAGE_KEY) || '0');
@@ -32,8 +33,26 @@ export default function AXChatPublicPage() {
       if (validChars >= PUBLIC_CHAT_MAX_CHARS) {
         setIsQuotaExhausted(true);
       }
+
+      const rawMsgs = sessionStorage.getItem(PUBLIC_CHAT_MESSAGES_KEY);
+      if (rawMsgs) {
+        const parsed = JSON.parse(rawMsgs);
+        if (Array.isArray(parsed) && parsed.length > 0) {
+          setMessages(parsed);
+          setHasStarted(true);
+        }
+      }
     } catch {}
   }, []);
+
+  // Guardar conversación en caché de pestaña cada vez que cambia
+  useEffect(() => {
+    try {
+      if (messages.length > 0) {
+        sessionStorage.setItem(PUBLIC_CHAT_MESSAGES_KEY, JSON.stringify(messages));
+      }
+    } catch {}
+  }, [messages]);
 
   // Leer parámetro ?q= si viene desde el Home
   useEffect(() => {
