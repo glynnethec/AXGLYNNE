@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
+import { FiMenu, FiX, FiHome, FiMail, FiLogIn } from 'react-icons/fi';
 import { backendFetch, usePageAbort } from '@/lib/backendFetch';
 import GhostFibers from '../AX_chat/components/GhostFibers';
 import MessageList from '../AX_chat/components/MessageList';
@@ -56,6 +57,7 @@ export default function AXChatPublicPage() {
   const [isTyping, setIsTyping] = useState(false);
   const [charsUsed, setCharsUsed] = useState<number>(0);
   const [isQuotaExhausted, setIsQuotaExhausted] = useState<boolean>(false);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   const router = useRouter();
   const pageSignal = usePageAbort();
@@ -183,8 +185,9 @@ export default function AXChatPublicPage() {
     <div data-theme={theme} style={{ position: 'relative', minHeight: '100vh', width: '100vw', overflowX: 'hidden' }}>
       <MemoGhostFibers theme={theme} />
 
-      {/* Top Bar: Quota Pill (Left) + Home/Login (Right) — Sin Sidebar */}
+      {/* Top Bar: Desktop (>= 800px) */}
       <div
+        className="axpub-desktop-topbar"
         style={{
           position: 'fixed',
           top: '18px',
@@ -291,6 +294,244 @@ export default function AXChatPublicPage() {
           </button>
         </div>
       </div>
+
+      {/* Mobile (< 800px) Menu Toggle Button */}
+      <button
+        type="button"
+        className="axpub-mobile-toggle"
+        onClick={() => setIsMobileMenuOpen(true)}
+        aria-label="Abrir menú"
+        style={{
+          position: 'fixed',
+          top: '16px',
+          left: '16px',
+          zIndex: 130,
+          width: '40px',
+          height: '40px',
+          borderRadius: '12px',
+          display: 'none',
+          alignItems: 'center',
+          justifyContent: 'center',
+          background: theme === 'light' ? 'rgba(255, 255, 255, 0.9)' : 'rgba(11, 11, 13, 0.85)',
+          color: theme === 'light' ? '#0f172a' : '#ffffff',
+          border: theme === 'light' ? '1px solid rgba(15, 23, 42, 0.14)' : '1px solid rgba(255, 255, 255, 0.16)',
+          backdropFilter: 'blur(10px)',
+          cursor: 'pointer',
+        }}
+      >
+        <FiMenu size={18} />
+      </button>
+
+      {/* Mobile (< 800px) Slide-Out Sidebar Drawer (ChatSidebar style) */}
+      <div
+        className={`axpub-drawer-overlay ${isMobileMenuOpen ? 'is-open' : ''}`}
+        onClick={() => setIsMobileMenuOpen(false)}
+        style={{
+          position: 'fixed',
+          inset: 0,
+          background: theme === 'light' ? 'rgba(0,0,0,0.32)' : 'rgba(0,0,0,0.65)',
+          zIndex: 9998,
+          opacity: isMobileMenuOpen ? 1 : 0,
+          visibility: isMobileMenuOpen ? 'visible' : 'hidden',
+          transition: 'opacity 0.25s ease, visibility 0.25s ease',
+        }}
+      />
+      <aside
+        className="axpub-drawer"
+        aria-label="Menú AX Chat Público"
+        style={{
+          position: 'fixed',
+          top: 0,
+          left: 0,
+          width: '270px',
+          height: '100vh',
+          zIndex: 9999,
+          backgroundColor: theme === 'light' ? '#f5f5f7' : '#0b0b0d',
+          borderRight: theme === 'light' ? '1px solid rgba(0,0,0,0.1)' : '1px solid rgba(255,255,255,0.1)',
+          transform: isMobileMenuOpen ? 'translateX(0)' : 'translateX(-100%)',
+          transition: 'transform 0.28s cubic-bezier(0.4, 0, 0.2, 1)',
+          display: 'flex',
+          flexDirection: 'column',
+          justifyContent: 'space-between',
+          padding: '20px 16px',
+        }}
+      >
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+            <span
+              style={{
+                fontSize: '11px',
+                fontWeight: 700,
+                letterSpacing: '0.12em',
+                textTransform: 'uppercase',
+                color: theme === 'light' ? '#52525b' : '#a1a1aa',
+              }}
+            >
+              AX CHAT PÚBLICO
+            </span>
+            <button
+              type="button"
+              onClick={() => setIsMobileMenuOpen(false)}
+              aria-label="Cerrar menú"
+              style={{
+                background: 'transparent',
+                border: 'none',
+                color: theme === 'light' ? '#18181b' : '#e4e4e7',
+                padding: '6px',
+                borderRadius: '8px',
+                cursor: 'pointer',
+                display: 'inline-flex',
+              }}
+            >
+              <FiX size={18} />
+            </button>
+          </div>
+
+          {/* Quota Status Card */}
+          <div
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              gap: '8px',
+              padding: '10px 12px',
+              borderRadius: '10px',
+              background: theme === 'light' ? 'rgba(0,0,0,0.05)' : 'rgba(255,255,255,0.05)',
+              border: theme === 'light' ? '1px solid rgba(0,0,0,0.08)' : '1px solid rgba(255,255,255,0.08)',
+            }}
+          >
+            <span
+              style={{
+                width: '7px',
+                height: '7px',
+                borderRadius: '50%',
+                backgroundColor: !isQuotaExhausted ? '#10b981' : '#f59e0b',
+                boxShadow: !isQuotaExhausted ? '0 0 8px #10b981' : '0 0 8px #f59e0b',
+                flexShrink: 0,
+              }}
+            />
+            <span
+              style={{
+                fontSize: '11px',
+                fontWeight: 600,
+                letterSpacing: '0.04em',
+                textTransform: 'uppercase',
+                color: theme === 'light' ? '#0f172a' : '#ffffff',
+              }}
+            >
+              {!isQuotaExhausted ? `AX CHAT • ${percentRemaining}% DISPONIBLE` : 'CUOTA DE PESTAÑA AGOTADA'}
+            </span>
+          </div>
+
+          {/* Navigation Items */}
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '6px', marginTop: '4px' }}>
+            <button
+              type="button"
+              onClick={() => {
+                setIsMobileMenuOpen(false);
+                router.push('/');
+              }}
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: '10px',
+                width: '100%',
+                padding: '11px 12px',
+                borderRadius: '10px',
+                border: 'none',
+                background: 'transparent',
+                color: theme === 'light' ? '#18181b' : '#e4e4e7',
+                fontSize: '13px',
+                fontWeight: 500,
+                cursor: 'pointer',
+                textAlign: 'left',
+              }}
+            >
+              <FiHome size={15} />
+              <span>Hogar</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => {
+                setIsMobileMenuOpen(false);
+                router.push('/contact');
+              }}
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: '10px',
+                width: '100%',
+                padding: '11px 12px',
+                borderRadius: '10px',
+                border: 'none',
+                background: 'transparent',
+                color: theme === 'light' ? '#18181b' : '#e4e4e7',
+                fontSize: '13px',
+                fontWeight: 500,
+                cursor: 'pointer',
+                textAlign: 'left',
+              }}
+            >
+              <FiMail size={15} />
+              <span>Contacto</span>
+            </button>
+          </div>
+        </div>
+
+        {/* Drawer Footer: Iniciar sesión */}
+        <div
+          style={{
+            paddingTop: '14px',
+            borderTop: theme === 'light' ? '1px solid rgba(0,0,0,0.1)' : '1px solid rgba(255,255,255,0.1)',
+          }}
+        >
+          <button
+            type="button"
+            onClick={() => {
+              setIsMobileMenuOpen(false);
+              router.push('/login');
+            }}
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              gap: '8px',
+              width: '100%',
+              padding: '11px 14px',
+              borderRadius: '10px',
+              border: 'none',
+              background: theme === 'light' ? '#0f172a' : '#ffffff',
+              color: theme === 'light' ? '#ffffff' : '#000000',
+              fontSize: '12px',
+              fontWeight: 600,
+              letterSpacing: '0.05em',
+              textTransform: 'uppercase',
+              cursor: 'pointer',
+            }}
+          >
+            <FiLogIn size={14} />
+            <span>Iniciar sesión</span>
+          </button>
+        </div>
+      </aside>
+
+      <style>{`
+        @media (max-width: 799px) {
+          .axpub-desktop-topbar {
+            display: none !important;
+          }
+          .axpub-mobile-toggle {
+            display: inline-flex !important;
+          }
+        }
+        @media (min-width: 800px) {
+          .axpub-drawer,
+          .axpub-drawer-overlay,
+          .axpub-mobile-toggle {
+            display: none !important;
+          }
+        }
+      `}</style>
 
       <div style={{ position: 'relative', zIndex: 10 }}>
         <div style={{ display: 'flex', minHeight: '100vh', width: '100vw' }}>
