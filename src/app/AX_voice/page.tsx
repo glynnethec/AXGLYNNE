@@ -23,6 +23,8 @@ export default function AXVoicePage() {
     charsUsed,
     maxChars,
     hoursUntilReset,
+    isQuotaExhausted,
+    isLoggedIn,
     isAuthenticated,
     isMuted,
     setIsMuted,
@@ -73,7 +75,7 @@ export default function AXVoicePage() {
       }}
     >
       {/* 🌐 PANEL-STYLED LANGUAGE SELECTION MODAL */}
-      {language === null && (
+      {language === null && !isQuotaExhausted && (
         <div
           style={{
             position: 'fixed',
@@ -323,7 +325,7 @@ export default function AXVoicePage() {
         >
           {isElevenLabs
             ? `ELEVENLABS HD • ${percentRemaining}% DISPONIBLE`
-            : `MODO FREE • EDGE TTS (REINICIO EN ${hoursUntilReset}H)`}
+            : `CUOTA AGOTADA • REINICIO EN ${hoursUntilReset}H`}
         </span>
       </div>
 
@@ -558,6 +560,61 @@ export default function AXVoicePage() {
           </div>
         </BackgroundWrapper>
       </div>
+
+      {/* 🔒 MODAL DE CUOTA AGOTADA (LOGIN O VOLVER AL HOME) */}
+      {isQuotaExhausted && (
+        <div className="md-logout-overlay">
+          <div className="md-logout-modal">
+            <div style={{ fontSize: '11px', letterSpacing: '0.15em', opacity: 0.6, marginBottom: '8px', textTransform: 'uppercase' }}>
+              {'/// VOICE_QUOTA_LIMIT_REACHED'}
+            </div>
+            <h3>
+              {language === 'en' ? 'Voice Quota Reached' : 'Límite de Voz Alcanzado'}
+            </h3>
+            <p>
+              {isLoggedIn
+                ? language === 'en'
+                  ? `You have used your 10,000-character voice quota. Your access will reset in ${hoursUntilReset}h.`
+                  : `Has alcanzado tu cuota de 10,000 caracteres de voz. Tu acceso se reiniciará en ${hoursUntilReset}h.`
+                : language === 'en'
+                  ? `You have used the free 10,000-character voice trial (resets in ${hoursUntilReset}h). Sign in to continue or return to the homepage.`
+                  : `Has usado tu prueba gratuita de 10,000 caracteres de voz (reinicio en ${hoursUntilReset}h). Inicia sesión para continuar o vuelve al inicio.`}
+            </p>
+            <div className="md-logout-actions">
+              <button
+                className="md-btn-cancel"
+                onClick={() => {
+                  endSession();
+                  router.push('/');
+                }}
+              >
+                {language === 'en' ? 'Back to Home' : 'Volver al inicio'}
+              </button>
+              {!isLoggedIn ? (
+                <button
+                  className="md-btn-confirm"
+                  onClick={() => {
+                    endSession();
+                    router.push('/login');
+                  }}
+                >
+                  {language === 'en' ? 'Sign In' : 'Iniciar sesión'}
+                </button>
+              ) : (
+                <button
+                  className="md-btn-confirm"
+                  onClick={() => {
+                    endSession();
+                    router.push('/Panel');
+                  }}
+                >
+                  {language === 'en' ? 'Go to Panel' : 'Ir al Panel'}
+                </button>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* MODAL DE CONFIRMACIÓN DE SALIDA */}
       {showExitModal && (

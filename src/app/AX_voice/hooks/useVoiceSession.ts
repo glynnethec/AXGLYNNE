@@ -64,8 +64,10 @@ export function useVoiceSession() {
   const [useMockTTS, setUseMockTTS] = useState(false);
   const [activeEngine, setActiveEngine] = useState<'elevenlabs' | 'edge'>('elevenlabs');
   const [charsUsed, setCharsUsed] = useState<number>(0);
-  const [maxChars, setMaxChars] = useState<number>(7000);
+  const [maxChars, setMaxChars] = useState<number>(10000);
   const [hoursUntilReset, setHoursUntilReset] = useState<number>(48);
+  const [isQuotaExhausted, setIsQuotaExhausted] = useState<boolean>(false);
+  const [isLoggedIn, setIsLoggedIn] = useState<boolean>(false);
 
   const [userId, setUserId] = useState<string>('default_user');
   const [isAuthenticated, setIsAuthenticated] = useState(false);
@@ -76,6 +78,7 @@ export function useVoiceSession() {
   const userIdRef = useRef<string>('default_user');
   const orbStateRef = useRef<OrbState>('idle');
   const isSessionActiveRef = useRef(false);
+  const isQuotaExhaustedRef = useRef(false);
   const isMutedRef = useRef(false);
   const useMockTTSRef = useRef(false);
   const activeEngineRef = useRef<'elevenlabs' | 'edge'>('elevenlabs');
@@ -141,6 +144,14 @@ export function useVoiceSession() {
       isProcessingRef.current = false;
       setAiResponse('');
       setTranscript('');
+      if (isQuotaExhaustedRef.current) {
+        isSessionActiveRef.current = false;
+        setIsSessionActive(false);
+        orbStateRef.current = 'idle';
+        setOrbState('idle');
+        stopRecognitionSafe();
+        return;
+      }
       if (isSessionActiveRef.current) {
         setTimeout(() => {
           if (isSessionActiveRef.current && orbStateRef.current !== 'speaking') {
@@ -177,8 +188,10 @@ export function useVoiceSession() {
 
     if (resetAtSec && nowSec >= resetAtSec) {
       setCharsUsed(0);
-      setMaxChars(7000);
+      setMaxChars(10000);
       setHoursUntilReset(48);
+      setIsQuotaExhausted(false);
+      isQuotaExhaustedRef.current = false;
       setActiveEngine('elevenlabs');
       activeEngineRef.current = 'elevenlabs';
       setUseMockTTS(false);
@@ -190,7 +203,7 @@ export function useVoiceSession() {
     }
 
     const mChars =
-      typeof snapshot.max_chars === 'number' && snapshot.max_chars > 0 ? snapshot.max_chars : 7000;
+      typeof snapshot.max_chars === 'number' && snapshot.max_chars > 0 ? snapshot.max_chars : 10000;
     const cUsed =
       typeof snapshot.chars_used === 'number' ? Math.min(mChars, Math.max(0, snapshot.chars_used)) : 0;
     const isExhausted = Boolean(snapshot.exhausted) || cUsed >= mChars || mChars - cUsed <= 0;
@@ -206,10 +219,20 @@ export function useVoiceSession() {
     setMaxChars(mChars);
     setCharsUsed(effectiveCharsUsed);
     setHoursUntilReset(hoursLeft);
+    setIsQuotaExhausted(isExhausted);
+    isQuotaExhaustedRef.current = isExhausted;
     setActiveEngine(engine);
     activeEngineRef.current = engine;
     setUseMockTTS(engine === 'edge');
     useMockTTSRef.current = engine === 'edge';
+
+    if (isExhausted && !isProcessingRef.current && orbStateRef.current !== 'speaking') {
+      isSessionActiveRef.current = false;
+      setIsSessionActive(false);
+      orbStateRef.current = 'idle';
+      setOrbState('idle');
+      stopRecognitionSafe();
+    }
 
     if (uid && uid !== 'default_user') {
       try {
@@ -226,7 +249,7 @@ export function useVoiceSession() {
         );
       } catch {}
     }
-  }, []);
+  }, [stopRecognitionSafe]);
 
   const interruptAiImmediate = useCallback(
     (preserveLastUserTurn: boolean = false) => {
@@ -523,6 +546,11 @@ export function useVoiceSession() {
                   receivedAnyAudioChunk = true;
                   enqueueBase64(payload.audio_base64);
                 }
+              } else if (payload.type === 'quota_exhausted') {
+                isProcessingRef.current = false;
+                clearQueue();
+                applyQuotaSnapshot(payload, effectiveUserId);
+                return;
               } else if (payload.type === 'done') {
                 applyQuotaSnapshot(payload, effectiveUserId);
                 const finalReply = (payload.reply || accumulatedReply).trim();
@@ -589,6 +617,7 @@ export function useVoiceSession() {
   useEffect(() => {
     const checkUser = async () => {
       const user = await getCurrentUser();
+      setIsLoggedIn(Boolean(user?.id));
       let uid = user?.id || '';
       if (!uid) {
         try {
@@ -817,6 +846,7 @@ export function useVoiceSession() {
 
   const handleSelectLanguage = useCallback(
     (lang: 'es' | 'en') => {
+      if (isQuotaExhaustedRef.current) return;
       unlockAudio();
       resumeAudioContextIfNeeded();
 
@@ -837,6 +867,7 @@ export function useVoiceSession() {
   );
 
   const toggleListening = useCallback(() => {
+    if (isQuotaExhaustedRef.current) return;
     unlockAudio();
     resumeAudioContextIfNeeded();
 
@@ -905,6 +936,8 @@ export function useVoiceSession() {
     charsUsed,
     maxChars,
     hoursUntilReset,
+    isQuotaExhausted,
+    isLoggedIn,
     isAuthenticated,
     isMuted,
     setIsMuted,
