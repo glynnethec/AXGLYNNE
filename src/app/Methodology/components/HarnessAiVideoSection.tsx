@@ -12,14 +12,20 @@ export default function HarnessAiVideoSection() {
   const playerRef = useRef<PlayerRef>(null);
   const userMutedRef = useRef(false);
   const [mounted, setMounted] = useState(false);
+  const [isDesktop, setIsDesktop] = useState(false);
   const [isMuted, setIsMuted] = useState(false);
 
   useEffect(() => {
     setMounted(true);
+    const mq = window.matchMedia('(min-width: 800px)');
+    const update = () => setIsDesktop(mq.matches);
+    update();
+    mq.addEventListener('change', update);
+    return () => mq.removeEventListener('change', update);
   }, []);
 
   useEffect(() => {
-    if (!mounted) return;
+    if (!mounted || !isDesktop) return;
 
     const ensureAudioPlaying = () => {
       const player = playerRef.current;
@@ -54,7 +60,7 @@ export default function HarnessAiVideoSection() {
       window.removeEventListener('keydown', onFirstInteraction);
       window.removeEventListener('touchstart', onFirstInteraction);
     };
-  }, [mounted]);
+  }, [mounted, isDesktop]);
 
   const toggleMute = () => {
     const player = playerRef.current;
@@ -78,6 +84,8 @@ export default function HarnessAiVideoSection() {
     () => calculateProjectDurationInFrames(INITIAL_VIDEO_PROJECT),
     []
   );
+
+  if (!isDesktop) return null;
 
   return (
     <>

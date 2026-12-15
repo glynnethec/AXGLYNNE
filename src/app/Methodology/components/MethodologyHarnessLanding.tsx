@@ -108,8 +108,18 @@ function CrucialLiveProcess({
   const containerRef = useRef<HTMLDivElement>(null);
   const playerRef = useRef<React.ComponentRef<typeof Player>>(null);
   const [hasEntered, setHasEntered] = useState(false);
+  const [isDesktop, setIsDesktop] = useState(false);
 
   useEffect(() => {
+    const mq = window.matchMedia('(min-width: 800px)');
+    const update = () => setIsDesktop(mq.matches);
+    update();
+    mq.addEventListener('change', update);
+    return () => mq.removeEventListener('change', update);
+  }, []);
+
+  useEffect(() => {
+    if (!isDesktop) return;
     const el = containerRef.current;
     if (!el) return;
 
@@ -128,7 +138,9 @@ function CrucialLiveProcess({
 
     observer.observe(el);
     return () => observer.disconnect();
-  }, []);
+  }, [isDesktop]);
+
+  if (!isDesktop) return null;
 
   return (
     <div
