@@ -9,6 +9,11 @@ interface VoiceOrbProps {
   audioRef?: React.RefObject<HTMLAudioElement | null>;
 }
 
+interface AudioWithGraph extends HTMLAudioElement {
+  __axAudioCtx?: AudioContext;
+  __axAnalyser?: AnalyserNode;
+}
+
 export default function VoiceOrb({
   orbState = 'idle',
   theme = 'dark',
@@ -17,12 +22,24 @@ export default function VoiceOrb({
   const coreRef = useRef<HTMLDivElement>(null);
   const audioLevelRef = useRef(0);
   const speakingStartRef = useRef<number>(0);
-  const audioCtxRef = useRef<AudioContext | null>(null);
-  const analyserRef = useRef<AnalyserNode | null>(null);
-  const connectedElRef = useRef<HTMLAudioElement | null>(null);
 
   const isLight = theme === 'light';
   const isSpeaking = orbState === 'speaking';
+
+  useEffect(() => {
+    const unlockAudio = () => {
+      const el = audioRef?.current as AudioWithGraph | null;
+      if (el?.__axAudioCtx && el.__axAudioCtx.state === 'suspended') {
+        el.__axAudioCtx.resume().catch(() => {});
+      }
+    };
+    window.addEventListener('pointerdown', unlockAudio, { passive: true });
+    window.addEventListener('touchstart', unlockAudio, { passive: true });
+    return () => {
+      window.removeEventListener('pointerdown', unlockAudio);
+      window.removeEventListener('touchstart', unlockAudio);
+    };
+  }, [audioRef]);
 
   useEffect(() => {
     if (!isSpeaking) {
@@ -38,40 +55,48 @@ export default function VoiceOrb({
     let raf = 0;
     let smoothed = 0;
 
-    const tryConnectAudio = () => {
-      const el = audioRef?.current;
-      if (!el || connectedElRef.current === el) return;
+    const getAnalyser = (): AnalyserNode | null => {
+      const el = audioRef?.current as AudioWithGraph | null;
+      if (!el) return null;
+      if (el.__axAnalyser) {
+        if (el.__axAudioCtx?.state === 'suspended') {
+          el.__axAudioCtx.resume().catch(() => {});
+        }
+        return el.__axAnalyser;
+      }
       try {
         const AudioCtx =
           window.AudioContext ||
           (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
-        if (!AudioCtx) return;
-        const ctx = audioCtxRef.current ?? new AudioCtx();
-        audioCtxRef.current = ctx;
-        const analyser = analyserRef.current ?? ctx.createAnalyser();
+        if (!AudioCtx) return null;
+        const ctx = new AudioCtx();
+        // Only attach MediaElementSource when AudioContext is actively running
+        // so we never mute <audio> output into a suspended context.
+        if (ctx.state !== 'running') {
+          ctx.close().catch(() => {});
+          return null;
+        }
+        const analyser = ctx.createAnalyser();
         analyser.fftSize = 256;
         analyser.smoothingTimeConstant = 0.72;
-        analyserRef.current = analyser;
         const source = ctx.createMediaElementSource(el);
         source.connect(analyser);
         analyser.connect(ctx.destination);
-        connectedElRef.current = el;
+        el.__axAudioCtx = ctx;
+        el.__axAnalyser = analyser;
+        return analyser;
       } catch {
-        // Fallback cadence if media element source is already attached
+        return null;
       }
     };
 
-    tryConnectAudio();
-    if (audioCtxRef.current?.state === 'suspended') {
-      audioCtxRef.current.resume().catch(() => {});
-    }
-
+    const analyser = getAnalyser();
     const dataArray = new Uint8Array(128);
 
     const tick = () => {
       let realVol = 0;
-      if (analyserRef.current) {
-        analyserRef.current.getByteFrequencyData(dataArray);
+      if (analyser) {
+        analyser.getByteFrequencyData(dataArray);
         let sum = 0;
         const bins = 48;
         for (let i = 0; i < bins; i++) {
