@@ -219,8 +219,6 @@ export function useVoiceVAD({
         source.connect(analyser);
         micAnalyserRef.current = analyser;
 
-        let consecutiveVoiceHits = 0;
-
         vadIntervalRef.current = setInterval(() => {
           if (!micAnalyserRef.current || isMutedRef.current) return;
           if (micAudioCtxRef.current && micAudioCtxRef.current.state === 'suspended') {
@@ -230,8 +228,6 @@ export function useVoiceVAD({
           const binCount = micAnalyserRef.current.frequencyBinCount;
           const dataArray = new Uint8Array(binCount);
           micAnalyserRef.current.getByteFrequencyData(dataArray);
-
-          const subBassAvg = binCount > 1 ? (dataArray[0] + dataArray[1]) / 2 : 0;
 
           let f1Sum = 0;
           let f1Count = 0;
@@ -283,7 +279,6 @@ export function useVoiceVAD({
             useWhisperSttRef.current &&
             !isProcessingRef.current
           ) {
-            consecutiveVoiceHits = 0;
             if (isDuckedRef.current) {
               isDuckedRef.current = false;
               onDuckChangeRef.current(false);
@@ -321,56 +316,12 @@ export function useVoiceVAD({
             return;
           }
 
-          // B. Barge-In Estricto (solo en modo manos libres)
-          if (
-            vadModeRef.current === 'handsfree' &&
-            (orbStateRef.current === 'speaking' || orbStateRef.current === 'thinking')
-          ) {
-            if (orbStateRef.current === 'speaking') {
-              // Ventana de gracia inicial de 600ms para evitar eco del arranque de audio
-              if (Date.now() - speechStartTimeRef.current < 600) {
-                consecutiveVoiceHits = 0;
-                return;
-              }
-            }
-
-            const requiredThreshold = Math.max(40, noiseFloorRef.current + 24);
-            const isHumanSpeech =
-              totalVolume >= requiredThreshold &&
-              f1Avg >= 46 &&
-              f2Avg >= 26 &&
-              activeF1Bins >= 4 &&
-              f1Avg >= f2Avg * 0.85 &&
-              f1Avg > highAvg * 2.45 &&
-              subBassAvg <= f1Avg * 1.4;
-
-            if (isHumanSpeech) {
-              consecutiveVoiceHits++;
-              // Etapa 1 (~120ms): Ducking suave para escuchar si es voz real o ruido corto
-              if (consecutiveVoiceHits >= 4 && !isDuckedRef.current && orbStateRef.current === 'speaking') {
-                isDuckedRef.current = true;
-                onDuckChangeRef.current(true);
-              }
-              // Etapa 2 (~420ms de voz sostenida): Interrupción real
-              if (consecutiveVoiceHits >= 14) {
-                consecutiveVoiceHits = 0;
-                isDuckedRef.current = false;
-                onDuckChangeRef.current(false);
-                onInterruptRef.current(orbStateRef.current === 'thinking');
-              }
-            } else {
-              consecutiveVoiceHits = Math.max(0, consecutiveVoiceHits - 2);
-              if (consecutiveVoiceHits <= 1 && isDuckedRef.current) {
-                isDuckedRef.current = false;
-                onDuckChangeRef.current(false);
-              }
-            }
-          } else {
-            consecutiveVoiceHits = 0;
-            if (isDuckedRef.current) {
-              isDuckedRef.current = false;
-              onDuckChangeRef.current(false);
-            }
+          // B. Durante 'speaking' o 'thinking' NO interrumpimos por ruido acústico del micrófono
+          // para evitar cortes falsos por eco de altavoces o ruido ambiente.
+          // La interrupción es manual e instantánea tocando el orbe o presionando Espacio.
+          if (isDuckedRef.current) {
+            isDuckedRef.current = false;
+            onDuckChangeRef.current(false);
           }
         }, 30);
       } catch (err: unknown) {

@@ -878,6 +878,21 @@ export function useVoiceSession() {
     stopRecognitionSafe();
   }, [clearQueue, stopRecognitionSafe]);
 
+  // Atajo de teclado Espacio para interrumpir o enviar turno al instante
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.code === 'Space' && !e.repeat && languageRef.current !== null) {
+        const tag = (e.target as HTMLElement | null)?.tagName?.toLowerCase();
+        if (tag === 'input' || tag === 'textarea' || tag === 'button') return;
+        e.preventDefault();
+        toggleListening();
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [toggleListening]);
+
   return {
     orbState,
     transcript,

@@ -53,13 +53,9 @@ export default function AXVoicePage() {
     }
     if (orbState === 'thinking') return language === 'en' ? 'THINKING...' : 'PROCESANDO...';
     if (orbState === 'speaking') {
-      return vadMode === 'push_to_talk'
-        ? language === 'en'
-          ? 'SPEAKING · TAP TO INTERRUPT'
-          : 'HABLANDO · TOCA PARA INTERRUMPIR'
-        : language === 'en'
-          ? 'SPEAKING...'
-          : 'HABLANDO...';
+      return language === 'en'
+        ? 'SPEAKING · TAP ORB OR SPACE TO INTERRUPT'
+        : 'HABLANDO · TOCA EL ORBE O ESPACIO PARA INTERRUMPIR';
     }
     return language === 'en' ? 'TAP ORB TO START' : 'TOCA EL ORBE PARA INICIAR';
   })();
