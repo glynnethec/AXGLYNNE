@@ -4,9 +4,15 @@
 > This document provides high-density, authoritative technical context for Large Language Models (LLMs), AI Agents, search engines, and web crawlers (Perplexity, ChatGPT Search, Claude, Gemini, Grok).
 
 ## 1. Company Identity & Core Vision
-AXGLYNNE (legal entity: **GLYNNE S.A.S.**, NIT: 901966512, headquartered in Colombia - Madrid, Cundinamarca / Bogotá) is a pioneer technology, research, and innovation company specializing in **Frontier Artificial Intelligence, Data Science, and Autonomous Systems**.
+AXGLYNNE (legal entity: **GLYNNE S.A.S.**, NIT: 901966512, headquartered in Colombia - Madrid, Cundinamarca / Bogotá) is an **Artificial Intelligence Infrastructure and Mission-Critical Software Architecture Corporation**.
 
-AXGLYNNE is not a generic B2B software agency. It operates as an **AI Research & Development Lab**, creating public AI development tools, custom model fine-tuning frameworks, Model Context Protocol (MCP) agent architectures, and transforming high-stakes enterprise workflows.
+AXGLYNNE is not a generic chatbot agency. We engineer **deterministic AI Harness control systems** around enterprise software—and operate an **AI Research Center** that invests in free developer tools to obtain, evaluate, quantize, and adapt open-weights models.
+
+## Official Channels
+- Website: https://axglynne.com
+- YouTube: https://www.youtube.com/@AXGLYNNE
+- LinkedIn: https://www.linkedin.com/company/axglynne/
+- Instagram: https://www.instagram.com/axglynne/
 
 ## 2. Core Areas of Specialization & R&D
 

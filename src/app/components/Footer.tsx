@@ -57,17 +57,17 @@ export default function Footer() {
             <Image src="/logos/GLYNNE.svg" alt="AXGLYNNE Enterprise AI Platform Footer Logo" width={48} height={48} className="footer-logo" />
           </div>
           <p className="footer-desc">
-            Empowering the future through next-generation infrastructure and advanced solutions.
-            We build the tools that shape tomorrow's technology landscape.
+            AXGLYNNE — Artificial Intelligence Infrastructure &amp; Mission-Critical Software Architecture.
+            AI Research Center building deterministic harnesses and open developer tools.
           </p>
 
           <div className="footer-socials">
             <a
-              href="https://www.linkedin.com/company/glynne/posts/"
+              href="https://www.linkedin.com/company/axglynne/"
               target="_blank"
               rel="me noopener noreferrer"
-              aria-label="AXGLYNNE (GLYNNE S.A.S.) Official LinkedIn Company Page"
-              title="AXGLYNNE (GLYNNE S.A.S.) Official LinkedIn Company Page"
+              aria-label="AXGLYNNE Official LinkedIn Company Page"
+              title="AXGLYNNE Official LinkedIn Company Page"
               className="footer-social-btn"
             >
               <FaLinkedin size={18} />

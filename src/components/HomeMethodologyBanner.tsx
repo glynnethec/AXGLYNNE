@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { AbsoluteFill } from 'remotion';
 import { Player } from '@remotion/player';
 import { FiArrowUpRight, FiMessageSquare } from 'react-icons/fi';
@@ -209,9 +210,11 @@ export default function HomeMethodologyBanner() {
               backgroundColor: 'rgba(255,255,255,0.04)',
             }}
           >
-            <img
+            <Image
               src="/GLYNNE.svg"
               alt="GLYNNE"
+              width={24}
+              height={24}
               style={{ width: '24px', height: '24px', filter: 'brightness(0) invert(1)' }}
             />
           </div>
@@ -454,7 +457,7 @@ export default function HomeMethodologyBanner() {
         </Link>
       </div>
 
-      <style jsx>{`
+      <style>{`
         @media (max-width: 820px) {
           .hmb-desktop-axis {
             display: none !important;
