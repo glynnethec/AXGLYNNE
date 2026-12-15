@@ -6,6 +6,7 @@ import SplashScreen from '@/components/SplashScreen';
 import BackgroundWrapper from '@/components/BackgroundWrapper';
 import HeroSection from '@/components/HeroSection';
 import LinPromptSection from '@/components/LinPromptSection';
+import HomeMethodologyBanner from '@/components/HomeMethodologyBanner';
 import ServexAlysaBanner from '@/components/ServexAlysaBanner';
 import HomeNvidiaInfraSection from '@/components/HomeNvidiaInfraSection';
 import HomeAxFitBanner from '@/components/HomeAxFitBanner';
@@ -39,6 +40,9 @@ export default function Home() {
         }}>
           <LinPromptSection hideCard={true} hideOrbCard={true} lang="en" />
         </div>
+
+        {/* WHAT WE DO & METHODOLOGY COMMERCIAL BANNER */}
+        <HomeMethodologyBanner />
 
         {/* 2.5 SERVEX × ALYSA MARKETING BANNER */}
         <ServexAlysaBanner />
