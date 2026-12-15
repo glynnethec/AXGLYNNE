@@ -875,11 +875,12 @@ export default function AXVoicePage() {
             // Ignorar no-speech y aborted normales durante reinicios o Barge-In
             return;
           } else if (event.error === 'not-allowed' || event.error === 'service-not-allowed') {
+            console.warn('[AX Voice] SpeechRecognition blocked:', event.error);
             isSessionActiveRef.current = false;
             setIsSessionActive(false);
             setOrbState('idle');
           } else {
-            console.warn('Speech recognition transient error:', event.error);
+            console.warn('[AX Voice] SpeechRecognition error:', event.error);
           }
         };
 
@@ -1071,6 +1072,7 @@ export default function AXVoicePage() {
     try {
       const effectiveUserId = userIdRef.current || userId;
       const forceBasicVoice = useMockTTSRef.current || currentEngine === 'edge';
+      console.info('[AX Voice] Sending /api/voice_chat:', { textLen: currentText.length, engine: currentEngine, userId: effectiveUserId });
       const res = await backendFetch('/api/voice_chat', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
