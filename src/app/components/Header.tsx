@@ -41,9 +41,9 @@ interface NavCategory {
 
 const NAV_CATEGORIES: NavCategory[] = [
   {
-    id: 'ai-tools',
-    label: 'AI Tools',
-    icon: <FaRobot size={13} />,
+    id: 'ax-advisors',
+    label: 'AX Advisors',
+    icon: <FaComments size={13} />,
     items: [
       {
         href: '/AX_chat_public',
@@ -58,7 +58,14 @@ const NAV_CATEGORIES: NavCategory[] = [
         badge: 'ZERO-LATENCY VOICE',
         desc: 'Hold natural, sub-second spoken conversations with our autonomous voice advisor—built for executive briefings and live platform guidance.',
         icon: <FaMicrophone size={14} />
-      },
+      }
+    ]
+  },
+  {
+    id: 'ai-tools',
+    label: 'AI Tools',
+    icon: <FaRobot size={13} />,
+    items: [
       {
         href: '/models_provider',
         label: 'Unified AI API Gateway',

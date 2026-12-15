@@ -91,65 +91,6 @@ export default function AXChatPublicPage() {
     };
 
     try {
-      const streamRes = await backendFetch('/api/chat/stream', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: payload,
-        signal: pageSignal,
-      });
-
-      if (
-        streamRes.ok &&
-        streamRes.body &&
-        streamRes.headers.get('content-type')?.includes('text/event-stream')
-      ) {
-        const reader = streamRes.body.getReader();
-        const decoder = new TextDecoder();
-        let buffer = '';
-        let accumulated = '';
-        let placeholderAdded = false;
-
-        while (true) {
-          const { value, done } = await reader.read();
-          if (done) break;
-          buffer += decoder.decode(value, { stream: true });
-          const events = buffer.split('\n\n');
-          buffer = events.pop() || '';
-
-          for (const rawEvent of events) {
-            const line = rawEvent.trim();
-            if (!line.startsWith('data:')) continue;
-            try {
-              const evt = JSON.parse(line.slice(5).trim());
-              if (evt.type === 'delta' && evt.text) {
-                accumulated += evt.text;
-                if (!placeholderAdded) {
-                  placeholderAdded = true;
-                  setIsTyping(false);
-                  setMessages((prev) => [...prev, { role: 'ai' as const, content: accumulated }]);
-                } else {
-                  setMessages((prev) => {
-                    const updated = [...prev];
-                    updated[updated.length - 1] = { role: 'ai' as const, content: accumulated };
-                    return updated;
-                  });
-                }
-              } else if (evt.type === 'error' && !accumulated) {
-                appendFinalMessage(`System Error: ${evt.message || 'AX Core error'}`);
-                return;
-              }
-            } catch {
-              // Ignore malformed SSE chunk
-            }
-          }
-        }
-
-        if (accumulated) {
-          addCharsToTabQuota(accumulated.length);
-          return;
-        }
-      }
-
       const response = await backendFetch('/api/chat', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },

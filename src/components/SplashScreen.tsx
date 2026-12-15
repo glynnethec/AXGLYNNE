@@ -43,15 +43,8 @@ export default function SplashScreen() {
   if (dismissed) return null;
 
   return (
-    <>
-      <script
-        dangerouslySetInnerHTML={{
-          __html: `(function(){try{if(sessionStorage.getItem('hasSeenSplash')==='true'){document.documentElement.setAttribute('data-splash-skip','true');}}catch(e){}})();`,
-        }}
-      />
-      <div className={`splash-screen ${fadeSplash ? 'splash-fade-out' : ''}`}>
-        <div className="splash-logo" aria-label="GLYNNE Logo" />
-      </div>
-    </>
+    <div className={`splash-screen ${fadeSplash ? 'splash-fade-out' : ''}`}>
+      <div className="splash-logo" aria-label="GLYNNE Logo" />
+    </div>
   );
 }

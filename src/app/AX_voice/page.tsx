@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import BackgroundWrapper from '@/components/BackgroundWrapper';
 import VoiceOrb from './components/VoiceOrb';
@@ -11,6 +11,16 @@ export default function AXVoicePage() {
   const router = useRouter();
   const { theme } = useTheme();
   const [showExitModal, setShowExitModal] = useState(false);
+  const [isMobileViewport, setIsMobileViewport] = useState(false);
+
+  useEffect(() => {
+    const checkWidth = () => {
+      setIsMobileViewport(window.innerWidth < 700);
+    };
+    checkWidth();
+    window.addEventListener('resize', checkWidth);
+    return () => window.removeEventListener('resize', checkWidth);
+  }, []);
 
   const {
     orbState,
@@ -75,7 +85,7 @@ export default function AXVoicePage() {
       }}
     >
       {/* 🌐 PANEL-STYLED LANGUAGE SELECTION MODAL */}
-      {language === null && !isQuotaExhausted && (
+      {language === null && !isQuotaExhausted && !isMobileViewport && (
         <div
           style={{
             position: 'fixed',
@@ -582,6 +592,166 @@ export default function AXVoicePage() {
           </div>
         </BackgroundWrapper>
       </div>
+
+      {/* 📱 MODAL SOLO DESKTOP (< 700px) CON ESTILO ARQUITECTÓNICO */}
+      {isMobileViewport && (
+        <div
+          style={{
+            position: 'fixed',
+            inset: 0,
+            zIndex: 10000,
+            backgroundColor: theme === 'light' ? 'rgba(245, 245, 247, 0.88)' : 'rgba(9, 9, 11, 0.90)',
+            backdropFilter: 'blur(14px)',
+            WebkitBackdropFilter: 'blur(14px)',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            padding: '18px',
+          }}
+        >
+          <div
+            style={{
+              width: '100%',
+              maxWidth: '400px',
+              backgroundColor: theme === 'light' ? '#ffffff' : '#0b0b0e',
+              border: theme === 'light' ? '1px solid rgba(0, 0, 0, 0.14)' : '1px solid rgba(255, 255, 255, 0.14)',
+              borderRadius: '4px',
+              padding: '24px 22px',
+              display: 'flex',
+              flexDirection: 'column',
+              gap: '18px',
+              textAlign: 'left',
+              boxSizing: 'border-box',
+            }}
+          >
+            {/* Top Header Row */}
+            <div
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                gap: '10px',
+                paddingBottom: '14px',
+                borderBottom: theme === 'light' ? '1px solid rgba(0, 0, 0, 0.12)' : '1px solid rgba(255, 255, 255, 0.14)',
+              }}
+            >
+              <span
+                style={{
+                  fontFamily: "'SF Mono', Monaco, 'Courier New', monospace",
+                  fontSize: '10px',
+                  fontWeight: 600,
+                  letterSpacing: '0.14em',
+                  textTransform: 'uppercase',
+                  color: theme === 'light' ? '#555555' : '#a1a1aa',
+                }}
+              >
+                AX VOICE // DESKTOP ONLY
+              </span>
+              <span
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '6px',
+                  padding: '4px 10px',
+                  borderRadius: '999px',
+                  border: theme === 'light' ? '1px solid rgba(0, 0, 0, 0.12)' : '1px solid rgba(255, 255, 255, 0.14)',
+                  fontFamily: "'SF Mono', Monaco, 'Courier New', monospace",
+                  fontSize: '9.5px',
+                  color: theme === 'light' ? '#555555' : '#a1a1aa',
+                }}
+              >
+                <span
+                  style={{
+                    width: '5px',
+                    height: '5px',
+                    borderRadius: '50%',
+                    backgroundColor: theme === 'light' ? '#111111' : '#ffffff',
+                  }}
+                />
+                MOBILE IN DEV
+              </span>
+            </div>
+
+            {/* Editorial Copy */}
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+              <h3
+                style={{
+                  margin: 0,
+                  fontSize: '21px',
+                  fontWeight: 400,
+                  letterSpacing: '-0.02em',
+                  lineHeight: 1.2,
+                  color: theme === 'light' ? '#111111' : '#ffffff',
+                }}
+              >
+                Available Exclusively on Desktop
+              </h3>
+              <p
+                style={{
+                  margin: 0,
+                  fontSize: '13px',
+                  lineHeight: 1.55,
+                  fontWeight: 300,
+                  color: theme === 'light' ? '#555555' : '#a1a1aa',
+                }}
+              >
+                AX Voice is currently optimized for desktop browsers. We are actively building our dedicated mobile
+                app—scan the QR code below for more information.
+              </p>
+            </div>
+
+            {/* QR Block (No border-radius, crisp architectural frame) */}
+            <div
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                padding: '16px',
+                backgroundColor: theme === 'light' ? 'rgba(0, 0, 0, 0.02)' : 'rgba(255, 255, 255, 0.02)',
+                border: theme === 'light' ? '1px solid rgba(0, 0, 0, 0.12)' : '1px solid rgba(255, 255, 255, 0.14)',
+                borderRadius: '4px',
+              }}
+            >
+              <div
+                style={{
+                  padding: '8px',
+                  backgroundColor: '#ffffff',
+                  border: '1px solid rgba(0, 0, 0, 0.15)',
+                  borderRadius: 0,
+                }}
+              >
+                <img
+                  src="/images/glynne_qr.jpg"
+                  alt="GLYNNE QR Code"
+                  style={{ width: '148px', height: '148px', display: 'block', objectFit: 'contain' }}
+                />
+              </div>
+            </div>
+
+            {/* Pill CTA matching HomeNvidiaInfraSection */}
+            <button
+              type="button"
+              onClick={() => {
+                endSession();
+                router.push('/');
+              }}
+              style={{
+                width: '100%',
+                padding: '11px 18px',
+                borderRadius: '999px',
+                backgroundColor: theme === 'light' ? '#111111' : '#ffffff',
+                color: theme === 'light' ? '#ffffff' : '#000000',
+                border: 'none',
+                fontSize: '13px',
+                fontWeight: 600,
+                cursor: 'pointer',
+              }}
+            >
+              Back to Home
+            </button>
+          </div>
+        </div>
+      )}
 
       {/* 🔒 MODAL DE CUOTA AGOTADA (LOGIN O VOLVER AL HOME) */}
       {isQuotaExhausted && (
