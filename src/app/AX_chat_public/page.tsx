@@ -155,24 +155,24 @@ export default function AXChatPublicPage() {
       >
         <GhostFibers
           glowColor={theme === 'light' ? '#52525b' : '#d4d4d8'}
-          layers={3}
-          twist={1.5}
-          threads={54}
+          layers={2}
+          twist={1.2}
+          threads={26}
           fiberStyle="dots"
-          depthOfField={0.6}
+          depthOfField={0.5}
           hoverEffect="focus"
-          intro={true}
-          mouseInteraction={true}
+          intro={false}
+          mouseInteraction={false}
           lineColor={theme === 'light' ? '#18181b' : '#e4e4e7'}
           secondaryColor={theme === 'light' ? '#71717a' : '#71717a'}
-          volume={0.4}
-          foldGlow={1.0}
-          particles={0.1}
-          sparkle={0.22}
-          glow={0.38}
-          brightness={0.68}
+          volume={0.35}
+          foldGlow={0.8}
+          particles={0}
+          sparkle={0.14}
+          glow={0.3}
+          brightness={0.62}
           lightMode={theme === 'light'}
-          style={{ width: '100%', height: '100%', opacity: theme === 'light' ? 0.65 : 0.78 }}
+          style={{ width: '100%', height: '100%', opacity: theme === 'light' ? 0.55 : 0.7 }}
         />
       </div>
 

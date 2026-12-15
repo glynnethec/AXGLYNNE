@@ -62,11 +62,16 @@ export default function ChatInput({ inputValue, setInputValue, handleSend, hasSt
         <textarea
           className="chat-textarea"
           value={inputValue}
-          onChange={(e) => setInputValue(e.target.value)}
+          onChange={(e) => {
+            setInputValue(e.target.value);
+            e.target.style.height = 'auto';
+            e.target.style.height = `${Math.min(160, e.target.scrollHeight)}px`;
+          }}
           onKeyDown={(e) => {
             if (e.key === 'Enter' && !e.shiftKey) {
               e.preventDefault();
-              handleSend(e as any);
+              handleSend(e as unknown as React.FormEvent);
+              e.currentTarget.style.height = 'auto';
             }
           }}
           placeholder="Ask about GLYNNE, our methodology, or how to use the Panel tools..."
@@ -83,8 +88,10 @@ export default function ChatInput({ inputValue, setInputValue, handleSend, hasSt
             fontFamily: 'inherit',
             resize: 'none',
             lineHeight: 1.5,
+            maxHeight: '160px',
+            overflowY: 'auto',
             letterSpacing: '0.01em',
-            transition: 'all 0.5s ease'
+            transition: 'all 0.2s ease'
           }}
         />
 
@@ -95,17 +102,8 @@ export default function ChatInput({ inputValue, setInputValue, handleSend, hasSt
           alignItems: 'center',
           marginTop: '12px',
         }}>
-          {/* Left Tools (Icons) */}
+          {/* Left Tools (AX Voice Switch) */}
           <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
-
-            {/* Attachment Icon */}
-            <button type="button" style={{ background: 'transparent', border: 'none', padding: '6px', cursor: 'pointer', color: '#a1a1a6', display: 'flex' }}>
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48" /></svg>
-            </button>
-
-
-
-            {/* Orb Toggle Switch */}
             <button 
               type="button" 
               onClick={() => router.push('/AX_voice')} 
@@ -114,13 +112,12 @@ export default function ChatInput({ inputValue, setInputValue, handleSend, hasSt
                 background: '#2c2c2e', 
                 border: '1px solid rgba(255,255,255,0.05)',
                 height: '24px',
-                padding: '0 10px 0 26px', // Extra space on left for the thumb
+                padding: '0 10px 0 26px',
                 borderRadius: '16px',
                 cursor: 'pointer', 
                 position: 'relative',
                 display: 'flex',
                 alignItems: 'center',
-                marginLeft: '6px',
                 transition: 'background 0.3s ease',
                 fontSize: '11px',
                 fontWeight: 600,
@@ -129,7 +126,6 @@ export default function ChatInput({ inputValue, setInputValue, handleSend, hasSt
                 userSelect: 'none'
               }}
             >
-              {/* The "Bolita" (Thumb) is a simple clean white circle */}
               <div style={{
                 width: '20px',
                 height: '20px',
@@ -144,12 +140,8 @@ export default function ChatInput({ inputValue, setInputValue, handleSend, hasSt
             </button>
           </div>
 
-          {/* Right Tools */}
+          {/* Right Tools (Submit Button) */}
           <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
-            {/* Microphone Icon */}
-            <button type="button" style={{ background: 'transparent', border: 'none', padding: '6px', cursor: 'pointer', color: '#a1a1a6', display: 'flex' }}>
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><line x1="12" y1="19" x2="12" y2="23"></line><line x1="8" y1="23" x2="16" y2="23"></line></svg>
-            </button>
 
             {/* Submit Button (Arrow Icon) */}
             <button type="submit" disabled={!inputValue.trim()} style={{
