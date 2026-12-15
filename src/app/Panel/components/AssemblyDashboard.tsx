@@ -19,7 +19,8 @@ import {
   FiMoreHorizontal,
   FiSun,
   FiMoon,
-  FiX
+  FiX,
+  FiTerminal
 } from 'react-icons/fi';
 import Topography from './Topography';
 import DotGrid from './DotGrid';
@@ -102,6 +103,20 @@ export default function AssemblyDashboard() {
       details: 'Full quantized model weights (GGUF, FP16, EXL2) ready for local inference.',
       metrics: { latency: '<10ms', security: 'Air-Gapped', status: 'Operational' },
       icon: <FiDatabase size={14} />
+    },
+    {
+      num: '004',
+      name: 'AXfit_hardware_evaluator',
+      shortTitle: 'AX-FIT CLI Evaluator',
+      label: 'AX-FIT · Hardware & LLM CLI Evaluator',
+      tag: 'CLI Utility · Local Hardware & Quantization Sizing',
+      category: 'engines',
+      badge: 'CLI · PUBLIC',
+      desc: 'Command-line utility to audit your local GPU, VRAM, RAM, and bandwidth, and match exact GGUF quantizations.',
+      model: 'glynne-ax-fit',
+      details: 'Pipx-isolated CLI utility for local hardware profiling, tok/s estimation, and GGUF sizing.',
+      metrics: { latency: '<1s Scan', security: 'Local CLI', status: 'Public' },
+      icon: <FiTerminal size={14} />
     }
   ];
 
