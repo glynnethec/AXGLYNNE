@@ -60,7 +60,7 @@ export default function LinPromptSection({
   const handleSend = (e?: React.FormEvent) => {
     if (e) e.preventDefault();
     if (inputValue.trim()) {
-      router.push(`/AX_chat?q=${encodeURIComponent(inputValue.trim())}`);
+      router.push(`/AX_chat_public?q=${encodeURIComponent(inputValue.trim())}`);
     }
   };
 
@@ -458,7 +458,7 @@ export default function LinPromptSection({
             <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
               <button
                 type="button"
-                onClick={() => router.push('/AX_chat')}
+                onClick={() => router.push('/AX_chat_public')}
                 title="AX Chat"
                 style={{
                   background: 'transparent',
