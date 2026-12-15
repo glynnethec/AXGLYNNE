@@ -1,196 +1,375 @@
 'use client';
+import React, { useEffect, useRef } from 'react';
 
-import { useEffect, useRef } from 'react';
-import Ferrofluid from './Ferrofluid';
+type HoverStep = {
+  id: number;
+  j: number;
+  i: number;
+  mainOpacity: number;
+  neighbors: { dj: number; di: number; opacity: number }[];
+  createdAt: number;
+};
 
 interface VoiceOrbProps {
-  orbState?: 'idle' | 'thinking' | 'listening' | 'speaking';
-  isSpeaking?: boolean;
-  isListening?: boolean;
-  theme?: 'dark' | 'light';
+  orbState?: 'idle' | 'listening' | 'thinking' | 'speaking';
+  theme?: 'light' | 'dark';
   audioRef?: React.RefObject<HTMLAudioElement | null>;
 }
 
-interface AudioWithGraph extends HTMLAudioElement {
-  __axAudioCtx?: AudioContext;
-  __axAnalyser?: AnalyserNode;
-}
+export default function VoiceOrb({ orbState = 'idle', theme = 'dark', audioRef }: VoiceOrbProps) {
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const historyRef = useRef<HoverStep[]>([]);
+  const stepIdRef = useRef(0);
+  
+  const orbStateRef = useRef(orbState);
+  const speakingStartRef = useRef<number>(0);
+  const themeRef = useRef(theme);
 
-export default function VoiceOrb({
-  orbState,
-  isSpeaking: isSpeakingProp,
-  isListening: isListeningProp,
-  theme = 'dark',
-  audioRef,
-}: VoiceOrbProps) {
-  const isSpeaking = isSpeakingProp ?? orbState === 'speaking';
-  const isListening = isListeningProp ?? orbState === 'listening';
-  const circleRef = useRef<HTMLDivElement>(null);
-  const audioLevelRef = useRef(0);
-  const isLight = theme === 'light';
-
+  // Mantener actualizados los refs sin reiniciar el render loop
   useEffect(() => {
-    const unlockAudio = () => {
-      const el = audioRef?.current as AudioWithGraph | null | undefined;
-      if (el?.__axAudioCtx && el.__axAudioCtx.state === 'suspended') {
-        el.__axAudioCtx.resume().catch(() => {});
-      }
-    };
-    window.addEventListener('pointerdown', unlockAudio, { passive: true });
-    window.addEventListener('keydown', unlockAudio, { passive: true });
-    return () => {
-      window.removeEventListener('pointerdown', unlockAudio);
-      window.removeEventListener('keydown', unlockAudio);
-    };
-  }, [audioRef]);
-
-  useEffect(() => {
-    const circle = circleRef.current;
-
-    if (!isSpeaking) {
-      audioLevelRef.current = 0;
-      if (circle) {
-        circle.style.transform = 'scale(1)';
-        circle.style.boxShadow = isLight
-          ? '0 20px 55px rgba(0, 0, 0, 0.14), inset 0 0 28px rgba(0, 0, 0, 0.06)'
-          : '0 0 55px rgba(255, 255, 255, 0.08), inset 0 0 36px rgba(255, 255, 255, 0.05)';
-      }
-      return;
+    if (orbState === 'speaking' && orbStateRef.current !== 'speaking') {
+      speakingStartRef.current = Date.now();
     }
+    orbStateRef.current = orbState;
+  }, [orbState]);
 
-    let rafId = 0;
-    let freqData: Uint8Array<ArrayBuffer> | null = null;
-    let smoothed = 0;
+  useEffect(() => {
+    themeRef.current = theme;
+  }, [theme]);
 
-    const getAnalyser = (): AnalyserNode | null => {
-      const el = audioRef?.current as AudioWithGraph | null | undefined;
-      if (!el) return null;
-      if (el.__axAnalyser) {
-        if (el.__axAudioCtx?.state === 'suspended') {
-          el.__axAudioCtx.resume().catch(() => {});
-        }
-        return el.__axAnalyser;
-      }
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d', { alpha: true });
+    if (!ctx) return;
+
+    let animationFrame = 0;
+    let audioContext: AudioContext | null = null;
+    let analyser: AnalyserNode | null = null;
+    let audioConnected = false;
+    let smoothedVolume = 0;
+    const mountTime = Date.now();
+
+    // Intentar conectar Web Audio API al audio de la IA (solo para salida de la IA)
+    const tryConnectAudio = () => {
+      if (audioConnected || !audioRef?.current) return;
       try {
-        const AudioCtx =
-          window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
-        if (!AudioCtx) return null;
-        const ctx = new AudioCtx();
-        if (ctx.state !== 'running') {
-          ctx.close().catch(() => {});
-          return null;
-        }
-        const source = ctx.createMediaElementSource(el);
-        const analyser = ctx.createAnalyser();
-        analyser.fftSize = 256;
-        analyser.smoothingTimeConstant = 0.72;
+        const AudioCtx = window.AudioContext || (window as any).webkitAudioContext;
+        if (!AudioCtx) return;
+        audioContext = new AudioCtx();
+        analyser = audioContext.createAnalyser();
+        analyser.fftSize = 128;
+        analyser.smoothingTimeConstant = 0.3; // Muy reactivo a transitorios de voz
+        const source = audioContext.createMediaElementSource(audioRef.current);
         source.connect(analyser);
-        analyser.connect(ctx.destination);
-        el.__axAudioCtx = ctx;
-        el.__axAnalyser = analyser;
-        return analyser;
-      } catch {
-        return null;
+        analyser.connect(audioContext.destination);
+        audioConnected = true;
+      } catch (err) {
+        // Fallback natural con síntesis acústica de voz
       }
     };
 
-    const tick = (now: number) => {
-      let target = 0;
-      const analyser = getAnalyser();
-      const el = audioRef?.current;
+    const numLatLines = 8;
+    const numLonLines = 16;
+    const resolution = 250;
 
-      if (analyser && el && !el.paused && !el.ended) {
-        if (!freqData || freqData.length !== analyser.frequencyBinCount) {
-          freqData = new Uint8Array(analyser.frequencyBinCount);
+    const render = () => {
+      if (typeof document !== 'undefined' && document.hidden) {
+        animationFrame = requestAnimationFrame(render);
+        return;
+      }
+      const dpr = window.devicePixelRatio || 1;
+      const rect = canvas.getBoundingClientRect();
+      canvas.width = rect.width * dpr;
+      canvas.height = rect.height * dpr;
+      ctx.scale(dpr, dpr);
+
+      const width = rect.width;
+      const height = rect.height;
+      const cx = width / 2;
+      const cy = height / 2;
+      
+      const currentOrbState = orbStateRef.current;
+      const isSpeaking = currentOrbState === 'speaking';
+      const isThinking = currentOrbState === 'thinking';
+      const currentTheme = themeRef.current;
+      const gridOpacity = isThinking ? 0.35 : 0.15;
+
+      const now = Date.now();
+      const time = (now - mountTime) / 1000;
+
+      // Calcular volumen SOLO cuando la IA está hablando
+      let rawVolume = 0;
+      if (isSpeaking) {
+        if (!audioConnected && audioRef?.current) {
+          tryConnectAudio();
         }
-        analyser.getByteFrequencyData(freqData);
-        let sum = 0;
-        const limit = Math.min(36, freqData.length);
-        for (let i = 1; i < limit; i++) {
-          sum += freqData[i];
+
+        let realVol = 0;
+        if (analyser) {
+          try {
+            if (audioContext && audioContext.state === 'suspended') {
+              audioContext.resume();
+            }
+            const dataArray = new Uint8Array(analyser.frequencyBinCount);
+            analyser.getByteFrequencyData(dataArray);
+            let sum = 0;
+            let count = 0;
+            // Rango de frecuencias del habla
+            for (let i = 1; i < Math.min(dataArray.length, 40); i++) {
+              sum += dataArray[i];
+              count++;
+            }
+            realVol = count > 0 ? (sum / count) : 0;
+          } catch (e) {}
         }
-        target = Math.min(1, sum / ((limit - 1) * 105));
+
+        if (realVol > 8) {
+          // Volumen real amplificado para máxima sensibilidad y energía
+          rawVolume = Math.min(100, realVol * 2.3);
+        } else {
+          // Modulación acústica humana de alta sensibilidad (sílabas a 4-6Hz + acentos dinámicos)
+          const t = (now - (speakingStartRef.current || now)) / 1000;
+          const syllables = Math.abs(Math.sin(t * 12.5) * 0.6 + Math.cos(t * 7.2) * 0.4);
+          const intonation = 0.5 + 0.5 * Math.sin(t * 2.8);
+          const burst = Math.random() > 0.65 ? (Math.random() * 35) : 0;
+          const speechCurve = (syllables * intonation);
+          rawVolume = 30 + (speechCurve * 55) + burst;
+        }
+      } else if (isThinking) {
+        // En thinking: suave respiración sinusoidal sin cuadros
+        rawVolume = 8 + Math.sin(time * 3) * 6;
       } else {
-        target = 0.32 + 0.24 * Math.sin(now * 0.011) + 0.14 * Math.cos(now * 0.023);
+        // En listening o idle: 0 absoluto para que no reaccione al usuario ni ruido
+        rawVolume = 0;
       }
 
-      smoothed += (target - smoothed) * 0.24;
-      audioLevelRef.current = smoothed;
+      // Suavizado rápido para que responda instantáneamente a los fonemas
+      smoothedVolume = smoothedVolume * 0.72 + rawVolume * 0.28;
+      
+      const baseRadius = width * 0.36; 
+      const radius = baseRadius;
 
-      if (circle) {
-        const scale = 1 + smoothed * 0.075;
-        circle.style.transform = `scale(${scale.toFixed(4)})`;
-        const glowAlpha = (0.12 + smoothed * 0.28).toFixed(3);
-        const glowRadius = Math.round(55 + smoothed * 45);
-        circle.style.boxShadow = isLight
-          ? `0 22px ${glowRadius}px rgba(0, 0, 0, ${glowAlpha}), inset 0 0 32px rgba(0, 0, 0, 0.08)`
-          : `0 0 ${glowRadius}px rgba(255, 255, 255, ${glowAlpha}), inset 0 0 40px rgba(255, 255, 255, 0.08)`;
+      ctx.clearRect(0, 0, width, height);
+
+      // Base sphere background (matching LiquidOrb in Panel)
+      ctx.beginPath();
+      ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+      ctx.fillStyle = currentTheme === 'light' ? '#ffffff' : '#000000';
+      ctx.fill();
+
+      ctx.lineWidth = 1;
+      ctx.strokeStyle = currentTheme === 'light' ? 'rgba(0, 0, 0, 0.15)' : 'rgba(255, 255, 255, 0.05)';
+      ctx.stroke();
+
+      // Rotación idéntica a LiquidOrb en el Panel
+      // X: -20° tilt, Y: giro continuo (0.2 rad/s) + 35° base, Z: PI/2 para vértices horizontales
+      const rotationX = -20 * (Math.PI / 180);
+      const rotationY = (35 * (Math.PI / 180)) + time * 0.2;
+      const rotationZ = Math.PI / 2;
+
+      const project = (x: number, y: number, z: number) => {
+        const cosX = Math.cos(rotationX);
+        const sinX = Math.sin(rotationX);
+        const y1 = y * cosX - z * sinX;
+        const z1 = y * sinX + z * cosX;
+
+        const cosY = Math.cos(rotationY);
+        const sinY = Math.sin(rotationY);
+        const x2 = x * cosY + z1 * sinY;
+        const z2 = -x * sinY + z1 * cosY;
+
+        const cosZ = Math.cos(rotationZ);
+        const sinZ = Math.sin(rotationZ);
+        const x3 = x2 * cosZ - y1 * sinZ;
+        const y3 = x2 * sinZ + y1 * cosZ;
+
+        const perspective = 4.0;
+        const scale = perspective / (perspective + z2);
+
+        return {
+          x: cx + x3 * radius * scale,
+          y: cy + y3 * radius * scale,
+          z: z2,
+          scale
+        };
+      };
+
+      // ANIMACIÓN MINIMALISTA, ELEGANTE Y SUBTIL DE CUADROS — CUANDO LA IA HABLA
+      const threshold = 10;
+      if (isSpeaking && smoothedVolume > threshold) {
+        const normalizedVol = Math.min(1, (smoothedVolume - threshold) / 50); 
+        
+        // Ritmo suave y refinado de aparición (sin saturación acelerada)
+        const spawnChance = 0.10 + (normalizedVol * 0.15);
+        if (Math.random() < spawnChance) {
+          // Seleccionar celdas aleatorias verdaderamente distribuidas sobre toda la esfera
+          const randomJ = Math.floor(Math.random() * (numLatLines - 2)) + 1;
+          const randomI = Math.floor(Math.random() * numLonLines);
+          
+          // Verificar la coordenada Z proyectada REAL en 3D (orientada al frente de la cámara)
+          const phi_c = ((randomJ + 0.5) * Math.PI) / numLatLines - Math.PI / 2;
+          const theta_c = ((randomI + 0.5) * Math.PI * 2) / numLonLines;
+          const p2d = project(Math.cos(phi_c) * Math.cos(theta_c), Math.sin(phi_c), Math.cos(phi_c) * Math.sin(theta_c));
+
+          if (p2d.z > -0.15) {
+            // 0 o 1 vecino sutil para un aspecto limpio y geométrico
+            const numNeighbors = Math.random() > 0.7 ? 1 : 0;
+            const neighbors = [];
+            if (numNeighbors > 0) {
+              const possibleOffsets = [[-1, 0], [1, 0], [0, -1], [0, 1]];
+              const chosen = possibleOffsets[Math.floor(Math.random() * possibleOffsets.length)];
+              neighbors.push({
+                dj: chosen[0],
+                di: chosen[1],
+                opacity: 0.12 + (normalizedVol * 0.10)
+              });
+            }
+
+            historyRef.current.unshift({
+              id: stepIdRef.current++,
+              j: randomJ,
+              i: randomI,
+              mainOpacity: 0.18 + (normalizedVol * 0.18),
+              neighbors,
+              createdAt: now
+            });
+          }
+        }
+        
+        if (historyRef.current.length > 24) {
+          historyRef.current = historyRef.current.slice(0, 24);
+        }
       }
 
-      rafId = requestAnimationFrame(tick);
+      // Desvanecimiento orgánico (850ms)
+      if (!isSpeaking) {
+        historyRef.current = historyRef.current.filter(step => now - step.createdAt < 250);
+      } else {
+        historyRef.current = historyRef.current.filter(step => now - step.createdAt < 850);
+      }
+
+      const drawFilledCell = (j: number, i: number, opacity: number) => {
+        const safeI = (i + numLonLines) % numLonLines;
+        if (j < 0 || j >= numLatLines) return;
+
+        const phi_start = (j * Math.PI) / numLatLines - Math.PI / 2;
+        const phi_end = ((j + 1) * Math.PI) / numLatLines - Math.PI / 2;
+        const theta_start = (safeI * Math.PI * 2) / numLonLines;
+        const theta_end = ((safeI + 1) * Math.PI * 2) / numLonLines;
+        
+        const cellRes = 8; 
+        
+        ctx.beginPath();
+        let first = true;
+        
+        for (let k = 0; k <= cellRes; k++) {
+          const th = theta_start + (theta_end - theta_start) * (k / cellRes);
+          const p2d = project(Math.cos(phi_start) * Math.cos(th), Math.sin(phi_start), Math.cos(phi_start) * Math.sin(th));
+          if (p2d.z < -0.05) return; 
+          if (first) { ctx.moveTo(p2d.x, p2d.y); first = false; } else { ctx.lineTo(p2d.x, p2d.y); }
+        }
+        for (let k = 0; k <= cellRes; k++) {
+          const ph = phi_start + (phi_end - phi_start) * (k / cellRes);
+          const p2d = project(Math.cos(ph) * Math.cos(theta_end), Math.sin(ph), Math.cos(ph) * Math.sin(theta_end));
+          ctx.lineTo(p2d.x, p2d.y);
+        }
+        for (let k = 0; k <= cellRes; k++) {
+          const th = theta_end - (theta_end - theta_start) * (k / cellRes);
+          const p2d = project(Math.cos(phi_end) * Math.cos(th), Math.sin(phi_end), Math.cos(phi_end) * Math.sin(th));
+          ctx.lineTo(p2d.x, p2d.y);
+        }
+        for (let k = 0; k <= cellRes; k++) {
+          const ph = phi_end - (phi_end - phi_start) * (k / cellRes);
+          const p2d = project(Math.cos(ph) * Math.cos(theta_start), Math.sin(ph), Math.cos(ph) * Math.sin(theta_start));
+          ctx.lineTo(p2d.x, p2d.y);
+        }
+        
+        ctx.closePath();
+        // Opacidad suave y sutil sobre la cuadrícula
+        ctx.fillStyle = currentTheme === 'light' 
+          ? `rgba(15, 23, 42, ${Math.min(0.45, opacity * 1.2)})` 
+          : `rgba(240, 240, 255, ${Math.min(0.45, opacity * 1.1)})`;
+        ctx.fill();
+      };
+
+      for (const step of historyRef.current) {
+        const age = now - step.createdAt;
+        const duration = isSpeaking ? 850 : 250;
+        const progress = age / duration;
+        if (progress >= 1) continue;
+        
+        // Transición suave sinusoidal (Fade In -> Fade Out armónico)
+        const fade = Math.sin(progress * Math.PI);
+        
+        drawFilledCell(step.j, step.i, step.mainOpacity * fade);
+        for (const n of step.neighbors) {
+          drawFilledCell(step.j + n.dj, step.i + n.di, n.opacity * fade);
+        }
+      }
+
+      ctx.strokeStyle = currentTheme === 'light' ? `rgba(0, 0, 0, 0.85)` : `rgba(255, 255, 255, ${gridOpacity})`;
+      ctx.lineWidth = 1; 
+
+      for (let i = 0; i < numLonLines; i++) {
+        const theta = (i * Math.PI * 2) / numLonLines;
+        ctx.beginPath();
+        let first = true;
+        for (let j = 0; j <= resolution; j++) {
+          const phi = (j * Math.PI) / resolution - Math.PI / 2;
+          const px = Math.cos(phi) * Math.cos(theta);
+          const py = Math.sin(phi);
+          const pz = Math.cos(phi) * Math.sin(theta);
+          const p2d = project(px, py, pz);
+          
+          if (first) { ctx.moveTo(p2d.x, p2d.y); first = false; } 
+          else { ctx.lineTo(p2d.x, p2d.y); }
+        }
+        ctx.stroke();
+      }
+
+      for (let j = 1; j < numLatLines; j++) {
+        const phi = (j * Math.PI) / numLatLines - Math.PI / 2;
+        ctx.beginPath();
+        let first = true;
+        for (let i = 0; i <= resolution; i++) {
+          const theta = (i * Math.PI * 2) / resolution;
+          const px = Math.cos(phi) * Math.cos(theta);
+          const py = Math.sin(phi);
+          const pz = Math.cos(phi) * Math.sin(theta);
+          const p2d = project(px, py, pz);
+          
+          if (first) { ctx.moveTo(p2d.x, p2d.y); first = false; } 
+          else { ctx.lineTo(p2d.x, p2d.y); }
+        }
+        ctx.stroke();
+      }
+
+      animationFrame = requestAnimationFrame(render);
     };
 
-    rafId = requestAnimationFrame(tick);
+    animationFrame = requestAnimationFrame(render);
+    
     return () => {
-      cancelAnimationFrame(rafId);
+      cancelAnimationFrame(animationFrame);
+      if (audioContext && audioContext.state !== 'closed') {
+        audioContext.close();
+      }
     };
-  }, [isSpeaking, isListening, isLight, audioRef]);
+  }, []); // Run continuously without interrupting on state updates
 
   return (
-    <div
-      className="relative flex items-center justify-center select-none pointer-events-none"
-      style={{
-        width: 'min(74vw, 390px)',
-        height: 'min(74vw, 390px)',
-      }}
-    >
-      <div
-        ref={circleRef}
-        className="relative flex items-center justify-center overflow-hidden rounded-full transition-[border-color,background-color] duration-500"
-        style={{
-          width: '82%',
-          height: '82%',
-          borderRadius: '50%',
-          backgroundColor: isLight ? '#f4f4f5' : '#09090b',
-          border: isLight ? '1px solid rgba(0, 0, 0, 0.16)' : '1px solid rgba(255, 255, 255, 0.22)',
-          boxShadow: isLight
-            ? '0 20px 55px rgba(0, 0, 0, 0.14), inset 0 0 28px rgba(0, 0, 0, 0.06)'
-            : '0 0 55px rgba(255, 255, 255, 0.08), inset 0 0 36px rgba(255, 255, 255, 0.05)',
-          willChange: 'transform',
-        }}
-      >
-        <div
-          className="absolute inset-0 pointer-events-auto"
-          style={{
-            borderRadius: '50%',
-            overflow: 'hidden',
-          }}
-        >
-          <Ferrofluid
-            colors={isLight ? ['#27272a', '#52525b', '#a1a1aa'] : ['#ffffff', '#ffffff', '#ffffff']}
-            spikeHeight={1}
-            sharpness={2.5}
-            tilt={48}
-            magnets={2}
-            mouseInteraction
-            clickPulse
-            intro={false}
-            lightMode={isLight}
-            transparent
-            paused={!isSpeaking}
-            audioLevelRef={audioLevelRef}
-            style={{ width: '100%', height: '100%', opacity: 0.9 }}
-          />
-        </div>
-
-        {/* Subtle 3D spherical lighting overlay */}
-        <div
-          className="absolute inset-0 pointer-events-none rounded-full"
-          style={{
-            background: isLight
-              ? 'radial-gradient(circle at 32% 28%, rgba(255,255,255,0.65) 0%, rgba(255,255,255,0) 48%, rgba(0,0,0,0.12) 100%)'
-              : 'radial-gradient(circle at 32% 28%, rgba(255,255,255,0.16) 0%, rgba(255,255,255,0) 45%, rgba(0,0,0,0.55) 100%)',
-          }}
+    <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', width: '100%', height: '100%' }}>
+      <div style={{ width: '100%', height: '100%', position: 'relative' }}>
+        <canvas 
+          ref={canvasRef} 
+          style={{ 
+            width: '100%', 
+            height: '100%', 
+            display: 'block',
+            outline: 'none',
+            filter: 'drop-shadow(0 0 20px rgba(255, 255, 255, 0.15))'
+          }} 
         />
       </div>
     </div>

@@ -4,7 +4,7 @@ import React, { useEffect, useState, useRef } from 'react';
 import { useRouter } from 'next/navigation';
 import { getCurrentUser } from '@/lib/supabaseClient';
 import { backendFetch, usePageAbort } from '@/lib/backendFetch';
-import GhostFibers from '@/app/AX_chat/components/GhostFibers';
+import BackgroundWrapper from '@/components/BackgroundWrapper';
 import VoiceOrb from './components/VoiceOrb';
 import { useTheme } from '@/lib/ThemeContext';
 
@@ -283,7 +283,7 @@ export default function AXVoicePage() {
         }
       };
 
-      recorder.start();
+      recorder.start(200);
       mediaRecorderRef.current = recorder;
     } catch (err) {
       console.warn('Error starting mobile MediaRecorder:', err);
@@ -320,7 +320,7 @@ export default function AXVoicePage() {
       }
 
       try {
-        const ext = mime.includes('mp4') ? 'mp4' : mime.includes('aac') ? 'm4a' : mime.includes('ogg') ? 'ogg' : 'webm';
+        const ext = mime.includes('mp4') || mime.includes('aac') ? 'm4a' : mime.includes('ogg') ? 'ogg' : 'webm';
         const formData = new FormData();
         formData.append('file', blob, `voice.${ext}`);
         formData.append('language', languageRef.current || 'es');
@@ -777,7 +777,6 @@ export default function AXVoicePage() {
 
   // Inicializar Web Speech API (Desktop) o Whisper STT (Móvil / Safari / Firefox) y limpiar al salir
   useEffect(() => {
-    isMountedRef.current = true;
     if (typeof window !== 'undefined') {
       const ua = navigator.userAgent || '';
       const isMobileDevice = /Android|iPhone|iPad|iPod|Mobile|CriOS|FxiOS|EdgiOS/i.test(ua);
@@ -1667,50 +1666,21 @@ export default function AXVoicePage() {
       </div>
 
       <div style={{
-        position: 'fixed', top: 0, left: 0, right: 0, bottom: 0,
-        zIndex: 0,
-        backgroundColor: theme === 'light' ? '#fafafa' : '#020203',
-      }}>
-        <GhostFibers
-          glowColor={theme === 'light' ? '#52525b' : '#d4d4d8'}
-          layers={3}
-          twist={1.5}
-          threads={54}
-          fiberStyle="dots"
-          depthOfField={0.6}
-          hoverEffect="focus"
-          intro={true}
-          mouseInteraction={true}
-          lineColor={theme === 'light' ? '#18181b' : '#e4e4e7'}
-          secondaryColor={theme === 'light' ? '#71717a' : '#71717a'}
-          volume={0.4}
-          foldGlow={1.0}
-          particles={0.1}
-          sparkle={0.22}
-          glow={0.38}
-          brightness={0.68}
-          lightMode={theme === 'light'}
-          style={{ width: '100%', height: '100%', opacity: theme === 'light' ? 0.65 : 0.78 }}
-        />
-      </div>
-
-      <div style={{
         position: 'absolute', top: 0, left: 0, right: 0, bottom: 0,
-        zIndex: 10,
-        pointerEvents: 'none',
+        zIndex: 10
       }}>
-        {/* Centered Content */}
-        <div className="ax-voice-inner" style={{
-          display: 'flex',
-          flexDirection: 'column',
-          alignItems: 'center',
-          justifyContent: 'center',
-          width: '100%',
-          height: '100dvh',
-          position: 'relative',
-          zIndex: 10,
-          pointerEvents: 'auto',
-        }}>
+        <BackgroundWrapper theme={theme}>
+          {/* Centered Content */}
+          <div className="ax-voice-inner" style={{
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'center',
+            justifyContent: 'center',
+            width: '100%',
+            height: '100dvh',
+            position: 'relative',
+            zIndex: 10
+          }}>
             {/* Subtle Pre-loader Spinner */}
             <div style={{
               position: 'absolute',
@@ -1765,6 +1735,7 @@ export default function AXVoicePage() {
               />
             </div>
           </div>
+        </BackgroundWrapper>
       </div>
 
       {/* MODAL DE CONFIRMACIÓN DE SALIDA */ }
