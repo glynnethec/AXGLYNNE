@@ -26,8 +26,6 @@ import {
 } from 'react-icons/fi';
 import './AXfit.css';
 
-type OsTab = 'macos' | 'windows' | 'linux';
-
 interface SetupStep {
   id: string;
   stepNum: string;
@@ -71,7 +69,6 @@ const CLI_COMMANDS = [
 export default function AXFitHardwareEvaluatorPage() {
   const router = useRouter();
   const [isAuthenticated, setIsAuthenticated] = useState(false);
-  const [osTab, setOsTab] = useState<OsTab>('macos');
   const [copiedId, setCopiedId] = useState<string | null>(null);
 
   useEffect(() => {
@@ -89,101 +86,37 @@ export default function AXFitHardwareEvaluatorPage() {
   const backendUrl = (getBackendUrl() || 'https://ax-zyxe.onrender.com').replace(/\/$/, '');
   const pkgUrl = `${backendUrl}/api/fit/glynne-ax-fit.tar.gz`;
 
-  const stepsByOs: Record<OsTab, SetupStep[]> = {
-    macos: [
-      {
-        id: 'mac-1',
-        stepNum: '01',
-        title: 'Instalar pipx (gestor aislado de herramientas CLI)',
-        command: 'brew install pipx',
-        why: 'pipx crea una burbuja aislada para glynne-ax-fit para que sus librerías nunca choquen ni ensucien el Python de tu Mac ni otros proyectos.',
-        extraNote: '¿Sin Homebrew? Ejecuta: python3 -m pip install --user pipx',
-      },
-      {
-        id: 'mac-2',
-        stepNum: '02',
-        title: 'Registrar el comando en tu sistema y recargar la terminal',
-        command: 'pipx ensurepath && source ~/.zshrc',
-        why: 'pipx ensurepath guarda la ruta ~/.local/bin (donde se guarda glynne-ax-fit) dentro de tu archivo ~/.zshrc para que macOS reconozca el comando desde cualquier carpeta. source ~/.zshrc recarga esa configuración al instante sin tener que cerrar y abrir la terminal.',
-      },
-      {
-        id: 'mac-3',
-        stepNum: '03',
-        title: 'Instalar glynne-ax-fit desde GLYNNE Core',
-        command: `pipx install ${pkgUrl}`,
-        why: 'Descarga el paquete ligero de GLYNNE (~12 KB) directamente desde nuestro servidor hacia tu Mac para que pueda inspeccionar tu hardware físico localmente.',
-      },
-      {
-        id: 'mac-4',
-        stepNum: '04',
-        title: 'Ejecutar el evaluador de hardware y modelos',
-        command: 'glynne-ax-fit',
-        why: 'Escanea tu chip Apple Silicon / CPU, RAM libre, memoria unificada Metal y ancho de banda, y te dice exactamente qué modelos de /Librarymodel corren y en qué cuantización .gguf.',
-      },
-    ],
-    windows: [
-      {
-        id: 'win-1',
-        stepNum: '01',
-        title: 'Instalar pipx usando Python pip (PowerShell)',
-        command: 'py -m pip install --user pipx',
-        why: 'Instala pipx usando pip de Python para que glynne-ax-fit viva en su propio entorno aislado sin afectar el resto de tu sistema.',
-        extraNote: 'Requiere Python 3.9+ instalado desde python.org (marcando "Add Python to PATH").',
-      },
-      {
-        id: 'win-2',
-        stepNum: '02',
-        title: 'Registrar el comando en PATH y reiniciar PowerShell',
-        command: 'py -m pipx ensurepath',
-        why: 'Agrega la carpeta Scripts de pipx al PATH de Windows para que reconozca glynne-ax-fit en cualquier terminal. Cierra y vuelve a abrir PowerShell después de ejecutarlo para que tome efecto.',
-      },
-      {
-        id: 'win-3',
-        stepNum: '03',
-        title: 'Instalar glynne-ax-fit desde GLYNNE Core',
-        command: `pipx install ${pkgUrl}`,
-        why: 'Descarga el paquete ligero de GLYNNE (~12 KB) desde nuestro servidor a tu PC para auditar localmente tu GPU NVIDIA/AMD, VRAM y RAM.',
-      },
-      {
-        id: 'win-4',
-        stepNum: '04',
-        title: 'Ejecutar el evaluador de hardware y modelos',
-        command: 'glynne-ax-fit',
-        why: 'Inspecciona tu GPU (nvidia-smi / ROCm), RAM libre y ancho de banda, y calcula qué .gguf caben, cuánto porcentaje de memoria ocupan y su velocidad estimada.',
-      },
-    ],
-    linux: [
-      {
-        id: 'lin-1',
-        stepNum: '01',
-        title: 'Instalar pipx (gestor aislado de herramientas CLI)',
-        command: 'python3 -m pip install --user pipx',
-        why: 'Instala pipx para mantener glynne-ax-fit y sus dependencias completamente aisladas del Python de tu distribución Linux.',
-        extraNote: 'En Ubuntu/Debian también puedes usar: sudo apt update && sudo apt install -y pipx',
-      },
-      {
-        id: 'lin-2',
-        stepNum: '02',
-        title: 'Registrar el comando en PATH y recargar la sesión',
-        command: 'pipx ensurepath && source ~/.bashrc',
-        why: 'pipx ensurepath agrega ~/.local/bin a tu perfil de terminal para que glynne-ax-fit sea global. source ~/.bashrc recarga la configuración al instante sin cerrar la terminal (usa ~/.zshrc si usas Zsh).',
-      },
-      {
-        id: 'lin-3',
-        stepNum: '03',
-        title: 'Instalar glynne-ax-fit desde GLYNNE Core',
-        command: `pipx install ${pkgUrl}`,
-        why: 'Descarga el paquete ligero de GLYNNE (~12 KB) desde nuestro backend hacia tu workstation o servidor Linux.',
-      },
-      {
-        id: 'lin-4',
-        stepNum: '04',
-        title: 'Ejecutar el evaluador de hardware y modelos',
-        command: 'glynne-ax-fit',
-        why: 'Audita instrucciones CPU (AVX2/AVX-512), RAM libre, VRAM NVIDIA/AMD y ancho de banda, devolviendo los modelos compatibles de /Librarymodel.',
-      },
-    ],
-  };
+  const macSteps: SetupStep[] = [
+    {
+      id: 'mac-1',
+      stepNum: '01',
+      title: 'Instalar pipx (gestor aislado de herramientas CLI)',
+      command: 'brew install pipx',
+      why: 'pipx crea una burbuja aislada para glynne-ax-fit para que sus librerías nunca choquen ni ensucien el Python de tu Mac ni otros proyectos.',
+      extraNote: '¿Sin Homebrew? Ejecuta: python3 -m pip install --user pipx',
+    },
+    {
+      id: 'mac-2',
+      stepNum: '02',
+      title: 'Registrar el comando en tu sistema y recargar la terminal',
+      command: 'pipx ensurepath && source ~/.zshrc',
+      why: 'pipx ensurepath guarda la ruta ~/.local/bin (donde se guarda glynne-ax-fit) dentro de tu archivo ~/.zshrc para que macOS reconozca el comando desde cualquier carpeta. source ~/.zshrc recarga esa configuración al instante sin tener que cerrar y abrir la terminal.',
+    },
+    {
+      id: 'mac-3',
+      stepNum: '03',
+      title: 'Instalar glynne-ax-fit desde GLYNNE Core',
+      command: `pipx install ${pkgUrl}`,
+      why: 'Descarga el paquete ligero de GLYNNE (~12 KB) directamente desde nuestro servidor hacia tu Mac para que pueda inspeccionar tu hardware físico localmente.',
+    },
+    {
+      id: 'mac-4',
+      stepNum: '04',
+      title: 'Ejecutar el evaluador de hardware y modelos',
+      command: 'glynne-ax-fit',
+      why: 'Escanea tu chip Apple Silicon / CPU, RAM libre, memoria unificada Metal y ancho de banda, y te dice exactamente qué modelos de /Librarymodel corren y en qué cuantización .gguf.',
+    },
+  ];
 
   const handleCopy = async (id: string, text: string) => {
     try {
@@ -291,42 +224,25 @@ export default function AXFitHardwareEvaluatorPage() {
             </div>
           </section>
 
-          {/* Paso a Paso por Sistema Operativo */}
+          {/* Paso a Paso exclusivo para macOS */}
           <section className="axfit-card">
             <div className="axfit-os-header">
               <div>
-                <p className="axfit-eyebrow">INSTALACIÓN PASO A PASO</p>
-                <h2 className="axfit-section-title">Cómo instalar y ejecutar en tu sistema</h2>
+                <p className="axfit-eyebrow">INSTALACIÓN PASO A PASO · MACOS</p>
+                <h2 className="axfit-section-title">Cómo instalar y ejecutar en tu Mac</h2>
                 <p className="axfit-subcard-text">
-                  Funciona exactamente igual en macOS, Windows y Linux. Selecciona tu sistema operativo:
+                  Diseñado para macOS (Apple Silicon M1–M5 e Intel). Cada paso explica qué hace el comando y por qué es necesario:
                 </p>
               </div>
 
-              <div className="axfit-os-tabs" role="tablist" aria-label="Sistema operativo">
-                {(['macos', 'windows', 'linux'] as OsTab[]).map((tab) => {
-                  const labels: Record<OsTab, string> = {
-                    macos: 'macOS',
-                    windows: 'Windows',
-                    linux: 'Linux',
-                  };
-                  return (
-                    <button
-                      key={tab}
-                      type="button"
-                      role="tab"
-                      aria-selected={osTab === tab}
-                      onClick={() => setOsTab(tab)}
-                      className={`axfit-os-tab ${osTab === tab ? 'is-active' : ''}`}
-                    >
-                      {labels[tab]}
-                    </button>
-                  );
-                })}
-              </div>
+              <span className="axfit-pill-btn">
+                <FiTerminal size={12} />
+                <span>macOS · Terminal / Zsh</span>
+              </span>
             </div>
 
             <div className="axfit-steps">
-              {stepsByOs[osTab].map((step) => (
+              {macSteps.map((step) => (
                 <div key={step.id} className="axfit-step-card">
                   <div className="axfit-step-head">
                     <span className="axfit-step-badge">PASO {step.stepNum}</span>
