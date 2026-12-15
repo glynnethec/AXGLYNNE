@@ -635,6 +635,26 @@ export default function Header() {
                   )}
                 </div>
               ))}
+              <Link
+                href="/contact"
+                onClick={() => setIsOpen(false)}
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'space-between',
+                  padding: '12px 14px',
+                  borderRadius: '12px',
+                  backgroundColor: isDark ? '#ffffff' : '#111111',
+                  color: isDark ? '#000000' : '#ffffff',
+                  fontSize: '14px',
+                  fontWeight: 600,
+                  textDecoration: 'none',
+                  marginTop: '4px'
+                }}
+              >
+                <span>Contact</span>
+                <span>→</span>
+              </Link>
             </div>
 
           </div>
@@ -686,6 +706,14 @@ export default function Header() {
               <FaChevronDown size={10} style={{ transform: isOpen && activeTab === cat.id ? 'rotate(180deg)' : 'rotate(0deg)', transition: 'transform 0.2s ease', opacity: 0.6 }} />
             </button>
           ))}
+          <Link
+            href="/contact"
+            className={`category-tab-btn ${pathname === '/contact' ? 'active' : ''}`}
+            style={{ textDecoration: 'none' }}
+            onClick={() => setIsOpen(false)}
+          >
+            <span>Contact</span>
+          </Link>
         </div>
 
         <nav className="nav-links">

@@ -306,6 +306,25 @@ export default function AXChatPublicPage() {
           </button>
           <button
             type="button"
+            onClick={() => router.push('/contact')}
+            style={{
+              background: theme === 'light' ? 'rgba(255, 255, 255, 0.85)' : 'rgba(0,0,0,0.55)',
+              color: theme === 'light' ? '#0f172a' : '#ffffff',
+              border: theme === 'light' ? '1px solid rgba(15, 23, 42, 0.12)' : '1px solid rgba(255,255,255,0.14)',
+              backdropFilter: 'blur(10px)',
+              borderRadius: '999px',
+              padding: '7px 14px',
+              fontSize: '11px',
+              fontWeight: 600,
+              letterSpacing: '0.04em',
+              textTransform: 'uppercase',
+              cursor: 'pointer',
+            }}
+          >
+            Contacto
+          </button>
+          <button
+            type="button"
             onClick={() => router.push('/login')}
             style={{
               background: theme === 'light' ? '#0f172a' : '#ffffff',

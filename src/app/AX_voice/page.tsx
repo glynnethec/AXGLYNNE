@@ -400,6 +400,28 @@ export default function AXVoicePage() {
           >
             {isMuted ? (language === 'en' ? 'MUTED' : 'MUTE') : language === 'en' ? 'MIC ON' : 'MIC ON'}
           </button>
+
+          <button
+            type="button"
+            onClick={() => {
+              endSession();
+              router.push('/contact');
+            }}
+            style={{
+              background: theme === 'light' ? '#0f172a' : '#ffffff',
+              color: theme === 'light' ? '#ffffff' : '#000000',
+              border: 'none',
+              borderRadius: '999px',
+              padding: '8px 13px',
+              fontSize: '11px',
+              fontWeight: 600,
+              letterSpacing: '0.04em',
+              textTransform: 'uppercase',
+              cursor: 'pointer',
+            }}
+          >
+            {language === 'en' ? 'CONTACT' : 'CONTACTO'}
+          </button>
         </div>
       )}
 

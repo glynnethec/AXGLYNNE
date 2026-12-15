@@ -6,6 +6,7 @@ import Footer from '@/app/components/Footer';
 import BackgroundWrapper from '@/components/BackgroundWrapper';
 import EvolveCard from './components/EvolveCard';
 import { useTheme } from '@/lib/ThemeContext';
+import { FaWhatsapp } from 'react-icons/fa';
 
 export default function ContactPage() {
   const { theme } = useTheme();
@@ -139,6 +140,43 @@ export default function ContactPage() {
 
         <Footer />
       </BackgroundWrapper>
+
+      {/* Fixed Monochrome WhatsApp Button */}
+      <a
+        href="https://wa.me/573123455328?text=Hello%20GLYNNE%20team%2C%20I%20would%20like%20to%20learn%20more%20about%20your%20AI%20solutions%20and%20schedule%20an%20architecture%20session."
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Contactar por WhatsApp +57 312 345 5328"
+        title="WhatsApp +57 312 345 5328"
+        style={{
+          position: 'fixed',
+          bottom: '24px',
+          right: '24px',
+          zIndex: 9990,
+          width: '52px',
+          height: '52px',
+          borderRadius: '50%',
+          backgroundColor: isDark ? '#ffffff' : '#111111',
+          color: isDark ? '#000000' : '#ffffff',
+          border: isDark ? '1px solid rgba(255, 255, 255, 0.2)' : '1px solid rgba(0, 0, 0, 0.15)',
+          boxShadow: isDark
+            ? '0 10px 28px rgba(0, 0, 0, 0.6)'
+            : '0 10px 28px rgba(0, 0, 0, 0.18)',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          textDecoration: 'none',
+          transition: 'transform 0.2s ease, opacity 0.2s ease',
+        }}
+        onMouseOver={(e) => {
+          e.currentTarget.style.transform = 'scale(1.06)';
+        }}
+        onMouseOut={(e) => {
+          e.currentTarget.style.transform = 'scale(1)';
+        }}
+      >
+        <FaWhatsapp size={24} />
+      </a>
     </div>
   );
 }
