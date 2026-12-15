@@ -273,7 +273,7 @@ export default function AXChatPage() {
         position: 'fixed',
         inset: 0,
         zIndex: 0,
-        backgroundColor: theme === 'light' ? '#fafafa' : '#050507',
+        backgroundColor: theme === 'light' ? '#fafafa' : '#020203',
       }}>
         <GhostFibers
           glowColor={theme === 'light' ? '#52525b' : '#d4d4d8'}
@@ -285,15 +285,16 @@ export default function AXChatPage() {
           hoverEffect="focus"
           intro={true}
           mouseInteraction={true}
-          lineColor={theme === 'light' ? '#18181b' : '#ffffff'}
-          secondaryColor={theme === 'light' ? '#71717a' : '#a1a1aa'}
+          lineColor={theme === 'light' ? '#18181b' : '#e4e4e7'}
+          secondaryColor={theme === 'light' ? '#71717a' : '#71717a'}
           volume={0.4}
-          foldGlow={1.5}
-          particles={0.15}
-          sparkle={0.35}
-          glow={0.6}
+          foldGlow={1.0}
+          particles={0.1}
+          sparkle={0.22}
+          glow={0.38}
+          brightness={0.68}
           lightMode={theme === 'light'}
-          style={{ width: '100%', height: '100%' }}
+          style={{ width: '100%', height: '100%', opacity: theme === 'light' ? 0.65 : 0.78 }}
         />
       </div>
       <div style={{ position: 'relative', zIndex: 10 }}>
