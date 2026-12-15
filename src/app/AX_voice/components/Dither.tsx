@@ -315,6 +315,7 @@ export interface DitherProps {
   clickRipple?: boolean;
   intro?: boolean;
   dpr?: number;
+  audioLevelRef?: React.MutableRefObject<number>;
   className?: string;
   style?: React.CSSProperties;
 }
@@ -341,6 +342,7 @@ const Dither: React.FC<DitherProps> = ({
   clickRipple = true,
   intro = true,
   dpr,
+  audioLevelRef,
   className = '',
   style,
 }) => {
@@ -369,6 +371,7 @@ const Dither: React.FC<DitherProps> = ({
     clickRipple,
     intro,
     dpr,
+    audioLevelRef,
   };
   const settingsRef = useRef(settings);
   settingsRef.current = settings;
@@ -481,6 +484,7 @@ const Dither: React.FC<DitherProps> = ({
       }
 
       const eased = s.intro && !reduce ? state.reveal * state.reveal * (3 - 2 * state.reveal) : 1;
+      const audioLevel = !s.disableAnimation ? (s.audioLevelRef?.current ?? 0) : 0;
 
       gl.bindVertexArray(vao);
       gl.bindFramebuffer(gl.FRAMEBUFFER, framebuffer);
@@ -491,11 +495,11 @@ const Dither: React.FC<DitherProps> = ({
       gl.uniform1f(w.uCell, view.cellCss);
       gl.uniform1f(w.uTime, state.time);
       gl.uniform1f(w.uWaveSpeed, s.waveSpeed);
-      gl.uniform1f(w.uWaveFrequency, s.waveFrequency);
-      gl.uniform1f(w.uWaveAmplitude, s.waveAmplitude);
+      gl.uniform1f(w.uWaveFrequency, s.waveFrequency + audioLevel * 1.4);
+      gl.uniform1f(w.uWaveAmplitude, s.waveAmplitude + audioLevel * 0.42);
       gl.uniform1f(w.uScale, s.scale);
-      gl.uniform1f(w.uContrast, s.contrast);
-      gl.uniform1f(w.uBrightness, s.brightness);
+      gl.uniform1f(w.uContrast, s.contrast + audioLevel * 0.4);
+      gl.uniform1f(w.uBrightness, s.brightness + audioLevel * 0.14);
       gl.uniform1i(w.uEffect, s.effect);
       gl.uniform1f(w.uRadius, s.mouseRadius);
       gl.uniform1f(w.uStrength, s.mouseStrength);
@@ -534,7 +538,10 @@ const Dither: React.FC<DitherProps> = ({
       const s = settingsRef.current;
       const dt = last ? clamp((now - last) / 1000, 0.0005, 0.05) : 1 / 60;
       last = now;
-      if (!s.disableAnimation && !reduce) state.time += dt;
+      if (!s.disableAnimation && !reduce) {
+        const audioLevel = s.audioLevelRef?.current ?? 0;
+        state.time += dt * (1 + audioLevel * 2.6);
+      }
 
       const engaged = s.enableMouseInteraction && pointer.inside && !reduce;
       state.presence += ((engaged ? 1 : 0) - state.presence) * (1 - Math.exp(-dt / (engaged ? 0.12 : 0.35)));
