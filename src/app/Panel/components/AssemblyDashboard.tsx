@@ -27,7 +27,7 @@ import { useTheme } from '@/lib/ThemeContext';
 import './AssemblyDashboard.css';
 
 type MainTab = 'tools' | 'routes';
-type ToolFilter = 'all' | 'engines' | 'conversational';
+type ToolFilter = 'all' | 'engines';
 
 interface PlatformTool {
   num: string;
@@ -54,7 +54,7 @@ export default function AssemblyDashboard() {
 
   const [mainTab, setMainTab] = useState<MainTab>('tools');
   const [toolFilter, setToolFilter] = useState<ToolFilter>('all');
-  const [activeTool, setActiveTool] = useState<string>('AX_chat');
+  const [activeTool, setActiveTool] = useState<string>('models_provider');
 
   const [userProfile, setUserProfile] = useState<any>(null);
   const [showLogoutModal, setShowLogoutModal] = useState(false);
@@ -63,20 +63,6 @@ export default function AssemblyDashboard() {
   const platformTools: PlatformTool[] = [
     {
       num: '001',
-      name: 'AX_chat',
-      shortTitle: 'GLYNNE Advisor (Chat)',
-      label: 'GLYNNE Advisor · Guidance Chat',
-      tag: 'Processes, Business Model & Platform',
-      category: 'conversational',
-      badge: 'ADVISOR',
-      desc: 'Get answers about GLYNNE, our processes, business model, and how to make the most of every tool.',
-      model: 'GPT OSS 120B',
-      details: 'Conversational advisor focused on GLYNNE methodology, solutions, and platform tools.',
-      metrics: { latency: 'Real-Time', security: 'Encrypted', status: 'Connected' },
-      icon: <FiMessageSquare size={14} />
-    },
-    {
-      num: '002',
       name: 'models_provider',
       shortTitle: 'Free AI Models API',
       label: 'Free AI Models API · Gateway',
@@ -90,7 +76,7 @@ export default function AssemblyDashboard() {
       icon: <FiZap size={14} />
     },
     {
-      num: '003',
+      num: '002',
       name: 'Create_you_GLYNNE_model',
       shortTitle: 'Create Your Own Model',
       label: 'Create & Train Your Custom AI Model',
@@ -104,7 +90,7 @@ export default function AssemblyDashboard() {
       icon: <FiSliders size={14} />
     },
     {
-      num: '004',
+      num: '003',
       name: 'Librarymodel',
       shortTitle: 'Model Library',
       label: 'Open-Source Model Library',
@@ -116,20 +102,6 @@ export default function AssemblyDashboard() {
       details: 'Full quantized model weights (GGUF, FP16, EXL2) ready for local inference.',
       metrics: { latency: '<10ms', security: 'Air-Gapped', status: 'Operational' },
       icon: <FiDatabase size={14} />
-    },
-    {
-      num: '005',
-      name: 'AX_voice',
-      shortTitle: 'GLYNNE Advisor (Voice)',
-      label: 'GLYNNE Advisor · Real-Time Voice',
-      tag: 'Live Voice Guidance',
-      category: 'conversational',
-      badge: 'LIVE VOICE',
-      desc: 'Talk by voice with our advisor to understand our services, workflows, and how the platform works.',
-      model: 'VOX-SYNTH V2',
-      details: 'Real-time acoustic modulation for live voice guidance about GLYNNE.',
-      metrics: { latency: '<50ms Audio', security: 'Full Duplex', status: 'Streaming' },
-      icon: <FiMic size={14} />
     }
   ];
 
@@ -261,6 +233,22 @@ export default function AssemblyDashboard() {
               >
                 Routes
               </button>
+              <Link
+                href="/AX_chat"
+                className="hub-nav-link"
+                style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', textDecoration: 'none' }}
+              >
+                <FiMessageSquare size={13} />
+                <span>AX Chat</span>
+              </Link>
+              <Link
+                href="/AX_voice"
+                className="hub-nav-link"
+                style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', textDecoration: 'none' }}
+              >
+                <FiMic size={13} />
+                <span>AX Voice</span>
+              </Link>
             </nav>
 
             <span className="hub-topbar-divider" aria-hidden="true" />
@@ -318,13 +306,6 @@ export default function AssemblyDashboard() {
                 onClick={() => setToolFilter('engines')}
               >
                 AI Engines
-              </button>
-              <button
-                type="button"
-                className={`hub-cat-pill ${toolFilter === 'conversational' ? 'is-active' : ''}`}
-                onClick={() => setToolFilter('conversational')}
-              >
-                Chat & Voice
               </button>
             </div>
           )}
