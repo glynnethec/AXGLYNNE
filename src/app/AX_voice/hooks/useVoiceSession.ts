@@ -43,6 +43,7 @@ export function useVoiceSession() {
   const [isSessionActive, setIsSessionActive] = useState(false);
   const [isMuted, setIsMuted] = useState(false);
   const [micError, setMicError] = useState<string | null>(null);
+  const [micLevel, setMicLevel] = useState(0);
 
   const [activeEngine, setActiveEngine] = useState<VoiceEngine>('elevenlabs');
   const [charsUsed, setCharsUsed] = useState(0);
@@ -63,9 +64,10 @@ export function useVoiceSession() {
   // Mic & VAD refs
   const micStreamRef = useRef<MediaStream | null>(null);
   const micAudioCtxRef = useRef<AudioContext | null>(null);
+  const micSourceRef = useRef<MediaStreamAudioSourceNode | null>(null);
   const micAnalyserRef = useRef<AnalyserNode | null>(null);
   const vadIntervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
-  const noiseFloorRef = useRef(12);
+  const noiseRmsRef = useRef(0.008);
 
   // MediaRecorder turn capture refs
   const mediaRecorderRef = useRef<MediaRecorder | null>(null);
@@ -81,6 +83,23 @@ export function useVoiceSession() {
   const setOrb = useCallback((next: OrbState) => {
     orbStateRef.current = next;
     setOrbState(next);
+  }, []);
+
+  // Crear/reanudar AudioContext del micrófono SINCRÓNICAMENTE dentro de un gesto del usuario (crítico en Safari y Chrome)
+  const ensureMicAudioContext = useCallback(() => {
+    if (typeof window === 'undefined') return null;
+    const AudioCtx =
+      window.AudioContext ||
+      (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+    if (!AudioCtx) return null;
+
+    if (!micAudioCtxRef.current || micAudioCtxRef.current.state === 'closed') {
+      micAudioCtxRef.current = new AudioCtx();
+    }
+    if (micAudioCtxRef.current.state === 'suspended') {
+      micAudioCtxRef.current.resume().catch(() => {});
+    }
+    return micAudioCtxRef.current;
   }, []);
 
   const applyQuotaSnapshot = useCallback((snapshot: QuotaSnapshot | null | undefined, uid: string) => {
@@ -191,6 +210,7 @@ export function useVoiceSession() {
     isProcessingRef.current = true;
     stopRecorderSilently();
     setOrb('thinking');
+    setMicLevel(0);
 
     const nextMessages: VoiceMessage[] = [...messagesRef.current, { role: 'user', content: cleanText }];
     messagesRef.current = nextMessages;
@@ -211,6 +231,8 @@ export function useVoiceSession() {
     const uid = userIdRef.current;
     const forceEdge = activeEngineRef.current === 'edge';
     const lang = languageRef.current || 'es';
+
+    console.info('[AX Voice] Streaming /api/voice_chat/stream:', { textLen: cleanText.length, lang, forceEdge });
 
     try {
       const res = await backendFetch('/api/voice_chat/stream', {
@@ -357,6 +379,7 @@ export function useVoiceSession() {
     isTranscribingRef.current = true;
     discardOnStopRef.current = false;
     setOrb('thinking');
+    setMicLevel(0);
 
     const mimeType = rec.mimeType || 'audio/webm';
     const blob = await new Promise<Blob | null>((resolve) => {
@@ -380,7 +403,7 @@ export function useVoiceSession() {
     hasSpokenInTurnRef.current = false;
     speechFramesRef.current = 0;
 
-    if (!blob || blob.size < 1800 || !isSessionActiveRef.current || !isMountedRef.current) {
+    if (!blob || blob.size < 1200 || !isSessionActiveRef.current || !isMountedRef.current) {
       isTranscribingRef.current = false;
       if (isSessionActiveRef.current && !isMutedRef.current) {
         setOrb('listening');
@@ -395,6 +418,7 @@ export function useVoiceSession() {
       formData.append('file', blob, `voice.${ext}`);
       formData.append('language', languageRef.current || 'es');
 
+      console.info('[AX Voice] Transcribing audio:', { bytes: blob.size, ext });
       const res = await backendFetch('/api/voice_transcribe', {
         method: 'POST',
         body: formData,
@@ -404,6 +428,7 @@ export function useVoiceSession() {
       if (!res.ok) throw new Error(`STT HTTP ${res.status}`);
       const data = await res.json();
       const text = (data?.text || '').trim();
+      console.info('[AX Voice] Transcript:', text || '(empty)');
       isTranscribingRef.current = false;
 
       if (text && isSessionActiveRef.current && isMountedRef.current) {
@@ -496,21 +521,26 @@ export function useVoiceSession() {
     };
   }, [applyQuotaSnapshot, pageSignal]);
 
-  // 2. WebAudio adaptive VAD + mic lifecycle
+  // 2. WebAudio RMS + spectral VAD + mic lifecycle
   useEffect(() => {
     if (!isSessionActive) {
       stopRecorderSilently();
+      setMicLevel(0);
       if (vadIntervalRef.current) {
         clearInterval(vadIntervalRef.current);
         vadIntervalRef.current = null;
       }
+      if (micSourceRef.current) {
+        try {
+          micSourceRef.current.disconnect();
+        } catch {
+          // ignore
+        }
+        micSourceRef.current = null;
+      }
       if (micStreamRef.current) {
         micStreamRef.current.getTracks().forEach((t) => t.stop());
         micStreamRef.current = null;
-      }
-      if (micAudioCtxRef.current && micAudioCtxRef.current.state !== 'closed') {
-        micAudioCtxRef.current.close().catch(() => {});
-        micAudioCtxRef.current = null;
       }
       return;
     }
@@ -536,23 +566,19 @@ export function useVoiceSession() {
           startTurnRecording();
         }
 
-        const AudioCtx = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
-        if (!AudioCtx) return;
-        const ctx = new AudioCtx();
-        micAudioCtxRef.current = ctx;
-        if (ctx.state === 'suspended') {
-          await ctx.resume().catch(() => {});
-        }
+        const ctx = ensureMicAudioContext();
+        if (!ctx) return;
 
         const source = ctx.createMediaStreamSource(stream);
         const analyser = ctx.createAnalyser();
         analyser.fftSize = 512;
-        analyser.smoothingTimeConstant = 0.2;
+        analyser.smoothingTimeConstant = 0.25;
         source.connect(analyser);
+        micSourceRef.current = source;
         micAnalyserRef.current = analyser;
 
-        const binCount = analyser.frequencyBinCount;
-        const dataArray = new Uint8Array(binCount);
+        const timeData = new Uint8Array(analyser.fftSize);
+        const freqData = new Uint8Array(analyser.frequencyBinCount);
         let bargeInHits = 0;
 
         vadIntervalRef.current = setInterval(() => {
@@ -561,49 +587,13 @@ export function useVoiceSession() {
             micAudioCtxRef.current.resume().catch(() => {});
           }
 
-          micAnalyserRef.current.getByteFrequencyData(dataArray);
-
-          const subBassAvg = binCount > 1 ? (dataArray[0] + dataArray[1]) / 2 : 0;
-
-          let f1Sum = 0;
-          let f1Count = 0;
-          let activeF1Bins = 0;
-          for (let i = 2; i <= 9 && i < binCount; i++) {
-            const v = dataArray[i];
-            f1Sum += v;
-            f1Count++;
-            if (v >= 36) activeF1Bins++;
+          micAnalyserRef.current.getByteTimeDomainData(timeData);
+          let sumSq = 0;
+          for (let i = 0; i < timeData.length; i++) {
+            const norm = (timeData[i] - 128) / 128;
+            sumSq += norm * norm;
           }
-          const f1Avg = f1Count > 0 ? f1Sum / f1Count : 0;
-
-          let f2Sum = 0;
-          let f2Count = 0;
-          for (let i = 10; i <= 24 && i < binCount; i++) {
-            f2Sum += dataArray[i];
-            f2Count++;
-          }
-          const f2Avg = f2Count > 0 ? f2Sum / f2Count : 0;
-          const vocalAvg = (f1Sum + f2Sum) / Math.max(1, f1Count + f2Count);
-
-          let highSum = 0;
-          let highCount = 0;
-          for (let i = 33; i <= 85 && i < binCount; i++) {
-            highSum += dataArray[i];
-            highCount++;
-          }
-          const highAvg = highCount > 0 ? highSum / highCount : 0;
-
-          let totalSum = 0;
-          let totalCount = 0;
-          for (let i = 2; i <= 32 && i < binCount; i++) {
-            totalSum += dataArray[i];
-            totalCount++;
-          }
-          const totalVolume = totalCount > 0 ? totalSum / totalCount : 0;
-
-          if (orbStateRef.current !== 'speaking' && !hasSpokenInTurnRef.current && totalVolume < noiseFloorRef.current + 8) {
-            noiseFloorRef.current = noiseFloorRef.current * 0.95 + totalVolume * 0.05;
-          }
+          const rms = Math.sqrt(sumSq / timeData.length);
 
           if (orbStateRef.current === 'listening' && !isProcessingRef.current && !isTranscribingRef.current) {
             bargeInHits = 0;
@@ -611,47 +601,48 @@ export function useVoiceSession() {
               startTurnRecording();
             }
 
-            const voiceThreshold = Math.max(20, noiseFloorRef.current + 9);
-            const isSpeakingNow =
-              totalVolume >= voiceThreshold &&
-              f1Avg >= 24 &&
-              f2Avg >= 14 &&
-              activeF1Bins >= 3 &&
-              f1Avg > highAvg * 1.7;
+            if (!hasSpokenInTurnRef.current && rms < noiseRmsRef.current + 0.012) {
+              noiseRmsRef.current = noiseRmsRef.current * 0.94 + rms * 0.06;
+            }
 
-            if (isSpeakingNow) {
+            const rmsThreshold = Math.max(0.014, noiseRmsRef.current * 2.1 + 0.006);
+            const normalizedLevel = Math.min(1, Math.max(0, (rms - noiseRmsRef.current) / 0.12));
+            setMicLevel(normalizedLevel);
+
+            if (rms >= rmsThreshold) {
               speechFramesRef.current += 1;
               lastVoiceAtRef.current = Date.now();
-              if (speechFramesRef.current >= 4) {
+              if (speechFramesRef.current >= 3) {
                 hasSpokenInTurnRef.current = true;
               }
             } else if (hasSpokenInTurnRef.current) {
-              if (Date.now() - lastVoiceAtRef.current >= 900) {
+              if (Date.now() - lastVoiceAtRef.current >= 850) {
                 finishTurnAndTranscribe();
               }
             } else {
-              speechFramesRef.current = Math.max(0, speechFramesRef.current - 2);
+              speechFramesRef.current = Math.max(0, speechFramesRef.current - 1);
               if (recordStartedAtRef.current && Date.now() - recordStartedAtRef.current > 10000) {
                 startTurnRecording();
               }
             }
           } else if (orbStateRef.current === 'speaking' || orbStateRef.current === 'thinking') {
-            if (orbStateRef.current === 'speaking' && Date.now() - speechStartTimeRef.current < 250) {
+            setMicLevel(0);
+            if (orbStateRef.current === 'speaking' && Date.now() - speechStartTimeRef.current < 300) {
               bargeInHits = 0;
               return;
             }
-            const requiredThreshold = Math.max(36, noiseFloorRef.current + 20);
-            const isHumanBargeIn =
-              totalVolume >= requiredThreshold &&
-              vocalAvg >= 30 &&
-              f1Avg >= 42 &&
-              f2Avg >= 24 &&
-              activeF1Bins >= 4 &&
-              f1Avg >= f2Avg * 0.85 &&
-              f1Avg > highAvg * 2.35 &&
-              subBassAvg <= f1Avg * 1.45;
 
-            if (isHumanBargeIn) {
+            micAnalyserRef.current.getByteFrequencyData(freqData);
+            let f1Sum = 0;
+            let activeF1Bins = 0;
+            for (let i = 2; i <= 9 && i < freqData.length; i++) {
+              f1Sum += freqData[i];
+              if (freqData[i] >= 36) activeF1Bins++;
+            }
+            const f1Avg = f1Sum / 8;
+
+            const bargeThreshold = Math.max(0.045, noiseRmsRef.current * 3.5 + 0.025);
+            if (rms >= bargeThreshold && f1Avg >= 35 && activeF1Bins >= 3) {
               bargeInHits += 1;
               if (bargeInHits >= 7) {
                 bargeInHits = 0;
@@ -662,6 +653,7 @@ export function useVoiceSession() {
             }
           } else {
             bargeInHits = 0;
+            setMicLevel(0);
           }
         }, 30);
       } catch (err: unknown) {
@@ -673,6 +665,7 @@ export function useVoiceSession() {
           setOrb('idle');
         } else {
           console.warn('[AX Voice] Mic initialization error:', err);
+          setMicError('Error al iniciar micrófono');
         }
       }
     };
@@ -682,23 +675,29 @@ export function useVoiceSession() {
     return () => {
       cancelled = true;
       stopRecorderSilently();
+      setMicLevel(0);
       if (vadIntervalRef.current) {
         clearInterval(vadIntervalRef.current);
         vadIntervalRef.current = null;
+      }
+      if (micSourceRef.current) {
+        try {
+          micSourceRef.current.disconnect();
+        } catch {
+          // ignore
+        }
+        micSourceRef.current = null;
       }
       if (micStreamRef.current) {
         micStreamRef.current.getTracks().forEach((t) => t.stop());
         micStreamRef.current = null;
       }
-      if (micAudioCtxRef.current && micAudioCtxRef.current.state !== 'closed') {
-        micAudioCtxRef.current.close().catch(() => {});
-        micAudioCtxRef.current = null;
-      }
     };
-  }, [finishTurnAndTranscribe, interruptImmediately, isSessionActive, setOrb, startTurnRecording, stopRecorderSilently]);
+  }, [ensureMicAudioContext, finishTurnAndTranscribe, interruptImmediately, isSessionActive, setOrb, startTurnRecording, stopRecorderSilently]);
 
   const selectLanguage = useCallback((lang: VoiceLanguage) => {
     unlockAudio();
+    ensureMicAudioContext();
     languageRef.current = lang;
     setLanguage(lang);
     try {
@@ -710,10 +709,11 @@ export function useVoiceSession() {
     isSessionActiveRef.current = true;
     setIsSessionActive(true);
     setOrb('listening');
-  }, [setOrb, unlockAudio]);
+  }, [ensureMicAudioContext, setOrb, unlockAudio]);
 
   const handleOrbTap = useCallback(() => {
     unlockAudio();
+    ensureMicAudioContext();
     if (!isSessionActiveRef.current) {
       isProcessingRef.current = false;
       isSessionActiveRef.current = true;
@@ -723,10 +723,10 @@ export function useVoiceSession() {
     }
     if (orbStateRef.current === 'speaking' || orbStateRef.current === 'thinking') {
       interruptImmediately();
-    } else if (hasSpokenInTurnRef.current) {
+    } else if (recordedChunksRef.current.length > 0 && !isTranscribingRef.current) {
       finishTurnAndTranscribe();
     }
-  }, [finishTurnAndTranscribe, interruptImmediately, setOrb, unlockAudio]);
+  }, [ensureMicAudioContext, finishTurnAndTranscribe, interruptImmediately, setOrb, unlockAudio]);
 
   const toggleMute = useCallback(() => {
     const next = !isMutedRef.current;
@@ -739,6 +739,7 @@ export function useVoiceSession() {
     }
     if (next) {
       stopRecorderSilently();
+      setMicLevel(0);
     } else if (isSessionActiveRef.current && orbStateRef.current === 'listening') {
       startTurnRecording();
     }
@@ -757,7 +758,12 @@ export function useVoiceSession() {
     isSessionActiveRef.current = false;
     isProcessingRef.current = false;
     setIsSessionActive(false);
+    setMicLevel(0);
     setOrb('idle');
+    if (micAudioCtxRef.current && micAudioCtxRef.current.state !== 'closed') {
+      micAudioCtxRef.current.close().catch(() => {});
+      micAudioCtxRef.current = null;
+    }
   }, [setOrb, stopAll, stopRecorderSilently]);
 
   return {
@@ -767,6 +773,7 @@ export function useVoiceSession() {
     isSessionActive,
     isMuted,
     micError,
+    micLevel,
     activeEngine,
     charsUsed,
     maxChars,

@@ -18,6 +18,7 @@ export default function AXVoicePage() {
     language,
     isMuted,
     micError,
+    micLevel,
     activeEngine,
     charsUsed,
     maxChars,
@@ -361,8 +362,8 @@ export default function AXVoicePage() {
                 filter:
                   orbState === 'listening'
                     ? isLight
-                      ? 'brightness(1.06) drop-shadow(0 0 28px rgba(0,0,0,0.14))'
-                      : 'brightness(1.35) drop-shadow(0 0 32px rgba(255,255,255,0.22))'
+                      ? `brightness(${(1.04 + micLevel * 0.14).toFixed(2)}) drop-shadow(0 0 ${Math.round(24 + micLevel * 22)}px rgba(0,0,0,0.14))`
+                      : `brightness(${(1.25 + micLevel * 0.45).toFixed(2)}) drop-shadow(0 0 ${Math.round(26 + micLevel * 26)}px rgba(255,255,255,0.24))`
                     : 'none',
                 transition: 'filter 0.3s ease',
                 zIndex: 20,
