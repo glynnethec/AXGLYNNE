@@ -777,6 +777,7 @@ export default function AXVoicePage() {
 
   // Inicializar Web Speech API (Desktop) o Whisper STT (Móvil / Safari / Firefox) y limpiar al salir
   useEffect(() => {
+    isMountedRef.current = true;
     if (typeof window !== 'undefined') {
       const ua = navigator.userAgent || '';
       const isMobileDevice = /Android|iPhone|iPad|iPod|Mobile|CriOS|FxiOS|EdgiOS/i.test(ua);
