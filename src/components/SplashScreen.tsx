@@ -9,13 +9,10 @@ export default function SplashScreen() {
   useEffect(() => {
     let shouldSkip = false;
     try {
-      const navEntries = typeof performance !== 'undefined' && performance.getEntriesByType
-        ? (performance.getEntriesByType('navigation') as PerformanceNavigationTiming[])
-        : [];
-      const isReload = navEntries.length > 0 && navEntries[0].type === 'reload';
-      if (!isReload && sessionStorage.getItem('hasSeenSplash') === 'true') {
+      if (sessionStorage.getItem('hasSeenSplash') === 'true') {
         shouldSkip = true;
       } else {
+        sessionStorage.setItem('hasSeenSplash', 'true');
         document.documentElement.removeAttribute('data-splash-skip');
       }
     } catch {
@@ -32,13 +29,8 @@ export default function SplashScreen() {
       setFadeSplash(true);
     }, 2200);
 
-    // Desmontar del DOM tras completar la transición CSS (3.0s) y marcar como visto en la sesión
+    // Desmontar del DOM tras completar la transición CSS (3.0s)
     const removeTimer = setTimeout(() => {
-      try {
-        sessionStorage.setItem('hasSeenSplash', 'true');
-      } catch {
-        // ignore storage errors
-      }
       setDismissed(true);
     }, 3000);
 
@@ -54,7 +46,7 @@ export default function SplashScreen() {
     <>
       <script
         dangerouslySetInnerHTML={{
-          __html: `(function(){try{var n=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0];var r=n&&n.type==='reload';if(!r&&sessionStorage.getItem('hasSeenSplash')==='true'){document.documentElement.setAttribute('data-splash-skip','true');}}catch(e){}})();`,
+          __html: `(function(){try{if(sessionStorage.getItem('hasSeenSplash')==='true'){document.documentElement.setAttribute('data-splash-skip','true');}}catch(e){}})();`,
         }}
       />
       <div className={`splash-screen ${fadeSplash ? 'splash-fade-out' : ''}`}>

@@ -6,7 +6,7 @@ import SplashScreen from '@/components/SplashScreen';
 import BackgroundWrapper from '@/components/BackgroundWrapper';
 import HeroSection from '@/components/HeroSection';
 import LinPromptSection from '@/components/LinPromptSection';
-import StudioShowcaseSection from '@/components/StudioShowcaseSection';
+import ServexAlysaBanner from '@/components/ServexAlysaBanner';
 import HomeNvidiaInfraSection from '@/components/HomeNvidiaInfraSection';
 import GraphitePlatformSection from '@/components/GraphitePlatformSection';
 import HomeAuditSection from '@/components/HomeAuditSection';
@@ -39,28 +39,8 @@ export default function Home() {
           <LinPromptSection hideCard={true} hideOrbCard={true} lang="en" />
         </div>
 
-        {/* 2.5 ARCHITECTURAL STUDIO SHOWCASE SECTION */}
-        <StudioShowcaseSection />
-
-        {/* NVIDIA DIRECT COMPUTE & ACCELERATED INFRASTRUCTURE (APIs & FINE-TUNING) */}
-        <HomeNvidiaInfraSection />
-
-        {/* GRAPHITE PLATFORM SHOWCASE SECTION */}
-        <GraphitePlatformSection />
-
-        {/* 3. HOW DOES IT WORK? */}
-        <div style={{
-          width: '80vw',
-          maxWidth: '80vw',
-          margin: '4rem auto 0',
-          backgroundColor: 'transparent',
-          padding: '0'
-        }}>
-          <HomeAuditSection />
-        </div>
-
-        {/* 4. HOW IS AI CONTROLLED? */}
-        <WorkflowDiagram />
+        {/* 2.5 SERVEX × ALYSA MARKETING BANNER */}
+        <ServexAlysaBanner />
 
         {/* ORB SECTION (VOICE CALL) */}
         <div style={{
@@ -75,6 +55,26 @@ export default function Home() {
         }}>
           <OrbCardSection />
         </div>
+
+        {/* GRAPHITE PLATFORM SHOWCASE SECTION */}
+        <GraphitePlatformSection />
+
+        {/* NVIDIA DIRECT COMPUTE & ACCELERATED INFRASTRUCTURE (APIs & FINE-TUNING) */}
+        <HomeNvidiaInfraSection />
+
+        {/* 3. HOW DOES IT WORK? */}
+        <div style={{
+          width: '80vw',
+          maxWidth: '80vw',
+          margin: '4rem auto 0',
+          backgroundColor: 'transparent',
+          padding: '0'
+        }}>
+          <HomeAuditSection />
+        </div>
+
+        {/* 4. HOW IS AI CONTROLLED? */}
+        <WorkflowDiagram />
 
         {/* 5. HOW IS THE SYSTEM BUILT? */}
         <VideoEcosystemSection />
