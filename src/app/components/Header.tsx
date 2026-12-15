@@ -29,6 +29,7 @@ interface NavItem {
   desc: string;
   badge?: string;
   icon?: React.ReactNode;
+  requiresAuth?: boolean;
 }
 
 interface NavCategory {
@@ -63,21 +64,24 @@ const NAV_CATEGORIES: NavCategory[] = [
         label: 'Unified AI API Gateway',
         badge: 'FREE SUB-API',
         desc: 'Generate production-ready Sub-API keys in one click. Connect frontier open-weights LLMs to your apps with zero infrastructure overhead.',
-        icon: <FaBolt size={14} />
+        icon: <FaBolt size={14} />,
+        requiresAuth: true
       },
       {
         href: '/TrainModel',
         label: 'Custom QLoRA Fine-Tuning Studio',
         badge: 'UP TO 90% SAVINGS',
         desc: 'Turn private company manuals and workflows into a 100% owned custom model—trained fast with 4-bit QLoRA and zero vendor lock-in.',
-        icon: <FaBrain size={14} />
+        icon: <FaBrain size={14} />,
+        requiresAuth: true
       },
       {
         href: '/Librarymodel',
         label: 'Open-Weights Model Library',
         badge: 'AIR-GAPPED / GGUF',
         desc: 'Download quantized GGUF, FP16, and EXL2 weights to deploy sovereign AI on your own servers or offline hardware with total privacy.',
-        icon: <FaBook size={14} />
+        icon: <FaBook size={14} />,
+        requiresAuth: true
       },
       {
         href: '/ia_vailable',
@@ -535,11 +539,16 @@ export default function Header() {
             {/* Sub-items View - Desktop */}
             <div className="desktop-nav-categories" style={{ width: '100%', display: 'flex', justifyContent: 'center' }}>
               <div className="subnav-grid">
-                {currentCategory.items.map(item => (
+                {currentCategory.items.map(item => {
+                  const baseHref = item.href === '/AX_chat_public' && isLoggedIn ? '/AX_chat' : item.href;
+                  const targetHref = item.requiresAuth && !isLoggedIn
+                    ? `/login?redirect=${encodeURIComponent(baseHref)}`
+                    : baseHref;
+                  return (
                   <Link
                     key={item.href + item.label}
-                    href={item.href}
-                    className={`subnav-card-link ${pathname === item.href ? 'active' : ''}`}
+                    href={targetHref}
+                    className={`subnav-card-link ${pathname === baseHref ? 'active' : ''}`}
                     onClick={() => setIsOpen(false)}
                   >
                     <div className="subnav-card-header">
@@ -561,7 +570,8 @@ export default function Header() {
                     </div>
                     <span className="subnav-card-desc">{item.desc}</span>
                   </Link>
-                ))}
+                  );
+                })}
               </div>
             </div>
 
@@ -593,10 +603,15 @@ export default function Header() {
 
                   {openMobileAccordion === cat.id && (
                     <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', marginTop: '8px', paddingLeft: '4px' }}>
-                      {cat.items.map(item => (
+                      {cat.items.map(item => {
+                        const baseHref = item.href === '/AX_chat_public' && isLoggedIn ? '/AX_chat' : item.href;
+                        const targetHref = item.requiresAuth && !isLoggedIn
+                          ? `/login?redirect=${encodeURIComponent(baseHref)}`
+                          : baseHref;
+                        return (
                         <Link
                           key={item.href + item.label}
-                          href={item.href}
+                          href={targetHref}
                           style={{
                             padding: '12px 14px',
                             borderRadius: '12px',
@@ -630,7 +645,8 @@ export default function Header() {
                           </div>
                           <span style={{ fontSize: '11px', color: isDark ? '#a1a1aa' : '#666666', lineHeight: 1.4 }}>{item.desc}</span>
                         </Link>
-                      ))}
+                        );
+                      })}
                     </div>
                   )}
                 </div>

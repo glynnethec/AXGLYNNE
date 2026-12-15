@@ -28,12 +28,18 @@ export default function LoginPage() {
     window.location.href = '/';
   };
 
+  const getSafeRedirect = () => {
+    if (typeof window === 'undefined') return '/Panel';
+    const raw = new URLSearchParams(window.location.search).get('redirect') || '';
+    return raw.startsWith('/') && !raw.startsWith('//') ? raw : '/Panel';
+  };
+
   // 1. Session check: use router.replace instead of push to avoid stacking /login in history
   useEffect(() => {
     const checkSession = async () => {
       const { data } = await supabaseGoogle.auth.getSession();
       if (data?.session) {
-        router.replace('/Panel');
+        router.replace(getSafeRedirect());
       }
     };
     checkSession();
@@ -59,10 +65,11 @@ export default function LoginPage() {
 
   const handleGoogleLogin = async () => {
     try {
+      const targetRedirect = `${window.location.origin}${getSafeRedirect()}`;
       const { data, error } = await supabaseGoogle.auth.signInWithOAuth({
         provider: 'google',
         options: {
-          redirectTo: `${window.location.origin}/Panel`,
+          redirectTo: targetRedirect,
           skipBrowserRedirect: true,
         },
       });
