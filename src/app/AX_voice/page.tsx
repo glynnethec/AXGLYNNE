@@ -108,15 +108,25 @@ export default function AXVoicePage() {
     }
   };
 
-  // 🔒 PROTECCIÓN DE RUTA Y SINCRONIZACIÓN DE CUOTA DE 48H POR CUENTA
+  // 🌐 ACCESO PÚBLICO Y SINCRONIZACIÓN DE CUOTA DE 48H
   useEffect(() => {
     const checkUser = async () => {
       const user = await getCurrentUser();
-      if (!user) {
-        router.replace('/login');
-        return;
+      let uid = user?.id || '';
+      if (!uid) {
+        try {
+          let guestId = localStorage.getItem('ax_voice_guest_id');
+          if (!guestId) {
+            const bytes = new Uint8Array(6);
+            crypto.getRandomValues(bytes);
+            guestId = `guest_${Array.from(bytes, (b) => b.toString(16).padStart(2, '0')).join('')}`;
+            localStorage.setItem('ax_voice_guest_id', guestId);
+          }
+          uid = guestId;
+        } catch {
+          uid = 'default_user';
+        }
       }
-      const uid = user.id || 'default_user';
       setUserId(uid);
       userIdRef.current = uid;
 

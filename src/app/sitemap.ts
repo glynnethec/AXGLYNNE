@@ -11,6 +11,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { route: '/ia_vailable', priority: 0.95, changeFrequency: 'daily' as const },
     { route: '/Servex_solution', priority: 0.95, changeFrequency: 'weekly' as const },
     { route: '/models_provider', priority: 0.90, changeFrequency: 'daily' as const },
+    { route: '/AX_chat', priority: 0.90, changeFrequency: 'weekly' as const },
+    { route: '/AX_voice', priority: 0.90, changeFrequency: 'weekly' as const },
     { route: '/Librarymodel', priority: 0.90, changeFrequency: 'weekly' as const },
 
     // TIER 2: Technical Documentation, Architecture, Security & Leadership

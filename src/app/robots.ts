@@ -10,8 +10,6 @@ export default function robots(): MetadataRoute.Robots {
         '/login',
         '/auth/',
         '/Create_you_GLYNNE_model',
-        '/AX_chat',
-        '/AX_voice',
         '/api/'
       ],
     },

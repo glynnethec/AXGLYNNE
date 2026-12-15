@@ -27,12 +27,17 @@ export default function AXChatPage() {
   const router = useRouter();
   const pageSignal = usePageAbort();
 
-  // 🔒 PROTECCIÓN DE RUTA PARA USUARIOS LOGUEADOS
+  // 🌐 ACCESO PÚBLICO: si hay sesión la carga, si no usa perfil invitado
   useEffect(() => {
     const checkUser = async () => {
       const user = await getCurrentUser();
       if (!user) {
-        router.replace('/login');
+        setUserProfile({
+          id: 'guest',
+          name: 'Guest',
+          full_name: 'Guest',
+          email: '',
+        });
       } else {
         setUserProfile({
           ...user.raw.user_metadata,
@@ -42,7 +47,7 @@ export default function AXChatPage() {
       }
     };
     checkUser();
-  }, [router]);
+  }, []);
 
   // 🚫 INTERCEPTAR NAVEGACIÓN (Atrás / Cierre)
   useEffect(() => {
@@ -69,10 +74,10 @@ export default function AXChatPage() {
     };
   }, []);
 
-  // 📥 CARGAR LISTA DE CHATS DE SUPABASE
+  // 📥 CARGAR LISTA DE CHATS DE SUPABASE (solo usuarios autenticados)
   useEffect(() => {
     const loadChats = async () => {
-      if (userProfile?.id) {
+      if (userProfile?.id && userProfile.id !== 'guest') {
         const list = await fetchChatList(userProfile.id);
         setChatList(list);
         if (list && list.length > 0) {
@@ -249,7 +254,7 @@ export default function AXChatPage() {
 
     let activeChatId = currentChatId;
 
-    if (userProfile?.id) {
+    if (userProfile?.id && userProfile.id !== 'guest') {
       if (!activeChatId) {
         const newId = await createChatHistory(userProfile.id, newMessages);
         if (newId) {
