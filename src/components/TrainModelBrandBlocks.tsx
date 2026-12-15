@@ -6,11 +6,13 @@ import { useTheme } from '@/lib/ThemeContext';
 interface TrainModelBrandBlocksProps {
   brandPart?: string;
   blocksPart?: string;
+  compact?: boolean;
 }
 
 export default function TrainModelBrandBlocks({
   brandPart = "TrainAX",
-  blocksPart = "Panel"
+  blocksPart = "Panel",
+  compact = false
 }: TrainModelBrandBlocksProps) {
   const { theme } = useTheme();
   const isDark = theme === 'dark';
@@ -24,13 +26,15 @@ export default function TrainModelBrandBlocks({
   return (
     <section style={{
       width: '100%',
-      height: '100vh',
-      minHeight: '100vh',
+      height: compact ? 'clamp(150px, 20vh, 210px)' : '100vh',
+      minHeight: compact ? '150px' : '100vh',
       position: 'relative',
       zIndex: 10,
       boxSizing: 'border-box',
       borderTop: `1px solid ${borderLineColor}`,
       borderBottom: `1px solid ${borderLineColor}`,
+      borderRadius: compact ? '20px' : 0,
+      opacity: compact ? 0.82 : 1,
       backgroundColor: 'transparent',
       overflow: 'hidden',
       display: 'flex',
@@ -218,7 +222,7 @@ export default function TrainModelBrandBlocks({
           alignItems: 'baseline',
           position: 'relative',
           fontFamily: "'Inter', 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif",
-          fontSize: 'clamp(38px, 6vw, 84px)',
+          fontSize: compact ? 'clamp(26px, 3.4vw, 46px)' : 'clamp(38px, 6vw, 84px)',
           fontWeight: 700,
           color: textColor,
           letterSpacing: '-0.02em',

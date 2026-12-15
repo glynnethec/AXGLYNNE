@@ -1007,7 +1007,7 @@ export default function ModelsProviderPage() {
   const [activeCodeTab, setActiveCodeTab] = useState<'python' | 'node' | 'curl'>('python');
 
   // Live Gateway Interactive Tester state
-  const [nvidiaMasterKey, setNvidiaMasterKey] = useState<string>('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');
+  const [nvidiaMasterKey, setNvidiaMasterKey] = useState<string>('');
   const [keySaved, setKeySaved] = useState(false);
 
   // Full Interactive Model Chat Studio State
@@ -1253,7 +1253,9 @@ export default function ModelsProviderPage() {
 
   const handleCreateKeySubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    const randomHex = Array.from({ length: 24 }, () => Math.floor(Math.random() * 16).toString(16)).join('');
+    const randomBytes = new Uint8Array(12);
+    crypto.getRandomValues(randomBytes);
+    const randomHex = Array.from(randomBytes, (b) => b.toString(16).padStart(2, '0')).join('');
     const fullKey = `gly_sub_live_${randomHex}`;
     const dateFormatted = new Date().toLocaleDateString('es-ES', { day: 'numeric', month: 'short', year: 'numeric' });
 
@@ -1367,7 +1369,6 @@ client = OpenAI(
     api_key="${currentKey}"
 )
 
-# Inferencia simple
 response = client.chat.completions.create(
     model="${targetModel}",
     messages=[
@@ -1378,53 +1379,7 @@ response = client.chat.completions.create(
     max_tokens=2048
 )
 
-print("--- RESPUESTA INICIAL ---")
-print(response.choices[0].message.content)
-
-# ==============================================================================
-# ⚠️ [SECCIÓN DE PRUEBAS INTERACTIVAS - CHAT CLI] ⚠️
-# NOTA: Borra o comenta todo este bloque inferior al integrar en producción.
-# Solo sirve para probar la conversación continua en tiempo real desde la terminal.
-# ==============================================================================
-print("\\n" + "=" * 55)
-print(f"💬 MODO CHAT CLI ACTIVADO // Modelo: ${targetModel}")
-print("Escribe un mensaje y presiona Enter. Escribe 'salir' para terminar.")
-print("=" * 55 + "\\n")
-
-historial = [
-    {"role": "system", "content": "You are GLYNNE AI Provider Engine."}
-]
-
-while True:
-    try:
-        user_msg = input("\\n👤 Tú: ").strip()
-        if not user_msg:
-            continue
-        if user_msg.lower() in ("salir", "exit", "quit"):
-            print("👋 Sesión de chat finalizada con éxito.")
-            break
-
-        historial.append({"role": "user", "content": user_msg})
-
-        chat_response = client.chat.completions.create(
-            model="${targetModel}",
-            messages=historial,
-            temperature=0.7,
-            max_tokens=2048
-        )
-
-        reply = chat_response.choices[0].message.content
-        print(f"\\n🤖 GLYNNE: {reply}")
-        historial.append({"role": "assistant", "content": reply})
-    except KeyboardInterrupt:
-        print("\\n👋 Chat interrumpido por el usuario.")
-        break
-    except Exception as err:
-        print(f"\\n⚠️ Error en la inferencia: {err}")
-        break
-# ==============================================================================
-# ⚠️ [FIN DE LA SECCIÓN DE PRUEBA - BORRAR PARA PRODUCCIÓN]
-# ==============================================================================`;
+print(response.choices[0].message.content)`;
     }
 
     if (activeCodeTab === 'node') {
@@ -1476,25 +1431,52 @@ run();`;
 
 
         {/* MAIN CONTENT WRAPPER */}
-        <main style={{ width: '100vw', maxWidth: '100vw', margin: '0', padding: '32px 3.5vw 80px 3.5vw', position: 'relative', zIndex: 10, boxSizing: 'border-box' }}>
+        <main className="mp-main-shell" style={{ width: '90vw', maxWidth: '1500px', margin: '0 auto', padding: '32px 0 80px 0', position: 'relative', zIndex: 10, boxSizing: 'border-box' }}>
+          <style>{`
+            @media (max-width: 768px) {
+              .mp-main-shell {
+                width: 94vw !important;
+                padding: 20px 0 60px 0 !important;
+              }
+              .mp-keys-console {
+                padding: 18px !important;
+                border-radius: 20px !important;
+              }
+            }
+          `}</style>
 
           {/* TOP MAIN 1: TRAINMODEL BRAND BLOCKS ("Create API") */}
-          <div style={{ marginBottom: '40px' }}>
+          <div style={{ marginBottom: '28px' }}>
             <TrainModelBrandBlocks
               brandPart="Create"
               blocksPart="API"
+              compact
             />
           </div>
 
           {/* SECTION HEADER: CONECTA IA DIRECTO A TUS PROYECTOS */}
-          <div style={{ marginBottom: '32px' }}>
-            <div style={{ maxWidth: '840px', textAlign: 'left' }}>
+          <div style={{ marginBottom: '36px' }}>
+            <div style={{ maxWidth: '920px', textAlign: 'left' }}>
+              <span style={{
+                display: 'inline-block',
+                fontFamily: "'SF Mono', Monaco, 'Courier New', monospace",
+                fontSize: '11px',
+                letterSpacing: '0.16em',
+                textTransform: 'uppercase',
+                color: isDark ? '#a1a1aa' : '#52525b',
+                padding: '6px 14px',
+                borderRadius: '999px',
+                border: isDark ? '1px solid rgba(255,255,255,0.12)' : '1px solid rgba(0,0,0,0.08)',
+                marginBottom: '16px'
+              }}>
+                01 // GLYNNE AI GATEWAY &amp; SUB-API ENGINE
+              </span>
               <h2 style={{
-                fontSize: 'clamp(28px, 4.5vw, 48px)',
+                fontSize: 'clamp(32px, 4.4vw, 56px)',
                 fontWeight: 400,
                 color: isDark ? '#ffffff' : '#111111',
-                letterSpacing: '-0.02em',
-                lineHeight: 1.1,
+                letterSpacing: '-0.03em',
+                lineHeight: 1.06,
                 margin: '0 0 16px 0',
                 fontFamily: "var(--font-geist-sans), system-ui, -apple-system, sans-serif"
               }}>
@@ -1514,14 +1496,15 @@ run();`;
           </div>
 
           {/* GROQ-STYLE API KEYS MANAGEMENT CONSOLE (FIRST SECTION) */}
-          <div style={{ marginBottom: '40px', width: '100%' }}>
-            <div style={{
-              border: isDark ? '1px solid rgba(255, 255, 255, 0.12)' : '1px solid rgba(0, 0, 0, 0.1)',
-              backgroundColor: isDark ? 'rgba(10, 10, 10, 0.65)' : 'rgba(255, 255, 255, 0.8)',
+          <div style={{ marginBottom: '48px', width: '100%' }}>
+            <div className="mp-keys-console" style={{
+              border: isDark ? '1px solid rgba(255, 255, 255, 0.12)' : '1px solid rgba(0, 0, 0, 0.08)',
+              backgroundColor: isDark ? 'rgba(10, 10, 14, 0.72)' : 'rgba(255, 255, 255, 0.82)',
               backdropFilter: 'blur(24px)',
               WebkitBackdropFilter: 'blur(24px)',
-              borderRadius: '16px',
-              padding: '28px',
+              borderRadius: '28px',
+              padding: '32px',
+              boxShadow: isDark ? '0 24px 64px rgba(0, 0, 0, 0.45)' : '0 24px 64px rgba(0, 0, 0, 0.05)',
               display: 'flex',
               flexDirection: 'column',
               gap: '24px'
@@ -1883,13 +1866,13 @@ run();`;
               width: 100%;
             }
             .mp-chat-panel {
-              padding: 24px;
-              border-radius: 24px;
+              padding: 28px;
+              border-radius: 28px;
               height: 680px;
             }
             .mp-catalog-panel {
-              padding: 24px;
-              border-radius: 24px;
+              padding: 28px;
+              border-radius: 28px;
               height: 680px;
             }
             .mp-catalog-header {
@@ -1979,8 +1962,8 @@ run();`;
             <div
               className="mp-chat-panel"
               style={{
-                border: isDark ? '1px solid rgba(255, 255, 255, 0.12)' : '1px solid rgba(0, 0, 0, 0.1)',
-                backgroundColor: isDark ? 'rgba(10, 10, 10, 0.55)' : 'rgba(255, 255, 255, 0.65)',
+                border: isDark ? '1px solid rgba(255, 255, 255, 0.12)' : '1px solid rgba(0, 0, 0, 0.08)',
+                backgroundColor: isDark ? 'rgba(10, 10, 14, 0.72)' : 'rgba(255, 255, 255, 0.82)',
                 backdropFilter: 'blur(24px)',
                 WebkitBackdropFilter: 'blur(24px)',
                 display: 'flex',
@@ -1991,8 +1974,8 @@ run();`;
                 position: 'relative',
                 minWidth: 0,
                 boxShadow: isDark
-                  ? '0 20px 50px rgba(0, 0, 0, 0.6), 0 0 1px rgba(255, 255, 255, 0.15)'
-                  : '0 20px 50px rgba(0, 0, 0, 0.08), 0 0 1px rgba(0, 0, 0, 0.12)'
+                  ? '0 24px 64px rgba(0, 0, 0, 0.5)'
+                  : '0 24px 64px rgba(0, 0, 0, 0.06)'
               }}
             >
               {/* STUDIO CHAT HEADER */}
@@ -2358,8 +2341,8 @@ run();`;
             <div
               className="mp-catalog-panel"
               style={{
-                border: isDark ? '1px solid rgba(255, 255, 255, 0.12)' : '1px solid rgba(0, 0, 0, 0.1)',
-                backgroundColor: isDark ? 'rgba(10, 10, 10, 0.55)' : 'rgba(255, 255, 255, 0.65)',
+                border: isDark ? '1px solid rgba(255, 255, 255, 0.12)' : '1px solid rgba(0, 0, 0, 0.08)',
+                backgroundColor: isDark ? 'rgba(10, 10, 14, 0.72)' : 'rgba(255, 255, 255, 0.82)',
                 backdropFilter: 'blur(24px)',
                 WebkitBackdropFilter: 'blur(24px)',
                 display: 'flex',
@@ -2368,8 +2351,8 @@ run();`;
                 boxSizing: 'border-box',
                 minWidth: 0,
                 boxShadow: isDark
-                  ? '0 20px 50px rgba(0, 0, 0, 0.6), 0 0 1px rgba(255, 255, 255, 0.15)'
-                  : '0 20px 50px rgba(0, 0, 0, 0.08), 0 0 1px rgba(0, 0, 0, 0.12)'
+                  ? '0 24px 64px rgba(0, 0, 0, 0.5)'
+                  : '0 24px 64px rgba(0, 0, 0, 0.06)'
               }}
             >
               <div
