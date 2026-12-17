@@ -101,7 +101,7 @@ export default function HomeThirdAuditSection() {
               Architectural Rigor & Deterministic Governance
             </h2>
             <p style={{ fontSize: 'clamp(14px, 1.5vw, 16px)', color: isDark ? '#a1a1aa' : '#86868b', fontWeight: 300, letterSpacing: '0.01em', lineHeight: 1.6, margin: 0 }}>
-              AXGLYNNE (GLYNNE S.A.S.) is engineered by systems architects and AI researchers who believe artificial intelligence cannot enter mission-critical enterprise operations without strict deterministic control. We design the infrastructure that makes AI predictable, sovereign, and fully auditable.
+              AXGLYNNE (GLYNNE S.A.S., NIT 901966512) is led by CEO &amp; Lead AI Architect <strong>Alexander Quiroga</strong> (9+ years in enterprise systems architecture). We believe artificial intelligence cannot enter mission-critical operations without strict deterministic control, human-in-the-loop checkpoints, and verifiable data governance.
             </p>
 
             <div style={{ display: 'flex', gap: '24px', marginTop: '24px', flexWrap: 'wrap', justifyContent: 'flex-start', alignItems: 'center' }}>
@@ -142,7 +142,27 @@ export default function HomeThirdAuditSection() {
                 onMouseOver={(e) => { e.currentTarget.style.opacity = '0.7'; }}
                 onMouseOut={(e) => { e.currentTarget.style.opacity = '1'; }}
               >
-                Leadership & Vision <span style={{ fontSize: '15px' }}>→</span>
+                Leadership (Alexander Quiroga) <span style={{ fontSize: '15px' }}>→</span>
+              </Link>
+
+              <Link
+                href="/privacy-policy"
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '8px',
+                  color: isDark ? '#a1a1aa' : '#666666',
+                  fontSize: '14px',
+                  fontWeight: 500,
+                  textDecoration: 'none',
+                  cursor: 'pointer',
+                  letterSpacing: '0.01em',
+                  transition: 'opacity 0.2s ease',
+                }}
+                onMouseOver={(e) => { e.currentTarget.style.opacity = '0.7'; e.currentTarget.style.color = isDark ? '#ffffff' : '#111111'; }}
+                onMouseOut={(e) => { e.currentTarget.style.opacity = '1'; e.currentTarget.style.color = isDark ? '#a1a1aa' : '#666666'; }}
+              >
+                Privacy &amp; Data Governance <span style={{ fontSize: '15px' }}>→</span>
               </Link>
             </div>
           </div>

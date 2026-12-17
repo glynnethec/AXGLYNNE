@@ -87,18 +87,7 @@ export default function Home() {
         {/* 5. HOW IS THE SYSTEM BUILT? */}
         <VideoEcosystemSection />
 
-        {/* 6. DOES IT WORK IN PRACTICE? */}
-        <div className="home-section-container" style={{
-          width: '80vw',
-          maxWidth: '80vw',
-          margin: '0 auto',
-          backgroundColor: 'transparent',
-          padding: '0'
-        }}>
-          <HomeTaskAuditSection />
-        </div>
-
-        {/* 7. WHO BUILDS IT? & PROVEN AT */}
+        {/* 6. WHO BUILDS IT? & PROVEN AT */}
         <div className="home-section-container" style={{
           width: '80vw',
           maxWidth: '80vw',

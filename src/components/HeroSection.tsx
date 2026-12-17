@@ -53,7 +53,7 @@ export default function HeroSection() {
           letterSpacing: '0.01em',
           maxWidth: '900px'
         }}>
-          We build AI technology with a clear purpose: eliminating operational friction. We provide the open-weights models that power decisions, the fine-tuning and Sub-API tools your team interacts with, and the autonomous workflows that keep your business moving forward without relying on manual processes.
+          We engineer deterministic AI systems that automate mission-critical enterprise operations—connecting your ERPs, databases, and complex catalogs with governed MCP agents, private QLoRA-adapted open-weights models, and sovereign deployment.
         </p>
 
         {/* Text Links */}
