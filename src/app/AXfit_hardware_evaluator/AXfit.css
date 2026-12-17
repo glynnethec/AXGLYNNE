@@ -1,27 +1,25 @@
-/* ── AX-FIT Hardware Evaluator · Servex Specification Editorial Style ── */
+/* ── AX-FIT Hardware Evaluator · Pure Black Marketing & Product Presentation ── */
 
 .axfit-shell {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+  background: #000000;
+  color: #ffffff;
 }
 
 .axfit-main {
   flex: 1;
   width: 90vw;
-  max-width: 90vw;
+  max-width: 1240px;
   margin: 0 auto;
-  padding: 132px 0 96px;
+  padding: 124px 0 96px;
   display: flex;
   flex-direction: column;
-  gap: 32px;
-  color: #1d1d1f;
+  gap: 28px;
+  color: #ffffff;
   position: relative;
   z-index: 10;
-}
-
-[data-theme='dark'] .axfit-main {
-  color: #f5f5f7;
 }
 
 .axfit-topbar {
@@ -29,14 +27,14 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: 14px;
 }
 
 .axfit-topbar-left {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
 }
 
 .axfit-pill-btn {
@@ -50,23 +48,17 @@
   letter-spacing: 0.04em;
   text-transform: uppercase;
   text-decoration: none;
-  border: 1px solid rgba(0, 0, 0, 0.1);
-  background: rgba(255, 255, 255, 0.72);
-  backdrop-filter: blur(12px);
-  color: #1d1d1f;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: #08080a;
+  color: #f4f4f5;
   transition: all 0.2s ease;
+  cursor: pointer;
 }
 
 .axfit-pill-btn:hover {
-  background: #ffffff;
+  background: #121216;
+  border-color: rgba(255, 255, 255, 0.36);
   transform: translateY(-1px);
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.05);
-}
-
-[data-theme='dark'] .axfit-pill-btn {
-  border-color: rgba(255, 255, 255, 0.14);
-  background: rgba(255, 255, 255, 0.06);
-  color: #f5f5f7;
 }
 
 .axfit-cta-primary {
@@ -76,39 +68,43 @@
   padding: 10px 20px;
   border-radius: 999px;
   font-size: 12px;
-  font-weight: 500;
+  font-weight: 600;
   letter-spacing: 0.04em;
   text-transform: uppercase;
   text-decoration: none;
-  background: #1d1d1f;
-  color: #ffffff;
+  border: 1px solid #ffffff;
+  background: #ffffff;
+  color: #000000;
   transition: all 0.2s ease;
+  cursor: pointer;
 }
 
 .axfit-cta-primary:hover {
-  background: #000000;
+  background: #e4e4e7;
   transform: translateY(-1px);
-}
-
-[data-theme='dark'] .axfit-cta-primary {
-  background: #f5f5f7;
-  color: #000000;
 }
 
 .axfit-card {
   width: 100%;
-  background: rgba(255, 255, 255, 0.72);
-  border: 1px solid rgba(0, 0, 0, 0.12);
-  border-radius: 4px;
-  padding: 36px;
+  background: #050507;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 10px;
+  padding: 32px;
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 22px;
 }
 
-[data-theme='dark'] .axfit-card {
-  background: rgba(10, 10, 14, 0.78);
-  border-color: rgba(255, 255, 255, 0.14);
+.axfit-hero-banner {
+  width: 100%;
+  background: radial-gradient(circle at top right, rgba(255, 255, 255, 0.07), #040406 60%);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 12px;
+  padding: 36px;
+  display: grid;
+  grid-template-columns: 1.45fr auto;
+  gap: 28px;
+  align-items: center;
 }
 
 .axfit-status-row {
@@ -121,63 +117,45 @@
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background-color: rgba(0, 0, 0, 0.6);
-}
-
-[data-theme='dark'] .axfit-status-dot {
-  background-color: rgba(255, 255, 255, 0.7);
+  background-color: #22c55e;
+  box-shadow: 0 0 10px rgba(34, 197, 94, 0.65);
 }
 
 .axfit-eyebrow {
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 600;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: #86868b;
+  color: #a1a1aa;
   margin: 0;
-}
-
-.axfit-title {
-  font-size: clamp(32px, 5vw, 52px);
-  font-weight: 400;
-  letter-spacing: -0.02em;
-  line-height: 1.1;
-  margin: 0;
-  color: #111111;
-}
-
-[data-theme='dark'] .axfit-title {
-  color: #f5f5f7;
 }
 
 .axfit-section-title {
-  font-size: 28px;
-  font-weight: 400;
-  letter-spacing: -0.01em;
+  font-size: 26px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
   margin: 0;
-  color: #111111;
-}
-
-[data-theme='dark'] .axfit-section-title {
-  color: #f5f5f7;
+  color: #ffffff;
 }
 
 .axfit-subtitle {
   font-size: 15px;
-  line-height: 1.7;
-  font-weight: 300;
-  color: #6e6e73;
-  max-width: 820px;
-  margin: 0;
-}
-
-[data-theme='dark'] .axfit-subtitle {
+  line-height: 1.65;
+  font-weight: 400;
   color: #a1a1aa;
+  max-width: 780px;
+  margin: 0;
 }
 
 .axfit-grid-4 {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 16px;
+}
+
+.axfit-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
   gap: 16px;
 }
 
@@ -188,167 +166,52 @@
 }
 
 .axfit-subcard {
-  padding: 20px;
-  background: rgba(255, 255, 255, 0.65);
-  border: 1px solid rgba(0, 0, 0, 0.12);
-  border-radius: 4px;
+  padding: 22px;
+  background: #09090c;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 8px;
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  transition: all 0.25s ease;
+  gap: 10px;
+  transition: all 0.2s ease;
 }
 
 .axfit-subcard:hover {
-  border-color: rgba(0, 0, 0, 0.3);
+  border-color: rgba(255, 255, 255, 0.34);
+  background: #0e0e13;
   transform: translateY(-2px);
-}
-
-[data-theme='dark'] .axfit-subcard {
-  background: rgba(18, 18, 22, 0.55);
-  border-color: rgba(255, 255, 255, 0.14);
-}
-
-[data-theme='dark'] .axfit-subcard:hover {
-  border-color: rgba(255, 255, 255, 0.35);
 }
 
 .axfit-subcard-head {
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 16px;
-  font-weight: 500;
-  color: #111111;
-}
-
-[data-theme='dark'] .axfit-subcard-head {
-  color: #f5f5f7;
-}
-
-.axfit-subcard-text {
-  font-size: 13px;
-  color: #86868b;
-  margin: 0;
-  line-height: 1.55;
-  font-weight: 400;
-}
-
-.axfit-os-header {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 16px;
-}
-
-.axfit-os-tabs {
-  display: inline-flex;
-  padding: 4px;
-  border-radius: 999px;
-  border: 1px solid rgba(0, 0, 0, 0.08);
-  background: rgba(255, 255, 255, 0.7);
-}
-
-[data-theme='dark'] .axfit-os-tabs {
-  border-color: rgba(255, 255, 255, 0.12);
-  background: rgba(255, 255, 255, 0.04);
-}
-
-.axfit-os-tab {
-  border: none;
-  background: transparent;
-  padding: 8px 18px;
-  border-radius: 999px;
-  font-size: 12px;
-  font-weight: 500;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: #86868b;
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-
-.axfit-os-tab.is-active {
-  background: #1d1d1f;
+  font-size: 15px;
+  font-weight: 600;
   color: #ffffff;
 }
 
-[data-theme='dark'] .axfit-os-tab.is-active {
-  background: #f5f5f7;
-  color: #000000;
-}
-
-.axfit-steps {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
-.axfit-step-card {
-  border-radius: 18px;
-  border: 1px solid rgba(0, 0, 0, 0.07);
-  background: rgba(255, 255, 255, 0.78);
-  padding: 22px 24px;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-[data-theme='dark'] .axfit-step-card {
-  border-color: rgba(255, 255, 255, 0.08);
-  background: rgba(255, 255, 255, 0.03);
-}
-
-.axfit-step-head {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.axfit-step-badge {
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 11px;
-  font-weight: 600;
-  padding: 4px 10px;
-  border-radius: 999px;
-  border: 1px solid rgba(0, 0, 0, 0.1);
-  background: rgba(0, 0, 0, 0.04);
-  color: #1d1d1f;
-}
-
-[data-theme='dark'] .axfit-step-badge {
-  border-color: rgba(255, 255, 255, 0.16);
-  background: rgba(255, 255, 255, 0.08);
-  color: #f5f5f7;
-}
-
-.axfit-step-title {
-  font-size: 16px;
-  font-weight: 500;
+.axfit-subcard-text {
+  font-size: 13.5px;
+  color: #a1a1aa;
   margin: 0;
+  line-height: 1.6;
+  font-weight: 400;
 }
 
-/* ── Command Sections (Cohesive Servex Editorial Style) ── */
 .axfit-code-bar {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
   padding: 14px 18px;
-  border-radius: 14px;
-  border: 1px solid rgba(0, 0, 0, 0.08);
-  background: rgba(255, 255, 255, 0.9);
-  color: #111111;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: #000000;
+  color: #ffffff;
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 13px;
-  font-weight: 500;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
-}
-
-[data-theme='dark'] .axfit-code-bar {
-  background: rgba(255, 255, 255, 0.05);
-  color: #f5f5f7;
-  border-color: rgba(255, 255, 255, 0.12);
+  font-size: 14px;
+  font-weight: 600;
 }
 
 .axfit-code-bar code {
@@ -358,10 +221,10 @@
 
 .axfit-copy-btn {
   flex-shrink: 0;
-  border: 1px solid rgba(0, 0, 0, 0.1);
-  background: rgba(0, 0, 0, 0.04);
-  color: #1d1d1f;
-  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: #111115;
+  color: #ffffff;
+  border-radius: 6px;
   padding: 6px 8px;
   cursor: pointer;
   display: inline-flex;
@@ -371,94 +234,61 @@
 }
 
 .axfit-copy-btn:hover {
-  background: rgba(0, 0, 0, 0.09);
+  background: #27272a;
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+.axfit-qr-box {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 18px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: #000000;
+  text-decoration: none;
+  color: #ffffff;
+  transition: all 0.2s ease;
+}
+
+.axfit-qr-box:hover {
+  border-color: rgba(255, 255, 255, 0.42);
   transform: translateY(-1px);
 }
 
-[data-theme='dark'] .axfit-copy-btn {
-  border-color: rgba(255, 255, 255, 0.14);
-  background: rgba(255, 255, 255, 0.08);
-  color: #f5f5f7;
-}
-
-[data-theme='dark'] .axfit-copy-btn:hover {
-  background: rgba(255, 255, 255, 0.16);
-}
-
-.axfit-why {
-  display: flex;
-  align-items: flex-start;
-  gap: 8px;
-  font-size: 13px;
-  line-height: 1.6;
-  color: #6e6e73;
-  font-weight: 400;
-}
-
-[data-theme='dark'] .axfit-why {
-  color: #a1a1aa;
-}
-
 .axfit-terminal-pre {
-  border-radius: 16px;
-  border: 1px solid rgba(0, 0, 0, 0.08);
-  background: rgba(255, 255, 255, 0.85);
-  color: #1d1d1f;
-  padding: 22px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: #000000;
+  color: #f4f4f5;
+  padding: 20px;
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 11px;
+  font-size: 11.5px;
   line-height: 1.55;
   overflow-x: auto;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.03);
-}
-
-[data-theme='dark'] .axfit-terminal-pre {
-  background: rgba(255, 255, 255, 0.04);
-  color: #e4e4e7;
-  border-color: rgba(255, 255, 255, 0.1);
 }
 
 .axfit-cmd-list {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 10px;
 }
 
 .axfit-cmd-item {
-  border-radius: 14px;
-  border: 1px solid rgba(0, 0, 0, 0.06);
-  background: rgba(255, 255, 255, 0.82);
-  color: #111111;
-  padding: 15px 18px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: #09090c;
+  color: #ffffff;
+  padding: 14px 16px;
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
+  gap: 5px;
   transition: all 0.2s ease;
 }
 
 .axfit-cmd-item:hover {
-  background: #ffffff;
-  transform: translateY(-1px);
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05);
-}
-
-.axfit-cmd-item .axfit-subcard-text {
-  color: #6e6e73;
-}
-
-[data-theme='dark'] .axfit-cmd-item {
-  background: rgba(255, 255, 255, 0.04);
-  color: #f5f5f7;
-  border-color: rgba(255, 255, 255, 0.08);
-}
-
-[data-theme='dark'] .axfit-cmd-item:hover {
-  background: rgba(255, 255, 255, 0.07);
-}
-
-[data-theme='dark'] .axfit-cmd-item .axfit-subcard-text {
-  color: #a1a1aa;
+  background: #101015;
+  border-color: rgba(255, 255, 255, 0.24);
 }
 
 .axfit-cmd-top {
@@ -472,20 +302,38 @@
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   font-size: 12px;
   font-weight: 600;
+  color: #ffffff;
   word-break: break-all;
 }
 
+.axfit-os-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 500;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: #09090c;
+  color: #e4e4e7;
+}
+
 @media (max-width: 960px) {
+  .axfit-hero-banner {
+    grid-template-columns: 1fr;
+    padding: 24px 20px;
+  }
 
   .axfit-grid-2 {
     grid-template-columns: 1fr;
   }
 
   .axfit-card {
-    padding: 24px 20px;
+    padding: 22px 18px;
   }
 
   .axfit-main {
-    padding: 108px 0 72px;
+    padding: 104px 0 72px;
   }
 }
