@@ -20,9 +20,9 @@ export const metadata: Metadata = {
   applicationName: 'AXGLYNNE',
   title: {
     template: '%s | AXGLYNNE (GLYNNE S.A.S.)',
-    default: 'AXGLYNNE (GLYNNE S.A.S.) | AI Infrastructure, Harness Control & Open-Weights Research Center',
+    default: 'AXGLYNNE | Sovereign AI Infrastructure & Open-Weights',
   },
-  description: 'AXGLYNNE (GLYNNE S.A.S.) is an Artificial Intelligence infrastructure and mission-critical software architecture corporation. We engineer deterministic AI Harness control systems and operate an AI Research Center building free developer tools to obtain, evaluate, and adapt open-weights models (QLoRA, GGUF, MCP, Free APIs).',
+  description: 'Sovereign AI infrastructure by GLYNNE S.A.S.: deterministic AI Harness, OpenAI-compatible API Gateway, QLoRA Studio, GGUF library, and MCP without vendor lock-in.',
   authors: [{ name: 'Alexander Quiroga', url: 'https://axglynne.com/CEO_GLYNNE' }],
   creator: 'AXGLYNNE (GLYNNE S.A.S.)',
   publisher: 'GLYNNE S.A.S.',
@@ -36,6 +36,9 @@ export const metadata: Metadata = {
     'AI Harness Control Systems',
     'Deterministic AI Engineering',
     'AI Research Center for Developers',
+    'Sovereign AI Infrastructure',
+    'OpenAI-Compatible API Gateway',
+    'No Vendor Lock-In AI',
     'Open-Weights Model Adaptation',
     'Free AI Models API Gateway',
     'QLoRA Fine-Tuning & Unsloth',
@@ -69,7 +72,7 @@ export const metadata: Metadata = {
     type: 'website',
     images: [
       {
-        url: '/logos/GLYNNE.svg',
+        url: '/logos/GLYNNE.png',
         width: 1200,
         height: 630,
         alt: 'AXGLYNNE (GLYNNE S.A.S.) AI Infrastructure & Mission-Critical Software',
@@ -80,7 +83,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'AXGLYNNE | AI Infrastructure & Mission-Critical Software Architecture',
     description: 'Deterministic AI Harness control systems and open-weights developer tools (Free APIs, GGUF Library, QLoRA Fine-Tuning, AX-FIT CLI).',
-    images: ['/logos/GLYNNE.svg'],
+    images: ['/logos/GLYNNE.png'],
   },
 };
 
@@ -259,6 +262,15 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       suppressHydrationWarning
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
+      <head>
+        <link rel="me" href="https://github.com/AXGLYNNE" />
+        <link rel="me" href="https://huggingface.co/AXGLYNNE-AI" />
+        <link rel="me" href="https://www.crunchbase.com/organization/axglynne" />
+        <link rel="me" href="https://clutch.co/profile/axglynne" />
+        <link rel="me" href="https://www.linkedin.com/company/axglynne/" />
+        <link rel="me" href="https://www.youtube.com/@AXGLYNNE" />
+        <link rel="me" href="https://www.instagram.com/glynneai" />
+      </head>
       <body className="min-h-full flex flex-col">
         <script
           type="application/ld+json"

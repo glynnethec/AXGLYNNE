@@ -7,6 +7,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const routesWithPriority = [
     // TIER 1: Core Public Platform, AI Harness Solutions, Catalogs & Developer Research
     { route: '', priority: 1.0, changeFrequency: 'daily' as const },
+    { route: '/models_provider', priority: 0.95, changeFrequency: 'weekly' as const },
+    { route: '/TrainModel', priority: 0.95, changeFrequency: 'weekly' as const },
+    { route: '/Librarymodel', priority: 0.90, changeFrequency: 'weekly' as const },
     { route: '/Methodology', priority: 0.95, changeFrequency: 'weekly' as const },
     { route: '/Servex_solution', priority: 0.95, changeFrequency: 'weekly' as const },
     { route: '/ia_vailable', priority: 0.90, changeFrequency: 'daily' as const },
