@@ -1,382 +1,476 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import Link from 'next/link';
 import { useTheme } from '@/lib/ThemeContext';
-import { FiArrowUpRight, FiCopy, FiCheck, FiTerminal, FiDownloadCloud } from 'react-icons/fi';
+import {
+  FiArrowUpRight,
+  FiCopy,
+  FiCheck,
+  FiTerminal,
+  FiCpu,
+  FiActivity,
+  FiDownloadCloud,
+  FiPackage,
+} from 'react-icons/fi';
 
-const ORBIT_NODES = [
-  { tag: 'VRAM', label: 'GPU & Metal', metric: 'REAL %' },
-  { tag: 'GGUF', label: 'Quantization', metric: 'Q8→IQ1' },
-  { tag: 'SPEED', label: 'Throughput', metric: 'TOK/S' },
-  { tag: 'MODELS', label: 'Open-Weights', metric: '30+' },
-  { tag: 'CLI', label: 'glynne-ax-fit', metric: 'NO OOM' },
+const PILLARS = [
+  {
+    num: '01',
+    icon: <FiCpu size={16} />,
+    title: 'Real Hardware & Bandwidth Audit',
+    desc: 'Scans CPU cores, SIMD extensions (NEON/AVX2), actual free RAM, Apple Metal / NVIDIA CUDA / AMD ROCm VRAM, and measures sustained memory bandwidth in GB/s.',
+  },
+  {
+    num: '02',
+    icon: <FiActivity size={16} />,
+    title: 'Exact Mem% & Zero-OOM Fit Math',
+    desc: 'Calculates Weights + KV Cache + Runtime Overhead across 30+ open-weights models (1B to 123B) and recommends the exact .gguf quantization (Q8_0 to IQ1_M) before downloading.',
+  },
+  {
+    num: '03',
+    icon: <FiDownloadCloud size={16} />,
+    title: 'Direct PyPI CLI & GGUF Bridge',
+    desc: 'Install globally in one command from PyPI, inspect local runtimes (Ollama / llama.cpp), export --json telemetry for CI/CD, or download weights directly from /Librarymodel.',
+  },
 ];
 
 export default function HomeAxFitBanner() {
   const { theme } = useTheme();
   const isDark = theme === 'dark';
-  const [spin, setSpin] = useState(0);
-  const [copied, setCopied] = useState(false);
+  const [copiedId, setCopiedId] = useState<string | null>(null);
 
-  const installCmd = 'pipx install glynne-ax-fit';
+  const pipxCmd = 'pipx install glynne-ax-fit';
+  const pipCmd = 'pip install glynne-ax-fit';
 
-  useEffect(() => {
-    let rafId: number;
-    let last = performance.now();
+  const textColor = isDark ? '#ffffff' : '#111111';
+  const subtextColor = isDark ? '#a1a1aa' : '#52525b';
+  const borderLine = isDark ? 'rgba(255, 255, 255, 0.12)' : 'rgba(0, 0, 0, 0.1)';
+  const cardBg = isDark ? 'rgba(14, 14, 18, 0.65)' : 'rgba(255, 255, 255, 0.72)';
+  const pillBg = isDark ? 'rgba(255, 255, 255, 0.04)' : 'rgba(0, 0, 0, 0.03)';
+  const monoFont = "'SF Mono', Monaco, 'Courier New', monospace";
 
-    const tick = (now: number) => {
-      const dt = (now - last) / 1000;
-      last = now;
-      setSpin((prev) => (prev + dt * 0.35) % (Math.PI * 200));
-      rafId = requestAnimationFrame(tick);
-    };
-
-    rafId = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(rafId);
-  }, []);
-
-  const handleCopy = async () => {
+  const handleCopy = async (id: string, value: string) => {
     try {
-      await navigator.clipboard.writeText(installCmd);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 1800);
+      await navigator.clipboard.writeText(value);
+      setCopiedId(id);
+      setTimeout(() => setCopiedId(null), 1800);
     } catch {
       // Clipboard API unavailable
     }
   };
 
-  const center = 260;
-  const orbitRadius = 175;
-
   return (
     <section
-      aria-label="AX-FIT Hardware Evaluator Banner"
       style={{
-        width: '90vw',
-        maxWidth: '90vw',
+        width: '80vw',
+        maxWidth: '80vw',
         margin: '4.5rem auto',
         position: 'relative',
         zIndex: 10,
       }}
+      className="home-section-container"
     >
       <div
         style={{
           width: '100%',
-          borderRadius: '28px',
-          border: isDark ? '1px solid rgba(255,255,255,0.12)' : '1px solid rgba(0,0,0,0.09)',
-          background: isDark ? 'rgba(10, 10, 14, 0.78)' : 'rgba(255, 255, 255, 0.72)',
-          backdropFilter: 'blur(22px)',
-          WebkitBackdropFilter: 'blur(22px)',
-          boxShadow: isDark
-            ? '0 20px 60px rgba(0,0,0,0.55)'
-            : '0 20px 50px rgba(0,0,0,0.05)',
-          padding: 'clamp(28px, 4vw, 56px)',
-          display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
-          alignItems: 'center',
-          gap: '40px',
-          overflow: 'hidden',
+          background: cardBg,
+          backdropFilter: 'blur(20px)',
+          WebkitBackdropFilter: 'blur(20px)',
+          border: `1px solid ${borderLine}`,
+          borderRadius: '24px',
+          padding: 'clamp(24px, 3.5vw, 48px)',
+          display: 'flex',
+          flexDirection: 'column',
+          gap: '32px',
         }}
       >
-        {/* Left: Editorial Copy & Actions */}
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '20px', textAlign: 'left' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-            <span
-              style={{
-                width: '8px',
-                height: '8px',
-                borderRadius: '50%',
-                backgroundColor: '#34C759',
-                display: 'inline-block',
-              }}
-            />
-            <span
-              style={{
-                fontFamily: 'ui-monospace, SFMono-Regular, Menlo, monospace',
-                fontSize: '11px',
-                fontWeight: 600,
-                letterSpacing: '0.14em',
-                textTransform: 'uppercase',
-                color: '#86868b',
-              }}
-            >
-              GLYNNE AX-FIT · HARDWARE &amp; QUANTIZATION CLI
-            </span>
-          </div>
-
-          <h2
-            style={{
-              fontFamily: "'Outfit', sans-serif",
-              fontSize: 'clamp(28px, 3.6vw, 46px)',
-              fontWeight: 700,
-              lineHeight: 1.08,
-              letterSpacing: '-0.03em',
-              margin: 0,
-              color: isDark ? '#f5f5f7' : '#111111',
-            }}
-          >
-            We give you the models.{' '}
-            <span style={{ color: '#86868b', fontWeight: 400 }}>
-              Run this and know exactly which one runs without guessing.
-            </span>
-          </h2>
-
-          <p
-            style={{
-              fontSize: '15px',
-              lineHeight: 1.65,
-              fontWeight: 300,
-              margin: 0,
-              color: isDark ? '#a1a1aa' : '#6e6e73',
-              maxWidth: '540px',
-            }}
-          >
-            Install <code style={{ fontFamily: 'monospace' }}>glynne-ax-fit</code> in your terminal to audit your
-            GPU, VRAM, available RAM, and real memory bandwidth. Instantly discover which model from our library fits on
-            your machine, what percentage of memory it uses, and in which <code style={{ fontFamily: 'monospace' }}>.gguf</code> quantization.
-          </p>
-
-          {/* Copy Command Pill */}
+        {/* 01. TOP STATUS HEADER */}
+        <div
+          style={{
+            display: 'flex',
+            flexWrap: 'wrap',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            gap: '12px',
+          }}
+        >
           <div
             style={{
-              display: 'flex',
+              display: 'inline-flex',
               alignItems: 'center',
-              justifyContent: 'space-between',
-              gap: '12px',
-              padding: '12px 16px',
-              borderRadius: '14px',
-              border: isDark ? '1px solid rgba(255,255,255,0.14)' : '1px solid rgba(0,0,0,0.1)',
-              background: isDark ? 'rgba(255,255,255,0.04)' : 'rgba(255,255,255,0.9)',
-              fontFamily: 'ui-monospace, SFMono-Regular, Menlo, monospace',
-              fontSize: '12px',
-              color: isDark ? '#f4f4f5' : '#111111',
+              gap: '10px',
+              padding: '8px 16px',
+              borderRadius: '999px',
+              backgroundColor: pillBg,
+              border: `1px solid ${borderLine}`,
+              fontFamily: monoFont,
+              fontSize: '11px',
+              color: subtextColor,
+              letterSpacing: '0.06em',
             }}
           >
-            <code style={{ overflowX: 'auto', whiteSpace: 'nowrap' }}>{installCmd}</code>
-            <button
-              type="button"
-              onClick={handleCopy}
-              title="Copy command"
+            <span
               style={{
-                flexShrink: 0,
-                border: isDark ? '1px solid rgba(255,255,255,0.16)' : '1px solid rgba(0,0,0,0.1)',
-                background: isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.04)',
-                color: isDark ? '#f5f5f7' : '#111111',
-                borderRadius: '8px',
-                padding: '6px 8px',
-                cursor: 'pointer',
-                display: 'inline-flex',
-                alignItems: 'center',
+                width: '7px',
+                height: '7px',
+                borderRadius: '50%',
+                backgroundColor: '#22c55e',
               }}
-            >
-              {copied ? <FiCheck size={14} /> : <FiCopy size={14} />}
-            </button>
+            />
+            <span>GLYNNE AX-FIT // OFFICIAL PYPI PACKAGE (v0.1.0)</span>
           </div>
 
-          {/* CTA Buttons */}
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px', paddingTop: '4px' }}>
-            <Link
-              href="/AXfit_hardware_evaluator"
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
+            <a
+              href="https://pypi.org/project/glynne-ax-fit/"
+              target="_blank"
+              rel="noreferrer"
               style={{
                 display: 'inline-flex',
                 alignItems: 'center',
-                gap: '8px',
-                padding: '12px 22px',
+                gap: '6px',
+                padding: '7px 14px',
                 borderRadius: '999px',
-                background: isDark ? '#f5f5f7' : '#1d1d1f',
-                color: isDark ? '#000000' : '#ffffff',
-                fontSize: '12px',
-                fontWeight: 600,
-                letterSpacing: '0.06em',
-                textTransform: 'uppercase',
+                border: `1px solid ${borderLine}`,
+                backgroundColor: pillBg,
+                color: textColor,
+                fontFamily: monoFont,
+                fontSize: '11px',
                 textDecoration: 'none',
               }}
             >
-              <FiTerminal size={14} />
-              <span>View guide &amp; install</span>
-              <FiArrowUpRight size={14} />
-            </Link>
-
-            <Link
-              href="/Librarymodel"
+              <FiPackage size={12} />
+              <span>PyPI</span>
+              <FiArrowUpRight size={12} />
+            </a>
+            <a
+              href="https://github.com/AXGLYNNE/AX-fit-aimodels"
+              target="_blank"
+              rel="noreferrer"
               style={{
                 display: 'inline-flex',
                 alignItems: 'center',
-                gap: '8px',
-                padding: '12px 20px',
+                gap: '6px',
+                padding: '7px 14px',
                 borderRadius: '999px',
-                border: isDark ? '1px solid rgba(255,255,255,0.16)' : '1px solid rgba(0,0,0,0.12)',
-                background: isDark ? 'rgba(255,255,255,0.04)' : 'rgba(255,255,255,0.85)',
-                color: isDark ? '#f5f5f7' : '#1d1d1f',
-                fontSize: '12px',
-                fontWeight: 500,
-                letterSpacing: '0.06em',
-                textTransform: 'uppercase',
+                border: `1px solid ${borderLine}`,
+                backgroundColor: pillBg,
+                color: textColor,
+                fontFamily: monoFont,
+                fontSize: '11px',
                 textDecoration: 'none',
               }}
             >
-              <FiDownloadCloud size={14} />
-              <span>Explore Models</span>
-            </Link>
+              <span>GitHub · MIT</span>
+              <FiArrowUpRight size={12} />
+            </a>
           </div>
         </div>
 
-        {/* Right: Orbital GLYNNE.svg + Concentric Circles + 5 Ecosystem Cards (Servex Intro style) */}
+        {/* 02. EDITORIAL HEADLINE + MINI RICH TERMINAL */}
         <div
           style={{
-            position: 'relative',
-            width: '100%',
-            maxWidth: '520px',
-            height: '460px',
-            margin: '0 auto',
-            display: 'flex',
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
+            gap: 'clamp(24px, 4vw, 48px)',
             alignItems: 'center',
-            justifyContent: 'center',
           }}
         >
-          <svg
-            viewBox="0 0 520 520"
-            style={{
-              position: 'absolute',
-              inset: 0,
-              width: '100%',
-              height: '100%',
-              pointerEvents: 'none',
-            }}
-          >
-            {/* Outer dashed orbital ring */}
-            <circle
-              cx={center}
-              cy={center}
-              r={orbitRadius}
-              fill="none"
-              stroke={isDark ? '#E4E4E7' : '#111111'}
-              strokeWidth="1.4"
-              strokeDasharray="7 7"
-              strokeDashoffset={-spin * 28}
-              opacity={isDark ? 0.28 : 0.25}
-            />
-            {/* Middle segmented rotating ring */}
-            <circle
-              cx={center}
-              cy={center}
-              r={136}
-              fill="none"
-              stroke={isDark ? '#71717A' : '#9CA3AF'}
-              strokeWidth="1.2"
-              strokeDasharray="110 42 70 36"
-              transform={`rotate(${(spin * 180) / Math.PI} ${center} ${center})`}
-              opacity={isDark ? 0.42 : 0.4}
-            />
-            {/* Inner ring */}
-            <circle
-              cx={center}
-              cy={center}
-              r={96}
-              fill="none"
-              stroke={isDark ? '#3F3F46' : '#D1D5DB'}
-              strokeWidth="1"
-              opacity={isDark ? 0.5 : 0.55}
-            />
-          </svg>
-
-          {/* Centered GLYNNE SVG Logo */}
-          <div
-            style={{
-              position: 'relative',
-              zIndex: 4,
-              width: '112px',
-              height: '112px',
-              borderRadius: '50%',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              background: isDark ? 'rgba(18, 18, 22, 0.92)' : 'rgba(255, 255, 255, 0.96)',
-              border: isDark ? '1px solid rgba(255,255,255,0.16)' : '1px solid rgba(0,0,0,0.08)',
-              boxShadow: isDark
-                ? '0 16px 40px rgba(0, 0, 0, 0.65)'
-                : '0 16px 36px rgba(0, 0, 0, 0.08)',
-            }}
-          >
-            <img
-              src="/GLYNNE.svg"
-              alt="GLYNNE"
+          {/* Left Column: Marketing & Technical Narrative */}
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+            <div
               style={{
-                width: '62px',
-                height: '62px',
-                objectFit: 'contain',
-                filter: isDark ? 'brightness(0) invert(1)' : 'none',
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '8px',
+                fontFamily: monoFont,
+                fontSize: '11px',
+                letterSpacing: '0.14em',
+                textTransform: 'uppercase',
+                color: subtextColor,
+                fontWeight: 600,
               }}
-            />
-          </div>
+            >
+              <FiTerminal size={13} />
+              <span>LOCAL HARDWARE EVALUATOR // ZERO-OOM DEPLOYMENT</span>
+            </div>
 
-          {/* 5 Orbiting Ecosystem Cards */}
-          {ORBIT_NODES.map((node, i) => {
-            const angle = (i / ORBIT_NODES.length) * Math.PI * 2 - Math.PI / 2 + spin * 0.45;
-            const xPct = 50 + (Math.cos(angle) * orbitRadius * 100) / 520;
-            const yPct = 50 + (Math.sin(angle) * orbitRadius * 100) / 520;
+            <h2
+              style={{
+                margin: 0,
+                fontSize: 'clamp(26px, 3.2vw, 42px)',
+                fontWeight: 400,
+                lineHeight: 1.12,
+                letterSpacing: '-0.03em',
+                color: textColor,
+              }}
+            >
+              Know Which Open-Weights Model Fits Your Machine Before Downloading a Single Gigabyte
+            </h2>
 
-            return (
+            <p
+              style={{
+                margin: 0,
+                fontSize: 'clamp(14px, 1.15vw, 15.5px)',
+                lineHeight: 1.65,
+                color: subtextColor,
+                fontWeight: 300,
+              }}
+            >
+              Stop guessing quantization sizes or crashing local servers with Out-Of-Memory errors.{' '}
+              <strong style={{ color: textColor, fontWeight: 500 }}>glynne-ax-fit</strong> is our open-source Python CLI
+              published on <strong style={{ color: textColor, fontWeight: 500 }}>PyPI</strong> that audits your CPU,
+              free RAM, GPU/Metal VRAM, and memory bandwidth—recommending the exact{' '}
+              <code style={{ fontFamily: monoFont, fontSize: '0.9em', color: textColor }}>.gguf</code> quantization and
+              expected <code style={{ fontFamily: monoFont, fontSize: '0.9em', color: textColor }}>tok/s</code> for your
+              hardware.
+            </p>
+
+            {/* Quick Copy Install Pills */}
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px', marginTop: '4px' }}>
               <div
-                key={node.tag}
                 style={{
-                  position: 'absolute',
-                  left: `${xPct}%`,
-                  top: `${yPct}%`,
-                  transform: 'translate(-50%, -50%)',
-                  width: '126px',
-                  padding: '9px 11px',
-                  borderRadius: '12px',
-                  backgroundColor: isDark ? 'rgba(18, 18, 22, 0.94)' : '#FFFFFF',
-                  border: isDark ? '1px solid rgba(255,255,255,0.14)' : '1px solid #E5E7EB',
-                  boxShadow: isDark
-                    ? '0 12px 28px rgba(0, 0, 0, 0.55)'
-                    : '0 10px 24px rgba(0, 0, 0, 0.07)',
-                  zIndex: 5,
-                  display: 'flex',
-                  flexDirection: 'column',
-                  gap: '3px',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '10px',
+                  padding: '9px 14px',
+                  borderRadius: '10px',
+                  border: `1px solid ${borderLine}`,
+                  backgroundColor: isDark ? 'rgba(0,0,0,0.45)' : 'rgba(255,255,255,0.85)',
+                  fontFamily: monoFont,
+                  fontSize: '12px',
+                  color: textColor,
                 }}
               >
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                  <span
-                    style={{
-                      fontFamily: 'ui-monospace, SFMono-Regular, Menlo, monospace',
-                      fontSize: '9px',
-                      fontWeight: 700,
-                      letterSpacing: '0.08em',
-                      color: '#86868b',
-                    }}
-                  >
-                    {node.tag}
-                  </span>
-                  <span
-                    style={{
-                      fontFamily: 'ui-monospace, SFMono-Regular, Menlo, monospace',
-                      fontSize: '9px',
-                      fontWeight: 700,
-                      color: isDark ? '#f5f5f7' : '#111111',
-                    }}
-                  >
-                    {node.metric}
-                  </span>
-                </div>
-                <span
+                <code>{pipxCmd}</code>
+                <button
+                  type="button"
+                  onClick={() => handleCopy('pipx', pipxCmd)}
+                  title="Copy pipx command"
                   style={{
-                    fontSize: '11px',
-                    fontWeight: 500,
-                    color: isDark ? '#e4e4e7' : '#1d1d1f',
-                    whiteSpace: 'nowrap',
-                    overflow: 'hidden',
-                    textOverflow: 'ellipsis',
+                    background: 'transparent',
+                    border: 'none',
+                    color: subtextColor,
+                    cursor: 'pointer',
+                    display: 'inline-flex',
+                    padding: 0,
                   }}
                 >
-                  {node.label}
-                </span>
+                  {copiedId === 'pipx' ? <FiCheck size={14} color="#22c55e" /> : <FiCopy size={14} />}
+                </button>
               </div>
-            );
-          })}
+
+              <div
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '10px',
+                  padding: '9px 14px',
+                  borderRadius: '10px',
+                  border: `1px solid ${borderLine}`,
+                  backgroundColor: isDark ? 'rgba(0,0,0,0.45)' : 'rgba(255,255,255,0.85)',
+                  fontFamily: monoFont,
+                  fontSize: '12px',
+                  color: textColor,
+                }}
+              >
+                <code>{pipCmd}</code>
+                <button
+                  type="button"
+                  onClick={() => handleCopy('pip', pipCmd)}
+                  title="Copy pip command"
+                  style={{
+                    background: 'transparent',
+                    border: 'none',
+                    color: subtextColor,
+                    cursor: 'pointer',
+                    display: 'inline-flex',
+                    padding: 0,
+                  }}
+                >
+                  {copiedId === 'pip' ? <FiCheck size={14} color="#22c55e" /> : <FiCopy size={14} />}
+                </button>
+              </div>
+            </div>
+
+            {/* Primary CTAs */}
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px', marginTop: '8px' }}>
+              <Link
+                href="/AXfit_hardware_evaluator"
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '8px',
+                  padding: '12px 22px',
+                  borderRadius: '999px',
+                  backgroundColor: textColor,
+                  color: isDark ? '#000000' : '#ffffff',
+                  fontSize: '12px',
+                  fontWeight: 600,
+                  letterSpacing: '0.05em',
+                  textTransform: 'uppercase',
+                  textDecoration: 'none',
+                }}
+              >
+                <span>View AX-FIT Documentation &amp; Live Demo</span>
+                <FiArrowUpRight size={14} />
+              </Link>
+
+              <Link
+                href="/Librarymodel"
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '8px',
+                  padding: '12px 20px',
+                  borderRadius: '999px',
+                  border: `1px solid ${borderLine}`,
+                  backgroundColor: pillBg,
+                  color: textColor,
+                  fontSize: '12px',
+                  fontWeight: 500,
+                  letterSpacing: '0.04em',
+                  textTransform: 'uppercase',
+                  textDecoration: 'none',
+                }}
+              >
+                <span>Explore GGUF Library</span>
+                <FiArrowUpRight size={14} />
+              </Link>
+            </div>
+          </div>
+
+          {/* Right Column: Authentic Rich Terminal Output Preview */}
+          <div
+            style={{
+              background: '#0b0d12',
+              color: '#e4e4e7',
+              borderRadius: '16px',
+              border: '1px solid rgba(255,255,255,0.12)',
+              overflow: 'hidden',
+              fontFamily: monoFont,
+              fontSize: '11px',
+              lineHeight: 1.55,
+              boxShadow: '0 20px 50px rgba(0,0,0,0.35)',
+            }}
+          >
+            <div
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                padding: '10px 14px',
+                background: '#161922',
+                borderBottom: '1px solid rgba(255,255,255,0.08)',
+              }}
+            >
+              <div style={{ display: 'flex', gap: '6px' }}>
+                <span style={{ width: 9, height: 9, borderRadius: '50%', background: '#ff5f56' }} />
+                <span style={{ width: 9, height: 9, borderRadius: '50%', background: '#ffbd2e' }} />
+                <span style={{ width: 9, height: 9, borderRadius: '50%', background: '#27c93f' }} />
+              </div>
+              <span style={{ color: '#9ca3af', fontSize: '10.5px' }}>glynne-ax-fit · Rich CLI</span>
+              <span style={{ color: '#22d3ee', fontSize: '10px' }}>PyPI v0.1.0</span>
+            </div>
+
+            <div style={{ padding: '16px', display: 'flex', flexDirection: 'column', gap: '10px' }}>
+              <div style={{ color: '#9ca3af' }}>
+                <span style={{ color: '#22c55e' }}>➜</span> ~ <span style={{ color: '#ffffff' }}>glynne-ax-fit</span>
+              </div>
+
+              <div style={{ border: '1px solid #06b6d4', borderRadius: '8px', padding: '8px 10px' }}>
+                <div style={{ color: '#22d3ee', fontWeight: 700, marginBottom: '2px' }}>
+                  GLYNNE AX-FIT v0.1.0 · HARDWARE INSPECTOR
+                </div>
+                <div style={{ color: '#d4d4d8' }}>
+                  Apple M3 Pro (12C) · 24.8 GB Free · <span style={{ color: '#22c55e' }}>27.0 GB Metal</span> · ~150 GB/s
+                </div>
+              </div>
+
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '4px', fontSize: '10.5px' }}>
+                <div style={{ display: 'grid', gridTemplateColumns: '1.6fr 0.7fr 0.6fr 0.6fr 0.8fr', color: '#22d3ee', borderBottom: '1px solid rgba(255,255,255,0.12)', paddingBottom: '3px' }}>
+                  <span>Model</span>
+                  <span>Quant</span>
+                  <span>Mem%</span>
+                  <span>tok/s</span>
+                  <span>Status</span>
+                </div>
+                <div style={{ display: 'grid', gridTemplateColumns: '1.6fr 0.7fr 0.6fr 0.6fr 0.8fr' }}>
+                  <span style={{ color: '#ffffff', fontWeight: 600 }}>DeepSeek V2 Lite</span>
+                  <span style={{ color: '#e879f9' }}>Q8_0</span>
+                  <span style={{ color: '#facc15' }}>92%</span>
+                  <span>21.5</span>
+                  <span style={{ color: '#22c55e', fontWeight: 700 }}>OPTIMAL</span>
+                </div>
+                <div style={{ display: 'grid', gridTemplateColumns: '1.6fr 0.7fr 0.6fr 0.6fr 0.8fr' }}>
+                  <span style={{ color: '#ffffff', fontWeight: 600 }}>Qwen 2.5 Coder 7B</span>
+                  <span style={{ color: '#e879f9' }}>Q8_0</span>
+                  <span style={{ color: '#22c55e' }}>49%</span>
+                  <span>34.2</span>
+                  <span style={{ color: '#22c55e', fontWeight: 700 }}>OPTIMAL</span>
+                </div>
+                <div style={{ display: 'grid', gridTemplateColumns: '1.6fr 0.7fr 0.6fr 0.6fr 0.8fr' }}>
+                  <span style={{ color: '#ffffff', fontWeight: 600 }}>Qwen 2.5 72B</span>
+                  <span style={{ color: '#e879f9' }}>Q3_K_M</span>
+                  <span style={{ color: '#ef4444' }}>202%</span>
+                  <span>-</span>
+                  <span style={{ color: '#ef4444', fontWeight: 700 }}>NO FIT</span>
+                </div>
+              </div>
+
+              <div style={{ border: '1px solid #22c55e', borderRadius: '8px', padding: '8px 10px', fontSize: '10.5px' }}>
+                <div style={{ color: '#22c55e', fontWeight: 700 }}>GLYNNE SMART DIAGNOSTICS</div>
+                <div style={{ color: '#d4d4d8' }}>
+                  Run: <span style={{ color: '#22d3ee' }}>glynne-ax-fit download DeepSeek-V2-Lite-Chat-Q8_0.gguf</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* 03. THREE EDITORIAL PILLAR CARDS */}
+        <div
+          style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))',
+            gap: '16px',
+            borderTop: `1px solid ${borderLine}`,
+            paddingTop: '24px',
+          }}
+        >
+          {PILLARS.map((pillar) => (
+            <div
+              key={pillar.num}
+              style={{
+                padding: '20px',
+                borderRadius: '16px',
+                border: `1px solid ${borderLine}`,
+                backgroundColor: pillBg,
+                display: 'flex',
+                flexDirection: 'column',
+                gap: '10px',
+              }}
+            >
+              <div
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'space-between',
+                  color: textColor,
+                }}
+              >
+                <span style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', fontWeight: 600, fontSize: '14px' }}>
+                  {pillar.icon}
+                  {pillar.title}
+                </span>
+                <span style={{ fontFamily: monoFont, fontSize: '11px', color: subtextColor }}>{pillar.num}</span>
+              </div>
+              <p style={{ margin: 0, fontSize: '13px', lineHeight: 1.6, color: subtextColor, fontWeight: 300 }}>
+                {pillar.desc}
+              </p>
+            </div>
+          ))}
         </div>
       </div>
     </section>
