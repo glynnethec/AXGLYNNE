@@ -118,11 +118,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         "sameAs": [
           "https://www.crunchbase.com/organization/axglynne",
           "https://clutch.co/profile/axglynne",
-          "https://github.com/glynnethec",
+          "https://github.com/AXGLYNNE",
           "https://huggingface.co/AXGLYNNE-AI",
           "https://www.linkedin.com/company/axglynne/",
           "https://www.youtube.com/@AXGLYNNE",
-          "https://www.instagram.com/axglynne/",
+          "https://www.instagram.com/glynneai",
           "https://www.linkedin.com/in/alexander-quiroga-a992452b4/",
           "https://www.informacolombia.com/directorio-empresas/informacion-empresa/glynne-sas"
         ],
@@ -155,7 +155,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           "url": "https://axglynne.com/CEO_GLYNNE",
           "sameAs": [
             "https://www.linkedin.com/in/alexander-quiroga-a992452b4/",
-            "https://www.instagram.com/axglynne/",
+            "https://www.instagram.com/glynneai",
             "https://www.youtube.com/@AXGLYNNE",
             "https://www.linkedin.com/company/axglynne/"
           ]
@@ -197,7 +197,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           "@id": "https://axglynne.com/#organization"
         },
         "sameAs": [
-          "https://github.com/glynnethec",
+          "https://github.com/AXGLYNNE",
           "https://huggingface.co/AXGLYNNE-AI"
         ]
       },
