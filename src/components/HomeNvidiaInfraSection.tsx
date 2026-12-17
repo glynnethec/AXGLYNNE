@@ -42,7 +42,7 @@ export default function HomeNvidiaInfraSection() {
     },
     {
       icon: <FiShield style={{ color: textColor }} size={18} />,
-      title: 'Zero Data Retention & Isolation',
+      title: 'Tenant Isolation & Configurable Retention',
       desc: 'Your prompts, API calls, and confidential datasets are processed on hardware with cryptographic partitioning and strict zero-data-retention-at-rest policies.'
     }
   ];

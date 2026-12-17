@@ -151,7 +151,7 @@ export default function UncommonlyGoodResultsSection() {
           margin: 0,
           maxWidth: '680px'
         }}>
-          Turn your enterprise data into your own proprietary AI Model, fully trained and 100% owned by you.
+          Adapt open-weights models on your enterprise data—you retain full ownership of your datasets and custom LoRA adapters.
         </h2>
 
         {/* Right side info & CTA button */}
@@ -169,7 +169,7 @@ export default function UncommonlyGoodResultsSection() {
             lineHeight: 1.6,
             margin: 0
           }}>
-            Don't rely on generic responses. We possess proprietary Fine-Tuning technology (QLoRA) to train LLM models using your own manuals, databases, and operational processes. Test your model in our control panel or download the open-weight files to run it on your own infrastructure.
+            Don&apos;t rely on generic responses. Our proprietary data-curation and QLoRA orchestration studio adapts open-weights LLMs using your own manuals, databases, and operational processes. Test your model in our control panel or export your custom adapters and weights (subject to base model licenses) to run on your own infrastructure.
           </p>
 
           <button

@@ -101,7 +101,7 @@ export default function HomeThirdAuditSection() {
               Architectural Rigor & Deterministic Governance
             </h2>
             <p style={{ fontSize: 'clamp(14px, 1.5vw, 16px)', color: isDark ? '#a1a1aa' : '#86868b', fontWeight: 300, letterSpacing: '0.01em', lineHeight: 1.6, margin: 0 }}>
-              AXGLYNNE (GLYNNE S.A.S.) is engineered by systems architects and AI researchers who believe artificial intelligence cannot enter mission-critical enterprise operations without strict deterministic control. We design the infrastructure that makes AI predictable, sovereign, and 100% auditable.
+              AXGLYNNE (GLYNNE S.A.S.) is engineered by systems architects and AI researchers who believe artificial intelligence cannot enter mission-critical enterprise operations without strict deterministic control. We design the infrastructure that makes AI predictable, sovereign, and fully auditable.
             </p>
 
             <div style={{ display: 'flex', gap: '24px', marginTop: '24px', flexWrap: 'wrap', justifyContent: 'flex-start', alignItems: 'center' }}>

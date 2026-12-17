@@ -358,7 +358,7 @@ export default function WorkflowDiagram() {
                       </svg>
                       <div style={{ fontSize: '9px', fontFamily: 'monospace', color: subtextColor, lineHeight: 1.3 }}>
                         <span style={{ color: textColor, fontWeight: 700 }}>68.4%</span>
-                        <br />OPERATIONAL
+                        <br />SAMPLE LOAD
                       </div>
                     </div>
                   )}
@@ -384,7 +384,7 @@ export default function WorkflowDiagram() {
                         ))}
                       </div>
                       <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '8px', color: subtextColor, marginTop: '4px', fontFamily: 'monospace' }}>
-                        <span>VOLUME 561TB</span>
+                        <span>ILLUSTRATIVE TELEMETRY</span>
                         <span>PROGRESS 50%</span>
                       </div>
                     </div>

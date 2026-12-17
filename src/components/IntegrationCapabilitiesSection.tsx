@@ -256,7 +256,7 @@ export default function IntegrationCapabilitiesSection() {
             Mobile & Edge<br />AI Integration
           </h3>
           <p className="cap-subtext" style={{ maxWidth: '340px' }}>
-            High-precision, top-performance quantized models ready for native execution on iOS, Android, and embedded hardware with local inference and zero latency.
+            High-precision, quantized open-weights models ready for native execution on iOS, Android, and embedded hardware with local inference and low-latency edge execution.
           </p>
         </div>
 

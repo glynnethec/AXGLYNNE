@@ -260,7 +260,7 @@ export default function JigsawShowcaseSection() {
                 fontWeight: 400
               }}
             >
-              At GLYNNE, we provide the infrastructure to fine-tune open-weights models on your own manuals, data, and processes. Get a 100% private model tailored to your industry with zero recurring licensing fees.
+              At GLYNNE, we provide the infrastructure to fine-tune open-weights models on your own manuals, data, and processes. Deploy a private fine-tuned model tailored to your industry with full ownership of your custom adapters and no per-token vendor lock-in.
             </p>
           </div>
         </div>

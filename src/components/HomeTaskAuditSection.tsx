@@ -6,7 +6,7 @@ import { useTheme } from '@/lib/ThemeContext';
 
 const AUDIT_TASKS = [
   { id: 1, action: "Problem: Ingesting high-volume manufacturing catalog" },
-  { id: 2, action: "Constraint: Zero margin for pricing discrepancy in ERP" },
+  { id: 2, action: "Constraint: Strict pricing validation rules before ERP sync" },
   { id: 3, action: "Policy: GLYNNE zero-trust token & permission check" },
   { id: 4, action: "Architecture: Bounding agent to catalog:write scope" },
   { id: 5, action: "AI Reasoning: Semantic matching for missing 3D geometry" },
@@ -16,7 +16,7 @@ const AUDIT_TASKS = [
   { id: 9, action: "Constraint: Detecting duplicate SKUs before write" },
   { id: 10, action: "AI Filter: Inspecting payload against security rules" },
   { id: 11, action: "Execution: Real-time matrix transformation for CET" },
-  { id: 12, action: "Result: 100% auditable workflow execution completed" }
+  { id: 12, action: "Result: Fully logged and auditable workflow execution completed" }
 ];
 
 function AuditTaskCards() {
@@ -125,7 +125,7 @@ function DocsMenu() {
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke={isDark ? "#ffffff" : "#111111"} strokeWidth="2"><path d="M5 12h14"></path><path d="M12 5l7 7-7 7"></path></svg>
             </div>
             <div style={{ fontSize: '13px', color: isDark ? '#a1a1aa' : '#86868b', lineHeight: 1.5 }}>
-              Read how GLYNNE's control layer orchestrated autonomous catalog ingestion and ERP sync with zero margin for error.
+              Read how GLYNNE's control layer orchestrated autonomous catalog ingestion and ERP sync with deterministic validation and audit trails.
             </div>
           </button>
 
@@ -179,7 +179,7 @@ export default function HomeTaskAuditSection() {
               Case Study: The Servex Autonomous Ecosystem
             </h2>
             <p style={{ fontSize: 'clamp(14px, 1.5vw, 16px)', color: isDark ? '#a1a1aa' : '#86868b', fontWeight: 300, letterSpacing: '0.01em', lineHeight: 1.6, margin: 0 }}>
-              Evidence of governed autonomy in production: We engineered an independent AI orchestration system for Servex—capable of processing high-volume product catalogs, resolving schema anomalies, and executing real-time ERP updates with 100% auditability.
+              Evidence of governed autonomy in production: We engineered an independent AI orchestration system for Servex—capable of processing high-volume product catalogs, resolving schema anomalies, and executing real-time ERP updates with full execution auditability.
             </p>
 
             <div className="docs-menu-container">

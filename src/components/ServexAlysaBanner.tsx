@@ -26,7 +26,7 @@ export default function ServexAlysaBanner() {
     {
       icon: <FiCpu style={{ color: textColor }} size={18} />,
       title: 'Deterministic MCP Tool Harness',
-      desc: 'Instead of letting an LLM guess raw code, GLYNNE built a Model Context Protocol harness where ALYSA executes real XML parsing, pricing math, and schema validation with zero hallucinations.',
+      desc: 'Instead of letting an LLM guess raw code, GLYNNE built a Model Context Protocol harness where ALYSA executes real XML parsing, pricing math, and deterministic schema validation.',
     },
     {
       icon: <FiDatabase style={{ color: textColor }} size={18} />,
@@ -35,8 +35,8 @@ export default function ServexAlysaBanner() {
     },
     {
       icon: <FiShield style={{ color: textColor }} size={18} />,
-      title: '100% Safe Catalog Pre-Audit',
-      desc: 'Every modification passes a comparative structural pre-audit before deterministic XML injection, guaranteeing zero broken tags and 100% Configura CET Designer compilation safety.',
+      title: 'Validated Catalog Pre-Audit',
+      desc: 'Every modification passes a comparative structural pre-audit before deterministic XML injection, enforcing strict tag integrity and pre-compilation checks for Configura CET Designer.',
     },
     {
       icon: <FiFileText style={{ color: textColor }} size={18} />,
@@ -178,7 +178,7 @@ export default function ServexAlysaBanner() {
                 backgroundColor: isDark ? 'rgba(255, 255, 255, 0.7)' : 'rgba(0, 0, 0, 0.6)',
               }}
             />
-            <span>SERVEXCOPILOT × ALYSA // 99% TIME REDUCTION</span>
+            <span>SERVEXCOPILOT × ALYSA // ENTERPRISE CATALOG AUTOMATION</span>
           </div>
         </div>
 

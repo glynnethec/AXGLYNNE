@@ -35,7 +35,7 @@ export default function ProcessGridSection() {
     {
       number: '03',
       title: 'EXECUTE',
-      description: 'Integrate models directly into your mobile devices or edge servers to execute local inference with zero latency, maintaining complete control and data privacy.',
+      description: 'Integrate models directly into your mobile devices or edge servers to execute local inference with low-latency execution, maintaining complete control and data privacy.',
       icon: (
         <svg width="64" height="64" viewBox="0 0 100 100" fill="none" stroke="#ffffff" strokeWidth="2">
           <rect x="25" y="15" width="45" height="30" />

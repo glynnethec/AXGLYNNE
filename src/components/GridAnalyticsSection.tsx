@@ -22,7 +22,7 @@ export default function GridAnalyticsSection() {
     {
       id: 'local-models',
       title: 'EDGE & LOCAL MODEL LIBRARY',
-      desc: 'Download ultra-fast, quantized open-source models (GGUF Q4_K_M / Q8_0) ready to run directly on consumer laptops, edge devices, or local hardware with zero token fees.',
+      desc: 'Download ultra-fast, quantized open-weights models (GGUF Q4_K_M / Q8_0) ready to run directly on consumer laptops, edge devices, or local hardware with zero token fees.',
       icon: (
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
           <rect x="3" y="4" width="18" height="12" rx="2" stroke={textColor} strokeWidth="1.5" />
@@ -161,7 +161,7 @@ export default function GridAnalyticsSection() {
     {
       id: 'weight-export',
       title: '1-CLICK WEIGHT FILE EXPORTS',
-      desc: 'Obtain the exact mathematical algorithm file containing 100% of functional model weights with a single click. Deploy on your own private cloud or air-gapped systems.',
+      desc: 'Export your complete functional model weights and custom LoRA adapters with a single click (subject to the base model\'s open-weights license). Deploy on your own private cloud or air-gapped systems.',
       icon: (
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
           <path d="M12 4 V16 M7 11 L12 16 L17 11" stroke={textColor} strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />

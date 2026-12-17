@@ -313,7 +313,7 @@ export default function HomeMethodologyBanner() {
               maxWidth: '280px',
             }}
           >
-            We audit your real-world processes, connect software and deterministic AI to your systems, and deliver end-to-end automation without hallucinations.
+            We audit your real-world processes, connect software and deterministic AI to your systems, and deliver end-to-end automation with deterministic guardrails and schema validation.
           </p>
         </div>
 
