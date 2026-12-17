@@ -22,7 +22,7 @@ export default function NvidiaH100HardwareSection({ isDark }: NvidiaH100Hardware
 
   const checklistItems = [
     { label: 'HIGH PERFORMANCE', detail: 'Clusters with 900 GB/s NVLink interconnect' },
-    { label: 'LOW LATENCY', detail: 'Up to 10ms per token in real-time streaming' },
+    { label: 'LOW LATENCY', detail: 'Down to 10–15ms/tok in streaming (8B FP8, 512-tok prompt, concurrency=1)' },
     { label: 'SCALABLE GPU MESH', detail: 'Elastic VRAM allocation per model' },
     { label: 'ZERO RETENTION', detail: 'Cryptographic shielding of data and prompts' },
     { label: 'COST COMPETITIVE', detail: 'No commercial hyperscaler markups' },
@@ -36,7 +36,7 @@ export default function NvidiaH100HardwareSection({ isDark }: NvidiaH100Hardware
       icon: <FiCpu style={{ fontSize: '22px' }} />,
       iconLabel: 'HOPPER GH100 DIE',
       title: 'CORE & TRANSFORMER ENGINE',
-      desc: '80 billion transistors with 4th-generation Tensor Cores optimized for FP8 precision inference and ultra-low latencies down to 10ms per token.'
+      desc: '80 billion transistors with 4th-generation Tensor Cores orchestrated on dedicated cloud/bare-metal H100 clusters for FP8 inference down to 10–15ms/tok (8B FP8, 512-tok prompt, concurrency=1).'
     },
     {
       num: '002',

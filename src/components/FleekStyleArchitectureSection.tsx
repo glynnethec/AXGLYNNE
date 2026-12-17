@@ -224,7 +224,7 @@ export default function FleekStyleArchitectureSection({
           }}>
             {[
               { label: 'HIGH PERFORMANCE', detail: 'Clusters with 900 GB/s NVLink interconnect' },
-              { label: 'LOW LATENCY', detail: 'Up to 10ms per token in real-time streaming' },
+              { label: 'LOW LATENCY', detail: 'Down to 10–15ms/tok in streaming (8B FP8, 512-tok prompt, concurrency=1)' },
               { label: 'SCALABLE GPU MESH', detail: 'Elastic VRAM allocation per model' },
               { label: 'ZERO RETENTION', detail: 'Cryptographic shielding of data and prompts' },
               { label: 'COST COMPETITIVE', detail: 'No commercial hyperscaler markups' },
@@ -381,7 +381,7 @@ export default function FleekStyleArchitectureSection({
               fontWeight: 300,
               margin: 0
             }}>
-              Ultra-fast inference (down to 10ms/tok) delivered directly to your applications at a fraction of traditional costs.
+              Ultra-fast inference orchestrated on dedicated cloud/bare-metal H100 clusters (down to 10–15ms/tok on 8B FP8, 512-tok prompt, concurrency=1) delivered directly to your applications.
             </p>
             <div style={{
               marginTop: '16px',

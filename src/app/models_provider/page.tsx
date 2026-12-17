@@ -147,9 +147,9 @@ const ExploreOfferingsHeroSection = ({ isDark }: { isDark: boolean }) => {
     {
       id: 'speed',
       num: '001',
-      badge: '10MS / TOK LATENCY',
-      title: 'INFERENCIA DE ALTA VELOCIDAD',
-      desc: 'Modelos de lenguaje acelerados en clusters GPU con latencias ultrabajas (hasta 10ms/tok) para streaming en tiempo real.',
+      badge: '10–15MS / TOK LATENCY',
+      title: 'HIGH-SPEED INFERENCE',
+      desc: 'Language models orchestrated on dedicated cloud/bare-metal NVIDIA H100 clusters with inter-token latency down to 10–15ms/tok in real-time streaming (8B FP8, 512-tok prompt, concurrency=1).',
       graphic: (
         <svg width="120" height="90" viewBox="0 0 120 90" fill="none" xmlns="http://www.w3.org/2000/svg">
           {/* 3D Isometric Base Platform */}

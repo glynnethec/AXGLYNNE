@@ -317,28 +317,116 @@ export default function PrivacyPolicy() {
                 </section>
 
                 <section id="transfers-subprocessors">
-                  <h2>6. International Transfers, Subprocessors &amp; Infrastructure</h2>
-                  <p>To deliver high-availability enterprise AI services, GLYNNE S.A.S. operates a hybrid infrastructure spanning Colombia and international jurisdictions (primarily the United States and the European Union), complying with Colombian Superintendencia de Industria y Comercio (SIC) rules on international data transmissions and transfers.</p>
-
-                  <h3>Core Infrastructure &amp; Authorized Subprocessors</h3>
-                  <ul style={{ paddingLeft: '20px', margin: '16px 0', display: 'flex', flexDirection: 'column', gap: '8px' }}>
-                    <li><strong>Dedicated GPU Compute:</strong> NVIDIA H100 SXM5 bare-metal and private-cloud clusters used for sovereign inference, QLoRA fine-tuning, and isolated enterprise workloads.</li>
-                    <li><strong>Application Hosting &amp; Edge Delivery:</strong> Vercel and Render for web interfaces, API orchestration, and edge routing.</li>
-                    <li><strong>Databases &amp; Authentication:</strong> Supabase for managed PostgreSQL, row-level security (RLS), vector storage, and identity management.</li>
-                    <li><strong>External Model Providers:</strong> Where a Client explicitly selects third-party frontier APIs through the Unified AI Gateway, routing is governed by enterprise zero-training API agreements with the respective provider.</li>
+                  <h2>6. International Transfers, Transmissions &amp; Subprocessors</h2>
+                  <p>To deliver high-availability enterprise AI services, GLYNNE S.A.S. operates a hybrid infrastructure spanning Colombia and international jurisdictions (primarily the United States and the European Union), complying with Colombian Superintendencia de Industria y Comercio (SIC) rules under <strong>Ley 1581 de 2012</strong> and <strong>Decree 1074 of 2015</strong>:</p>
+                  <ul style={{ paddingLeft: '20px', margin: '12px 0 18px', display: 'flex', flexDirection: 'column', gap: '8px' }}>
+                    <li><strong>International Transmission (<em>Transmisión</em>):</strong> When GLYNNE S.A.S. transmits personal or enterprise data to authorized subprocessors or infrastructure providers acting strictly on GLYNNE&apos;s instructions under a written Data Processing Agreement (DPA), or when an enterprise Client acts as Controller and designates GLYNNE as Processor.</li>
+                    <li><strong>International Transfer (<em>Transferencia</em>):</strong> When data is transferred to an independent third-party Data Controller outside Colombia (only where authorized by the data subject, covered by an adequacy determination, or permitted under statutory exceptions in Article 26 of Ley 1581).</li>
                   </ul>
+
+                  <h3>Core Infrastructure &amp; Authorized Subprocessors Inventory</h3>
+                  <div style={{ overflowX: 'auto', margin: '16px 0' }}>
+                    <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '13px', textAlign: 'left', lineHeight: 1.5 }}>
+                      <thead>
+                        <tr style={{ borderBottom: `1px solid ${isDark ? 'rgba(255,255,255,0.12)' : 'rgba(0,0,0,0.1)'}` }}>
+                          <th style={{ padding: '10px 8px' }}>Provider / Category</th>
+                          <th style={{ padding: '10px 8px' }}>Function</th>
+                          <th style={{ padding: '10px 8px' }}>Region</th>
+                          <th style={{ padding: '10px 8px' }}>Data Categories</th>
+                          <th style={{ padding: '10px 8px' }}>Model Training</th>
+                          <th style={{ padding: '10px 8px' }}>Security Guarantees</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr style={{ borderBottom: `1px solid ${isDark ? 'rgba(255,255,255,0.12)' : 'rgba(0,0,0,0.1)'}` }}>
+                          <td style={{ padding: '10px 8px' }}><strong>Dedicated GPU Providers</strong></td>
+                          <td style={{ padding: '10px 8px' }}>NVIDIA H100 SXM5 bare-metal / private-cloud compute</td>
+                          <td style={{ padding: '10px 8px' }}>US / EU</td>
+                          <td style={{ padding: '10px 8px' }}>Inference payloads, QLoRA datasets, LoRA adapters</td>
+                          <td style={{ padding: '10px 8px' }}>No (isolated job execution)</td>
+                          <td style={{ padding: '10px 8px' }}>Dedicated tenant isolation, TLS 1.2/1.3, ephemeral job storage</td>
+                        </tr>
+                        <tr style={{ borderBottom: `1px solid ${isDark ? 'rgba(255,255,255,0.12)' : 'rgba(0,0,0,0.1)'}` }}>
+                          <td style={{ padding: '10px 8px' }}><strong>Supabase</strong></td>
+                          <td style={{ padding: '10px 8px' }}>Managed PostgreSQL, RLS, Auth &amp; Vector Store</td>
+                          <td style={{ padding: '10px 8px' }}>US / Global</td>
+                          <td style={{ padding: '10px 8px' }}>Account IDs, metadata, vector embeddings</td>
+                          <td style={{ padding: '10px 8px' }}>No</td>
+                          <td style={{ padding: '10px 8px' }}>AES-256 at rest, TLS in transit, Row-Level Security (RLS)</td>
+                        </tr>
+                        <tr style={{ borderBottom: `1px solid ${isDark ? 'rgba(255,255,255,0.12)' : 'rgba(0,0,0,0.1)'}` }}>
+                          <td style={{ padding: '10px 8px' }}><strong>Vercel &amp; Render</strong></td>
+                          <td style={{ padding: '10px 8px' }}>Web hosting, edge routing &amp; API orchestration</td>
+                          <td style={{ padding: '10px 8px' }}>US / Global Edge</td>
+                          <td style={{ padding: '10px 8px' }}>HTTP metadata, session tokens, API requests</td>
+                          <td style={{ padding: '10px 8px' }}>No</td>
+                          <td style={{ padding: '10px 8px' }}>TLS 1.3 edge encryption, SOC 2 Type II infrastructure</td>
+                        </tr>
+                        <tr style={{ borderBottom: `1px solid ${isDark ? 'rgba(255,255,255,0.12)' : 'rgba(0,0,0,0.1)'}` }}>
+                          <td style={{ padding: '10px 8px' }}><strong>External AI Model APIs</strong></td>
+                          <td style={{ padding: '10px 8px' }}>Optional third-party frontier model routing via Gateway</td>
+                          <td style={{ padding: '10px 8px' }}>US / EU</td>
+                          <td style={{ padding: '10px 8px' }}>Prompts &amp; completions (only when selected)</td>
+                          <td style={{ padding: '10px 8px' }}>No (Enterprise zero-training APIs)</td>
+                          <td style={{ padding: '10px 8px' }}>DPA &amp; zero-training API terms with respective provider</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
                   <p><strong>Client Notice &amp; Objection Rights:</strong> Enterprise clients under an active MSA/DPA receive advance written notice of any material addition or replacement of subprocessors and retain the right to object on reasonable data-protection grounds within 15 business days of notice.</p>
                 </section>
 
                 <section id="retention-backups">
-                  <h2>7. Data Retention, Deletion &amp; Backups</h2>
-                  <p>AXGLYNNE enforces differentiated retention schedules aligned with operational necessity, contractual commitments, and Colombian statutory obligations:</p>
-                  <ul style={{ paddingLeft: '20px', margin: '16px 0', display: 'flex', flexDirection: 'column', gap: '8px' }}>
-                    <li><strong>Active Client &amp; Workspace Data:</strong> Retained for the duration of the active subscription or service contract. Upon termination or verified deletion request, active datasets and custom adapters are purged within 30 calendar days.</li>
-                    <li><strong>Technical &amp; Security Audit Logs:</strong> Retained for 90 to 365 days (depending on compliance tier) to support incident forensics, abuse prevention, and SLA verification, after which they are automatically rotated or anonymized.</li>
-                    <li><strong>Encrypted Backups:</strong> Automated encrypted snapshots are maintained on a rolling backup cycle (typically 30 to 90 days) for disaster recovery. Deleted records are excluded from new backups and permanently overwritten as older snapshots expire.</li>
-                    <li><strong>Accounting &amp; Tax Records:</strong> Invoicing and contractual records required under Colombian commercial and tax law are retained for the statutory minimum period (10 years under Law 962 of 2005 / Commercial Code).</li>
-                  </ul>
+                  <h2>7. Data Retention, Deletion &amp; Backups Schedule</h2>
+                  <p>AXGLYNNE enforces differentiated retention schedules by data category, aligned with operational necessity, contractual commitments, and Colombian statutory obligations (without making blanket &ldquo;zero-retention&rdquo; claims where operational logs or encrypted backups exist):</p>
+                  <div style={{ overflowX: 'auto', margin: '16px 0' }}>
+                    <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '13px', textAlign: 'left', lineHeight: 1.5 }}>
+                      <thead>
+                        <tr style={{ borderBottom: `1px solid ${isDark ? 'rgba(255,255,255,0.12)' : 'rgba(0,0,0,0.1)'}` }}>
+                          <th style={{ padding: '10px 8px' }}>Data Category</th>
+                          <th style={{ padding: '10px 8px' }}>Retention Period</th>
+                          <th style={{ padding: '10px 8px' }}>Deletion / Purge Rule</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr style={{ borderBottom: `1px solid ${isDark ? 'rgba(255,255,255,0.12)' : 'rgba(0,0,0,0.1)'}` }}>
+                          <td style={{ padding: '10px 8px' }}><strong>Prompts &amp; Inference Outputs</strong></td>
+                          <td style={{ padding: '10px 8px' }}>Transient in memory (unless session history is enabled by Client)</td>
+                          <td style={{ padding: '10px 8px' }}>Cleared immediately post-inference or upon workspace/session deletion</td>
+                        </tr>
+                        <tr style={{ borderBottom: `1px solid ${isDark ? 'rgba(255,255,255,0.12)' : 'rgba(0,0,0,0.1)'}` }}>
+                          <td style={{ padding: '10px 8px' }}><strong>Enterprise Documents &amp; ERP/XML Inputs</strong></td>
+                          <td style={{ padding: '10px 8px' }}>Active contract duration or single-job processing window</td>
+                          <td style={{ padding: '10px 8px' }}>Purged within 30 calendar days of termination or verified deletion request</td>
+                        </tr>
+                        <tr style={{ borderBottom: `1px solid ${isDark ? 'rgba(255,255,255,0.12)' : 'rgba(0,0,0,0.1)'}` }}>
+                          <td style={{ padding: '10px 8px' }}><strong>QLoRA Datasets, Checkpoints &amp; Adapters</strong></td>
+                          <td style={{ padding: '10px 8px' }}>Active QLoRA Studio workspace / contract duration</td>
+                          <td style={{ padding: '10px 8px' }}>Checkpoints &amp; source JSONL purged within 30 days of deletion/termination</td>
+                        </tr>
+                        <tr style={{ borderBottom: `1px solid ${isDark ? 'rgba(255,255,255,0.12)' : 'rgba(0,0,0,0.1)'}` }}>
+                          <td style={{ padding: '10px 8px' }}><strong>API Keys &amp; Secrets</strong></td>
+                          <td style={{ padding: '10px 8px' }}>Until revoked, rotated, or account closure</td>
+                          <td style={{ padding: '10px 8px' }}>Immediate cryptographic invalidation upon revocation</td>
+                        </tr>
+                        <tr style={{ borderBottom: `1px solid ${isDark ? 'rgba(255,255,255,0.12)' : 'rgba(0,0,0,0.1)'}` }}>
+                          <td style={{ padding: '10px 8px' }}><strong>Technical &amp; Security Audit Logs</strong></td>
+                          <td style={{ padding: '10px 8px' }}>90 to 365 days (depending on enterprise tier)</td>
+                          <td style={{ padding: '10px 8px' }}>Automatic rotation or anonymization at end of window</td>
+                        </tr>
+                        <tr style={{ borderBottom: `1px solid ${isDark ? 'rgba(255,255,255,0.12)' : 'rgba(0,0,0,0.1)'}` }}>
+                          <td style={{ padding: '10px 8px' }}><strong>Encrypted Disaster-Recovery Backups</strong></td>
+                          <td style={{ padding: '10px 8px' }}>Rolling 30 to 90-day snapshot cycle</td>
+                          <td style={{ padding: '10px 8px' }}>Deleted data excluded from new backups; overwritten as snapshots expire</td>
+                        </tr>
+                        <tr style={{ borderBottom: `1px solid ${isDark ? 'rgba(255,255,255,0.12)' : 'rgba(0,0,0,0.1)'}` }}>
+                          <td style={{ padding: '10px 8px' }}><strong>Billing, Invoicing &amp; Tax Records</strong></td>
+                          <td style={{ padding: '10px 8px' }}>10 years (Colombian Commercial Code / Law 962 of 2005)</td>
+                          <td style={{ padding: '10px 8px' }}>Retained strictly for statutory tax and accounting compliance</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
                 </section>
 
                 <section id="security-incidents">

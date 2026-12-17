@@ -24,9 +24,9 @@ interface PolicyBrandBannerProps {
 
 export default function PolicyBrandBanner({
   tagline = "GLYNNE DATA GOVERNANCE",
-  desc1 = "Welcome to the GLYNNE S.A.S. Privacy & Data Governance Framework. We ensure total transparency, auditability, and enterprise control over all processed data assets.",
-  desc2 = "Our frontier AI systems and agentic MCP architectures operate with strict zero-retention defaults, end-to-end encryption, and proprietary model weight isolation.",
-  desc3 = "Fully compliant with Colombian data protection regulations (Ley 1581 de 2012) and global enterprise security and cybersecurity standards.",
+  desc1 = "Welcome to the GLYNNE S.A.S. Privacy & Data Governance Framework. We establish documented transparency, auditability, and enterprise governance over all processed data assets.",
+  desc2 = "Our frontier AI systems and agentic MCP architectures operate with tenant-isolated processing, TLS 1.2/1.3 & AES-256 encryption, and explicit data retention & governance controls.",
+  desc3 = "Designed in alignment with Colombian data protection regulations (Ley 1581 de 2012, Decree 1074 of 2015) and international enterprise security frameworks.",
   contactHeader = "CORPORATE INFORMATION",
   companyName = "GLYNNE S.A.S. — Frontier AI Labs",
   companyAddress = "Madrid, Cundinamarca · Bogotá, Colombia",

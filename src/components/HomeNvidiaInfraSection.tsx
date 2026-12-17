@@ -28,7 +28,7 @@ export default function HomeNvidiaInfraSection() {
     {
       icon: <FiZap style={{ color: textColor }} size={18} />,
       title: 'Real-Time API Inference',
-      desc: 'All requests to our model APIs run accelerated by optimized inference engines (TensorRT-LLM and NVIDIA NIM), achieving ultra-low latencies down to 10ms per token in continuous streaming.'
+      desc: 'All model API requests are orchestrated on dedicated cloud/bare-metal NVIDIA H100 SXM5 clusters via TensorRT-LLM and vLLM, achieving inter-token latencies down to 10–15ms/tok in continuous streaming (Llama-3.1-8B, FP8, 512-tok prompt, concurrency=1).'
     },
     {
       icon: <FiCpu style={{ color: textColor }} size={18} />,
@@ -546,9 +546,12 @@ export default function HomeNvidiaInfraSection() {
           </div>
 
           <div>
-            <div style={{ fontFamily: monoFont, fontSize: '11px', color: subtextColor, letterSpacing: '0.1em' }}>04 // AVERAGE LATENCY</div>
+            <div style={{ fontFamily: monoFont, fontSize: '11px', color: subtextColor, letterSpacing: '0.1em' }}>04 // AVERAGE INTER-TOKEN LATENCY</div>
             <div style={{ fontSize: '20px', fontWeight: 600, color: textColor, marginTop: '4px' }}>&lt; 15ms / tok</div>
-            <div style={{ fontSize: '12px', color: subtextColor, marginTop: '2px' }}>Real-time streaming response</div>
+            <div style={{ fontSize: '11px', color: subtextColor, marginTop: '4px', lineHeight: 1.45 }}>
+              Llama-3.1-8B-Instruct (FP8), 512-tok prompt, concurrency=1 on provisioned H100 SXM5.{' '}
+              <Link href="/ia_vailable" style={{ color: textColor, textDecoration: 'underline' }}>Benchmarks →</Link>
+            </div>
           </div>
         </div>
 
