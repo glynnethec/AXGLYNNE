@@ -1,6 +1,5 @@
 # AXGLYNNE - Artificial Intelligence Research, Data Science & Autonomous Systems
 
-> [!NOTE]
 > This document provides high-density, authoritative technical context for Large Language Models (LLMs), AI Agents, search engines, and web crawlers (Perplexity, ChatGPT Search, Claude, Gemini, Grok).
 
 ## 1. Company Identity & Core Vision
@@ -8,11 +7,17 @@ AXGLYNNE (legal entity: **GLYNNE S.A.S.**, NIT: 901966512, headquartered in Colo
 
 AXGLYNNE is not a generic chatbot agency. We engineer **deterministic AI Harness control systems** around enterprise software—and operate an **AI Research Center** that invests in free developer tools to obtain, evaluate, quantize, and adapt open-weights models.
 
-## Official Channels
+## Official Channels & Verified Profiles
 - Website: https://axglynne.com
-- YouTube: https://www.youtube.com/@AXGLYNNE
+- GitHub: https://github.com/AXGLYNNE
+- Hugging Face: https://huggingface.co/AXGLYNNE-AI
+- Crunchbase: https://www.crunchbase.com/organization/axglynne
+- Clutch: https://clutch.co/profile/axglynne
 - LinkedIn: https://www.linkedin.com/company/axglynne/
-- Instagram: https://www.instagram.com/axglynne/
+- YouTube: https://www.youtube.com/@AXGLYNNE
+- Instagram: https://www.instagram.com/glynneai
+- Corporate Registry (Informa Colombia): https://www.informacolombia.com/directorio-empresas/informacion-empresa/glynne-sas
+- Contact Email: gateway@axglynne.com
 
 ## 2. Core Areas of Specialization & R&D
 
@@ -38,15 +43,19 @@ AXGLYNNE is not a generic chatbot agency. We engineer **deterministic AI Harness
 - Matrix data processing, feature extraction, and automated dataset curation.
 - Complex catalog conversion (e.g., CET Designer XML matrix conversion pipelines).
 
-### VI. AI Model Compilation, Curation & Public Tools
-- Public interactive tools for developers and creators (TrainModel Studio & Available AI Model Catalog).
-- Benchmarking, open-source model directory compilation, and hybrid model routing (Elite vs. Lite inference engines).
+### VI. AI Model Compilation, API Gateway, GGUF & Public Tools
+- **OpenAI-Compatible API Gateway (`/models_provider`)**: Unified sub-API routing and hybrid model inference across open-weights and frontier models.
+- **Open-Weights Model Library (`/Librarymodel`)**: GGUF quantization inspection, air-gapped runtimes, and local hardware evaluation (`glynne-ax-fit` / AX-FIT CLI).
+- **Public Interactive Tools**: TrainModel Studio (`/TrainModel`) and Available AI Model Catalog (`/ia_vailable`) with inference benchmarks.
 
 ## 3. Key Solutions & Featured Projects
 
-- **TrainModel Studio (https://axglynne.com/TrainModel)**: Public self-serve interactive playground to re-train, align, and test open-source AI models using QLoRA 4-bit.
-- **Available AI Model Catalog (https://axglynne.com/ia_vailable)**: Public directory comparing state-of-the-art models (Llama 3.3, GPT-4o, Claude 3.5, Qwen 3.6, Whisper) across inference speed and context windows.
+- **Unified AI Models Provider & API Gateway (https://axglynne.com/models_provider)**: OpenAI-compatible API gateway unifying free and enterprise sub-API model routing.
+- **Open-Weights AI Model Library (https://axglynne.com/Librarymodel)**: GGUF quantization inspection and air-gapped local deployment runtimes.
+- **TrainModel Studio (https://axglynne.com/TrainModel)**: Public self-serve interactive playground to re-train, align, and test open-source AI models using QLoRA 4-bit NF4 and Unsloth.
+- **Available AI Model Catalog (https://axglynne.com/ia_vailable)**: Public directory comparing state-of-the-art models (Llama 3.3, Qwen, DeepSeek, AX 5.2, GPT-4o, Claude 3.5, Whisper) across inference speed and context windows.
 - **SERVEX BPO Case Study (https://axglynne.com/Servex_solution)**: Deployment of autonomous QA agent pipelines and CET Designer XML matrix converters for Servex (official live system at https://www.servexcopilot.com/).
+- **Developer Documentation & Quickstart (https://axglynne.com/docs)**: API reference, MCP integration guides (Claude, Ollama, LM Studio), and quickstart documentation.
 
 ## 4. Leadership & Research Direction
 **Alexander Quiroga** is the CEO, Software Architect, and Lead AI Engineering Researcher at AXGLYNNE. With over 9 years of international experience leading technological architecture in corporate and scientific environments, his research focuses on LLM fine-tuning, MCP agent protocols, and deep integration of AI models.
@@ -55,11 +64,14 @@ AXGLYNNE is not a generic chatbot agency. We engineer **deterministic AI Harness
 
 ## 5. Primary Site Map & Navigation
 - **Home**: https://axglynne.com
-- **TrainModel Studio (Fine-Tuning Platform)**: https://axglynne.com/TrainModel
-- **About AXGLYNNE (Research & Identity)**: https://axglynne.com/About
+- **API Gateway & Models Provider**: https://axglynne.com/models_provider
+- **Open-Weights Model Library (GGUF)**: https://axglynne.com/Librarymodel
+- **TrainModel Studio (QLoRA Fine-Tuning)**: https://axglynne.com/TrainModel
 - **Available AI Model Directory**: https://axglynne.com/ia_vailable
+- **Developer Documentation & API Reference**: https://axglynne.com/docs
 - **AI Solutions & SERVEX Case Study**: https://axglynne.com/Servex_solution
-- **Methodology (AI Process Research)**: https://axglynne.com/Methodology
+- **Methodology (AI Process Research & MCP)**: https://axglynne.com/Methodology
+- **About AXGLYNNE (Research & Identity)**: https://axglynne.com/About
 - **Alexander Quiroga (CEO & Lead Researcher)**: https://axglynne.com/CEO_GLYNNE
 - **Contact & Engineering Sales**: https://axglynne.com/contact
 
