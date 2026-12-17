@@ -188,18 +188,18 @@ export const ApiGatewayScene: React.FC = () => {
 
   const existingRows = [
     {
-      name: "Clave de cliente de producción 2",
+      name: "Production client key 2",
       client: "gly_live_...e04f47",
       model: "llama-3.3-70b-versatile",
-      created: "18 de noviembre de 2026",
+      created: "November 18, 2026",
       limits: "120 RPM · 5,000,000 tok",
-      usage: "Usado: 75 tok",
+      usage: "Used: 75 tok",
     },
     {
       name: "glynne1",
       client: "gly_live_...e48f06",
       model: "mixtral-8x7b-32768",
-      created: "12 de noviembre de 2026",
+      created: "November 12, 2026",
       limits: "120 RPM · 5,000,000 tok",
       usage: null,
     },
@@ -211,7 +211,7 @@ export const ApiGatewayScene: React.FC = () => {
           name: "GLYNNE api",
           client: "gly_live_...e6f2b1",
           model: "llama-3.3-70b-versatile",
-          created: "18 de noviembre de 2026",
+          created: "November 18, 2026",
           limits: "120 RPM · 5,000,000 tok",
           usage: null,
           isNew: true,
@@ -312,9 +312,9 @@ export const ApiGatewayScene: React.FC = () => {
               fontFamily: MONO,
             }}
           >
-            Crea el acceso de API al modelo más adecuado para tu proyecto e
-            intégralo con compatibilidad total sobre los LLM más veloces del
-            mercado.
+            Create API access for the best-fit model for your project and
+            integrate it with full compatibility across the fastest LLMs on the
+            market.
           </p>
         </div>
 
@@ -345,7 +345,7 @@ export const ApiGatewayScene: React.FC = () => {
                     letterSpacing: "-0.02em",
                   }}
                 >
-                  Claves API
+                  API Keys
                 </span>
                 <span
                   style={{
@@ -370,8 +370,8 @@ export const ApiGatewayScene: React.FC = () => {
                   fontFamily: MONO,
                 }}
               >
-                Administra tus claves API para conectar proyectos, agentes o
-                clientes externos al Gateway de GLYNNE.
+                Manage your API keys to connect projects, agents, or external
+                clients to the GLYNNE Gateway.
               </p>
             </div>
 
@@ -394,7 +394,7 @@ export const ApiGatewayScene: React.FC = () => {
                     : "none",
               }}
             >
-              <span>+ CREAR CLAVE API</span>
+              <span>+ CREATE API KEY</span>
             </div>
           </div>
 
@@ -415,13 +415,13 @@ export const ApiGatewayScene: React.FC = () => {
                 letterSpacing: "0.08em",
               }}
             >
-              <span>{"NOMBRE //"}</span>
+              <span>{"NAME //"}</span>
               <span>{"CLIENT API //"}</span>
-              <span>{"MODELO ASIGNADO //"}</span>
-              <span>{"CREADA //"}</span>
-              <span>{"LÍMITES //"}</span>
-              <span>{"ESTADO //"}</span>
-              <span style={{ textAlign: "right" }}>{"ACCIONES //"}</span>
+              <span>{"ASSIGNED MODEL //"}</span>
+              <span>{"CREATED //"}</span>
+              <span>{"LIMITS //"}</span>
+              <span>{"STATUS //"}</span>
+              <span style={{ textAlign: "right" }}>{"ACTIONS //"}</span>
             </div>
 
             {rowsToRender.map((row) => (
@@ -524,7 +524,7 @@ export const ApiGatewayScene: React.FC = () => {
                       backgroundColor: "#22C55E",
                     }}
                   />
-                  <span>ACTIVA</span>
+                  <span>ACTIVE</span>
                 </div>
 
                 <div
@@ -545,7 +545,7 @@ export const ApiGatewayScene: React.FC = () => {
                       backgroundColor: "#FFFFFF",
                     }}
                   >
-                    &lt;&gt; VER CÓDIGO
+                    &lt;&gt; VIEW CODE
                   </span>
                 </div>
               </div>
@@ -570,7 +570,7 @@ export const ApiGatewayScene: React.FC = () => {
           >
             <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
               <span style={{ fontSize: 17, fontWeight: 800, color: "#111111" }}>
-                Patio de Juegos de Chat &amp; Prueba de Modelos
+                Chat Playground &amp; Model Testing
               </span>
               <span
                 style={{
@@ -583,7 +583,7 @@ export const ApiGatewayScene: React.FC = () => {
                   color: "#52525B",
                 }}
               >
-                [ TIEMPO REAL ]
+                [ REAL-TIME ]
               </span>
             </div>
             <p
@@ -594,8 +594,8 @@ export const ApiGatewayScene: React.FC = () => {
                 fontFamily: MONO,
               }}
             >
-              Valida latencia, pensamiento y visión multimodal antes de
-              distribuirlos con tu API.
+              Validate latency, reasoning, and multimodal vision before
+              deploying with your API.
             </p>
             <span
               style={{
@@ -629,10 +629,10 @@ export const ApiGatewayScene: React.FC = () => {
               }}
             >
               <span style={{ fontSize: 16, fontWeight: 800, color: "#111111" }}>
-                Catálogo de Modelos Habilitados
+                Enabled Model Catalog
               </span>
               <span style={{ fontSize: 11, color: "#71717A", fontFamily: MONO }}>
-                CAMBIAR MODELO //
+                SWITCH MODEL //
               </span>
             </div>
             <div
@@ -700,7 +700,7 @@ export const ApiGatewayScene: React.FC = () => {
                       marginBottom: 4,
                     }}
                   >
-                    {"/// PASO 1 DE 2: CONFIGURACIÓN"}
+                    {"/// STEP 1 OF 2: CONFIGURATION"}
                   </div>
                   <div
                     style={{
@@ -710,7 +710,7 @@ export const ApiGatewayScene: React.FC = () => {
                       letterSpacing: "-0.02em",
                     }}
                   >
-                    Crear nueva API Key
+                    Create new API Key
                   </div>
                 </div>
                 <span style={{ fontSize: 18, color: "#71717A", fontFamily: MONO }}>
@@ -731,7 +731,7 @@ export const ApiGatewayScene: React.FC = () => {
                       marginBottom: 6,
                     }}
                   >
-                    {"NOMBRE DE LA CLAVE / PROYECTO //"}
+                    {"KEY / PROJECT NAME //"}
                   </label>
                   <div
                     style={{
@@ -785,7 +785,7 @@ export const ApiGatewayScene: React.FC = () => {
                       marginBottom: 6,
                     }}
                   >
-                    {"MODELO OBJETIVO ASIGNADO //"}
+                    {"ASSIGNED TARGET MODEL //"}
                   </label>
                   <div
                     style={{
@@ -799,7 +799,7 @@ export const ApiGatewayScene: React.FC = () => {
                       justifyContent: "space-between",
                     }}
                   >
-                    <span>Llama 3.3 70B — Voz y chat en tiempo real</span>
+                    <span>Llama 3.3 70B — Real-time voice &amp; chat</span>
                     <span style={{ color: "#71717A" }}>▾</span>
                   </div>
                 </div>
@@ -823,7 +823,7 @@ export const ApiGatewayScene: React.FC = () => {
                         marginBottom: 6,
                       }}
                     >
-                      {"LÍMITE (RPM) //"}
+                      {"RATE LIMIT (RPM) //"}
                     </label>
                     <div
                       style={{
@@ -851,7 +851,7 @@ export const ApiGatewayScene: React.FC = () => {
                         marginBottom: 6,
                       }}
                     >
-                      {"CUOTA DE TOKENS //"}
+                      {"TOKEN QUOTA //"}
                     </label>
                     <div
                       style={{
@@ -888,7 +888,7 @@ export const ApiGatewayScene: React.FC = () => {
                     color: "#3F3F46",
                   }}
                 >
-                  CANCELAR
+                  CANCEL
                 </div>
                 <div
                   style={{
@@ -903,7 +903,7 @@ export const ApiGatewayScene: React.FC = () => {
                       f >= 124 && f <= 130 ? "scale(0.95)" : "scale(1)",
                   }}
                 >
-                  CREAR CLAVE
+                  CREATE KEY
                 </div>
               </div>
             </div>
@@ -943,7 +943,7 @@ export const ApiGatewayScene: React.FC = () => {
                       marginBottom: 4,
                     }}
                   >
-                    {"/// PASO 2 DE 2: CLAVE GENERADA"}
+                    {"/// STEP 2 OF 2: KEY GENERATED"}
                   </div>
                   <div
                     style={{
@@ -953,7 +953,7 @@ export const ApiGatewayScene: React.FC = () => {
                       letterSpacing: "-0.02em",
                     }}
                   >
-                    Guarda tu clave secreta de API
+                    Save your secret API key
                   </div>
                 </div>
                 <span style={{ fontSize: 18, color: "#71717A", fontFamily: MONO }}>
@@ -974,8 +974,8 @@ export const ApiGatewayScene: React.FC = () => {
                   marginBottom: 16,
                 }}
               >
-                <strong>GUARDA ESTA CLAVE AHORA:</strong> Por seguridad, no
-                podrás volver a verla completa al cerrar esta ventana.
+                <strong>SAVE THIS KEY NOW:</strong> For security, you won&apos;t
+                be able to view the full key again after closing this window.
               </div>
 
               {/* Clave secreta + Copiar */}
@@ -990,7 +990,7 @@ export const ApiGatewayScene: React.FC = () => {
                     marginBottom: 6,
                   }}
                 >
-                  {"TU CLAVE SECRETA (SOLO SE MUESTRA UNA VEZ) //"}
+                  {"YOUR SECRET KEY (SHOWN ONLY ONCE) //"}
                 </div>
                 <div style={{ display: "flex", gap: 8 }}>
                   <div
@@ -1022,7 +1022,7 @@ export const ApiGatewayScene: React.FC = () => {
                         f >= 162 && f <= 168 ? "scale(0.95)" : "scale(1)",
                     }}
                   >
-                    <span>{isCopied ? "✓ ¡COPIADO!" : "COPIAR"}</span>
+                    <span>{isCopied ? "✓ COPIED!" : "COPY"}</span>
                   </div>
                 </div>
               </div>
@@ -1046,7 +1046,7 @@ export const ApiGatewayScene: React.FC = () => {
                       color: "#71717A",
                     }}
                   >
-                    {"IMPLEMENTACIÓN RÁPIDA EN PYTHON //"}
+                    {"QUICK PYTHON IMPLEMENTATION //"}
                   </span>
                   <div
                     style={{
@@ -1209,7 +1209,7 @@ export const ApiGatewayScene: React.FC = () => {
                     marginBottom: 5,
                   }}
                 >
-                  {"/// IMPLEMENTACIÓN RÁPIDA · API KEY COPIADA"}
+                  {"/// QUICK IMPLEMENTATION · API KEY COPIED"}
                 </div>
                 <div
                   style={{
@@ -1219,7 +1219,7 @@ export const ApiGatewayScene: React.FC = () => {
                     letterSpacing: "-0.02em",
                   }}
                 >
-                  Integración directa en Python
+                  Direct Python Integration
                 </div>
               </div>
 
@@ -1364,9 +1364,9 @@ export const ApiGatewayScene: React.FC = () => {
 
               {[
                 { tag: "01 // SDK", title: "OPENAI PYTHON", sub: "Drop-in client" },
-                { tag: "02 // ROUTE", title: "/GATEWAY/V1", sub: "Endpoint estándar" },
+                { tag: "02 // ROUTE", title: "/GATEWAY/V1", sub: "Standard endpoint" },
                 { tag: "03 // AUTH", title: "BEARER KEY", sub: "gly_pub_live_*" },
-                { tag: "04 // STREAM", title: "SSE TOKENS", sub: "Baja latencia" },
+                { tag: "04 // STREAM", title: "SSE TOKENS", sub: "Low latency" },
                 { tag: "05 // MODELS", title: "OPEN WEIGHTS", sub: "Llama · Qwen · R1" },
               ].map((node, idx, arr) => {
                 const angle =
@@ -1469,7 +1469,7 @@ export const ApiGatewayScene: React.FC = () => {
                   transform: `translateY(${openaiCaptionY}px)`,
                 }}
               >
-                API compatible con el estándar OpenAI Gateway
+                OpenAI Gateway standard-compatible API
               </div>
             </div>
           )}
