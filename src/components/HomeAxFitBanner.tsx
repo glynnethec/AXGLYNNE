@@ -19,7 +19,7 @@ export default function HomeAxFitBanner() {
   const [spin, setSpin] = useState(0);
   const [copied, setCopied] = useState(false);
 
-  const installCmd = 'pipx install https://ax-zyxe.onrender.com/api/fit/glynne-ax-fit.tar.gz';
+  const installCmd = 'pipx install glynne-ax-fit';
 
   useEffect(() => {
     let rafId: number;
