@@ -270,12 +270,15 @@ export default function AXFitHardwareEvaluatorPage() {
                   target="_blank"
                   rel="noreferrer"
                   className="axfit-pill-btn"
-                  style={{ padding: '6px 12px 6px 6px', borderRadius: '6px', textTransform: 'none' }}
+                  style={{ padding: '10px 16px 10px 10px', borderRadius: '4px', textTransform: 'none', gap: '14px' }}
                 >
-                  <span style={{ background: '#ffffff', padding: '3px', borderRadius: '3px', display: 'inline-flex' }}>
-                    <img src="/qr_axfit_github.png" alt="QR Code to GitHub Repo" style={{ width: '32px', height: '32px', display: 'block' }} />
+                  <span style={{ background: '#ffffff', padding: '6px', borderRadius: '4px', display: 'inline-flex', flexShrink: 0 }}>
+                    <img src="/qr_axfit_github.png" alt="QR Code to GitHub Repo" style={{ width: '76px', height: '76px', display: 'block' }} />
                   </span>
-                  <span style={{ fontFamily: 'monospace', fontSize: '11px' }}>AXGLYNNE/AX-fit-aimodels ↗</span>
+                  <span style={{ display: 'flex', flexDirection: 'column', gap: '3px', textAlign: 'left' }}>
+                    <span style={{ fontFamily: 'monospace', fontSize: '10px', opacity: 0.7, letterSpacing: '0.1em' }}>SCAN OFFICIAL REPO</span>
+                    <span style={{ fontFamily: 'monospace', fontSize: '12px', fontWeight: 600 }}>AXGLYNNE/AX-fit-aimodels ↗</span>
+                  </span>
                 </a>
               </div>
             </div>

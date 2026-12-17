@@ -262,96 +262,45 @@ export default function HomeAxFitBanner() {
               and throughput before a single model is pulled.
             </p>
 
-            {/* Monochrome Install Bar + Official Repo QR */}
+            {/* Monochrome Install Bar */}
             <div
               style={{
-                display: 'flex',
-                flexWrap: 'wrap',
+                display: 'inline-flex',
                 alignItems: 'center',
-                gap: '14px',
+                justifyContent: 'space-between',
+                gap: '12px',
+                padding: '10px 14px',
+                borderRadius: '4px',
+                border: `1px solid ${borderLine}`,
+                backgroundColor: consoleBg,
+                fontFamily: monoFont,
+                fontSize: '12.5px',
+                color: textColor,
+                maxWidth: '380px',
                 marginTop: '4px',
               }}
             >
-              <div
+              <code>{installCmd}</code>
+              <button
+                type="button"
+                onClick={handleCopy}
+                title="Copy install command"
                 style={{
+                  background: 'transparent',
+                  border: 'none',
+                  color: subtextColor,
+                  cursor: 'pointer',
                   display: 'inline-flex',
-                  alignItems: 'center',
-                  justifyContent: 'space-between',
-                  gap: '12px',
-                  padding: '10px 14px',
-                  borderRadius: '4px',
-                  border: `1px solid ${borderLine}`,
-                  backgroundColor: consoleBg,
-                  fontFamily: monoFont,
-                  fontSize: '12.5px',
-                  color: textColor,
-                  minWidth: '270px',
+                  padding: '2px',
                 }}
               >
-                <code>{installCmd}</code>
-                <button
-                  type="button"
-                  onClick={handleCopy}
-                  title="Copy install command"
-                  style={{
-                    background: 'transparent',
-                    border: 'none',
-                    color: subtextColor,
-                    cursor: 'pointer',
-                    display: 'inline-flex',
-                    padding: '2px',
-                  }}
-                >
-                  {copied ? <FiCheck size={14} color={textColor} /> : <FiCopy size={14} />}
-                </button>
-              </div>
-
-              <a
-                href="https://github.com/AXGLYNNE/AX-fit-aimodels"
-                target="_blank"
-                rel="noreferrer"
-                style={{
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '12px',
-                  padding: '7px 12px 7px 7px',
-                  borderRadius: '4px',
-                  border: `1px solid ${borderLine}`,
-                  backgroundColor: consoleBg,
-                  textDecoration: 'none',
-                  transition: 'border-color 0.2s ease',
-                }}
-              >
-                <div
-                  style={{
-                    backgroundColor: '#ffffff',
-                    padding: '4px',
-                    borderRadius: '3px',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    flexShrink: 0,
-                  }}
-                >
-                  <img
-                    src="/qr_axfit_github.png"
-                    alt="QR Code to AXGLYNNE/AX-fit-aimodels GitHub Repository"
-                    style={{ width: '48px', height: '48px', display: 'block' }}
-                  />
-                </div>
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '2px', fontFamily: monoFont }}>
-                  <span style={{ fontSize: '9.5px', letterSpacing: '0.12em', color: subtextColor, textTransform: 'uppercase' }}>
-                    SCAN OFFICIAL REPO
-                  </span>
-                  <span style={{ fontSize: '11px', fontWeight: 600, color: textColor }}>
-                    AXGLYNNE/AX-fit-aimodels ↗
-                  </span>
-                </div>
-              </a>
+                {copied ? <FiCheck size={14} color={textColor} /> : <FiCopy size={14} />}
+              </button>
             </div>
           </div>
 
-          {/* Right Column: Monochrome Terminal Console (Exact Interface Style, No Colors) */}
+          {/* Right Column: Monochrome Terminal Console + Prominent Official Repo QR */}
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
           <div
             style={{
               backgroundColor: consoleBg,
@@ -447,6 +396,54 @@ export default function HomeAxFitBanner() {
               <strong style={{ color: textColor }}>SMART DIAGNOSTICS:</strong> Run{' '}
               <span style={{ color: textColor }}>glynne-ax-fit download DeepSeek-V2-Lite-Chat-Q8_0.gguf</span>
             </div>
+          </div>
+
+          {/* Prominent Official Repository QR Card */}
+          <a
+            href="https://github.com/AXGLYNNE/AX-fit-aimodels"
+            target="_blank"
+            rel="noreferrer"
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              gap: '20px',
+              padding: '16px 20px',
+              borderRadius: '4px',
+              border: `1px solid ${borderLine}`,
+              backgroundColor: consoleBg,
+              textDecoration: 'none',
+              transition: 'border-color 0.2s ease',
+            }}
+          >
+            <div
+              style={{
+                backgroundColor: '#ffffff',
+                padding: '8px',
+                borderRadius: '4px',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                flexShrink: 0,
+              }}
+            >
+              <img
+                src="/qr_axfit_github.png"
+                alt="QR Code to AXGLYNNE/AX-fit-aimodels GitHub Repository"
+                style={{ width: '108px', height: '108px', display: 'block' }}
+              />
+            </div>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '6px', fontFamily: monoFont }}>
+              <span style={{ fontSize: '10px', letterSpacing: '0.14em', color: subtextColor, textTransform: 'uppercase' }}>
+                VERIFIED OPEN-SOURCE REPOSITORY
+              </span>
+              <span style={{ fontSize: '14px', fontWeight: 600, color: textColor, letterSpacing: '-0.01em' }}>
+                github.com/AXGLYNNE/AX-fit-aimodels ↗
+              </span>
+              <span style={{ fontSize: '11.5px', color: subtextColor, lineHeight: 1.5, fontFamily: 'inherit' }}>
+                Scan to inspect the full Python source code, MIT license, and PyPI release package.
+              </span>
+            </div>
+          </a>
           </div>
         </div>
 

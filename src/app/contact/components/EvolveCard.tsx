@@ -20,17 +20,14 @@ export default function EvolveCard() {
       padding: '0 1.5rem 4rem 1.5rem',
       textAlign: 'center'
     }}>
-      {/* Bordered Container */}
+      {/* Borderless Editorial Layout directly on page background */}
       <div className="responsive-solutions-width responsive-card-borderless" style={{
-        width: '70vw',
-        maxWidth: '70vw',
-        border: isDark ? '1px solid rgba(255, 255, 255, 0.12)' : '1px solid rgba(0, 0, 0, 0.1)',
-        borderRadius: '40px',
-        padding: '6rem 2rem',
-        backgroundColor: isDark ? 'rgba(18, 18, 22, 0.85)' : 'transparent',
-        backdropFilter: isDark ? 'blur(30px)' : 'none',
-        WebkitBackdropFilter: isDark ? 'blur(30px)' : 'none',
-        boxShadow: isDark ? '0 12px 40px rgba(0,0,0,0.5)' : 'none',
+        width: '100%',
+        maxWidth: '900px',
+        border: 'none',
+        borderRadius: '0',
+        padding: '2rem 1rem 3rem',
+        backgroundColor: 'transparent',
         display: 'flex',
         flexDirection: 'column',
         alignItems: 'center'
