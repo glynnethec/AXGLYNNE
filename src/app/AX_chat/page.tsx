@@ -83,7 +83,7 @@ export default function AXChatPage() {
     checkUser();
   }, []);
 
-  // 🚫 INTERCEPTAR NAVEGACIÓN (Atrás / Cierre)
+
   useEffect(() => {
     // 1. Advertencia nativa al recargar/cerrar pestaña
     const handleBeforeUnload = (e: BeforeUnloadEvent) => {
@@ -92,7 +92,7 @@ export default function AXChatPage() {
     };
     window.addEventListener('beforeunload', handleBeforeUnload);
 
-    // 2. Interceptar el botón "Atrás" del navegador
+
     // Empujar un estado al historial para evitar que el primer "Atrás" abandone la página
     window.history.pushState(null, '', window.location.href);
     const handlePopState = () => {
