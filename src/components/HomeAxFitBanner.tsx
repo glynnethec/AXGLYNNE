@@ -116,9 +116,9 @@ export default function HomeAxFitBanner() {
               color: isDark ? '#f5f5f7' : '#111111',
             }}
           >
-            Te damos los modelos.{' '}
+            We give you the models.{' '}
             <span style={{ color: '#86868b', fontWeight: 400 }}>
-              Ejecuta esto y sabrás exactamente cuál corre sin adivinar.
+              Run this and know exactly which one runs without guessing.
             </span>
           </h2>
 
@@ -132,9 +132,9 @@ export default function HomeAxFitBanner() {
               maxWidth: '540px',
             }}
           >
-            Instala <code style={{ fontFamily: 'monospace' }}>glynne-ax-fit</code> en tu consola para auditar tu
-            GPU, VRAM, RAM libre y ancho de banda real. Descubre al instante qué modelo de nuestra biblioteca cabe en
-            tu máquina, qué porcentaje de memoria ocupa y en qué cuantización <code style={{ fontFamily: 'monospace' }}>.gguf</code>.
+            Install <code style={{ fontFamily: 'monospace' }}>glynne-ax-fit</code> in your terminal to audit your
+            GPU, VRAM, available RAM, and real memory bandwidth. Instantly discover which model from our library fits on
+            your machine, what percentage of memory it uses, and in which <code style={{ fontFamily: 'monospace' }}>.gguf</code> quantization.
           </p>
 
           {/* Copy Command Pill */}
@@ -157,7 +157,7 @@ export default function HomeAxFitBanner() {
             <button
               type="button"
               onClick={handleCopy}
-              title="Copiar comando"
+              title="Copy command"
               style={{
                 flexShrink: 0,
                 border: isDark ? '1px solid rgba(255,255,255,0.16)' : '1px solid rgba(0,0,0,0.1)',
@@ -194,7 +194,7 @@ export default function HomeAxFitBanner() {
               }}
             >
               <FiTerminal size={14} />
-              <span>Ver guía e instalación</span>
+              <span>View guide &amp; install</span>
               <FiArrowUpRight size={14} />
             </Link>
 
@@ -217,7 +217,7 @@ export default function HomeAxFitBanner() {
               }}
             >
               <FiDownloadCloud size={14} />
-              <span>Explorar Modelos</span>
+              <span>Explore Models</span>
             </Link>
           </div>
         </div>

@@ -49,25 +49,25 @@ export default function QuickstartDocumentationSection({
   const monoFont = "'SF Mono', Monaco, 'Courier New', monospace";
 
   const effectiveKey = apiKey || 'gly_sub_live_e634c26ceb60792882467b28';
-  const baseUrl = 'https://ax-zyxe.onrender.com/api/v1';
+  const baseUrl = 'https://api.axglynne.com/api/v1';
 
   // Checklist items explaining step-by-step integration
   const checklistItems = [
     {
-      label: 'PASO 01 // INSTALAR SDK',
-      detail: 'pip install openai (o en Google Colab: !pip install -q openai). Cero librerías propietarias ni dependencias pesadas.'
+      label: 'STEP 01 // INSTALL SDK',
+      detail: 'pip install openai (or in Google Colab: !pip install -q openai). Zero proprietary libraries or heavy dependencies.'
     },
     {
-      label: 'PASO 02 // BASE URL GATEWAY',
-      detail: 'Define base_url="https://ax-zyxe.onrender.com/api/v1" sin necesidad de montar vLLM ni clústeres locales.'
+      label: 'STEP 02 // GATEWAY BASE URL',
+      detail: 'Set base_url="https://api.axglynne.com/api/v1" with no need to spin up vLLM or local clusters.'
     },
     {
-      label: 'PASO 03 // SUB-API KEY VINCULADA',
-      detail: 'Autentica con tu llave personal (gly_sub_live_...) con auditoría y control de consumo de tokens en tiempo real.'
+      label: 'STEP 03 // LINKED SUB-API KEY',
+      detail: 'Authenticate with your personal key (gly_sub_live_...) with real-time token usage auditing and control.'
     },
     {
-      label: 'PASO 04 // EJECUTAR INFERENCIA',
-      detail: 'Llama client.chat.completions.create() con tu modelo y recibe respuesta instantánea o streaming continuo.'
+      label: 'STEP 04 // RUN INFERENCE',
+      detail: 'Call client.chat.completions.create() with your model and receive instant responses or continuous streaming.'
     }
   ];
 
@@ -88,13 +88,13 @@ export default function QuickstartDocumentationSection({
       installCmd: 'pip install openai',
       code: `from openai import OpenAI
 
-# 1. Configurar cliente apuntando a la pasarela GLYNNE AI Gateway
+# 1. Configure client pointing to GLYNNE AI Gateway
 client = OpenAI(
     base_url="${baseUrl}",
     api_key="${effectiveKey}"
 )
 
-# 2. Ejecutar inferencia de alto rendimiento
+# 2. Execute high-performance inference
 response = client.chat.completions.create(
     model="${currentModel}",
     messages=[
@@ -105,7 +105,7 @@ response = client.chat.completions.create(
     max_tokens=2048
 )
 
-# 3. Imprimir respuesta generada
+# 3. Print generated response
 print(response.choices[0].message.content)`
     },
     colab: {
@@ -134,7 +134,7 @@ print(response.choices[0].message.content)`
     },
     curl: {
       filename: 'request.sh',
-      installCmd: '# No requiere instalación previa (nativo en Linux / macOS / WSL)',
+      installCmd: '# No prior installation required (native on Linux / macOS / WSL)',
       code: `curl -X POST "${baseUrl}/chat/completions" \\
   -H "Authorization: Bearer ${effectiveKey}" \\
   -H "Content-Type: application/json" \\
@@ -153,14 +153,14 @@ print(response.choices[0].message.content)`
       installCmd: 'npm install openai',
       code: `import OpenAI from 'openai';
 
-// 1. Instanciar cliente oficial con el Gateway de GLYNNE
+// 1. Instantiate official client with GLYNNE Gateway
 const client = new OpenAI({
   baseURL: '${baseUrl}',
   apiKey: '${effectiveKey}',
 });
 
 async function main() {
-  // 2. Ejecutar solicitud de chat completion
+  // 2. Execute chat completion request
   const response = await client.chat.completions.create({
     model: '${currentModel}',
     messages: [
@@ -169,7 +169,7 @@ async function main() {
     ],
   });
 
-  // 3. Imprimir el contenido en consola
+  // 3. Print content to console
   console.log(response.choices[0].message.content);
 }
 
@@ -188,7 +188,7 @@ main().catch(console.error);`
       "index": 0,
       "message": {
         "role": "assistant",
-        "content": "Sistema operativo y en línea. La inferencia fue canalizada exitosamente a través de la arquitectura NVIDIA H100 SXM5 con latencia óptima."
+        "content": "System operational and online. Inference was successfully routed through the NVIDIA H100 SXM5 architecture with optimal latency."
       },
       "finish_reason": "stop"
     }
@@ -297,7 +297,7 @@ main().catch(console.error);`
             fontWeight: 300,
             maxWidth: '580px'
           }}>
-            Nuestra pasarela de modelos elimina toda la fricción de infraestructura. Con solo instalar el cliente oficial de <strong>OpenAI</strong> y apuntar tu endpoint a GLYNNE, el modelo ya está funcionando al 100% en clústeres acelerados NVIDIA H100 sin configuraciones adicionales.
+            Our model gateway eliminates all infrastructure friction. Simply install the official <strong>OpenAI</strong> client and point your endpoint to GLYNNE—inference is immediately orchestrated on dedicated NVIDIA H100 SXM5 bare-metal &amp; private-cloud clusters with zero extra configuration.
           </p>
 
           {/* Checklist items with ▲ icon */}
@@ -378,7 +378,7 @@ main().catch(console.error);`
               }}
             >
               {copiedInstall ? <FiCheck /> : <FiCopy />}
-              <span>{copiedInstall ? 'COPIADO' : 'COPIAR'}</span>
+              <span>{copiedInstall ? 'COPIED' : 'COPY'}</span>
             </button>
           </div>
         </div>
@@ -550,7 +550,7 @@ main().catch(console.error);`
                 }}
               >
                 {copiedCode ? <FiCheck /> : <FiCopy />}
-                <span>{copiedCode ? 'COPIADO' : 'COPIAR CÓDIGO'}</span>
+                <span>{copiedCode ? 'COPIED' : 'COPY CODE'}</span>
               </button>
             </div>
 
@@ -632,7 +632,7 @@ main().catch(console.error);`
                     gap: '4px'
                   }}
                 >
-                  <span>Crear Sub-Key</span>
+                  <span>Create Sub-Key</span>
                   <FiExternalLink />
                 </button>
               )}
@@ -667,11 +667,11 @@ main().catch(console.error);`
               letterSpacing: '0.04em',
               textTransform: 'uppercase'
             }}>
-              Estándar Drop-in sin Fricción
+              Frictionless Drop-in Standard
             </h4>
           </div>
           <p style={{ margin: 0, fontSize: '13px', color: subtextColor, lineHeight: 1.6, fontWeight: 300 }}>
-            El gateway implementa al 100% las especificaciones de OpenAI (<code style={{ fontFamily: monoFont }}>/v1/chat/completions</code> y <code style={{ fontFamily: monoFont }}>/v1/models</code>). Si utilizas frameworks como <strong>LangChain</strong>, <strong>LlamaIndex</strong>, <strong>CrewAI</strong> o <strong>LiteLLM</strong>, solo actualizas la URL base. No requiere tocar una sola línea de lógica interna.
+            The gateway implements 100% of the OpenAI specification (<code style={{ fontFamily: monoFont }}>/v1/chat/completions</code> and <code style={{ fontFamily: monoFont }}>/v1/models</code>). If you use frameworks like <strong>LangChain</strong>, <strong>LlamaIndex</strong>, <strong>CrewAI</strong>, or <strong>LiteLLM</strong>, simply update the base URL—no internal logic changes required.
           </p>
         </div>
 
@@ -693,11 +693,11 @@ main().catch(console.error);`
               letterSpacing: '0.04em',
               textTransform: 'uppercase'
             }}>
-              Aceleración GPU en la Nube
+              Cloud GPU Acceleration
             </h4>
           </div>
           <p style={{ margin: 0, fontSize: '13px', color: subtextColor, lineHeight: 1.6, fontWeight: 300 }}>
-            Toda la inferencia ocurre directamente en la infraestructura <strong>NVIDIA NIM & SXM5</strong>. Tu código se comunica vía HTTPS ligero y recibe los tokens generados con baja latencia y alta precisión numérica FP8, eliminando la necesidad de contar con tarjetas gráficas dedicadas locales.
+            All inference runs directly on <strong>NVIDIA NIM &amp; SXM5</strong> infrastructure. Your code communicates over lightweight HTTPS and receives generated tokens with low latency and high FP8 numerical precision, eliminating the need for local dedicated GPUs.
           </p>
         </div>
 
@@ -719,11 +719,11 @@ main().catch(console.error);`
               letterSpacing: '0.04em',
               textTransform: 'uppercase'
             }}>
-              Seguridad y Control de Consumo
+              Security &amp; Usage Control
             </h4>
           </div>
           <p style={{ margin: 0, fontSize: '13px', color: subtextColor, lineHeight: 1.6, fontWeight: 300 }}>
-            Cada petición es auditada por tu Sub-API Key (<code style={{ fontFamily: monoFont }}>gly_sub_...</code>) protegiendo tus credenciales raíz. Puedes limitar tokens por cliente, revocar llaves individuales con un clic o aislar diferentes proyectos sin riesgos de facturación descontrolada.
+            Every request is audited by your Sub-API Key (<code style={{ fontFamily: monoFont }}>gly_sub_...</code>), keeping your root credentials protected. You can set per-client token limits, revoke individual keys in one click, or isolate projects without risking runaway billing.
           </p>
         </div>
       </div>

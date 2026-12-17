@@ -17,10 +17,10 @@ import { SfxCue } from "../../audio/SfxCue";
 const EASE = Easing.bezier(0.22, 1, 0.36, 1);
 
 const SYSTEM_PROMPT_TEXT =
-  "Eres el especialista IA de nuestra empresa. Respondes con precisión técnica usando nuestra base documental, tono corporativo y reglas de negocio...";
+  "You are our enterprise AI specialist. You respond with technical precision using our knowledge base, corporate tone, and business rules...";
 
 const FIRST_MESSAGE_TEXT =
-  "25 pares Q&A generados desde tus PDFs, TXT y Markdown listos para entrenar.";
+  "25 Q&A pairs generated from your PDFs, TXT, and Markdown files ready to train.";
 
 const VOICE_LIST = [
   { name: "Qwen 2.5 (0.5B Instruct)", lang: "500 MB VRAM · Ultra Fast", color: "#FDBA74" },
@@ -32,7 +32,7 @@ const VOICE_LIST = [
 ];
 
 const PIPELINE_NODES = [
-  { id: "transcription", label: "Datos (.pdf / .md)", x: 310, y: 500 },
+  { id: "transcription", label: "Data (.pdf / .md)", x: 310, y: 500 },
   { id: "turn-taking", label: "Personalidad", x: 495, y: 535 },
   { id: "llm", label: "Dataset Groq", x: 680, y: 560 },
   { id: "knowledge", label: "Base 4-bit NF4", x: 865, y: 565 },
@@ -199,9 +199,9 @@ const AxPlatformChatPhase: React.FC<{
 }> = ({ frame, opacity, scrollY }) => {
   const { fps } = useVideoConfig();
 
-  const q1 = "¿Cómo me ayuda AX a dominar la plataforma?";
-  const q2 = "¿Qué herramientas clave incluye AXGLYNNE?";
-  const q3 = "¿Podemos ver cómo funciona cada herramienta paso a paso?";
+  const q1 = "How does AX help me master the platform?";
+  const q2 = "What key tools does AXGLYNNE include?";
+  const q3 = "Can we see how each tool works step by step?";
 
   const turns = [
     { q: q1, start: 294, endType: 340, send: 352, cursorStart: 336, cursorArrive: 347 },
@@ -523,8 +523,8 @@ const AxPlatformChatPhase: React.FC<{
                     }),
                   }}
                 >
-                  Con <strong>Chat IA y AX Conversation</strong> entiendes a fondo
-                  cada herramienta desde el primer minuto:
+                  With <strong>AI Chat & AX Conversation</strong> you understand
+                  every tool inside out from minute one:
                 </div>
                 <div
                   style={{
@@ -535,9 +535,9 @@ const AxPlatformChatPhase: React.FC<{
                     }),
                   }}
                 >
-                  • Te guía por texto o <strong>voz en tiempo real</strong> para
-                  configurar, integrar y sacarle el máximo provecho a todo el
-                  ecosistema.
+                  • Guides you via text or <strong>real-time voice</strong> to
+                  configure, integrate, and get the most out of the entire
+                  ecosystem.
                 </div>
               </div>
             )}
@@ -569,7 +569,7 @@ const AxPlatformChatPhase: React.FC<{
                     }),
                   }}
                 >
-                  Tienes todo en un solo entorno listo para construir con IA:
+                  You have everything in one unified environment ready to build with AI:
                 </div>
                 <div
                   style={{
@@ -580,10 +580,10 @@ const AxPlatformChatPhase: React.FC<{
                     }),
                   }}
                 >
-                  • <strong>API Gateway unificado</strong>,{" "}
-                  <strong>Biblioteca de Modelos abiertos</strong> (Llama, Qwen,
-                  DeepSeek) y <strong>Fine-Tuning QLoRA</strong> para entrenar
-                  modelos propios.
+                  • <strong>Unified API Gateway</strong>,{" "}
+                  <strong>Open-Weights Model Library</strong> (Llama, Qwen,
+                  DeepSeek), and <strong>QLoRA Fine-Tuning</strong> to train
+                  your own models.
                 </div>
               </div>
             )}
@@ -608,9 +608,9 @@ const AxPlatformChatPhase: React.FC<{
                   }),
                 }}
               >
-                ¡Claro! Recorramos <strong>cada herramienta una por una</strong> en
-                acción, empezando por el <strong>API Gateway</strong> para conectar
-                tu primera clave en segundos.
+                Sure! Let&apos;s walk through <strong>each tool one by one</strong> in
+                action, starting with the <strong>API Gateway</strong> to connect
+                your first key in seconds.
               </div>
             )}
           </div>
@@ -639,7 +639,7 @@ const AxPlatformChatPhase: React.FC<{
                 color: "#111111",
               }}
             >
-              ¿Cómo puede AX ayudarte hoy?
+              How can AX help you today?
             </div>
 
             <div
@@ -656,8 +656,8 @@ const AxPlatformChatPhase: React.FC<{
             >
               <div style={{ display: "flex", gap: 10 }}>
                 {[
-                  "¿Qué es GLYNNE y cómo funciona?",
-                  "Enséñame a usar las herramientas del panel.",
+                  "What is GLYNNE and how does it work?",
+                  "Show me how to use the dashboard tools.",
                 ].map((chip) => (
                   <div
                     key={chip}
@@ -677,8 +677,8 @@ const AxPlatformChatPhase: React.FC<{
               </div>
               <div style={{ display: "flex", gap: 10 }}>
                 {[
-                  "¿Cómo puedo obtener una clave API gratuita para un modelo de IA?",
-                  "¿Cómo entreno mi propio modelo (QLoRA)?",
+                  "How can I get a free API key for an AI model?",
+                  "How do I train my own model (QLoRA)?",
                 ].map((chip) => (
                   <div
                     key={chip}
@@ -768,8 +768,8 @@ const AxPlatformChatPhase: React.FC<{
                     pointerEvents: "none",
                   }}
                 >
-                  Pregunte sobre GLYNNE, nuestra metodología o cómo utilizar las
-                  herramientas del panel...
+                  Ask about GLYNNE, our methodology, or how to use the
+                  dashboard tools...
                 </span>
               )}
             </div>
@@ -938,13 +938,13 @@ const AxPlatformChatPhase: React.FC<{
                 }}
               >
                 <div>
-                  Con <strong>Chat IA y AX Conversation</strong> entiendes a
-                  fondo cada herramienta desde el primer minuto:
+                  With <strong>AI Chat & AX Conversation</strong> you understand
+                  every tool inside out from minute one:
                 </div>
                 <div style={{ color: "#3F3F46", fontSize: 28 }}>
-                  • Te guía por texto o <strong>voz en tiempo real</strong> para
-                  configurar, integrar y sacarle el máximo provecho a todo el
-                  ecosistema.
+                  • Guides you via text or <strong>real-time voice</strong> to
+                  configure, integrate, and get the most out of the entire
+                  ecosystem.
                 </div>
               </div>
             )}
@@ -961,13 +961,13 @@ const AxPlatformChatPhase: React.FC<{
                 }}
               >
                 <div>
-                  Tienes todo en un solo entorno listo para construir con IA:
+                  You have everything in one unified environment ready to build with AI:
                 </div>
                 <div style={{ color: "#3F3F46", fontSize: 28 }}>
-                  • <strong>API Gateway unificado</strong>,{" "}
-                  <strong>Biblioteca de Modelos abiertos</strong> (Llama, Qwen,
-                  DeepSeek) y <strong>Fine-Tuning QLoRA</strong> para entrenar
-                  modelos propios.
+                  • <strong>Unified API Gateway</strong>,{" "}
+                  <strong>Open-Weights Model Library</strong> (Llama, Qwen,
+                  DeepSeek), and <strong>QLoRA Fine-Tuning</strong> to train
+                  your own models.
                 </div>
               </div>
             )}
@@ -980,9 +980,9 @@ const AxPlatformChatPhase: React.FC<{
                   color: "#111111",
                 }}
               >
-                ¡Claro! Recorramos <strong>cada herramienta una por una</strong>{" "}
-                en acción, empezando por el <strong>API Gateway</strong> para
-                conectar tu primera clave en segundos.
+                Sure! Let&apos;s walk through <strong>each tool one by one</strong>{" "}
+                in action, starting with the <strong>API Gateway</strong> to
+                connect your first key in seconds.
               </div>
             )}
           </div>
@@ -1012,68 +1012,68 @@ const GOV_CARD_H = 265;
 const GOVERNANCE_NODES: GovernanceNodeSpec[] = [
   {
     id: "biblioteca",
-    title: "BIBLIOTECA DE MODELOS",
-    subtitle: "Selección de modelo base abierto (Qwen 2.5, Llama 3.2, Phi 3.5).",
-    phase: "PASO 1",
+    title: "MODEL LIBRARY",
+    subtitle: "Open base model selection (Qwen 2.5, Llama 3.2, Phi 3.5).",
+    phase: "STEP 1",
     col: 0,
     x: 110,
     y: 180,
     visual: "spinner",
-    estado: "Activo",
-    dueno: "Catálogo Open",
+    estado: "Active",
+    dueno: "Open Catalog",
     metrico: "4-Bit NF4 Base",
   },
   {
     id: "datos",
-    title: "DATA & PERSONALIDAD",
-    subtitle: "Documentos corporativos, tono fijo y reglas MCP no actualizables.",
-    phase: "PASO 1",
+    title: "DATA & PERSONALITY",
+    subtitle: "Corporate documents, fixed tone, and immutable MCP rules.",
+    phase: "STEP 1",
     col: 0,
     x: 110,
     y: 605,
     visual: "bars",
-    estado: "Indexado",
+    estado: "Indexed",
     dueno: "Groq + Vector",
-    metrico: "Dataset Sintético",
+    metrico: "Synthetic Dataset",
   },
   {
     id: "finetuning",
-    title: "FINE-TUNING QLORA",
-    subtitle: "Ajuste de pesos matemáticos con adaptadores LoRA en Modal GPU.",
-    phase: "PASO 2",
+    title: "QLORA FINE-TUNING",
+    subtitle: "Mathematical weight tuning with LoRA adapters on Modal GPU.",
+    phase: "STEP 2",
     col: 1,
     x: 740,
     y: 392,
     visual: "bars",
-    estado: "Optimizando",
+    estado: "Optimizing",
     dueno: "Unsloth + Modal",
-    metrico: "Ahorro GPU -75%",
+    metrico: "GPU Savings -75%",
   },
   {
     id: "adaptador",
-    title: "ADAPTADOR PROPIO",
-    subtitle: "Pesos entrenados ligeros listos para inferencia de baja latencia.",
-    phase: "RESULTADO",
+    title: "CUSTOM ADAPTER",
+    subtitle: "Lightweight trained weights ready for low-latency inference.",
+    phase: "RESULT",
     col: 2,
     x: 1370,
     y: 180,
     visual: "spinner",
-    estado: "Validado",
-    dueno: "Sistema AX",
+    estado: "Validated",
+    dueno: "AX System",
     metrico: "LoRA r=16 (4-bit)",
   },
   {
     id: "despliegue",
-    title: "API REST & AGENTE MCP",
-    subtitle: "Conexión directa con tu CRM, ERP o chat corporativo AX.",
-    phase: "DESPLIEGUE",
+    title: "REST API & MCP AGENT",
+    subtitle: "Direct connection to your CRM, ERP, or AX corporate chat.",
+    phase: "DEPLOY",
     col: 2,
     x: 1370,
     y: 605,
     visual: "chart",
-    estado: "Producción",
-    dueno: "Sistema AX",
-    metrico: "Endpoint Activo",
+    estado: "Production",
+    dueno: "AX System",
+    metrico: "Active Endpoint",
   },
 ];
 
@@ -1573,19 +1573,19 @@ const AxGovernanceFlowPhase: React.FC<{
                   }}
                 >
                   <div style={{ display: "flex", justifyContent: "space-between" }}>
-                    <span style={{ color: "#9CA3AF" }}>ESTADO</span>
+                    <span style={{ color: "#9CA3AF" }}>STATUS</span>
                     <span style={{ color: "#111111", fontWeight: 600 }}>
                       {node.estado}
                     </span>
                   </div>
                   <div style={{ display: "flex", justifyContent: "space-between" }}>
-                    <span style={{ color: "#9CA3AF" }}>DUEÑO</span>
+                    <span style={{ color: "#9CA3AF" }}>OWNER</span>
                     <span style={{ color: "#111111", fontWeight: 600 }}>
                       {node.dueno}
                     </span>
                   </div>
                   <div style={{ display: "flex", justifyContent: "space-between" }}>
-                    <span style={{ color: "#9CA3AF" }}>MÉTRICO</span>
+                    <span style={{ color: "#9CA3AF" }}>METRIC</span>
                     <span style={{ color: "#111111", fontWeight: 600 }}>
                       {node.metrico}
                     </span>
@@ -1653,7 +1653,7 @@ const AxGovernanceFlowPhase: React.FC<{
                 fontWeight: 500,
               }}
             >
-              Conecta tus modelos y herramientas vía MCP
+              Connect your models and tools via MCP
             </div>
           </div>
         </AbsoluteFill>
@@ -2227,7 +2227,7 @@ const ConversationalAIPostBoot: React.FC<{
                               color: "#111111",
                             }}
                           >
-                            [ ACTIVO ]
+                            [ ACTIVE ]
                           </span>
                         </div>
                         <span
@@ -2255,8 +2255,8 @@ const ConversationalAIPostBoot: React.FC<{
                         }}
                       >
                         {selectedModelIdx === 1
-                          ? "Mayor capacidad de razonamiento manteniendo baja latencia en producción."
-                          : "Ideal para pruebas rápidas, respuestas concisas y agentes de baja latencia."}
+                          ? "Higher reasoning capacity while maintaining low latency in production."
+                          : "Ideal for fast testing, concise answers, and low-latency agents."}
                       </div>
                       <div
                         style={{
@@ -2271,8 +2271,8 @@ const ConversationalAIPostBoot: React.FC<{
                         }}
                       >
                         {selectedModelIdx === 1
-                          ? "PROVEEDOR // Alibaba Cloud / Unsloth · VRAM: 1.2 GB · LoRA r=16"
-                          : "PROVEEDOR // Alibaba Cloud / Unsloth · VRAM: 500 MB · LoRA r=16"}
+                          ? "PROVIDER // Alibaba Cloud / Unsloth · VRAM: 1.2 GB · LoRA r=16"
+                          : "PROVIDER // Alibaba Cloud / Unsloth · VRAM: 500 MB · LoRA r=16"}
                       </div>
                     </div>
                   </GradientCard>
@@ -2310,7 +2310,7 @@ const ConversationalAIPostBoot: React.FC<{
                           letterSpacing: "0.08em",
                         }}
                       >
-                        {"/// PASO 02 // ESTUDIO DE DATOS & GROQ"}
+                        {"/// STEP 02 // DATA STUDIO & GROQ"}
                       </div>
                       <div
                         style={{
@@ -2322,7 +2322,7 @@ const ConversationalAIPostBoot: React.FC<{
                           color: "#52525B",
                         }}
                       >
-                        [ 16 EJEMPLOS CARGADOS ]
+                        [ 16 EXAMPLES LOADED ]
                       </div>
                     </div>
 
@@ -2338,7 +2338,7 @@ const ConversationalAIPostBoot: React.FC<{
                         padding: 6,
                       }}
                     >
-                      {["PERSONALIDAD", "CONOCIMIENTO", "BUFFER (16)"].map(
+                      {["PERSONALITY", "KNOWLEDGE", "BUFFER (16)"].map(
                         (tab, idx) => {
                           const isActive = idx === dataTabIdx;
                           const isTabClicking =
@@ -2390,11 +2390,11 @@ const ConversationalAIPostBoot: React.FC<{
                             color: "#71717A",
                           }}
                         >
-                          <span style={{ fontWeight: 700 }}>{"PLANTILLA //"}</span>
+                          <span style={{ fontWeight: 700 }}>{"TEMPLATE //"}</span>
                           {[
                             "Valentina (Senior)",
-                            "Soporte Técnico",
-                            "Ventas & ROI",
+                            "Tech Support",
+                            "Sales & ROI",
                           ].map((tpl, idx) => (
                             <span
                               key={tpl}
@@ -2461,7 +2461,7 @@ const ConversationalAIPostBoot: React.FC<{
                               color: "#3F3F46",
                             }}
                           >
-                            + ADJUNTAR ARCHIVO (.PDF, .TXT, .MD)
+                            + ATTACH FILE (.PDF, .TXT, .MD)
                           </span>
                           <span
                             style={{
@@ -2476,7 +2476,7 @@ const ConversationalAIPostBoot: React.FC<{
                               backgroundColor: "#111111",
                             }}
                           >
-                            → GENERAR DATASET SINTÉTICO CON GROQ
+                            → GENERATE SYNTHETIC DATASET WITH GROQ
                           </span>
                         </div>
                       </>
@@ -2504,7 +2504,7 @@ const ConversationalAIPostBoot: React.FC<{
                           }}
                         >
                           <span style={{ fontWeight: 700 }}>
-                            {"DOCUMENTACIÓN CORPORATIVA INDEXADA //"}
+                            {"INDEXED CORPORATE DOCUMENTATION //"}
                           </span>
                           <span
                             style={{
@@ -2521,15 +2521,15 @@ const ConversationalAIPostBoot: React.FC<{
                         {[
                           {
                             file: "catalogo_b2b_2026.pdf",
-                            meta: "Precios, SLA y planes corporativos · 14 chunks",
+                            meta: "Pricing, SLA & corporate plans · 14 chunks",
                           },
                           {
                             file: "politicas_atencion_cliente.md",
-                            meta: "Reglas de escalamiento y tono oficial · 8 chunks",
+                            meta: "Escalation rules & official tone · 8 chunks",
                           },
                           {
                             file: "manual_integracion_crm.txt",
-                            meta: "Webhooks, API REST y seguridad · 11 chunks",
+                            meta: "Webhooks, REST API & security · 11 chunks",
                           },
                         ].map((doc) => (
                           <div
@@ -2578,7 +2578,7 @@ const ConversationalAIPostBoot: React.FC<{
                                 color: "#111111",
                               }}
                             >
-                              ✓ LISTO
+                              ✓ READY
                             </span>
                           </div>
                         ))}
@@ -2596,16 +2596,16 @@ const ConversationalAIPostBoot: React.FC<{
                       >
                         {[
                           {
-                            q: '#1: "¿Qué diferencia hay entre fine-tuning y usar solo un prompt?"',
-                            a: "El fine-tuning graba el conocimiento en los pesos LoRA y reduce tokens por petición.",
+                            q: '#1: "What is the difference between fine-tuning and using just a prompt?"',
+                            a: "Fine-tuning bakes knowledge into LoRA weights and reduces tokens per request.",
                           },
                           {
-                            q: '#2: "¿Cómo garantizan la privacidad de los datos de mi empresa?"',
-                            a: "Entrenamiento aislado en Modal GPU con retención controlada y pesos 4-bit propios.",
+                            q: '#2: "How do you guarantee my company\'s data privacy?"',
+                            a: "Isolated training on Modal GPU with controlled retention and proprietary 4-bit weights.",
                           },
                           {
-                            q: '#3: "¿Cómo conecto mi modelo QLoRA entrenado con mi CRM?"',
-                            a: "Expone un endpoint REST nativo con autenticación OAuth y webhooks automáticos.",
+                            q: '#3: "How do I connect my trained QLoRA model to my CRM?"',
+                            a: "Exposes a native REST endpoint with OAuth authentication and automatic webhooks.",
                           },
                         ].map((item) => (
                           <div
@@ -2675,7 +2675,7 @@ const ConversationalAIPostBoot: React.FC<{
                           color: "#111111",
                         }}
                       >
-                        {"/// PASO 03 // TERMINAL STUDIO & LOGS"}
+                        {"/// STEP 03 // TERMINAL STUDIO & LOGS"}
                       </div>
                       <div
                         style={{
@@ -2689,7 +2689,7 @@ const ConversationalAIPostBoot: React.FC<{
                             "ui-monospace, SFMono-Regular, Menlo, monospace",
                         }}
                       >
-                        PROGRESO:{" "}
+                        PROGRESS:{" "}
                         {Math.round(
                           interpolate(frame, [226, 274], [0, 100], {
                             extrapolateLeft: "clamp",
@@ -2718,7 +2718,7 @@ const ConversationalAIPostBoot: React.FC<{
                         <span style={{ color: "#FFFFFF", fontWeight: 700 }}>
                           [GLYNNE CORE]
                         </span>{" "}
-                        Conectando con Modal GPU para
+                        Connecting to Modal GPU for
                         unsloth/Qwen2.5-1.5B-Instruct...
                       </div>
                       {frame >= 228 && (
@@ -2736,7 +2736,7 @@ const ConversationalAIPostBoot: React.FC<{
                       {frame >= 256 && (
                         <div style={{ color: "#FFFFFF", fontWeight: 700 }}>
                           ✓ Loading weights: 100% |██████████| 290/290
-                          [734.28it/s] · Adaptador QLoRA listo
+                          [734.28it/s] · QLoRA adapter ready
                         </div>
                       )}
                     </div>

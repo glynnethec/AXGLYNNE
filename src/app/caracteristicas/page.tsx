@@ -9,33 +9,33 @@ import { FaMicrochip, FaVolumeUp, FaLock, FaBolt, FaDatabase, FaCogs } from 'rea
 const FEATURES = [
   {
     icon: <FaVolumeUp size={28} color="#3b82f6" />,
-    title: 'Agente de Voz Hiperrealista AX Voice',
-    desc: 'Motor de voz conversacional con latencia sub-300ms, detección de interrupciones y soporte multilingüe en tiempo real.'
+    title: 'AX Voice Hyper-Realistic Voice Agent',
+    desc: 'Conversational voice engine with sub-300ms latency, interruption detection, and real-time multilingual support.'
   },
   {
     icon: <FaMicrochip size={28} color="#8b5cf6" />,
-    title: 'Creador de Modelos Fine-Tuning QLoRA',
-    desc: 'Entrena tus propios modelos de lenguaje privados (Qwen 2.5, Llama 3.2, Phi 3.5) directamente en la nube sin infraestructura propia.'
+    title: 'QLoRA Fine-Tuning Model Studio',
+    desc: 'Train your own private language models (Qwen 2.5, Llama 3.2, Phi 3.5) directly in the cloud without managing your own infrastructure.'
   },
   {
     icon: <FaLock size={28} color="#ef4444" />,
-    title: 'Soberanía de Datos & Cifrado Enterprise',
-    desc: 'Tus datos nunca entrenan modelos de terceros. Cifrado de punto a punto y almacenamiento en Supabase con políticas RLS.'
+    title: 'Data Sovereignty & Enterprise Encryption',
+    desc: 'Your data never trains third-party models. End-to-end encryption and storage in Supabase with RLS policies.'
   },
   {
     icon: <FaBolt size={28} color="#eab308" />,
-    title: 'Streaming de Audio Bi-direccional WebSockets',
-    desc: 'Conexión de baja latencia diseñada para llamadas telefónicas fluidas y chatbots de alta velocidad.'
+    title: 'Bi-Directional WebSocket Audio Streaming',
+    desc: 'Low-latency connection engineered for seamless phone calls and high-speed conversational agents.'
   },
   {
     icon: <FaDatabase size={28} color="#10b981" />,
-    title: 'Integración Vectorial RAG',
-    desc: 'Sincroniza tus bases de conocimiento vectoriales en Supabase pgvector para respuestas fundamentadas en tus documentos.'
+    title: 'Vector RAG Integration',
+    desc: 'Sync your vector knowledge bases in Supabase pgvector for responses grounded in your own documents.'
   },
   {
     icon: <FaCogs size={28} color="#6366f1" />,
-    title: 'Guardrails Deterministas & Reglas',
-    desc: 'Define restricciones estrictas de comportamiento, respuestas y esquemas para mantener la alineación de marca.'
+    title: 'Deterministic Guardrails & Rules',
+    desc: 'Define strict behavioral constraints, response boundaries, and output schemas to maintain brand and operational alignment.'
   }
 ];
 
@@ -66,7 +66,7 @@ export default function CaracteristicasPage() {
               display: 'inline-block',
               marginBottom: '16px'
             }}>
-              Capacidades de la Plataforma
+              Platform Capabilities
             </span>
             <h1 style={{
               fontSize: 'clamp(32px, 5vw, 52px)',
@@ -74,7 +74,7 @@ export default function CaracteristicasPage() {
               letterSpacing: '-0.03em',
               marginBottom: '20px'
             }}>
-              Características de Ingeniería de AX GLYNNE
+              AX GLYNNE Engineering Capabilities
             </h1>
             <p style={{
               fontSize: '18px',
@@ -83,7 +83,7 @@ export default function CaracteristicasPage() {
               margin: '0 auto',
               lineHeight: 1.6
             }}>
-              Todo lo que necesitas para construir, desplegar y escalar agentes conversacionales de texto y voz con control total.
+              Everything you need to build, deploy, and scale text and voice conversational agents with full control.
             </p>
           </div>
 

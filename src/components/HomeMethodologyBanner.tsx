@@ -313,7 +313,7 @@ export default function HomeMethodologyBanner() {
               maxWidth: '280px',
             }}
           >
-            Auditamos tus procesos reales, conectamos software e IA determinista a tus sistemas y entregamos automatización integral sin alucinaciones.
+            We audit your real-world processes, connect software and deterministic AI to your systems, and deliver end-to-end automation without hallucinations.
           </p>
         </div>
 
@@ -350,9 +350,9 @@ export default function HomeMethodologyBanner() {
               fontWeight: 300,
             }}
           >
-            Los chatbots sueltos no transforman una empresa. En <strong>GLYNNE</strong> construimos la arquitectura
-            detrás de la IA: auditoría operativa, herramientas MCP deterministas, modelos privados QLoRA y
-            despliegue en nube u on-premise.
+            Standalone chatbots don&apos;t transform an enterprise. At <strong>GLYNNE</strong> we build the architecture
+            behind AI: operational audits, deterministic MCP tools, private QLoRA models, and
+            cloud or on-premise deployment.
           </p>
 
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px' }}>
@@ -374,7 +374,7 @@ export default function HomeMethodologyBanner() {
                 textDecoration: 'none',
               }}
             >
-              <span>Ver Metodología</span>
+              <span>View Methodology</span>
               <FiArrowUpRight size={14} />
             </Link>
 
@@ -398,7 +398,7 @@ export default function HomeMethodologyBanner() {
               }}
             >
               <FiMessageSquare size={13} />
-              <span>Hablar con AX Advisor</span>
+              <span>Talk to AX Advisor</span>
             </Link>
           </div>
         </div>
@@ -453,7 +453,7 @@ export default function HomeMethodologyBanner() {
             textDecoration: 'none',
           }}
         >
-          AGENDAR AUDITORÍA ↗
+          SCHEDULE AUDIT ↗
         </Link>
       </div>
 

@@ -13,13 +13,13 @@ import {
 const EASE = Easing.bezier(0.22, 1, 0.36, 1);
 
 const LOG_LINES = [
-  "INICIALIZANDO EL NODO Y EL ENTORNO DEL ENTRENADOR DE IA DE GLYNNE...",
-  "Estableciendo un enlace WebSockets seguro con el clúster de GPU H100...",
-  "Asignación de búferes de memoria VRAM (matriz NF4 de 4 bits activa)...",
-  "Verificación del almacenamiento de la base de datos Supabase Vector y los tokens RLS...",
-  "Cargando kernels de Unsloth para adaptadores QLoRA ultrarrápidos...",
-  "Modelos base listos: Qwen 2.5, Llama 3.2, Phi 3.5 mini.",
-  "Diagnóstico completado al 100%. Entorno listo para la producción.",
+  "INITIALIZING GLYNNE AI TRAINER NODE & ENVIRONMENT...",
+  "Establishing secure WebSockets link with H100 GPU cluster...",
+  "Allocating VRAM memory buffers (4-bit NF4 matrix active)...",
+  "Verifying Supabase Vector database storage and RLS tokens...",
+  "Loading Unsloth kernels for ultra-fast QLoRA adapters...",
+  "Base models ready: Qwen 2.5, Llama 3.2, Phi 3.5 mini.",
+  "Diagnostics 100% complete. Environment ready for production.",
 ];
 
 export const StudioBootScene: React.FC = () => {
@@ -156,8 +156,8 @@ export const StudioBootScene: React.FC = () => {
             }}
           >
             {isPhase2
-              ? "FASE 2 — VERIFICACIÓN DE KERNELS Y CONJUNTOS DE DATOS"
-              : "FASE 1 — INICIALIZACIÓN DEL NODO Y LA VRAM"}
+              ? "PHASE 2 — VERIFYING KERNELS & DATASETS"
+              : "PHASE 1 — INITIALIZING NODE & VRAM"}
           </div>
         )}
 
@@ -172,7 +172,7 @@ export const StudioBootScene: React.FC = () => {
             textAlign: "center",
           }}
         >
-          {isReady ? "ESTUDIO DE IA GLYNNE" : "Ajuste fino de QLoRA"}
+          {isReady ? "GLYNNE AI STUDIO" : "QLoRA Fine-Tuning"}
         </div>
 
         {/* Subtitle */}
@@ -187,8 +187,8 @@ export const StudioBootScene: React.FC = () => {
           }}
         >
           {isReady
-            ? "Reentrena y adapta modelos de IA que se ajusten a las necesidades específicas de tu empresa."
-            : "Conectando con la infraestructura de inferencia y verificando las credenciales."}
+            ? "Retrain and adapt AI models tailored to your company's specific needs."
+            : "Connecting to inference infrastructure and verifying credentials."}
         </div>
 
         {/* Diagnostic Terminal */}
@@ -246,7 +246,7 @@ export const StudioBootScene: React.FC = () => {
                 letterSpacing: "0.08em",
               }}
             >
-              TERMINAL DE DIAGNÓSTICO // V2.4
+              DIAGNOSTIC TERMINAL // V2.4
             </div>
           </div>
 
@@ -292,7 +292,7 @@ export const StudioBootScene: React.FC = () => {
               marginBottom: 8,
             }}
           >
-            <span>PROGRESO</span>
+            <span>PROGRESS</span>
             <span>{Math.round(progress)} %</span>
           </div>
           <div
@@ -327,7 +327,7 @@ export const StudioBootScene: React.FC = () => {
             }}
           >
             <div style={{ fontSize: 13, color: "#6B7280" }}>
-              Sesión verificada:{" "}
+              Verified session:{" "}
               <span style={{ color: "#111111", fontWeight: 600 }}>
                 ax@glynne.com
               </span>

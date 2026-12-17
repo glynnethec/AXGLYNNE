@@ -223,12 +223,12 @@ export default function FleekStyleArchitectureSection({
             fontFamily: "var(--font-geist-sans), system-ui, -apple-system, sans-serif"
           }}>
             {[
-              { label: 'HIGH PERFORMANCE', detail: 'Clusters con interconexión NVLink de 900 GB/s' },
-              { label: 'LOW LATENCY', detail: 'Hasta 10ms por token en streaming en tiempo real' },
-              { label: 'SCALABLE GPU MESH', detail: 'Asignación elástica de VRAM por modelo' },
-              { label: 'ZERO RETENTION', detail: 'Blindaje criptográfico de datos y prompts' },
-              { label: 'COST COMPETITIVE', detail: 'Sin sobreprecios de hyperscaler comercial' },
-              { label: 'PROTOCOL AGNOSTIC', detail: 'Compatibilidad nativa con el estándar OpenAI' }
+              { label: 'HIGH PERFORMANCE', detail: 'Clusters with 900 GB/s NVLink interconnect' },
+              { label: 'LOW LATENCY', detail: 'Up to 10ms per token in real-time streaming' },
+              { label: 'SCALABLE GPU MESH', detail: 'Elastic VRAM allocation per model' },
+              { label: 'ZERO RETENTION', detail: 'Cryptographic shielding of data and prompts' },
+              { label: 'COST COMPETITIVE', detail: 'No commercial hyperscaler markups' },
+              { label: 'PROTOCOL AGNOSTIC', detail: 'Native compatibility with the OpenAI standard' }
             ].map((item, i) => (
               <div key={i} style={{ display: 'flex', alignItems: 'baseline', gap: '10px' }}>
                 <span style={{
@@ -354,7 +354,7 @@ export default function FleekStyleArchitectureSection({
               fontWeight: 400,
               margin: 0
             }}>
-              Aprovechando la aceleración de hardware en clústeres dedicados, la infraestructura de inteligencia artificial se está reconstruyendo.
+              Leveraging hardware acceleration on dedicated clusters, AI infrastructure is being rebuilt from the ground up.
             </p>
             <p style={{
               fontSize: 'clamp(14px, 1.5vw, 16px)',
@@ -363,7 +363,7 @@ export default function FleekStyleArchitectureSection({
               fontWeight: 300,
               margin: 0
             }}>
-              No más dependencias cautivas de modelos propietarios ni cajas negras inaccesibles.
+              No more vendor lock-in to proprietary models or opaque black boxes.
             </p>
             <p style={{
               fontSize: 'clamp(14px, 1.5vw, 16px)',
@@ -372,7 +372,7 @@ export default function FleekStyleArchitectureSection({
               fontWeight: 400,
               margin: 0
             }}>
-              Soberanía absoluta sobre tus datos, tus pesos matemáticos y tu propiedad intelectual.
+              Absolute sovereignty over your data, your model weights, and your intellectual property.
             </p>
             <p style={{
               fontSize: 'clamp(14px, 1.5vw, 16px)',
@@ -381,7 +381,7 @@ export default function FleekStyleArchitectureSection({
               fontWeight: 300,
               margin: 0
             }}>
-              Inferencia ultrarrápida (hasta 10ms/tok) entregada directamente a tus aplicaciones a una fracción del costo tradicional.
+              Ultra-fast inference (down to 10ms/tok) delivered directly to your applications at a fraction of traditional costs.
             </p>
             <div style={{
               marginTop: '16px',
@@ -452,7 +452,7 @@ export default function FleekStyleArchitectureSection({
           lineHeight: 1.6,
           fontFamily: "var(--font-geist-sans), system-ui, -apple-system, sans-serif"
         }}>
-          Conecta tus proyectos con sub-APIs o ejecuta cargas de trabajo en nuestra infraestructura.
+          Connect your projects with sub-APIs or run workloads directly on our infrastructure.
         </p>
 
         {/* Tree Branch Split Graphic */}
@@ -523,7 +523,7 @@ export default function FleekStyleArchitectureSection({
                   fontWeight: 300,
                   fontFamily: "var(--font-geist-sans), system-ui, -apple-system, sans-serif"
                 }}>
-                  Conecta tus servidores y clusters NVIDIA (H100/A100) para procesar inferencia descentralizada de alta concurrencia.
+                  Connect your NVIDIA (H100/A100) servers and clusters to process high-concurrency decentralized inference.
                 </div>
               </div>
 
@@ -590,7 +590,7 @@ export default function FleekStyleArchitectureSection({
                   fontWeight: 300,
                   fontFamily: "var(--font-geist-sans), system-ui, -apple-system, sans-serif"
                 }}>
-                  Genera Sub-API keys en segundos, integra SDKs de OpenAI o LangChain y despliega agentes autónomos sin fricción.
+                  Generate Sub-API keys in seconds, integrate OpenAI or LangChain SDKs, and deploy autonomous agents without friction.
                 </div>
               </div>
 

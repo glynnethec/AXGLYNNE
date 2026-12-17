@@ -11,8 +11,8 @@ import {
 import { StreamingTypedText } from "../../animations/typing";
 import { SfxCue } from "../../audio/SfxCue";
 
-const PROMPT_TEXT_1 = "¿Quieres modelos nuevos para ti?";
-const PROMPT_TEXT_2 = "Descarga tus modelos completos";
+const PROMPT_TEXT_1 = "Want new models built for you?";
+const PROMPT_TEXT_2 = "Download your complete models";
 
 export const PromptGenerationScene: React.FC = () => {
   const frame = useCurrentFrame();

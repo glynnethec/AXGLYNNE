@@ -19,71 +19,71 @@ const MODELS_DATA: Record<string, {
   'qwen-2-5': {
     name: 'Qwen 2.5 Instruct (Alibaba / Unsloth)',
     provider: 'Alibaba Cloud & Unsloth',
-    parameters: '0.5B - 1.5B Parámetros',
-    speed: 'Ultra Rápido (< 150ms)',
+    parameters: '0.5B - 1.5B Parameters',
+    speed: 'Ultra Fast (< 150ms)',
     size: '500 MB - 1.5 GB VRAM',
-    description: 'Familia de modelos súper ligeros ideales para agentes de voz interactivos y chatbots de respuesta instantánea con alta capacidad de razonamiento instruccional.',
+    description: 'Family of ultra-lightweight models ideal for interactive voice agents and instant-response chatbots with strong instruction-following reasoning.',
     useCases: [
-      'Agentes de voz en tiempo real con latencia crítica.',
-      'Clasificación y extracción de datos en tiempo real.',
-      'Soporte de atención al cliente de alto volumen.'
+      'Real-time voice agents with latency-critical requirements.',
+      'Real-time data classification and extraction.',
+      'High-volume customer support automation.'
     ],
     specs: {
       'Context Window': '128,000 tokens',
-      'Cuantización': 'NF4 / INT4 / FP16',
-      'Licencia': 'Apache 2.0 (Uso Comercial Libre)'
+      'Quantization': 'NF4 / INT4 / FP16',
+      'License': 'Apache 2.0 (Free Commercial Use)'
     }
   },
   'llama-3-2': {
     name: 'Llama 3.2 Instruct (Meta)',
     provider: 'Meta AI & Unsloth',
-    parameters: '1B Parámetros',
-    speed: 'Muy Rápido (< 200ms)',
+    parameters: '1B Parameters',
+    speed: 'Very Fast (< 200ms)',
     size: '1.2 GB VRAM',
-    description: 'El modelo compacto oficial de Meta optimizado para seguir instrucciones complejas en múltiples idiomas y ejecutar herramientas (function calling).',
+    description: 'Meta’s official compact model optimized for following complex multilingual instructions and executing tool calls (function calling).',
     useCases: [
-      'Generación de respuestas estructuradas en formato JSON.',
-      'Asistentes virtuales de ventas y soporte.',
-      'RAG conversacional sobre documentos corporativos.'
+      'Structured JSON response generation.',
+      'Virtual sales and support assistants.',
+      'Conversational RAG over corporate documents.'
     ],
     specs: {
       'Context Window': '128,000 tokens',
-      'Cuantización': '4-bit QLoRA',
-      'Licencia': 'Llama 3.2 Community License'
+      'Quantization': '4-bit QLoRA',
+      'License': 'Llama 3.2 Community License'
     }
   },
   'phi-3-5': {
     name: 'Phi 3.5 Mini Instruct (Microsoft)',
     provider: 'Microsoft AI',
-    parameters: '3.8B Parámetros',
-    speed: 'Alta Precisión (< 350ms)',
+    parameters: '3.8B Parameters',
+    speed: 'High Precision (< 350ms)',
     size: '3.8 GB VRAM',
-    description: 'Modelo de razonamiento avanzado entrenado con datos sintéticos de alta calidad. Sobresale en lógica matemática, código y toma de decisiones complejas.',
+    description: 'Advanced reasoning model trained on high-quality synthetic data. Excels at mathematical logic, code, and complex decision-making.',
     useCases: [
-      'Razonamiento lógico pesado y análisis técnico.',
-      'Agentes autónomos de toma de decisiones.',
-      'Traducción y análisis sintáctico de datos.'
+      'Heavy logical reasoning and technical analysis.',
+      'Autonomous decision-making agents.',
+      'Translation and syntactic data analysis.'
     ],
     specs: {
       'Context Window': '128,000 tokens',
-      'Cuantización': '4-bit QLoRA',
-      'Licencia': 'MIT License'
+      'Quantization': '4-bit QLoRA',
+      'License': 'MIT License'
     }
   },
   'ax-voice-v1': {
-    name: 'AX Voice Motor Neuronal (Propietario)',
+    name: 'AX Voice Neural Engine (Proprietary)',
     provider: 'AX GLYNNE Labs',
-    parameters: 'Pipeline Híbrido Multimodal',
-    speed: 'Latencia Cero (< 250ms)',
-    size: 'Optimizado en la nube',
-    description: 'Motor neuronal conversacional especializado en voz bi-direccional. Integra STT de streaming, modelo de lenguaje privado y síntesis de voz ElevenLabs.',
+    parameters: 'Hybrid Multimodal Pipeline',
+    speed: 'Zero-Feel Latency (< 250ms)',
+    size: 'Cloud Optimized',
+    description: 'Conversational neural engine specialized in bi-directional voice. Integrates streaming STT, a private language model, and ElevenLabs voice synthesis.',
     useCases: [
-      'Llamadas de voz entrantes y salientes en telefonía IP.',
-      'Asistentes de voz en apps web y móviles.',
-      'Atención al cliente con empatía e inflexión natural.'
+      'Inbound and outbound voice calls over IP telephony.',
+      'Voice assistants in web and mobile apps.',
+      'Customer support with natural empathy and inflection.'
     ],
     specs: {
-      'Protocolo': 'WebSocket Bi-direccional',
+      'Protocol': 'Bi-directional WebSocket',
       'Audio Input/Output': 'PCM 16kHz / MP3 24kHz',
       'SLA Uptime': '99.98%'
     }
@@ -130,7 +130,7 @@ export default async function ModelDetailPage({ params }: PageProps) {
             }}
           >
             <FaArrowLeft size={12} />
-            Volver a Modelos Disponibles
+            Back to Available Models
           </Link>
 
           <div style={{
@@ -169,20 +169,20 @@ export default async function ModelDetailPage({ params }: PageProps) {
               marginBottom: '40px'
             }}>
               <div style={{ backgroundColor: 'rgba(0,0,0,0.03)', padding: '16px', borderRadius: '14px' }}>
-                <span style={{ fontSize: '12px', color: '#666', display: 'block' }}>Velocidad Inferencia</span>
+                <span style={{ fontSize: '12px', color: '#666', display: 'block' }}>Inference Speed</span>
                 <strong style={{ fontSize: '16px', color: '#111' }}>{model.speed}</strong>
               </div>
               <div style={{ backgroundColor: 'rgba(0,0,0,0.03)', padding: '16px', borderRadius: '14px' }}>
-                <span style={{ fontSize: '12px', color: '#666', display: 'block' }}>Requerimiento VRAM</span>
+                <span style={{ fontSize: '12px', color: '#666', display: 'block' }}>VRAM Requirement</span>
                 <strong style={{ fontSize: '16px', color: '#111' }}>{model.size}</strong>
               </div>
               <div style={{ backgroundColor: 'rgba(0,0,0,0.03)', padding: '16px', borderRadius: '14px' }}>
-                <span style={{ fontSize: '12px', color: '#666', display: 'block' }}>Parámetros</span>
+                <span style={{ fontSize: '12px', color: '#666', display: 'block' }}>Parameters</span>
                 <strong style={{ fontSize: '16px', color: '#111' }}>{model.parameters}</strong>
               </div>
             </div>
 
-            <h3 style={{ fontSize: '20px', fontWeight: 700, marginBottom: '16px' }}>Casos de Uso Principales</h3>
+            <h3 style={{ fontSize: '20px', fontWeight: 700, marginBottom: '16px' }}>Primary Use Cases</h3>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', marginBottom: '40px' }}>
               {model.useCases.map((uc, i) => (
                 <div key={i} style={{ display: 'flex', alignItems: 'center', gap: '10px', fontSize: '15px', color: '#333' }}>
@@ -191,7 +191,7 @@ export default async function ModelDetailPage({ params }: PageProps) {
               ))}
             </div>
 
-            <h3 style={{ fontSize: '20px', fontWeight: 700, marginBottom: '16px' }}>Especificaciones Técnicas</h3>
+            <h3 style={{ fontSize: '20px', fontWeight: 700, marginBottom: '16px' }}>Technical Specifications</h3>
             <div style={{ backgroundColor: '#1e1e2e', color: '#cdd6f4', borderRadius: '16px', padding: '24px', marginBottom: '40px' }}>
               {Object.entries(model.specs).map(([k, v], i) => (
                 <div key={i} style={{ display: 'flex', justifyContent: 'space-between', padding: '8px 0', borderBottom: i < Object.keys(model.specs).length - 1 ? '1px solid #313244' : 'none' }}>
@@ -216,7 +216,7 @@ export default async function ModelDetailPage({ params }: PageProps) {
                   textDecoration: 'none'
                 }}
               >
-                Entrenar Modelo con QLoRA <FaRocket />
+                Train Model with QLoRA <FaRocket />
               </Link>
             </div>
           </div>

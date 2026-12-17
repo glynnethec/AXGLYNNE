@@ -168,9 +168,9 @@ const ExploreOfferingsHeroSection = ({ isDark }: { isDark: boolean }) => {
     {
       id: 'privacy',
       num: '002',
-      badge: '100% SOBERANÍA',
-      title: 'SOBERANÍA Y PRIVACIDAD',
-      desc: 'Protege tu propiedad intelectual ejecutando modelos de pesos abiertos en tu propia infraestructura privada sin almacenamiento externo.',
+      badge: '100% SOVEREIGNTY',
+      title: 'SOVEREIGNTY & PRIVACY',
+      desc: 'Protect your intellectual property by running open-weights models on your own private infrastructure with zero external storage.',
       graphic: (
         <svg width="120" height="90" viewBox="0 0 120 90" fill="none" xmlns="http://www.w3.org/2000/svg">
           <path d="M20 45 L60 65 L100 45 L60 25 Z" fill={isDark ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.04)'} stroke={isDark ? 'rgba(255,255,255,0.18)' : 'rgba(0,0,0,0.12)'} strokeWidth="1" />
@@ -186,8 +186,8 @@ const ExploreOfferingsHeroSection = ({ isDark }: { isDark: boolean }) => {
       id: 'tuning',
       num: '003',
       badge: 'QLORA FINE-TUNING',
-      title: 'AJUSTE FINO QLORA',
-      desc: 'Optimiza la precisión de los modelos adaptando sus pesos matemáticos con la documentación y flujos operativos de tu empresa.',
+      title: 'QLORA FINE-TUNING',
+      desc: 'Optimize model accuracy by adapting their mathematical weights to your company documentation and operational workflows.',
       graphic: (
         <svg width="120" height="90" viewBox="0 0 120 90" fill="none" xmlns="http://www.w3.org/2000/svg">
           <line x1="60" y1="15" x2="60" y2="65" stroke={isDark ? '#ffffff' : '#111111'} strokeWidth="2.5" />
@@ -206,8 +206,8 @@ const ExploreOfferingsHeroSection = ({ isDark }: { isDark: boolean }) => {
       id: 'gateway',
       num: '004',
       badge: 'GATEWAY & SUB-APIS',
-      title: 'PUERTA DE ENLACE Y SUB-API',
-      desc: 'Genera claves de acceso aisladas con límites de peticiones y control de cuotas para integrar o revender servicios a tus clientes.',
+      title: 'GATEWAY & SUB-API',
+      desc: 'Generate isolated access keys with request limits and quota controls to integrate or resell services to your clients.',
       graphic: (
         <svg width="120" height="90" viewBox="0 0 120 90" fill="none" xmlns="http://www.w3.org/2000/svg">
           <ellipse cx="60" cy="58" rx="34" ry="16" fill={isDark ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.04)'} stroke={isDark ? 'rgba(255,255,255,0.2)' : 'rgba(0,0,0,0.15)'} strokeWidth="1" />
@@ -250,7 +250,7 @@ const ExploreOfferingsHeroSection = ({ isDark }: { isDark: boolean }) => {
             margin: '0 0 16px 0',
             fontFamily: "var(--font-geist-sans), system-ui, -apple-system, sans-serif"
           }}>
-            Explora Nuestras Soluciones AI
+            Explore Our AI Solutions
           </h2>
           <p style={{
             fontSize: 'clamp(14px, 1.5vw, 16px)',
@@ -260,7 +260,7 @@ const ExploreOfferingsHeroSection = ({ isDark }: { isDark: boolean }) => {
             margin: 0,
             fontFamily: "var(--font-geist-sans), system-ui, -apple-system, sans-serif"
           }}>
-            Infraestructura de inteligencia artificial de grado institucional para la ejecución, prueba y reentrenamiento de modelos de última generación.
+            Enterprise-grade AI infrastructure for running, testing, and fine-tuning next-generation models.
           </p>
         </div>
       </div>
@@ -374,8 +374,8 @@ const OpenWeightsManifestoGrid = ({ isDark, onExploreClick }: { isDark: boolean;
       id: 'local-edge',
       num: '001',
       badge: '3B 7B 14B',
-      title: 'BIBLIOTECA DE MODELOS LOCALES Y DE BORDE',
-      desc: 'Descarga modelos de código abierto cuantizados y ultrarrápidos (GGUF Q4_K_M / Q8_0) listos para ejecutarse directamente en portátiles de consumo, dispositivos periféricos o hardware local sin comisiones por token.',
+      title: 'LOCAL & EDGE MODEL LIBRARY',
+      desc: 'Download ultra-fast quantized open-source models (GGUF Q4_K_M / Q8_0) ready to run directly on consumer laptops, edge devices, or local hardware with zero per-token fees.',
       graphic: (
         <svg width="100%" height="160" viewBox="0 0 240 160" fill="none" style={{ display: 'block' }}>
           {/* Wireframe 3D Sphere / Globe Lattice */}
@@ -393,8 +393,8 @@ const OpenWeightsManifestoGrid = ({ isDark, onExploreClick }: { isDark: boolean;
       id: 'foundation-engines',
       num: '002',
       badge: 'OPEN BENCHMARK 94.8%',
-      title: 'MOTORES DE FUNDAMENTOS COMPLEJOS',
-      desc: 'Acceda a arquitecturas de razonamiento pesado de última generación (Llama 3.2, Qwen 2.5, Phi 3.5) preconfiguradas para flujos de trabajo empresariales y despliegue de infraestructura interna.',
+      title: 'COMPLEX FOUNDATION ENGINES',
+      desc: 'Access next-generation heavy reasoning architectures (Llama 3.2, Qwen 2.5, Phi 3.5) preconfigured for enterprise workflows and internal infrastructure deployment.',
       graphic: (
         <svg width="100%" height="160" viewBox="0 0 240 160" fill="none" style={{ display: 'block' }}>
           {/* 4-Point / 8-Point Sparkling Vector Star & Parameter Matrix */}
@@ -411,8 +411,8 @@ const OpenWeightsManifestoGrid = ({ isDark, onExploreClick }: { isDark: boolean;
       id: 'export-weights',
       num: '003',
       badge: 'GGUF / SAFETENSORS',
-      title: 'EXPORTACIÓN DE ARCHIVOS DE PESO CON UN SOLO CLIC',
-      desc: 'Obtenga con un solo clic el archivo exacto del algoritmo matemático que contiene el 100 % de los pesos del modelo funcional. Implemente en su propia nube privada o en sistemas aislados de la red.',
+      title: 'ONE-CLICK WEIGHT FILE EXPORT',
+      desc: 'Get the exact mathematical algorithm file containing 100% of the functional model weights in a single click. Deploy to your own private cloud or air-gapped systems.',
       graphic: (
         <svg width="100%" height="160" viewBox="0 0 240 160" fill="none" style={{ display: 'block' }}>
           {/* Vector Download & Open Export Graph */}
@@ -427,8 +427,8 @@ const OpenWeightsManifestoGrid = ({ isDark, onExploreClick }: { isDark: boolean;
       id: 'retrain-integration',
       num: '004',
       badge: 'RETRAIN STUDIO',
-      title: 'INTEGRACIÓN DEL PANEL DE REENTRENAMIENTO',
-      desc: 'Conecte al instante cualquier modelo de nuestro catálogo abierto directamente a nuestro panel de reentrenamiento QLoRA para ajustar los parámetros utilizando los datos operativos de su empresa.',
+      title: 'RETRAINING STUDIO INTEGRATION',
+      desc: 'Instantly connect any model from our open catalog directly to our QLoRA fine-tuning studio to adapt parameters using your company operational data.',
       graphic: (
         <svg width="100%" height="160" viewBox="0 0 240 160" fill="none" style={{ display: 'block' }}>
           {/* Multi-Agent Orbital Retrain Network */}
@@ -475,7 +475,7 @@ const OpenWeightsManifestoGrid = ({ isDark, onExploreClick }: { isDark: boolean;
             margin: '0 0 16px 0',
             fontFamily: "var(--font-geist-sans), system-ui, -apple-system, sans-serif"
           }}>
-            Pesos abiertos. Soberanía total.
+            Open weights. Full sovereignty.
           </h2>
           <p style={{
             fontSize: 'clamp(14px, 1.5vw, 16px)',
@@ -485,7 +485,7 @@ const OpenWeightsManifestoGrid = ({ isDark, onExploreClick }: { isDark: boolean;
             margin: 0,
             fontFamily: "var(--font-geist-sans), system-ui, -apple-system, sans-serif"
           }}>
-            Explora y descarga nuestro catálogo seleccionado de arquitecturas LLM de código abierto. Desde modelos ultraligeros para ejecución en dispositivos locales hasta motores robustos preconfigurados para reentrenamiento.
+            Explore and download our curated catalog of open-source LLM architectures. From ultra-lightweight models for local device execution to robust engines preconfigured for fine-tuning.
           </p>
         </div>
 
@@ -1201,9 +1201,9 @@ export default function ModelsProviderPage() {
       const data = await res.json();
 
       if (!res.ok) {
-        setChatError(data?.error?.message || 'Error en la respuesta del motor GLYNNE');
+        setChatError(data?.error?.message || 'Error in GLYNNE engine response');
       } else {
-        const assistantText = data?.choices?.[0]?.message?.content || 'Respuesta completada.';
+        const assistantText = data?.choices?.[0]?.message?.content || 'Response completed.';
         const assistantMsg: ChatMessage = {
           id: (Date.now() + 1).toString(),
           role: 'assistant',
@@ -1215,7 +1215,7 @@ export default function ModelsProviderPage() {
       }
     } catch (err: unknown) {
       const errObj = err as Error;
-      setChatError(errObj.message || 'Error de conexión con el Gateway GLYNNE');
+      setChatError(errObj.message || 'Connection error with GLYNNE Gateway');
     } finally {
       setIsChatLoading(false);
     }
@@ -1318,7 +1318,7 @@ export default function ModelsProviderPage() {
   };
 
   const handleDeleteKey = async (id: string) => {
-    if (confirm('¿Estás seguro de que deseas revocar y eliminar esta Sub-API Key?')) {
+    if (confirm('Are you sure you want to revoke and delete this Sub-API Key?')) {
       try {
         const numId = parseInt(id);
         if (!isNaN(numId)) {
@@ -1494,7 +1494,7 @@ run();`;
                 margin: 0,
                 fontFamily: "var(--font-geist-sans), system-ui, -apple-system, sans-serif"
               }}>
-                Con GLYNNE podrás crear un acceso de API al modelo que creas más adecuado para tu proyecto. Crea tu API e intégrala con total compatibilidad: nosotros ejecutamos todo el sistema conectando a los LLM más eficientes, veloces y optimizados del mercado.
+                With GLYNNE, you can create API access to the model best suited for your project. Create your API and integrate it with full compatibility—we run the entire system, connecting to the most efficient, fast, and optimized LLMs on the market.
               </p>
             </div>
           </div>
@@ -1548,7 +1548,7 @@ run();`;
                     <button
                       onClick={fetchKeysFromSupabase}
                       disabled={isLoadingDbKeys}
-                      title="Sincronizar con base de datos de Supabase"
+                      title="Sync with Supabase database"
                       style={{
                         background: 'none',
                         border: isDark ? '1px solid rgba(255,255,255,0.1)' : '1px solid rgba(0,0,0,0.1)',
@@ -1565,7 +1565,7 @@ run();`;
                     >
                       <FiRefreshCw size={11} style={{ animation: isLoadingDbKeys ? 'spin 1s linear infinite' : 'none' }} />
                       <span style={{ fontSize: '10px', fontWeight: 500 }}>
-                        {isLoadingDbKeys ? 'Sincronizando...' : 'Supabase Sync'}
+                        {isLoadingDbKeys ? 'Syncing...' : 'Supabase Sync'}
                       </span>
                     </button>
                   </div>
@@ -1576,7 +1576,7 @@ run();`;
                     maxWidth: '680px',
                     lineHeight: 1.5
                   }}>
-                    Administra tus claves de API para conectar proyectos, agentes y clientes externos al Gateway de GLYNNE. No compartas tus claves secretas con terceros.
+                    Manage your API keys to connect external projects, agents, and clients to the GLYNNE Gateway. Do not share your secret keys with third parties.
                   </p>
                 </div>
 
@@ -1601,7 +1601,7 @@ run();`;
                   onMouseLeave={(e) => (e.currentTarget.style.transform = 'translateY(0)')}
                 >
                   <FiPlus size={16} />
-                  <span>Crear API Key</span>
+                  <span>Create API Key</span>
                 </button>
               </div>
 
@@ -1615,10 +1615,10 @@ run();`;
                   }}>
                     <FiKey size={32} style={{ margin: '0 auto 12px', opacity: 0.5 }} />
                     <div style={{ fontSize: '15px', fontWeight: 600, color: isDark ? '#ffffff' : '#000000', marginBottom: '6px' }}>
-                      No tienes claves creadas aún
+                      You have no keys created yet
                     </div>
                     <div style={{ fontSize: '13px', marginBottom: '16px' }}>
-                      Genera tu primera Sub-API Key para empezar a conectar tus aplicaciones.
+                      Generate your first Sub-API Key to start connecting your applications.
                     </div>
                     <button
                       onClick={handleOpenCreateModal}
@@ -1633,7 +1633,7 @@ run();`;
                         cursor: 'pointer'
                       }}
                     >
-                      + Crear API Key
+                      + Create API Key
                     </button>
                   </div>
                 ) : (
@@ -1652,13 +1652,13 @@ run();`;
                         textTransform: 'uppercase',
                         letterSpacing: '0.05em'
                       }}>
-                        <th style={{ padding: '12px 14px' }}>Nombre</th>
-                        <th style={{ padding: '12px 14px' }}>Clave API</th>
-                        <th style={{ padding: '12px 14px' }}>Modelo Asignado</th>
-                        <th style={{ padding: '12px 14px' }}>Creada</th>
-                        <th style={{ padding: '12px 14px' }}>Límites</th>
-                        <th style={{ padding: '12px 14px' }}>Estado</th>
-                        <th style={{ padding: '12px 14px', textAlign: 'right' }}>Acciones</th>
+                        <th style={{ padding: '12px 14px' }}>Name</th>
+                        <th style={{ padding: '12px 14px' }}>API Key</th>
+                        <th style={{ padding: '12px 14px' }}>Assigned Model</th>
+                        <th style={{ padding: '12px 14px' }}>Created</th>
+                        <th style={{ padding: '12px 14px' }}>Limits</th>
+                        <th style={{ padding: '12px 14px' }}>Status</th>
+                        <th style={{ padding: '12px 14px', textAlign: 'right' }}>Actions</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -1702,7 +1702,7 @@ run();`;
                                 </code>
                                 <button
                                   onClick={() => handleCopySingleKey(item.key, item.id)}
-                                  title="Copiar clave completa"
+                                  title="Copy full key"
                                   style={{
                                     background: 'none',
                                     border: 'none',
@@ -1744,7 +1744,7 @@ run();`;
                                 <span>{item.rpm} RPM · {item.quota} tok</span>
                                 {item.tokensUsed !== undefined && item.tokensUsed > 0 && (
                                   <span style={{ fontSize: '11px', color: isDark ? '#38bdf8' : '#0284c7', fontWeight: 500 }}>
-                                    Usados: {item.tokensUsed.toLocaleString('en-US')} tok
+                                    Used: {item.tokensUsed.toLocaleString('en-US')} tok
                                   </span>
                                 )}
                               </div>
@@ -1765,7 +1765,7 @@ run();`;
                                   fontWeight: 500,
                                   color: item.status === 'active' ? (isDark ? '#86efac' : '#15803d') : '#ef4444'
                                 }}>
-                                  {item.status === 'active' ? 'Activa' : 'Revocada'}
+                                  {item.status === 'active' ? 'Active' : 'Revoked'}
                                 </span>
                               </div>
                             </td>
@@ -1793,12 +1793,12 @@ run();`;
                                   }}
                                 >
                                   <FiCode size={13} />
-                                  <span>Ver Código</span>
+                                  <span>View Code</span>
                                 </button>
 
                                 <button
                                   onClick={() => handleDeleteKey(item.id)}
-                                  title="Revocar y eliminar clave"
+                                  title="Revoke and delete key"
                                   style={{
                                     padding: '6px 8px',
                                     backgroundColor: 'transparent',
@@ -1952,11 +1952,11 @@ run();`;
                 backgroundColor: isDark ? 'rgba(255, 255, 255, 0.08)' : 'rgba(0, 0, 0, 0.05)',
                 color: isDark ? '#a1a1aa' : '#71717a'
               }}>
-                Tiempo Real
+                Real-Time
               </span>
             </div>
             <p style={{ fontSize: '13px', color: isDark ? '#a1a1aa' : '#71717a', margin: 0, lineHeight: 1.5 }}>
-              Interactúa con los modelos open-weights para validar latencia, razonamiento y visión multimodal antes de distribuirlos con tu API.
+              Interact with open-weights models to validate latency, reasoning, and multimodal vision before distributing them with your API.
             </p>
           </div>
 
@@ -2023,7 +2023,7 @@ run();`;
                       }}
                     >
                       <FiTrash2 size={14} />
-                      <span>Limpiar</span>
+                      <span>Clear</span>
                     </button>
                   )}
                 </div>
@@ -2101,7 +2101,7 @@ run();`;
                           fontSize: '13px'
                         }}>
                           <FiRefreshCw style={{ animation: 'spin 1s linear infinite' }} />
-                          <span>AX Core procesando respuesta...</span>
+                          <span>AX Core processing response...</span>
                         </div>
                       </div>
                     )}
@@ -2141,7 +2141,7 @@ run();`;
                           handleSendChatMessage(e);
                         }
                       }}
-                      placeholder={`Mensaje a ${FEATURED_MODELS.find(m => m.id === selectedModel)?.name || 'AX Core'}...`}
+                      placeholder={`Message ${FEATURED_MODELS.find(m => m.id === selectedModel)?.name || 'AX Core'}...`}
                       disabled={isChatLoading}
                       rows={1}
                       style={{
@@ -2213,7 +2213,7 @@ run();`;
                     margin: '0 0 24px 0',
                     fontFamily: 'var(--font-geist-sans), system-ui, sans-serif'
                   }}>
-                    ¿Cómo puede ayudarte {FEATURED_MODELS.find(m => m.id === selectedModel)?.name || 'AX'} hoy?
+                    How can {FEATURED_MODELS.find(m => m.id === selectedModel)?.name || 'AX'} help you today?
                   </h2>
 
                   {/* Centered Capsule Input Form */}
@@ -2244,7 +2244,7 @@ run();`;
                           handleSendChatMessage(e);
                         }
                       }}
-                      placeholder={`Escribe un mensaje a ${FEATURED_MODELS.find(m => m.id === selectedModel)?.name || 'este modelo'}...`}
+                      placeholder={`Write a message to ${FEATURED_MODELS.find(m => m.id === selectedModel)?.name || 'this model'}...`}
                       disabled={isChatLoading}
                       rows={2}
                       style={{
@@ -2271,7 +2271,7 @@ run();`;
                       marginTop: '4px'
                     }}>
                       <span style={{ fontSize: '11px', color: isDark ? '#71717a' : '#a1a1aa' }}>
-                        Presiona <kbd style={{ padding: '2px 5px', borderRadius: '4px', backgroundColor: isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.06)', fontFamily: 'monospace' }}>Enter</kbd> para enviar
+                        Press <kbd style={{ padding: '2px 5px', borderRadius: '4px', backgroundColor: isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.06)', fontFamily: 'monospace' }}>Enter</kbd> to send
                       </span>
 
                       <button
@@ -2307,7 +2307,7 @@ run();`;
                     marginTop: '20px',
                     maxWidth: '560px'
                   }}>
-                    {['Explicar este concepto', 'Generar código de inferencia', 'Analizar rendimiento', 'Probar lógica'].map((prompt) => (
+                    {['Explain this concept', 'Generate inference code', 'Analyze performance', 'Test logic'].map((prompt) => (
                       <button
                         key={prompt}
                         type="button"
@@ -2368,10 +2368,10 @@ run();`;
                 }}
               >
                 <div style={{ fontSize: '15px', fontWeight: 600, color: isDark ? '#ffffff' : '#000000', fontFamily: 'var(--font-geist-sans), sans-serif' }}>
-                  Catálogo de Modelos Habilitados
+                  Enabled Models Catalog
                 </div>
                 <span style={{ fontSize: '11px', color: isDark ? '#a1a1aa' : '#71717a' }}>
-                  Haz clic para cambiar de modelo
+                  Click to switch model
                 </span>
               </div>
 
@@ -2503,10 +2503,10 @@ run();`;
                     </div>
                     <div>
                       <h4 style={{ margin: 0, fontSize: '16px', fontWeight: 700, color: isDark ? '#ffffff' : '#000000' }}>
-                        {createStep === 1 ? 'Crear nueva API Key' : 'Guarda tu clave secreta de API'}
+                        {createStep === 1 ? 'Create new API Key' : 'Save your secret API key'}
                       </h4>
                       <span style={{ fontSize: '12px', color: isDark ? '#a1a1aa' : '#71717a' }}>
-                        {createStep === 1 ? 'Paso 1 de 2: Configuración' : 'Paso 2 de 2: Clave generada'}
+                        {createStep === 1 ? 'Step 1 of 2: Configuration' : 'Step 2 of 2: Key generated'}
                       </span>
                     </div>
                   </div>
@@ -2532,13 +2532,13 @@ run();`;
                   <form onSubmit={handleCreateKeySubmit} style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
                     <div>
                       <label style={{ display: 'block', fontSize: '11px', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.04em', color: isDark ? '#a1a1aa' : '#71717a', marginBottom: '8px' }}>
-                        Nombre de la Clave / Proyecto
+                        Key / Project Name
                       </label>
                       <input
                         type="text"
                         value={newKeyFormName}
                         onChange={(e) => setNewKeyFormName(e.target.value)}
-                        placeholder="Ej: App Móvil Producción, Chatbot Web..."
+                        placeholder="E.g. Production Mobile App, Web Chatbot..."
                         required
                         style={{
                           width: '100%',
@@ -2556,7 +2556,7 @@ run();`;
 
                     <div>
                       <label style={{ display: 'block', fontSize: '11px', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.04em', color: isDark ? '#a1a1aa' : '#71717a', marginBottom: '8px' }}>
-                        Modelo Objetivo Asignado
+                        Assigned Target Model
                       </label>
                       <select
                         value={newKeyFormModel}
@@ -2585,7 +2585,7 @@ run();`;
                     <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
                       <div>
                         <label style={{ display: 'block', fontSize: '11px', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.04em', color: isDark ? '#a1a1aa' : '#71717a', marginBottom: '8px' }}>
-                          Límite RPM
+                          RPM Limit
                         </label>
                         <input
                           type="text"
@@ -2608,7 +2608,7 @@ run();`;
 
                       <div>
                         <label style={{ display: 'block', fontSize: '11px', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.04em', color: isDark ? '#a1a1aa' : '#71717a', marginBottom: '8px' }}>
-                          Cuota de Tokens
+                          Token Quota
                         </label>
                         <input
                           type="text"
@@ -2645,7 +2645,7 @@ run();`;
                           cursor: 'pointer'
                         }}
                       >
-                        Cancelar
+                        Cancel
                       </button>
 
                       <button
@@ -2665,7 +2665,7 @@ run();`;
                         }}
                       >
                         <FiKey size={14} />
-                        <span>Crear Clave</span>
+                        <span>Create Key</span>
                       </button>
                     </div>
                   </form>
@@ -2686,14 +2686,14 @@ run();`;
                     }}>
                       <FiAlertTriangle size={18} style={{ color: '#eab308', flexShrink: 0, marginTop: '2px' }} />
                       <div style={{ fontSize: '12px', lineHeight: 1.5, color: isDark ? '#fef08a' : '#854d0e' }}>
-                        <strong>Guarda esta clave secreta ahora:</strong> Por motivos de seguridad y privacidad, no podrás volver a ver la clave completa una vez que cierres esta ventana.
+                        <strong>Save this secret key now:</strong> For security and privacy reasons, you will not be able to view the full key again once you close this window.
                       </div>
                     </div>
 
                     {/* CAJA CON LA CLAVE COMPLETA Y BOTÓN COPIAR */}
                     <div>
                       <label style={{ display: 'block', fontSize: '11px', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.04em', color: isDark ? '#a1a1aa' : '#71717a', marginBottom: '8px' }}>
-                        Tu Clave de API Secreta
+                        Your Secret API Key
                       </label>
                       <div style={{
                         display: 'flex',
@@ -2737,7 +2737,7 @@ run();`;
                           }}
                         >
                           {modalKeyCopied ? <FiCheck size={14} /> : <FiCopy size={14} />}
-                          <span>{modalKeyCopied ? '¡Copiada!' : 'Copiar'}</span>
+                          <span>{modalKeyCopied ? 'Copied!' : 'Copy'}</span>
                         </button>
                       </div>
                     </div>
@@ -2746,7 +2746,7 @@ run();`;
                     <div>
                       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '8px' }}>
                         <span style={{ fontSize: '11px', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.04em', color: isDark ? '#a1a1aa' : '#71717a' }}>
-                          Integración Rápida
+                          Quick Integration
                         </span>
                         <div style={{ display: 'flex', gap: '6px' }}>
                           {(['python', 'node', 'curl'] as const).map(tab => (
@@ -2808,7 +2808,7 @@ run();`;
                         }}
                       >
                         <FiCheckCircle size={15} />
-                        <span>Listo / Cerrar</span>
+                        <span>Done / Close</span>
                       </button>
                     </div>
                   </div>
@@ -2848,10 +2848,10 @@ run();`;
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', borderBottom: isDark ? '1px solid rgba(255,255,255,0.08)' : '1px solid rgba(0,0,0,0.08)', paddingBottom: '14px' }}>
                   <div>
                     <h4 style={{ margin: 0, fontSize: '16px', fontWeight: 700, color: isDark ? '#ffffff' : '#000000' }}>
-                      Integración: {inspectKeyItem.name}
+                      Integration: {inspectKeyItem.name}
                     </h4>
                     <span style={{ fontSize: '12px', color: isDark ? '#a1a1aa' : '#71717a' }}>
-                      Modelo: {inspectKeyItem.model} · OpenAI Standard Protocol
+                      Model: {inspectKeyItem.model} · OpenAI Standard Protocol
                     </span>
                   </div>
 
@@ -2912,7 +2912,7 @@ run();`;
 
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                   <span style={{ fontSize: '11px', color: isDark ? '#71717a' : '#a1a1aa' }}>
-                    Base URL: <code style={{ fontFamily: 'monospace' }}>{`${process.env.NEXT_PUBLIC_BACKEND_URL || 'https://ax-zyxe.onrender.com'}/api/v1`}</code>
+                    Base URL: <code style={{ fontFamily: 'monospace' }}>{`${process.env.NEXT_PUBLIC_BACKEND_URL || 'https://api.axglynne.com'}/api/v1`}</code>
                   </span>
 
                   <button
@@ -2928,7 +2928,7 @@ run();`;
                       cursor: 'pointer'
                     }}
                   >
-                    Cerrar
+                    Close
                   </button>
                 </div>
               </div>
@@ -2952,10 +2952,10 @@ run();`;
                 <div>
                   <div style={{ fontSize: '14px', fontWeight: 600, color: isDark ? '#ffffff' : '#000000', display: 'flex', alignItems: 'center', gap: '8px' }}>
                     <FiKey size={16} />
-                    <span>Clave Maestra del Gateway (NVIDIA Build API Key)</span>
+                    <span>Gateway Master Key (NVIDIA Build API Key)</span>
                   </div>
                   <div style={{ fontSize: '12px', color: isDark ? '#a1a1aa' : '#71717a', marginTop: '4px' }}>
-                    Ingresa aquí tu API Key para activar la conectividad de los modelos en producción.
+                    Enter your API Key here to enable production model connectivity.
                   </div>
                 </div>
 
@@ -2977,7 +2977,7 @@ run();`;
                   }}
                 >
                   {keySaved ? <FiCheck /> : <FiZap />}
-                  <span>{keySaved ? 'Clave Guardada' : 'Guardar Clave'}</span>
+                  <span>{keySaved ? 'Key Saved' : 'Save Key'}</span>
                 </button>
               </div>
 

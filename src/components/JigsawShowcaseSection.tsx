@@ -142,9 +142,9 @@ export default function JigsawShowcaseSection() {
           {/* Right Navigation Links */}
           <nav style={{ display: 'flex', alignItems: 'center', gap: 'clamp(18px, 2.5vw, 32px)' }}>
             {[
-              { label: 'Modelos Base', href: '/ia_vailable' },
-              { label: 'Aceleración NVIDIA', href: '#nvidia-infrastructure' },
-              { label: 'Panel de Control', href: '/Create_you_GLYNNE_model' }
+              { label: 'Base Models', href: '/ia_vailable' },
+              { label: 'NVIDIA Acceleration', href: '#nvidia-infrastructure' },
+              { label: 'Control Panel', href: '/Create_you_GLYNNE_model' }
             ].map((link, i) => (
               <a
                 key={i}
@@ -203,7 +203,7 @@ export default function JigsawShowcaseSection() {
                 whiteSpace: 'pre-line'
               }}
             >
-              {`Tu propia inteligencia artificial\nentrenada para tu empresa`}
+              {`Your own artificial intelligence\ntrained for your enterprise`}
             </h1>
 
             {/* Pure White Illuminated Overlay Cutout (Exact Circular Mask) */}
@@ -222,7 +222,7 @@ export default function JigsawShowcaseSection() {
                 transition: isHovered ? 'clip-path 0.04s ease-out' : 'clip-path 0.45s ease-in-out'
               }}
             >
-              {`Tu propia inteligencia artificial\nentrenada para tu empresa`}
+              {`Your own artificial intelligence\ntrained for your enterprise`}
             </h1>
           </div>
 
@@ -260,7 +260,7 @@ export default function JigsawShowcaseSection() {
                 fontWeight: 400
               }}
             >
-              En GLYNNE ponemos a tu disposición la infraestructura para reentrenar modelos libres con tus propios manuales, datos y procesos. Obtén un modelo 100% privado, adaptado a tu industria y libre de rentas recurrentes.
+              At GLYNNE, we provide the infrastructure to fine-tune open-weights models on your own manuals, data, and processes. Get a 100% private model tailored to your industry with zero recurring licensing fees.
             </p>
           </div>
         </div>
@@ -297,7 +297,7 @@ export default function JigsawShowcaseSection() {
               maxWidth: '460px'
             }}
           >
-            IA a medida sin la complejidad técnica.
+            Custom AI without the technical complexity.
           </h2>
 
           <p
@@ -310,7 +310,7 @@ export default function JigsawShowcaseSection() {
               maxWidth: '540px'
             }}
           >
-            Combinamos modelos de pesos abiertos con técnicas QLoRA de alta eficiencia sobre hardware NVIDIA. Esto significa que puedes especializar modelos de última generación en tiempo récord, reduciendo costos operativos hasta un 90% en comparación con los métodos tradicionales.
+            We combine open-weights models with high-efficiency QLoRA techniques on NVIDIA hardware. This lets you specialize state-of-the-art models in record time, reducing operational costs by up to 90% compared to traditional methods.
           </p>
         </div>
 
@@ -583,7 +583,7 @@ export default function JigsawShowcaseSection() {
                 lineHeight: 1.15
               }}
             >
-              Estudio de Reentrenamiento
+              Fine-Tuning Studio
             </h3>
 
             {/* Separator rule */}
@@ -604,7 +604,7 @@ export default function JigsawShowcaseSection() {
                 fontWeight: 400
               }}
             >
-              Sube tus documentos, valida las muestras y comienza a entrenar tu modelo desde una interfaz gráfica dentro de tu consola. Todo el proceso corre aislado en enclaves seguros bajo tu control total.
+              Upload your documents, validate samples, and start training your model from a graphical interface inside your console. The entire process runs isolated in secure enclaves under your full control.
             </p>
 
             {/* Separator rule */}
@@ -642,7 +642,7 @@ export default function JigsawShowcaseSection() {
                   e.currentTarget.style.color = textColor;
                 }}
               >
-                <span>IR AL PANEL DE FINE-TUNING</span>
+                <span>GO TO FINE-TUNING PANEL</span>
                 <span>→</span>
               </Link>
             </div>

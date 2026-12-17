@@ -16,56 +16,56 @@ const BLOG_POSTS: Record<string, {
   content: string;
 }> = {
   'que-es-qlora-fine-tuning': {
-    title: '¿Qué es QLoRA y por qué está revolucionando la IA Privada Empresarial?',
+    title: 'What Is QLoRA and Why Is It Revolutionizing Private Enterprise AI?',
     author: 'Glynne Engineering Team',
-    date: '05 Octubre 2026',
-    readTime: '6 min de lectura',
+    date: 'October 5, 2026',
+    readTime: '6 min read',
     category: 'Fine-Tuning & LLMs',
-    summary: 'Descubre cómo la cuantización de 4-bits y LoRA permiten entrenar modelos de lenguaje avanzados con un 90% menos de memoria VRAM.',
-    content: `El entrenamiento de modelos de lenguaje (LLMs) solía ser un privilegio exclusivo de las grandes corporaciones con clústeres de supercomputadoras de millones de dólares. Sin embargo, la llegada de **QLoRA (Quantized Low-Rank Adaptation)** ha cambiado las reglas del juego.
+    summary: 'Discover how 4-bit quantization and LoRA enable training advanced language models with 90% less VRAM.',
+    content: `Training large language models (LLMs) used to be an exclusive privilege of major corporations with multi-million-dollar supercomputer clusters. However, the arrival of **QLoRA (Quantized Low-Rank Adaptation)** has changed the game.
 
-### ¿Cómo funciona QLoRA?
-QLoRA combina dos innovaciones fundamentales:
-1. **NF4 (NormalFloat 4-bit):** Un tipo de dato optimizado para representar los pesos del modelo preentrenado en solo 4 bits sin pérdida apreciable de precisión.
-2. **Double Quantization & Paged Optimizers:** Técnicas para reducir picos de memoria durante el proceso de retropropagación.
+### How Does QLoRA Work?
+QLoRA combines two fundamental innovations:
+1. **NF4 (NormalFloat 4-bit):** A data type optimized to represent pretrained model weights in just 4 bits with no appreciable loss of accuracy.
+2. **Double Quantization & Paged Optimizers:** Techniques that reduce memory spikes during backpropagation.
 
-### Ventajas para la Empresa
-- **Privacidad Total:** Entrena modelos sobre datos confidenciales sin compartirlos con proveedores públicos.
-- **Reducción de Costos:** Permite hacer fine-tuning en GPUs comerciales como la RTX 4090 o A10G en lugar de costosos clústeres A100/H100.
-- **Implementación Rápida:** En AX GLYNNE puedes subir tu dataset JSONL y obtener tu adaptador listo en minutos.`
+### Enterprise Advantages
+- **Total Privacy:** Train models on confidential data without sharing it with public providers.
+- **Cost Reduction:** Enables fine-tuning on commodity GPUs such as the RTX 4090 or A10G instead of expensive A100/H100 clusters.
+- **Rapid Deployment:** In AX GLYNNE, you can upload your JSONL dataset and have your adapter ready in minutes.`
   },
   'latencia-agentes-de-voz': {
-    title: 'Cómo reducir la latencia en Agentes de Voz a menos de 250ms',
+    title: 'How to Reduce Voice Agent Latency Below 250ms',
     author: 'AX Voice Architect',
-    date: '28 Septiembre 2026',
-    readTime: '8 min de lectura',
-    category: 'Voz & WebSockets',
-    summary: 'La clave para una conversación fluida entre humanos e IA radica en la latencia. Analizamos la arquitectura WebSockets y TTS de alta velocidad.',
-    content: `En las conversaciones telefónicas o por voz, los humanos notamos pausas superiores a 400ms como 'extrañas' o interrupciones brutales. Para lograr una experiencia natural, la latencia total del pipeline debe mantenerse por debajo de los 250ms.
+    date: 'September 28, 2026',
+    readTime: '8 min read',
+    category: 'Voice & WebSockets',
+    summary: 'The key to a fluid conversation between humans and AI lies in latency. We break down WebSocket architecture and high-speed TTS.',
+    content: `In phone or voice conversations, humans perceive pauses longer than 400ms as awkward or jarring interruptions. To achieve a natural experience, total pipeline latency must remain below 250ms.
 
-### El Pipeline de Voz de Ultra-Baja Latencia
-Un agente de voz tradicional atraviesa tres etapas:
-1. **STT (Speech-to-Text):** Conversión de audio a texto en tiempo real con VAD (Voice Activity Detection).
-2. **LLM Inference:** Generación del token de respuesta por el modelo de lenguaje.
-3. **TTS (Text-to-Speech):** Sintetización de audio mediante streaming de chunks.
+### The Ultra-Low-Latency Voice Pipeline
+A traditional voice agent goes through three stages:
+1. **STT (Speech-to-Text):** Real-time audio-to-text conversion with VAD (Voice Activity Detection).
+2. **LLM Inference:** Response token generation by the language model.
+3. **TTS (Text-to-Speech):** Audio synthesis via chunked streaming.
 
-En **AX GLYNNE**, optimizamos este ciclo ejecutando el modelo LLM en modo streaming token por token y enviando el primer fragmento de audio al altavoz antes de que el texto completo termine de generarse.`
+At **AX GLYNNE**, we optimize this cycle by running the LLM in token-by-token streaming mode and sending the first audio chunk to the speaker before the full text has finished generating.`
   },
   'ia-privada-empresarial': {
-    title: 'Soberanía de Datos: Por qué tu empresa no debe usar modelos públicos sin guardrails',
+    title: 'Data Sovereignty: Why Your Company Should Not Use Public Models Without Guardrails',
     author: 'Security & Compliance Officer',
-    date: '15 Septiembre 2026',
-    readTime: '5 min de lectura',
-    category: 'Seguridad & Privacidad',
-    summary: 'Las fugas de información confidencial en prompts públicos son un riesgo crítico. Aprende a proteger la propiedad intelectual de tu negocio.',
-    content: `A medida que más empleados utilizan herramientas de inteligencia artificial para redactar documentos, analizar contratos y programar código, el riesgo de filtración de secretos comerciales se dispara.
+    date: 'September 15, 2026',
+    readTime: '5 min read',
+    category: 'Security & Privacy',
+    summary: 'Confidential data leaks in public prompts are a critical risk. Learn how to protect your business intellectual property.',
+    content: `As more employees use AI tools to draft documents, analyze contracts, and write code, the risk of leaking trade secrets skyrockets.
 
-### Riesgos de los LLMs Públicos
-- **Uso no autorizado de prompts:** Muchas plataformas públicas utilizan las entradas de los usuarios para re-entrenar sus modelos globales.
-- **Falta de auditoría:** Imposibilidad de saber qué datos fueron enviados y por quién.
+### Risks of Public LLMs
+- **Unauthorized use of prompts:** Many public platforms use user inputs to retrain their global models.
+- **Lack of auditability:** No way to know what data was sent or by whom.
 
-### La Solución AX GLYNNE
-AX GLYNNE implementa arquitectura de **Zero Data Retention** y modelos privados alojados en entornos dedicados con encriptación de grado militar y cumplimiento SOC2.`
+### The AX GLYNNE Solution
+AX GLYNNE implements a **Zero Data Retention** architecture and private models hosted in dedicated environments with military-grade encryption and SOC2 compliance.`
   }
 };
 
@@ -125,7 +125,7 @@ export default async function BlogPostDetailPage({ params }: PageProps) {
             }}
           >
             <FaArrowLeft size={12} />
-            Volver al Blog
+            Back to Blog
           </Link>
 
           <article style={{

@@ -15,103 +15,103 @@ const INDUSTRY_DATA: Record<string, {
   metrics: string[];
 }> = {
   'atencion-al-cliente': {
-    title: 'IA para Atención al Cliente y Call Centers',
-    category: 'Sistemas de Contact Center',
-    summary: 'Automatiza la resolución del 80% de llamadas y tickets de consulta frecuente mediante agentes de voz AX Voice con latencia ultra-baja.',
+    title: 'AI for Customer Service & Call Centers',
+    category: 'Contact Center Systems',
+    summary: 'Automate the resolution of 80% of calls and frequent inquiry tickets using ultra-low-latency AX Voice agents.',
     challenges: [
-      'Altos costos de personal para cobertura nocturna y fines de semana.',
-      'Largos tiempos de espera telefónica que afectan la satisfacción (NPS).',
-      'Falta de integración síncrona con la base de datos de clientes.'
+      'High staffing costs for overnight and weekend coverage.',
+      'Long phone hold times that hurt customer satisfaction (NPS).',
+      'Lack of synchronous integration with the customer database.'
     ],
     solutions: [
-      'Agentes telefónicos de voz interactivos 24/7 en español e inglés.',
-      'Integración RAG con Supabase para consulta en vivo de inventario y estado de pedidos.',
-      'Escalación fluida a agentes humanos cuando se detecta frustración.'
+      '24/7 interactive voice phone agents in Spanish and English.',
+      'RAG integration with Supabase for live inventory and order status lookups.',
+      'Seamless escalation to human agents when frustration is detected.'
     ],
     metrics: [
-      '-65% en costos operativos de soporte',
-      'Resolución en primera llamada > 78%',
-      'Latencia de respuesta < 250ms'
+      '-65% in support operational costs',
+      'First-call resolution > 78%',
+      'Response latency < 250ms'
     ]
   },
   'salud-y-clinicas': {
-    title: 'IA para Salud, Hospitales y Clínicas',
-    category: 'Sector Salud & Telemedicina',
-    summary: 'Agendamiento automatizado de citas médicas, confirmaciones telefónicas por voz y recordatorios sin saturar a la recepción.',
+    title: 'AI for Healthcare, Hospitals & Clinics',
+    category: 'Healthcare & Telemedicine',
+    summary: 'Automated medical appointment scheduling, voice confirmation calls, and reminders without overwhelming front-desk staff.',
     challenges: [
-      'Alto porcentaje de inasistencia (no-shows) a consultas médicas.',
-      'Saturación de líneas telefónicas en horas pico de la mañana.',
-      'Estrictos requerimientos de privacidad de datos del paciente (HIPAA).'
+      'High no-show rate for medical appointments.',
+      'Phone line saturation during peak morning hours.',
+      'Strict patient data privacy requirements (HIPAA).'
     ],
     solutions: [
-      'Llamadas salientes automatizadas para confirmación y reagendamiento.',
-      'Asistente conversacional de triaje inicial y preguntas frecuentes.',
-      'Encriptación de extremo a extremo y cumplimiento normativo de privacidad.'
+      'Automated outbound calls for confirmation and rescheduling.',
+      'Conversational assistant for initial triage and FAQs.',
+      'End-to-end encryption and regulatory privacy compliance.'
     ],
     metrics: [
-      '-40% en tasa de inasistencia a citas',
-      'Atención simultánea de 1,000+ pacientes',
-      'Disponibilidad del sistema 99.99%'
+      '-40% in appointment no-show rate',
+      'Simultaneous support for 1,000+ patients',
+      '99.99% system availability'
     ]
   },
   'e-commerce': {
-    title: 'IA para E-Commerce y Retail Digital',
-    category: 'Comercio Electrónico',
-    summary: 'Recomendación personalizada de productos, seguimiento de envíos en tiempo real y asistencia de ventas conversacional.',
+    title: 'AI for E-Commerce & Digital Retail',
+    category: 'E-Commerce',
+    summary: 'Personalized product recommendations, real-time shipment tracking, and conversational sales assistance.',
     challenges: [
-      'Abandonos de carrito por dudas sobre envío o especificaciones.',
-      'Preguntas repetitivas sobre el estado del pedido.',
-      'Baja conversión en la navegación móvil tradicional.'
+      'Cart abandonment due to shipping or product specification questions.',
+      'Repetitive inquiries about order status.',
+      'Low conversion rates in traditional mobile browsing.'
     ],
     solutions: [
-      'Asistente de ventas en chat y voz integrado a Shopify/WooCommerce/Custom APIs.',
-      'Rastreo automático de paquetes sincronizado con logística.',
-      'Ofertas personalizadas en el momento clave de intención de compra.'
+      'Chat and voice sales assistant integrated with Shopify, WooCommerce, and custom APIs.',
+      'Automated package tracking synchronized with logistics providers.',
+      'Personalized offers triggered at key purchase-intent moments.'
     ],
     metrics: [
-      '+24% en tasa de conversión',
-      'Respuesta instantánea < 1 segundo',
-      '+35% de incremento en valor medio del carrito'
+      '+24% in conversion rate',
+      'Instant response < 1 second',
+      '+35% increase in average order value'
     ]
   },
   'finanzas': {
-    title: 'IA para Finanzas, Bancos y Fintechs',
-    category: 'Servicios Financieros',
-    summary: 'Cobranza preventiva amable, consulta de saldos y detección de fraudes con modelos de lenguaje con guardrails deterministas.',
+    title: 'AI for Finance, Banks & Fintechs',
+    category: 'Financial Services',
+    summary: 'Respectful preventive collections, balance inquiries, and fraud detection powered by language models with deterministic guardrails.',
     challenges: [
-      'Procesos de cobranza tradicionales intrusivos y de bajo retorno.',
-      'Riesgos de seguridad y fugas de información sensible.',
-      'Costo elevado de gestión de cartera morosa.'
+      'Intrusive traditional collection processes with low recovery rates.',
+      'Security risks and leaks of sensitive financial information.',
+      'High cost of managing delinquent loan portfolios.'
     ],
     solutions: [
-      'Agentes de voz AX Voice para recordatorios amables de pago.',
-      'Verificación biométrica de voz y autenticación de seguridad.',
-      'Modelos fine-tuned privados que operan dentro de la red del banco.'
+      'AX Voice agents for courteous payment reminders.',
+      'Voice biometric verification and security authentication.',
+      'Private fine-tuned models operating inside the bank’s own network.'
     ],
     metrics: [
-      '+32% en recuperación de cartera temprana',
-      'Cumplimiento 100% de guiones regulatorios',
-      'Auditoría y trazabilidad completa de llamadas'
+      '+32% in early-stage portfolio recovery',
+      '100% compliance with regulatory scripts',
+      'Full call auditing and traceability'
     ]
   },
   'educacion': {
-    title: 'IA para Educación y EdTech',
-    category: 'Instituciones Educativas',
-    summary: 'Tutoría personalizada 24/7, orientación a estudiantes y atención de admisiones matriculares.',
+    title: 'AI for Education & EdTech',
+    category: 'Educational Institutions',
+    summary: '24/7 personalized tutoring, student guidance, and admissions enrollment support.',
     challenges: [
-      'Atención limitada fuera del horario académico.',
-      'Pérdida de prospectos de estudiantes durante temporadas de inscripción.',
-      'Atención personalizada difícil de escalar para miles de alumnos.'
+      'Limited support outside academic hours.',
+      'Loss of prospective students during enrollment seasons.',
+      'Personalized attention that is hard to scale across thousands of students.'
     ],
     solutions: [
-      'Tutor conversacional que responde dudas de cursos y programas.',
-      'Atención inmediata a prospectos de matrículas en web y WhatsApp.',
-      'Evaluación y feedback conversacional interactivo.'
+      'Conversational tutor answering course and program questions.',
+      'Immediate support for enrollment leads on web and WhatsApp.',
+      'Interactive conversational assessment and feedback.'
     ],
     metrics: [
-      '+45% en captación de matrículas',
-      'Atención 24/7 en cualquier zona horaria',
-      'Satisfacción estudiantil del 94%'
+      '+45% in enrollment conversion',
+      '24/7 support across any time zone',
+      '94% student satisfaction'
     ]
   }
 };
@@ -156,7 +156,7 @@ export default async function IndustryDetailPage({ params }: PageProps) {
             }}
           >
             <FaArrowLeft size={12} />
-            Volver a Industrias
+            Back to Industries
           </Link>
 
           <div style={{
@@ -202,7 +202,7 @@ export default async function IndustryDetailPage({ params }: PageProps) {
               ))}
             </div>
 
-            <h3 style={{ fontSize: '20px', fontWeight: 700, marginBottom: '16px' }}>Desafíos del Sector</h3>
+            <h3 style={{ fontSize: '20px', fontWeight: 700, marginBottom: '16px' }}>Industry Challenges</h3>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', marginBottom: '32px' }}>
               {industry.challenges.map((c, i) => (
                 <div key={i} style={{ display: 'flex', alignItems: 'center', gap: '10px', fontSize: '15px', color: '#555' }}>
@@ -211,7 +211,7 @@ export default async function IndustryDetailPage({ params }: PageProps) {
               ))}
             </div>
 
-            <h3 style={{ fontSize: '20px', fontWeight: 700, marginBottom: '16px' }}>Solución con AX GLYNNE</h3>
+            <h3 style={{ fontSize: '20px', fontWeight: 700, marginBottom: '16px' }}>Solution with AX GLYNNE</h3>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', marginBottom: '40px' }}>
               {industry.solutions.map((s, i) => (
                 <div key={i} style={{ display: 'flex', alignItems: 'flex-start', gap: '10px', fontSize: '15px', color: '#333' }}>
@@ -235,7 +235,7 @@ export default async function IndustryDetailPage({ params }: PageProps) {
                   textDecoration: 'none'
                 }}
               >
-                Solicitar Demostración para esta Industria <FaRocket />
+                Request a Demo for This Industry <FaRocket />
               </Link>
             </div>
           </div>

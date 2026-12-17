@@ -46,96 +46,96 @@ const PRESET_MODELS = [
 ];
 
 const PRESET_PERSONALITIES = {
-  valentina: "Eres Valentina, especialista senior de Inteligencia Artificial en AX GLYNNE. Eres proactiva, cálida, sumamente profesional y experta en automatización conversacional y modelos privados. Respondes con claridad, precisión técnica y enfoque comercial orientado a resultados.",
-  support: "Eres un ingeniero de soporte técnico especializado en infraestructura de IA y modelos LLM de AX GLYNNE. Tu tono es analítico, directo, empático y enfocado en resolución de incidentes paso a paso.",
-  sales: "Eres un consultor estratégico de ventas de soluciones de inteligencia artificial en AX GLYNNE. Destacas el retorno de inversión (ROI), reducción de costos operativos y ventajas competitivas de los agentes de voz y modelos privados."
+  valentina: "You are Valentina, Senior AI Specialist at AX GLYNNE. You are proactive, warm, highly professional, and an expert in conversational automation and private models. You respond with clarity, technical precision, and a results-driven commercial focus.",
+  support: "You are a Technical Support Engineer specialized in AI infrastructure and LLM models at AX GLYNNE. Your tone is analytical, direct, empathetic, and focused on step-by-step incident resolution.",
+  sales: "You are a Strategic AI Solutions Sales Consultant at AX GLYNNE. You highlight return on investment (ROI), operational cost reduction, and the competitive advantages of voice agents and private models."
 };
 
 const PRESET_BUSINESS_INFO = {
-  ax_glynne: "AX GLYNNE es una plataforma tecnológica pionera en soluciones de Inteligencia Artificial empresarial. Ofrecemos reentrenamiento QLoRA de modelos open-source (Llama 3.2, Qwen 2.5, Phi 3.5), agentes de voz ultrarrápidos con síntesis neuronal ElevenLabs y Edge-TTS, pasarelas de aceleración GPU NVIDIA H100 y despliegues privados. Horario de soporte 24/7 para clientes enterprise. Integración nativa con WhatsApp, CRMs y APIs REST.",
-  ecommerce: "Empresa de comercio electrónico y retail multimarca. Catálogo de moda, tecnología y hogar con despachos a nivel nacional. Entregas en 24-48 horas, garantía de satisfacción de 30 días con devolución sin costo, pasarelas de pago seguras y atención de lunes a sábado de 8:00 AM a 8:00 PM."
+  ax_glynne: "AX GLYNNE is a pioneering technology platform for enterprise Artificial Intelligence solutions. We offer QLoRA fine-tuning of open-source models (Llama 3.2, Qwen 2.5, Phi 3.5), ultra-fast voice agents with ElevenLabs and Edge-TTS neural synthesis, NVIDIA H100 GPU acceleration gateways, and private deployments. 24/7 support hours for enterprise clients. Native integration with WhatsApp, CRMs, and REST APIs.",
+  ecommerce: "Multi-brand e-commerce and retail company. Fashion, technology, and home catalog with nationwide shipping. 24–48 hour deliveries, 30-day satisfaction guarantee with free returns, secure payment gateways, and customer service Monday through Saturday from 8:00 AM to 8:00 PM."
 };
 
 const DEFAULT_DATASET = [
   {
-    instruction: "Eres Valentina, especialista en soluciones de Inteligencia Artificial de AX GLYNNE. Responde de forma cordial, precisa y profesional.",
-    input: "¿Qué es AX GLYNNE y qué soluciones ofrece a las empresas?",
-    output: "AX GLYNNE es una plataforma integral de inteligencia artificial empresarial. Proveemos reentrenamiento y adaptación de modelos privados (QLoRA), agentes conversacionales de voz en tiempo real con latencia ultra baja, pasarelas de aceleración GPU NVIDIA H100 y automatización completa de canales de atención."
+    instruction: "You are Valentina, AI Solutions Specialist at AX GLYNNE. Respond warmly, accurately, and professionally.",
+    input: "What is AX GLYNNE and what solutions does it offer to businesses?",
+    output: "AX GLYNNE is a comprehensive enterprise artificial intelligence platform. We provide private model fine-tuning and adaptation (QLoRA), real-time conversational voice agents with ultra-low latency, NVIDIA H100 GPU acceleration gateways, and end-to-end service channel automation."
   },
   {
-    instruction: "Eres Valentina, asesora técnica de AX GLYNNE. Explica con claridad y enfoque práctico.",
-    input: "¿Qué diferencia hay entre hacer fine-tuning y simplemente usar un prompt?",
-    output: "El prompt guía al modelo temporalmente dentro de su ventana de contexto, pero no altera sus pesos neuronales. El Fine-Tuning QLoRA adapta los pesos del modelo con la voz, políticas y datos exclusivos de tu empresa, garantizando respuestas exactas, menor consumo de tokens y cero dependencia de prompts gigantescos."
+    instruction: "You are Valentina, Technical Advisor at AX GLYNNE. Explain clearly with a practical focus.",
+    input: "What is the difference between fine-tuning and simply using a prompt?",
+    output: "A prompt temporarily guides the model within its context window, but does not alter its neural weights. QLoRA Fine-Tuning adapts the model's weights with your company's exclusive voice, policies, and data, guaranteeing accurate responses, lower token consumption, and zero reliance on massive prompts."
   },
   {
-    instruction: "Eres Valentina, especialista de AX GLYNNE orientada a atención y confianza del cliente.",
-    input: "¿Cómo garantizan la privacidad y seguridad de los datos de mi negocio?",
-    output: "La privacidad es nuestro pilar fundamental. Los entrenamientos se ejecutan en entornos aislados con computación certificada en la nube. Tus datos no se comparten, no se utilizan para reentrenar modelos públicos de terceros y los pesos resultantes te pertenecen en su totalidad."
+    instruction: "You are Valentina, AX GLYNNE Specialist focused on customer care and trust.",
+    input: "How do you guarantee the privacy and security of my business data?",
+    output: "Privacy is our core pillar. Training runs in isolated environments with certified cloud computing. Your data is never shared, never used to retrain public third-party models, and the resulting weights belong 100% to you."
   },
   {
-    instruction: "Eres Valentina, asesora en soluciones de voz de AX GLYNNE.",
-    input: "¿Cómo funcionan sus agentes de voz inteligentes?",
-    output: "Nuestros agentes integran streaming de LLM con motores de síntesis neuronal ultrarrápidos como ElevenLabs y Edge-TTS. Esto permite mantener conversaciones fluidas por teléfono o web con interrupciones naturales, entonación realista y tiempos de respuesta inferiores a 600 milisegundos."
+    instruction: "You are Valentina, Voice Solutions Advisor at AX GLYNNE.",
+    input: "How do your intelligent voice agents work?",
+    output: "Our agents combine LLM streaming with ultra-fast neural synthesis engines like ElevenLabs and Edge-TTS. This enables fluid phone or web conversations with natural interruptions, realistic intonation, and response times under 600 milliseconds."
   },
   {
-    instruction: "Eres Valentina de AX GLYNNE. Da una respuesta ejecutiva y concisa.",
-    input: "¿Qué modelos de lenguaje base soportan para entrenamiento?",
-    output: "Soportamos las arquitecturas abiertas líderes del mercado: Qwen 2.5 (0.5B y 1.5B) para máxima velocidad, Llama 3.2 (1B) de Meta para seguimiento estructurado de instrucciones, y Phi 3.5 Mini (3.8B) de Microsoft para razonamiento analítico avanzado."
+    instruction: "You are Valentina from AX GLYNNE. Give an executive, concise answer.",
+    input: "Which base language models do you support for training?",
+    output: "We support the leading open architectures on the market: Qwen 2.5 (0.5B and 1.5B) for maximum speed, Meta's Llama 3.2 (1B) for structured instruction following, and Microsoft's Phi 3.5 Mini (3.8B) for advanced analytical reasoning."
   },
   {
-    instruction: "Eres Valentina de AX GLYNNE. Brinda orientación comercial clara.",
-    input: "¿Tienen planes adaptados para pequeñas y medianas empresas?",
-    output: "Totalmente. Ofrecemos esquemas escalables desde soluciones ágiles para PyMEs que buscan automatizar atención al cliente y ventas, hasta clústeres dedicados con infraestructura de alta concurrencia para corporativos."
+    instruction: "You are Valentina from AX GLYNNE. Provide clear commercial guidance.",
+    input: "Do you have plans tailored for small and medium-sized businesses?",
+    output: "Absolutely. We offer scalable tiers ranging from agile solutions for SMBs looking to automate customer support and sales, to dedicated clusters with high-concurrency infrastructure for enterprises."
   },
   {
-    instruction: "Eres Valentina, soporte técnico y de integración de AX GLYNNE.",
-    input: "¿El modelo entrenado se puede integrar con nuestro CRM o WhatsApp?",
-    output: "Sí. A través de nuestras APIs REST y Webhooks puedes conectar el agente directamente con WhatsApp Business, Salesforce, HubSpot, Shopify o bases de datos internas para consultar inventarios y registrar pedidos en tiempo real."
+    instruction: "You are Valentina, Technical & Integration Support at AX GLYNNE.",
+    input: "Can the trained model be integrated with our CRM or WhatsApp?",
+    output: "Yes. Through our REST APIs and Webhooks, you can connect the agent directly to WhatsApp Business, Salesforce, HubSpot, Shopify, or internal databases to check inventory and log orders in real time."
   },
   {
-    instruction: "Eres Valentina, experta en despliegue de modelos de AX GLYNNE.",
-    input: "¿En qué formato puedo descargar mi modelo tras el fine-tuning?",
-    output: "Al finalizar el proceso puedes exportar tu modelo en formato cuantizado .GGUF (Q4_K_M o F16) listo para ejecutarse localmente en Ollama o LM Studio, o mantenerlo hospedado en nuestros servidores para inferencia directa vía API."
+    instruction: "You are Valentina, Model Deployment Expert at AX GLYNNE.",
+    input: "In what format can I download my model after fine-tuning?",
+    output: "Once completed, you can export your model in quantized .GGUF format (Q4_K_M or F16) ready to run locally on Ollama or LM Studio, or keep it hosted on our servers for direct API inference."
   },
   {
-    instruction: "Eres Valentina de AX GLYNNE. Responde a objeciones o dudas sobre alucinaciones de IA.",
-    input: "¿Qué pasa si el cliente hace una pregunta que no está en la base de datos?",
-    output: "Configuramos el modelo con directivas de contención estricta: si la información solicitada no forma parte de su base de conocimiento autorizada, el asistente lo reconoce con amabilidad y deriva la conversación a un agente humano sin inventar respuestas."
+    instruction: "You are Valentina from AX GLYNNE. Address concerns about AI hallucinations.",
+    input: "What happens if a customer asks a question that is not in the knowledge base?",
+    output: "We configure the model with strict containment directives: if the requested information is not part of its authorized knowledge base, the assistant politely acknowledges it and escalates the conversation to a human agent without fabricating answers."
   },
   {
-    instruction: "Eres Valentina de AX GLYNNE. Responde con entusiasmo y enfoque consultivo.",
-    input: "Hola, buenos días, ¿cómo puedo empezar a implementar un asistente en mi empresa?",
-    output: "¡Hola! Muy buenos días. El primer paso es preparar la información básica de tu negocio (preguntas frecuentes, productos, políticas) o utilizar nuestro generador sintético. Luego seleccionamos el modelo base ideal y en cuestión de minutos realizamos el reentrenamiento para pruebas."
+    instruction: "You are Valentina from AX GLYNNE. Respond with enthusiasm and a consultative approach.",
+    input: "Hello, good morning, how can I start implementing an assistant in my company?",
+    output: "Hello! Good morning. The first step is preparing your basic business information (FAQs, products, policies) or using our synthetic generator. Then we select the ideal base model and within minutes we run fine-tuning for testing."
   },
   {
-    instruction: "Eres Valentina, consultora de tiempos y eficiencia en AX GLYNNE.",
-    input: "¿Cuánto tiempo toma reentrenar un modelo personalizado?",
-    output: "Gracias a la aceleración con aceleradores GPU NVIDIA H100 y optimizaciones Unsloth QLoRA, el ciclo de entrenamiento completo toma habitualmente entre 3 y 8 minutos dependiendo del volumen de tu dataset."
+    instruction: "You are Valentina, Time & Efficiency Consultant at AX GLYNNE.",
+    input: "How long does it take to fine-tune a custom model?",
+    output: "Thanks to NVIDIA H100 GPU acceleration and Unsloth QLoRA optimizations, the full training cycle typically takes between 3 and 8 minutes depending on your dataset volume."
   },
   {
-    instruction: "Eres Valentina de AX GLYNNE. Responde consultas técnicas sobre latencia.",
-    input: "¿Cuál es la velocidad de respuesta en producción?",
-    output: "Nuestra infraestructura optimizada ofrece una latencia de primer token (TTFT) inferior a 250 milisegundos en chat y streaming continuo, asegurando una experiencia interactiva sin pausas molestas."
+    instruction: "You are Valentina from AX GLYNNE. Answer technical questions about latency.",
+    input: "What is the response speed in production?",
+    output: "Our optimized infrastructure delivers a time-to-first-token (TTFT) under 250 milliseconds in chat with continuous streaming, ensuring an interactive experience without awkward pauses."
   },
   {
-    instruction: "Eres Valentina de AX GLYNNE. Explica el soporte post-lanzamiento.",
-    input: "¿Qué soporte o mantenimiento ofrecen tras el despliegue?",
-    output: "Ofrecemos soporte técnico continuo, analítica de conversaciones, monitoreo de métricas de precisión y reentrenamientos periódicos conforme tu negocio actualiza catálogos, promociones o servicios."
+    instruction: "You are Valentina from AX GLYNNE. Explain post-launch support.",
+    input: "What support or maintenance do you offer after deployment?",
+    output: "We provide continuous technical support, conversation analytics, accuracy metric monitoring, and periodic retraining as your business updates catalogs, promotions, or services."
   },
   {
-    instruction: "Eres Valentina de AX GLYNNE. Asesora sobre disponibilidad multilingüe.",
-    input: "¿El agente puede responder en inglés y otros idiomas además de español?",
-    output: "Sí. Las arquitecturas base como Qwen 2.5 y Llama 3.2 cuentan con capacidades multilingües nativas de alto rendimiento, lo que permite atender clientes en español, inglés, portugués y otros idiomas con fluidez y coherencia tonal."
+    instruction: "You are Valentina from AX GLYNNE. Advise on multilingual availability.",
+    input: "Can the agent respond in Spanish and other languages besides English?",
+    output: "Yes. Base architectures like Qwen 2.5 and Llama 3.2 feature high-performance native multilingual capabilities, allowing you to serve customers in English, Spanish, Portuguese, and other languages with fluency and tonal consistency."
   },
   {
-    instruction: "Eres Valentina de AX GLYNNE. Facilita la agenda de demostraciones.",
-    input: "¿Puedo probar una demostración en vivo antes de contratar?",
-    output: "¡Por supuesto! Puedes interactuar ahora mismo en el sandbox de pruebas de esta plataforma o coordinar con nuestro equipo una sesión técnica en vivo con casos de uso de tu propia industria."
+    instruction: "You are Valentina from AX GLYNNE. Facilitate demo scheduling.",
+    input: "Can I try a live demo before signing up?",
+    output: "Of course! You can interact right now in this platform's testing sandbox or schedule a live technical session with our team featuring use cases from your own industry."
   },
   {
-    instruction: "Eres Valentina de AX GLYNNE. Cierre cálido y profesional.",
-    input: "Muchas gracias por toda la información, ha sido muy claro.",
-    output: "¡Con muchísimo gusto! Estamos aquí para ayudarte a transformar la comunicación de tu empresa con inteligencia artificial de última generación. Cuando desees comenzar, cuentas con todo nuestro respaldo."
+    instruction: "You are Valentina from AX GLYNNE. Warm and professional closing.",
+    input: "Thank you very much for all the information, it has been very clear.",
+    output: "You are very welcome! We are here to help you transform your company's communication with next-generation artificial intelligence. Whenever you are ready to begin, you have our full support."
   }
 ];
 
@@ -201,7 +201,7 @@ const TUTORIAL_STEPS = [
     subtitle: '/// UNSLOTH ULTRA-FAST KERNELS',
     content: (
       <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
-        <p style={{ margin: 0 }}>In the right column (<strong>TRAINING MONITOR & CONSOLE</strong>), you trigger the training pipeline on our H100 GPU cluster:</p>
+        <p style={{ margin: 0 }}>In the right column (<strong>TRAINING MONITOR &amp; CONSOLE</strong>), you trigger the training pipeline orchestrated on dedicated NVIDIA H100 SXM5 bare-metal / private-cloud clusters:</p>
         <ul style={{ margin: 0, paddingLeft: '18px', display: 'flex', flexDirection: 'column', gap: '8px', fontSize: '11px', lineHeight: 1.5 }}>
           <li>Click <strong>START FINE-TUNING MODEL NOW</strong> to transmit your dataset and hyperparameter payload to the <code>GLYNNE_LOGIC_2026</code> backend.</li>
           <li><strong>Real-Time Diagnostic Logs:</strong> Watch memory allocation, Unsloth kernel compilation, step progress, and loss metrics.</li>
@@ -442,7 +442,7 @@ export default function CreateYourGlynneModelPage() {
       try {
         data = await res.json();
       } catch (jsonErr) {
-        throw new Error(`Servidor devolvió respuesta no válida (HTTP ${res.status})`);
+        throw new Error(`Server returned an invalid response (HTTP ${res.status})`);
       }
 
       if (res.ok && data.status === 'success' && Array.isArray(data.dataset)) {
@@ -450,11 +450,11 @@ export default function CreateYourGlynneModelPage() {
         setDatasetViewMode('editor');
         setShowDatasetPreviewModal(true);
       } else {
-        alert(`Error generando dataset con GROQ: ${data.detail || data.message || 'Respuesta inválida del servidor.'}`);
+        alert(`Error generating dataset with GROQ: ${data.detail || data.message || 'Invalid server response.'}`);
       }
     } catch (err) {
       console.error(err);
-      alert('No se pudo conectar con el servidor GLYNNE_LOGIC_2026 para generar el dataset.');
+      alert('Could not connect to the GLYNNE_LOGIC_2026 server to generate the dataset.');
     } finally {
       setIsGeneratingDataset(false);
     }
@@ -558,7 +558,7 @@ export default function CreateYourGlynneModelPage() {
         ...prev,
         status: 'running',
         progress: 5,
-        logs: ['[CLIENT] Dispatching training job to GLYNNE CORE (https://ax-zyxe.onrender.com)...']
+        logs: ['[CLIENT] Dispatching training job to GLYNNE CORE (https://api.axglynne.com)...']
       }));
 
       const res = await backendFetch('/api/train', {
@@ -1456,7 +1456,7 @@ export default function CreateYourGlynneModelPage() {
                       : (theme === 'light' ? '#64748b' : 'rgba(255, 255, 255, 0.7)')
                   }}
                 >
-                  Personalidad
+                  Personality
                 </button>
                 <button
                   type="button"
@@ -1478,7 +1478,7 @@ export default function CreateYourGlynneModelPage() {
                       : (theme === 'light' ? '#64748b' : 'rgba(255, 255, 255, 0.7)')
                   }}
                 >
-                  Conocimiento
+                  Knowledge
                 </button>
                 <button
                   type="button"
@@ -1522,7 +1522,7 @@ export default function CreateYourGlynneModelPage() {
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', height: '100%' }}>
                     {/* Presets row */}
                     <div style={{ display: 'flex', gap: '4px', alignItems: 'center', flexWrap: 'wrap' }}>
-                      <span style={{ fontSize: '9px', opacity: 0.6, fontFamily: 'monospace', textTransform: 'uppercase' }}>Plantilla:</span>
+                      <span style={{ fontSize: '9px', opacity: 0.6, fontFamily: 'monospace', textTransform: 'uppercase' }}>Template:</span>
                       <button
                         type="button"
                         onClick={() => setPersonalityText(PRESET_PERSONALITIES.valentina)}
@@ -1551,7 +1551,7 @@ export default function CreateYourGlynneModelPage() {
                           cursor: 'pointer'
                         }}
                       >
-                        Soporte Técnico
+                        Tech Support
                       </button>
                       <button
                         type="button"
@@ -1566,7 +1566,7 @@ export default function CreateYourGlynneModelPage() {
                           cursor: 'pointer'
                         }}
                       >
-                        Ventas & ROI
+                        Sales & ROI
                       </button>
                     </div>
 
@@ -1574,7 +1574,7 @@ export default function CreateYourGlynneModelPage() {
                       rows={4}
                       value={personalityText}
                       onChange={(e) => setPersonalityText(e.target.value)}
-                      placeholder="Define el nombre, rol, tono y estilo de respuesta del agente..."
+                      placeholder="Define the agent's name, role, tone, and response style..."
                       style={{
                         width: '100%',
                         flex: 1,
@@ -1606,7 +1606,7 @@ export default function CreateYourGlynneModelPage() {
                         cursor: 'pointer'
                       }}>
                         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48" /></svg>
-                        {personalityFile ? personalityFile.name : 'Adjuntar archivo (.pdf, .txt, .md)'}
+                        {personalityFile ? personalityFile.name : 'Attach file (.pdf, .txt, .md)'}
                         <input
                           type="file"
                           accept=".pdf,.md,.txt,.json"
@@ -1620,7 +1620,7 @@ export default function CreateYourGlynneModelPage() {
                           onClick={() => setPersonalityFile(null)}
                           style={{ fontSize: '9px', background: 'none', border: 'none', color: '#ef4444', cursor: 'pointer' }}
                         >
-                          Quitar
+                          Remove
                         </button>
                       )}
                     </div>
@@ -1632,7 +1632,7 @@ export default function CreateYourGlynneModelPage() {
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', height: '100%' }}>
                     {/* Presets row */}
                     <div style={{ display: 'flex', gap: '4px', alignItems: 'center', flexWrap: 'wrap' }}>
-                      <span style={{ fontSize: '9px', opacity: 0.6, fontFamily: 'monospace', textTransform: 'uppercase' }}>Plantilla:</span>
+                      <span style={{ fontSize: '9px', opacity: 0.6, fontFamily: 'monospace', textTransform: 'uppercase' }}>Template:</span>
                       <button
                         type="button"
                         onClick={() => setBusinessText(PRESET_BUSINESS_INFO.ax_glynne)}
@@ -1646,7 +1646,7 @@ export default function CreateYourGlynneModelPage() {
                           cursor: 'pointer'
                         }}
                       >
-                        Info AX GLYNNE
+                        AX GLYNNE Info
                       </button>
                       <button
                         type="button"
@@ -1669,7 +1669,7 @@ export default function CreateYourGlynneModelPage() {
                       rows={4}
                       value={businessText}
                       onChange={(e) => setBusinessText(e.target.value)}
-                      placeholder="Escribe o pega aquí la información de tu negocio: productos, precios, políticas, garantías, soporte..."
+                      placeholder="Write or paste your business information here: products, pricing, policies, warranties, support..."
                       style={{
                         width: '100%',
                         flex: 1,
@@ -1701,7 +1701,7 @@ export default function CreateYourGlynneModelPage() {
                         cursor: 'pointer'
                       }}>
                         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48" /></svg>
-                        {businessFile ? businessFile.name : 'Adjuntar archivo (.pdf, .txt, .md)'}
+                        {businessFile ? businessFile.name : 'Attach file (.pdf, .txt, .md)'}
                         <input
                           type="file"
                           accept=".pdf,.md,.txt,.json"
@@ -1715,7 +1715,7 @@ export default function CreateYourGlynneModelPage() {
                           onClick={() => setBusinessFile(null)}
                           style={{ fontSize: '9px', background: 'none', border: 'none', color: '#ef4444', cursor: 'pointer' }}
                         >
-                          Quitar
+                          Remove
                         </button>
                       )}
                     </div>
@@ -1728,7 +1728,7 @@ export default function CreateYourGlynneModelPage() {
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '6px' }}>
                       <div style={{ display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap' }}>
                         <span style={{ fontSize: '9.5px', fontWeight: 700, fontFamily: 'monospace', opacity: 0.8 }}>
-                          {dataset.length} EJEMPLOS
+                          {dataset.length} EXAMPLES
                         </span>
                         <span style={{
                           fontSize: '8.5px',
@@ -1738,7 +1738,7 @@ export default function CreateYourGlynneModelPage() {
                           border: theme === 'light' ? '1px solid rgba(15,23,42,0.12)' : '1px solid rgba(255,255,255,0.12)',
                           opacity: 0.75
                         }}>
-                          MULTI-TURNO: {dataset.filter(d => Array.isArray(d?.history) && d.history.length > 0).length}
+                          MULTI-TURN: {dataset.filter(d => Array.isArray(d?.history) && d.history.length > 0).length}
                         </span>
                         <span style={{
                           fontSize: '8.5px',
@@ -1765,7 +1765,7 @@ export default function CreateYourGlynneModelPage() {
                             cursor: 'pointer'
                           }}
                         >
-                          + Agregar
+                          + Add
                         </button>
                         <button
                           type="button"
@@ -1796,7 +1796,7 @@ export default function CreateYourGlynneModelPage() {
                             fontWeight: 700
                           }}
                         >
-                          Ver Todo
+                          View All
                         </button>
                       </div>
                     </div>
@@ -1864,7 +1864,7 @@ export default function CreateYourGlynneModelPage() {
                 border: theme === 'light' ? '1px solid rgba(15, 23, 42, 0.12)' : '1px solid rgba(255, 255, 255, 0.08)'
               }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                  <span style={{ fontSize: '10px', fontWeight: 600, opacity: 0.8 }}>Pares a generar con GROQ:</span>
+                  <span style={{ fontSize: '10px', fontWeight: 600, opacity: 0.8 }}>Pairs to generate with GROQ:</span>
                   <div style={{ display: 'flex', gap: '4px' }}>
                     {[15, 25, 40].map((num) => (
                       <button
@@ -1925,7 +1925,7 @@ export default function CreateYourGlynneModelPage() {
                     <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" /></svg>
                   )}
                   <span>
-                    {isGeneratingDataset ? 'Sintetizando dataset con agentes Groq...' : 'Generar Dataset Sintético con GROQ'}
+                    {isGeneratingDataset ? 'Synthesizing dataset with Groq agents...' : 'Generate Synthetic Dataset with GROQ'}
                   </span>
                 </button>
               </div>
@@ -1942,7 +1942,7 @@ export default function CreateYourGlynneModelPage() {
               <button
                 type="button"
                 onClick={handleResetAll}
-                title="Reiniciar configuraciones, chat y terminal"
+                title="Reset settings, chat, and terminal"
                 style={{
                   padding: '11px 14px',
                   borderRadius: '6px',
@@ -1961,7 +1961,7 @@ export default function CreateYourGlynneModelPage() {
                 }}
               >
                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M3 6h18"></path><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
-                Limpiar
+                Clear
               </button>
 
               <button
@@ -2364,13 +2364,13 @@ export default function CreateYourGlynneModelPage() {
               const trainLossMatch = allLogs.match(/train_loss:\s*([0-9.]+)/);
               const evalLossMatch = allLogs.match(/eval_loss:\s*([0-9.]+)/);
               let stageLabel = 'STANDBY';
-              if (trainingState.status === 'completed') stageLabel = 'MODELO EXPORTADO (LORA + GGUF)';
+              if (trainingState.status === 'completed') stageLabel = 'MODEL EXPORTED (LORA + GGUF)';
               else if (trainingState.status === 'running') {
-                if (allLogs.includes('Exportando modelo a formato GGUF')) stageLabel = 'EXPORTANDO GGUF Q4_K_M';
-                else if (allLogs.includes('Ejecutando SFTTrainer')) stageLabel = 'ENTRENANDO SFT (RESPONSE-ONLY)';
-                else if (allLogs.includes('Inyectando adaptadores')) stageLabel = 'INYECTANDO RSLoRA r=32';
-                else if (allLogs.includes('Cargando modelo base')) stageLabel = 'CARGANDO BASE 4-BIT EN GPU T4';
-                else stageLabel = 'INICIALIZANDO CONTENEDOR MODAL';
+                if (allLogs.includes('Exportando modelo a formato GGUF')) stageLabel = 'EXPORTING GGUF Q4_K_M';
+                else if (allLogs.includes('Ejecutando SFTTrainer')) stageLabel = 'TRAINING SFT (RESPONSE-ONLY)';
+                else if (allLogs.includes('Inyectando adaptadores')) stageLabel = 'INJECTING RSLoRA r=32';
+                else if (allLogs.includes('Cargando modelo base')) stageLabel = 'LOADING 4-BIT BASE ON GPU T4';
+                else stageLabel = 'INITIALIZING MODAL CONTAINER';
               }
               return (
                 <div style={{
@@ -2386,7 +2386,7 @@ export default function CreateYourGlynneModelPage() {
                   backgroundColor: theme === 'light' ? 'rgba(15, 23, 42, 0.025)' : 'rgba(255, 255, 255, 0.025)',
                   color: theme === 'light' ? '#334155' : '#94a3b8'
                 }}>
-                  <span>FASE: <strong style={{ color: theme === 'light' ? '#0f172a' : '#f8fafc' }}>{stageLabel}</strong></span>
+                  <span>STAGE: <strong style={{ color: theme === 'light' ? '#0f172a' : '#f8fafc' }}>{stageLabel}</strong></span>
                   <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
                     <span>RSLoRA r=32 · 4-bit</span>
                     <span>MASK: RESPONSE-ONLY</span>

@@ -22,7 +22,7 @@ AXGLYNNE is not a generic chatbot agency. We engineer **deterministic AI Harness
 
 ## 3. Core Areas of Specialization & R&D
 
-### I. AI Process Optimization Research (Investigación de Optimización de Procesos)
+### I. AI Process Optimization Research
 - Scientific auditing and mapping of complex data workflows.
 - Transformation of legacy workflows into deterministic, self-executing AI ecosystems.
 

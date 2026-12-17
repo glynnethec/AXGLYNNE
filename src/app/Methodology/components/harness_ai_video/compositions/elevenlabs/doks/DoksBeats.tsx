@@ -86,7 +86,7 @@ export const Beat1Hero: React.FC<{ localFrame: number }> = ({ localFrame }) => {
             WebkitTextFillColor: "transparent",
           }}
         >
-          Ingeniería de Harness
+          Harness Engineering
         </div>
       </div>
 
@@ -141,7 +141,7 @@ export const Beat1Hero: React.FC<{ localFrame: number }> = ({ localFrame }) => {
                 fontStyle: "italic",
               }}
             >
-              ¿Cómo diseñamos tu harness IA?...
+              How do we design your AI harness?...
             </span>
           </div>
           <div
@@ -157,7 +157,7 @@ export const Beat1Hero: React.FC<{ localFrame: number }> = ({ localFrame }) => {
           >
             <AskAiSparkleIcon size={22} color="#FFFFFF" />
             <span style={{ fontSize: 22, fontWeight: 500, color: "#FFFFFF" }}>
-              Consultar
+              Ask AI
             </span>
           </div>
         </div>
@@ -190,7 +190,7 @@ export const Beat1Hero: React.FC<{ localFrame: number }> = ({ localFrame }) => {
                 color: "#111111",
               }}
             >
-              ¿Por qué GLYNNE es líder creando harness para IA?
+              Why is GLYNNE a leader in building AI harnesses?
             </div>
           </div>
 
@@ -209,14 +209,14 @@ export const Beat1Hero: React.FC<{ localFrame: number }> = ({ localFrame }) => {
                 fontWeight: 600,
               }}
             >
-              IA
+              AI
             </div>
             <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
               <span style={{ fontSize: 24, color: "#111111", fontWeight: 500 }}>
-                Somos la ingeniería líder en harness empresariales:
+                We are the leading engineering team in enterprise harnesses:
               </span>
               <span style={{ fontSize: 21, color: "#52525B" }}>
-                1. Creamos el entorno exacto para cualquier modelo en:
+                1. We build the exact environment for any model at:
               </span>
               <div
                 style={{
@@ -355,7 +355,7 @@ export const Beat2StackedSearch: React.FC<{ localFrame: number }> = ({
               borderRadius: 999,
             }}
           >
-            Arquitectura Base
+            Core Architecture
           </span>
         </div>
 
@@ -382,7 +382,7 @@ export const Beat2StackedSearch: React.FC<{ localFrame: number }> = ({
           <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
             {stackBadge(false)}
             <span style={{ fontSize: 22, fontWeight: 600, color: "#111111" }}>
-              Reglas & Validación Determinista
+              Deterministic Rules & Validation
             </span>
           </div>
           <span
@@ -395,7 +395,7 @@ export const Beat2StackedSearch: React.FC<{ localFrame: number }> = ({
               borderRadius: 999,
             }}
           >
-            Reglas Exactas
+            Exact Rules
           </span>
         </div>
 
@@ -434,7 +434,7 @@ export const Beat2StackedSearch: React.FC<{ localFrame: number }> = ({
           <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
             {stackBadge(false)}
             <span style={{ fontSize: 22, fontWeight: 600, color: "#111111" }}>
-              Ajuste al Modelo Específico
+              Model-Specific Tuning
             </span>
           </div>
           <span
@@ -673,7 +673,7 @@ export const Beat3ChatStream: React.FC<{ localFrame: number }> = ({
                 }),
               }}
             >
-              ¿Cómo creamos y ajustamos tu harness en GLYNNE?
+              How do we build and tune your harness at GLYNNE?
             </span>
           </div>
         </div>
@@ -712,7 +712,7 @@ export const Beat3ChatStream: React.FC<{ localFrame: number }> = ({
                   fontWeight: 700,
                 }}
               >
-                IA
+                AI
               </div>
             </div>
 
@@ -733,7 +733,7 @@ export const Beat3ChatStream: React.FC<{ localFrame: number }> = ({
               }}
             >
               <div style={{ fontSize: 34, fontWeight: 600, color: "#111111" }}>
-                La mejor ingeniería creando harness para IA:
+                The finest engineering for AI harnesses:
               </div>
 
               <div
@@ -744,9 +744,9 @@ export const Beat3ChatStream: React.FC<{ localFrame: number }> = ({
                   color: "#52525B",
                 }}
               >
-                1. Diseñamos reglas exactas y ajustamos tu modelo
+                1. We design exact rules and tune your model
                 <br />
-                desplegando directamente desde:
+                deploying directly from:
               </div>
 
               <div
@@ -840,8 +840,8 @@ export const Beat6Finale: React.FC<{ localFrame: number }> = ({ localFrame }) =>
             whiteSpace: "nowrap",
           }}
         >
-          <span style={{ color: "#737373" }}>El futuro de tu </span>
-          <span style={{ color: "#111111", fontWeight: 700 }}>empresa</span>
+          <span style={{ color: "#737373" }}>The future of your </span>
+          <span style={{ color: "#111111", fontWeight: 700 }}>company</span>
         </span>
 
         <span
@@ -855,7 +855,7 @@ export const Beat6Finale: React.FC<{ localFrame: number }> = ({ localFrame }) =>
             whiteSpace: "nowrap",
           }}
         >
-          ya está aquí
+          is already here
         </span>
       </div>
     </div>

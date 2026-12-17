@@ -81,7 +81,7 @@ export const SearchDocsPill: React.FC<{
             fontFamily: "Inter, system-ui, -apple-system, sans-serif",
           }}
         >
-          Diseña tu harness con IA...
+          Design your harness with AI...
         </span>
       </div>
 
@@ -112,7 +112,7 @@ export const SearchDocsPill: React.FC<{
             fontFamily: "Inter, system-ui, -apple-system, sans-serif",
           }}
         >
-          Consultar
+          Ask AI
         </span>
       </div>
     </div>
@@ -207,7 +207,7 @@ export const DoksInlineCard: React.FC<{
           <UserOutlineIcon size={18} color="#71717A" />
         </div>
         <span style={{ fontSize: 18, color: "#3F3F46" }}>
-          ¿Cómo logra GLYNNE que la IA opere sin fallos?
+          How does GLYNNE make AI operate without failures?
         </span>
       </div>
 
@@ -229,7 +229,7 @@ export const DoksInlineCard: React.FC<{
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
           <span style={{ fontSize: 18.5, fontWeight: 500, color: "#111111" }}>
-            Somos referentes creando harness a medida para tu empresa:
+            We are leaders in building custom harnesses for your enterprise:
           </span>
           <ul
             style={{
@@ -244,12 +244,12 @@ export const DoksInlineCard: React.FC<{
             }}
           >
             <li>
-              Definimos reglas exactas, validaciones y permisos para que la IA
-              opere con total precisión en tu operación.
+              We define exact rules, validations, and permissions so AI
+              operates with full precision across your workflow.
             </li>
             <li>
-              Ajustamos cada harness al modelo de IA específico que necesites,
-              orquestando herramientas y datos bajo tu control.
+              We tailor every harness to the specific AI model you need,
+              orchestrating tools and data under your control.
             </li>
           </ul>
         </div>
@@ -272,7 +272,7 @@ export const DoksInlineCard: React.FC<{
           <UserOutlineIcon size={18} color="#71717A" />
         </div>
         <span style={{ fontSize: 17.5, color: "#52525B" }}>
-          ¿Cómo llevamos este harness a producción?
+          How do we take this harness to production?
         </span>
       </div>
 
@@ -293,7 +293,7 @@ export const DoksInlineCard: React.FC<{
           <AskAiSparkleIcon size={20} color="#111111" />
         </div>
         <span style={{ fontSize: 16.5, color: "#71717A" }}>
-          Desplegando arquitectura, pruebas deterministas y monitoreo continuo...
+          Deploying architecture, deterministic tests, and continuous monitoring...
         </span>
       </div>
     </div>
@@ -510,7 +510,7 @@ export const DoksGreenHeaderCard: React.FC<{
         />
       </div>
       <span style={{ fontSize: 24, fontWeight: 600, color: "#FFFFFF" }}>
-        Orquestador de Harness
+        Harness Orchestrator
       </span>
     </div>
     <div style={{ display: "flex", alignItems: "center", gap: 20, paddingTop: 6 }}>

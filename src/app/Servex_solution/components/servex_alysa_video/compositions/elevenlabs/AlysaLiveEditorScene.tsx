@@ -285,7 +285,7 @@ export const AlysaLiveEditorScene: React.FC = () => {
                   color: "#52525B",
                 }}
               >
-                Q Buscar por Model #, descripción o tipo
+                Q Search by Model #, description, or type
               </div>
               <div
                 style={{
@@ -306,7 +306,7 @@ export const AlysaLiveEditorScene: React.FC = () => {
                     borderRadius: 5,
                   }}
                 >
-                  Todos (68)
+                  All (68)
                 </span>
                 <span
                   style={{
@@ -316,7 +316,7 @@ export const AlysaLiveEditorScene: React.FC = () => {
                     padding: "5px 12px",
                   }}
                 >
-                  Modificados (0)
+                  Modified (0)
                 </span>
               </div>
             </div>
@@ -339,7 +339,7 @@ export const AlysaLiveEditorScene: React.FC = () => {
                 }}
               >
                 <span>+</span>
-                <span>Nuevo Producto</span>
+                <span>New Product</span>
               </div>
               <div
                 style={{
@@ -357,7 +357,7 @@ export const AlysaLiveEditorScene: React.FC = () => {
                 }}
               >
                 <span>▷</span>
-                <span>Ejecutar Comparación</span>
+                <span>Run Comparison</span>
               </div>
               <div
                 style={{
@@ -391,7 +391,7 @@ export const AlysaLiveEditorScene: React.FC = () => {
                 }}
               >
                 <span>←</span>
-                <span>Volver</span>
+                <span>Back</span>
               </div>
             </div>
           </div>

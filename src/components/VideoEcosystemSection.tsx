@@ -71,7 +71,7 @@ export default function VideoEcosystemSection() {
           maxWidth: '640px',
           lineHeight: 1.6
         }}>
-          From NVIDIA H100 accelerated compute clusters and QLoRA-aligned open-weights models to deterministic MCP multi-agent orchestration and sub-10ms inference gateways, AXGLYNNE (GLYNNE S.A.S.) engineers the complete stack for corporate artificial intelligence.
+          From orchestrated inference and training on dedicated NVIDIA H100 SXM5 bare-metal and private-cloud clusters to QLoRA-aligned open-weights models, deterministic MCP multi-agent orchestration, and sub-10ms inference gateways, AXGLYNNE (GLYNNE S.A.S.) engineers the complete stack for corporate artificial intelligence.
         </p>
 
         </div>

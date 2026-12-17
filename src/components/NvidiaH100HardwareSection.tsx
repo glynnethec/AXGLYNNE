@@ -21,46 +21,46 @@ export default function NvidiaH100HardwareSection({ isDark }: NvidiaH100Hardware
   const monoFont = "'SF Mono', Monaco, 'Courier New', monospace";
 
   const checklistItems = [
-    { label: 'HIGH PERFORMANCE', detail: 'Clusters con interconexión NVLink de 900 GB/s' },
-    { label: 'LOW LATENCY', detail: 'Hasta 10ms por token en streaming en tiempo real' },
-    { label: 'SCALABLE GPU MESH', detail: 'Asignación elástica de VRAM por modelo' },
-    { label: 'ZERO RETENTION', detail: 'Blindaje criptográfico de datos y prompts' },
-    { label: 'COST COMPETITIVE', detail: 'Sin sobreprecios de hyperscaler comercial' },
-    { label: 'PROTOCOL AGNOSTIC', detail: 'Compatibilidad nativa con el estándar OpenAI' }
+    { label: 'HIGH PERFORMANCE', detail: 'Clusters with 900 GB/s NVLink interconnect' },
+    { label: 'LOW LATENCY', detail: 'Up to 10ms per token in real-time streaming' },
+    { label: 'SCALABLE GPU MESH', detail: 'Elastic VRAM allocation per model' },
+    { label: 'ZERO RETENTION', detail: 'Cryptographic shielding of data and prompts' },
+    { label: 'COST COMPETITIVE', detail: 'No commercial hyperscaler markups' },
+    { label: 'PROTOCOL AGNOSTIC', detail: 'Native compatibility with the OpenAI standard' }
   ];
 
   const cardsData = [
     {
       num: '001',
-      badge: 'TSMC 4N // 80B TRANSISTORES',
+      badge: 'TSMC 4N // 80B TRANSISTORS',
       icon: <FiCpu style={{ fontSize: '22px' }} />,
       iconLabel: 'HOPPER GH100 DIE',
-      title: 'NÚCLEO Y TRANSFORMER ENGINE',
-      desc: '80 mil millones de transistores con núcleos Tensor de 4ª generación optimizados para inferencia en precisión FP8 y latencias ultra-bajas de hasta 10ms por token.'
+      title: 'CORE & TRANSFORMER ENGINE',
+      desc: '80 billion transistors with 4th-generation Tensor Cores optimized for FP8 precision inference and ultra-low latencies down to 10ms per token.'
     },
     {
       num: '002',
       badge: '80GB HBM3 // 3.35 TB/S',
       icon: <FiLayers style={{ fontSize: '22px' }} />,
       iconLabel: '5,120-BIT INTERPOSER BUS',
-      title: 'MEMORIA DE ALTO ANCHO DE BANDA',
-      desc: '6 stacks HBM3 conectados en paquete CoWoS de 5,120 bits para erradicar el cuello de botella de memoria en streaming y contextos largos de 128k tokens.'
+      title: 'HIGH-BANDWIDTH MEMORY',
+      desc: '6 HBM3 stacks connected on a 5,120-bit CoWoS package to eliminate memory bottlenecks in streaming and long 128k-token contexts.'
     },
     {
       num: '003',
       badge: '900 GB/S NVLINK 4.0',
       icon: <FiActivity style={{ fontSize: '22px' }} />,
       iconLabel: 'MULTI-GPU CLUSTER FABRIC',
-      title: 'INTERCONEXIÓN CLUSTER DISTRIBUIDA',
-      desc: 'Interconexión masiva punto a punto 7x más veloz que PCIe Gen 5 para paralelismo de tensores sin fricción entre las 8 GPUs de cada nodo de supercomputación HGX.'
+      title: 'DISTRIBUTED CLUSTER INTERCONNECT',
+      desc: 'Massive point-to-point interconnect 7x faster than PCIe Gen 5 for frictionless tensor parallelism across all 8 GPUs in each HGX supercomputing node.'
     },
     {
       num: '004',
       badge: '700W SXM5 DUAL-PHASE',
       icon: <FiZap style={{ fontSize: '22px' }} />,
       iconLabel: 'DIGITAL VRM POWER STAGES',
-      title: 'ENTREGA Y ESTABILIDAD ELÉCTRICA',
-      desc: 'Módulos de regulación de voltaje digital multifase con componentes de grado militar, garantizando estabilidad total en operaciones críticas y continuas 24/7.'
+      title: 'POWER DELIVERY & STABILITY',
+      desc: 'Multi-phase digital voltage regulation modules with military-grade components, ensuring total stability in critical, continuous 24/7 operations.'
     }
   ];
 

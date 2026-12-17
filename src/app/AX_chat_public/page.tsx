@@ -231,7 +231,7 @@ export default function AXChatPublicPage() {
               textTransform: 'uppercase',
             }}
           >
-            {!isQuotaExhausted ? `AX CHAT • ${percentRemaining}% DISPONIBLE` : 'CUOTA DE PESTAÑA AGOTADA'}
+            {!isQuotaExhausted ? `AX CHAT • ${percentRemaining}% AVAILABLE` : 'TAB QUOTA REACHED'}
           </span>
         </div>
 
@@ -272,7 +272,7 @@ export default function AXChatPublicPage() {
               cursor: 'pointer',
             }}
           >
-            Contacto
+            Contact
           </button>
           <button
             type="button"
@@ -290,7 +290,7 @@ export default function AXChatPublicPage() {
               cursor: 'pointer',
             }}
           >
-            Iniciar sesión
+            Sign in
           </button>
         </div>
       </div>
@@ -300,7 +300,7 @@ export default function AXChatPublicPage() {
         type="button"
         className="axpub-mobile-toggle"
         onClick={() => setIsMobileMenuOpen(true)}
-        aria-label="Abrir menú"
+        aria-label="Open menu"
         style={{
           position: 'fixed',
           top: '16px',
@@ -338,7 +338,7 @@ export default function AXChatPublicPage() {
       />
       <aside
         className="axpub-drawer"
-        aria-label="Menú AX Chat Público"
+        aria-label="Public AX Chat Menu"
         style={{
           position: 'fixed',
           top: 0,
@@ -367,12 +367,12 @@ export default function AXChatPublicPage() {
                 color: theme === 'light' ? '#52525b' : '#a1a1aa',
               }}
             >
-              AX CHAT PÚBLICO
+              PUBLIC AX CHAT
             </span>
             <button
               type="button"
               onClick={() => setIsMobileMenuOpen(false)}
-              aria-label="Cerrar menú"
+              aria-label="Close menu"
               style={{
                 background: 'transparent',
                 border: 'none',
@@ -418,7 +418,7 @@ export default function AXChatPublicPage() {
                 color: theme === 'light' ? '#0f172a' : '#ffffff',
               }}
             >
-              {!isQuotaExhausted ? `AX CHAT • ${percentRemaining}% DISPONIBLE` : 'CUOTA DE PESTAÑA AGOTADA'}
+              {!isQuotaExhausted ? `AX CHAT • ${percentRemaining}% AVAILABLE` : 'TAB QUOTA REACHED'}
             </span>
           </div>
 
@@ -447,7 +447,7 @@ export default function AXChatPublicPage() {
               }}
             >
               <FiHome size={15} />
-              <span>Hogar</span>
+              <span>Home</span>
             </button>
 
             <button
@@ -473,7 +473,7 @@ export default function AXChatPublicPage() {
               }}
             >
               <FiMail size={15} />
-              <span>Contacto</span>
+              <span>Contact</span>
             </button>
           </div>
         </div>
@@ -510,7 +510,7 @@ export default function AXChatPublicPage() {
             }}
           >
             <FiLogIn size={14} />
-            <span>Iniciar sesión</span>
+            <span>Sign in</span>
           </button>
         </div>
       </aside>
@@ -577,17 +577,17 @@ export default function AXChatPublicPage() {
               >
                 {'/// CHAT_QUOTA_LIMIT_REACHED'}
               </div>
-              <h3>Límite de Chat Alcanzado</h3>
+              <h3>Chat Limit Reached</h3>
               <p>
-                Has alcanzado el límite de 20,000 caracteres de la sesión pública en esta pestaña. Inicia sesión para
-                acceso continuo con historial guardado o vuelve al inicio.
+                You have reached the 20,000-character limit for the public session in this tab. Sign in for
+                continuous access with saved history or return home.
               </p>
               <div className="md-logout-actions">
                 <button className="md-btn-cancel" onClick={() => router.push('/')}>
-                  Volver al inicio
+                  Return Home
                 </button>
                 <button className="md-btn-confirm" onClick={() => router.push('/login')}>
-                  Iniciar sesión
+                  Sign In
                 </button>
               </div>
             </div>

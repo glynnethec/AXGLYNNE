@@ -93,319 +93,319 @@ export function createDefaultScene(type: SceneType, index: number): SceneConfig 
         transition: index === 0 ? "none" : "fade",
         transitionDurationInFrames: index === 0 ? 0 : 10,
         title: "GLYNNE — Enterprise AI Engineering",
-        subtitle: "Logo GLYNNE, rápido y libre",
+        subtitle: "GLYNNE logo, fast and free",
         backgroundColor: "#FFFFFF",
       };
     case "el-benchmark-bars":
       return {
         id,
-        name: `Comparativa B2B (Barras)`,
+        name: `B2B Comparison (Bars)`,
         type: "el-benchmark-bars",
         durationInFrames: 240,
         transition: "none",
         transitionDurationInFrames: 0,
-        title: "GLYNNE — 100 % Automatización Integral",
-        subtitle: "Comparativa de barras segmentadas estilo benchmark",
+        title: "GLYNNE — 100% End-to-End Automation",
+        subtitle: "Benchmark-style segmented bar comparison",
         backgroundColor: "#FFFFFF",
       };
     case "el-hairline-map-1":
       return {
         id,
-        name: `Mapa 1: Análisis & Terreno`,
+        name: `Map 1: Analysis & Terrain`,
         type: "el-hairline-map-1",
         durationInFrames: 440,
         transition: "none",
         transitionDurationInFrames: 0,
-        title: "Planeación, Conexión y Terreno",
+        title: "Planning, Connection & Terrain",
         subtitle: "Loupe → Relay → Terrain → Phosphor",
         backgroundColor: "#FFFFFF",
       };
     case "el-hairline-map-2":
       return {
         id,
-        name: `Mapa 2: Maquinaria & Flujo`,
+        name: `Map 2: Machinery & Flow`,
         type: "el-hairline-map-2",
         durationInFrames: 260,
         transition: "none",
         transitionDurationInFrames: 0,
-        title: "Equipamiento y Maquinaria",
+        title: "Equipment & Machinery",
         subtitle: "Turntable → Slow + Elevator",
         backgroundColor: "#FFFFFF",
       };
     case "el-terrain-building":
       return {
         id,
-        name: `Edificio (Sin Operadores)`,
+        name: `Building (No Operators)`,
         type: "el-terrain-building",
         durationInFrames: 340,
         transition: "none",
         transitionDurationInFrames: 0,
-        title: "Infraestructura & Edificio IA",
-        subtitle: "Terreno, edificio y entrada de operadores",
+        title: "Infrastructure & AI Building",
+        subtitle: "Terrain, building, and operators entering",
         backgroundColor: "#FFFFFF",
       };
     case "el-hairline-ai-mcp":
       return {
         id,
-        name: `IA, Capa MCP & Privacidad`,
+        name: `AI, MCP Layer & Privacy`,
         type: "el-hairline-ai-mcp",
         durationInFrames: 300,
         transition: "none",
         transitionDurationInFrames: 0,
-        title: "Modelos IA + MCP + Privacidad",
+        title: "AI Models + MCP + Privacy",
         subtitle: "Cabinet → Branches → Padlock",
         backgroundColor: "#FFFFFF",
       };
     case "el-hairline-industry-revolution":
       return {
         id,
-        name: `Desarrollo de Harness`,
+        name: `Harness Development`,
         type: "el-hairline-industry-revolution",
         durationInFrames: 450,
         transition: "none",
         transitionDurationInFrames: 0,
-        title: "Desarrollo de Harness para IA Empresarial",
+        title: "Enterprise AI Harness Development",
         subtitle: "Exploded → Laptop → Terminal → Format → Riffle",
         backgroundColor: "#FFFFFF",
       };
     case "el-platform-showcase":
       return {
         id,
-        name: `Plataforma AXGLYNNE`,
+        name: `AXGLYNNE Platform`,
         type: "el-platform-showcase",
         durationInFrames: 300,
         transition: "none",
         transitionDurationInFrames: 0,
-        title: "CRM Saturado & Sistemas Obsoletos",
-        subtitle: "Cola infinita de mensajes sin cabida para IA",
+        title: "Saturated CRM & Legacy Systems",
+        subtitle: "Endless message queue with no room for AI",
         backgroundColor: "#FFFFFF",
       };
     case "el-model-power-limits":
       return {
         id,
-        name: `Modelos Potentes (Pero...)`,
+        name: `Powerful Models (But...)`,
         type: "el-model-power-limits",
         durationInFrames: 360,
         transition: "none",
         transitionDurationInFrames: 0,
-        title: "Los Mejores Modelos del Mercado",
-        subtitle: "Uno por uno (OpenAI, Anthropic, Google, X) + Pero no es óptimo",
+        title: "The Best Models on the Market",
+        subtitle: "One by one (OpenAI, Anthropic, Google, X) + But it's not optimal",
         backgroundColor: "#FFFFFF",
       };
     case "el-imagine-premise":
       return {
         id,
-        name: `Imagina lo siguiente...`,
+        name: `Imagine the following...`,
         type: "el-imagine-premise",
         durationInFrames: 130,
         transition: "none",
         transitionDurationInFrames: 0,
-        title: "Imagina lo siguiente...",
-        subtitle: "Introducción a la analogía del edificio y la maquinaria",
+        title: "Imagine the following...",
+        subtitle: "Introduction to the building and machinery analogy",
         backgroundColor: "#FFFFFF",
       };
     case "el-ax-brand":
       return {
         id,
-        name: `2. Marca AXGLYNNE`,
+        name: `2. AXGLYNNE Brand`,
         type: "el-ax-brand",
         durationInFrames: 130,
         transition: "none",
         transitionDurationInFrames: 0,
         title: "AXGLYNNE",
-        subtitle: "Aparición de AXGLYNNE entre niebla",
+        subtitle: "AXGLYNNE emerging through fog",
         backgroundColor: "#FFFFFF",
       };
     case "el-pillars":
       return {
         id,
-        name: `3. Pilares`,
+        name: `3. Pillars`,
         type: "el-pillars",
         durationInFrames: 180,
         transition: "none",
         transitionDurationInFrames: 0,
-        title: "Pilares Corporativos",
-        subtitle: "Ruleta de pilares de ingeniería IA",
+        title: "Corporate Pillars",
+        subtitle: "AI engineering pillars wheel",
         backgroundColor: "#FFFFFF",
       };
     case "el-orbs":
       return {
         id,
-        name: `2. Orb AX_voice`,
+        name: `2. AX_voice Orb`,
         type: "el-orbs",
         durationInFrames: 130,
         transition: "none",
         transitionDurationInFrames: 0,
         title: "GLYNNE Voice Orb",
-        subtitle: "Esfera geodésica 3D de AX_voice",
+        subtitle: "3D geodesic sphere for AX_voice",
         backgroundColor: "#FFFFFF",
       };
     case "el-gallery":
       return {
         id,
-        name: `3. Biblioteca de Modelos`,
+        name: `3. Model Library`,
         type: "el-gallery",
         durationInFrames: 510,
         transition: "none",
         transitionDurationInFrames: 0,
         title: "GLYNNE Open-Weights Library",
-        subtitle: "Recorrido con zoom por los modelos disponibles",
+        subtitle: "Zoomed walkthrough of available models",
         backgroundColor: "#FFFFFF",
       };
     case "el-prompt":
       return {
         id,
-        name: `4. Propuesta & Visuales`,
+        name: `4. Proposal & Visuals`,
         type: "el-prompt",
         durationInFrames: 140,
         transition: "none",
         transitionDurationInFrames: 0,
-        title: "Herramientas súper poderosas para desarrolladores",
-        subtitle: "Barra de entrada",
+        title: "Super-powerful tools for developers",
+        subtitle: "Input bar",
         backgroundColor: "#FFFFFF",
       };
     case "el-api-gateway":
       return {
         id,
-        name: `Conexión API Gateway`,
+        name: `API Gateway Connection`,
         type: "el-api-gateway",
         durationInFrames: 490,
         transition: "none",
         transitionDurationInFrames: 0,
-        title: "Conecta IA Directo a tus Proyectos",
-        subtitle: "Creación de API Key e integración en Python",
+        title: "Connect AI Directly to Your Projects",
+        subtitle: "API Key creation and Python integration",
         backgroundColor: "#FAFAFA",
       };
     case "el-dev-models":
       return {
         id,
-        name: `Entrenamiento QLoRA`,
+        name: `QLoRA Training`,
         type: "el-dev-models",
         durationInFrames: 120,
         transition: "none",
         transitionDurationInFrames: 0,
-        title: "Puedes entrenar estos modelos con procesos QLoRA",
-        subtitle: "Fine-Tuning QLoRA",
+        title: "You can train these models with QLoRA workflows",
+        subtitle: "QLoRA Fine-Tuning",
         backgroundColor: "#FFFFFF",
       };
     case "el-studio-boot":
       return {
         id,
-        name: `6. Boot Studio QLoRA`,
+        name: `6. QLoRA Studio Boot`,
         type: "el-studio-boot",
         durationInFrames: 150,
         transition: "none",
         transitionDurationInFrames: 0,
-        title: "ESTUDIO DE IA GLYNNE",
-        subtitle: "Inicialización del nodo, VRAM y kernels QLoRA",
+        title: "GLYNNE AI STUDIO",
+        subtitle: "Node initialization, VRAM, and QLoRA kernels",
         backgroundColor: "#FFFFFF",
       };
     case "el-qlora-builder":
       return {
         id,
-        name: `7. Entrena, Ajusta y Despliega`,
+        name: `7. Train, Tune & Deploy`,
         type: "el-qlora-builder",
         durationInFrames: 235,
         transition: "none",
         transitionDurationInFrames: 0,
-        title: "Entrena, ajusta, y despliega.",
-        subtitle: "Selección de modelo, dataset y Terminal Studio QLoRA",
+        title: "Train, tune, and deploy.",
+        subtitle: "Model, dataset, and QLoRA Terminal Studio selection",
         backgroundColor: "#FFFFFF",
       };
     case "el-ax-chat":
       return {
         id,
-        name: `8. Chat Plataforma AX`,
+        name: `8. AX Platform Chat`,
         type: "el-ax-chat",
         durationInFrames: 556,
         transition: "none",
         transitionDurationInFrames: 0,
-        title: "Chat Plataforma AX",
-        subtitle: "Conversación técnica con el modelo entrenado",
+        title: "AX Platform Chat",
+        subtitle: "Technical conversation with the trained model",
         backgroundColor: "#FFFFFF",
       };
     case "el-governance-flow":
       return {
         id,
-        name: `9. Flujo & Ecosistema`,
+        name: `9. Flow & Ecosystem`,
         type: "el-governance-flow",
         durationInFrames: 316,
         transition: "none",
         transitionDurationInFrames: 0,
-        title: "AX Governance & Ecosistema",
-        subtitle: "Pipeline, órbita circular, Claude, Ollama y LM Studio",
+        title: "AX Governance & Ecosystem",
+        subtitle: "Pipeline, circular orbit, Claude, Ollama, and LM Studio",
         backgroundColor: "#FFFFFF",
       };
     case "el-outro":
       return {
         id,
-        name: `Cierre GLYNNE`,
+        name: `GLYNNE Outro`,
         type: "el-outro",
         durationInFrames: 115,
         transition: "none",
         transitionDurationInFrames: 0,
         title: "GLYNNE — Enterprise AI Engineering",
-        subtitle: "Cierre con logo GLYNNE",
+        subtitle: "Closing with GLYNNE logo",
         backgroundColor: "#FFFFFF",
       };
     case "el-conversational":
       return {
         id,
-        name: `5. Fine-Tuning QLoRA`,
+        name: `5. QLoRA Fine-Tuning`,
         type: "el-conversational",
         durationInFrames: 1240,
         transition: "none",
         transitionDurationInFrames: 0,
-        title: "Fine-Tuning QLoRA",
-        subtitle: "Boot Studio y flujo QLoRA completo",
+        title: "QLoRA Fine-Tuning",
+        subtitle: "Studio Boot and full QLoRA workflow",
         backgroundColor: "#FFFFFF",
       };
     case "el-doks-showcase":
       return {
         id,
-        name: `9. GLYNNE — Arquitectura IA`,
+        name: `9. GLYNNE — AI Architecture`,
         type: "el-doks-showcase",
         durationInFrames: 350,
         transition: "none",
         transitionDurationInFrames: 0,
-        title: "GLYNNE — Cómo construye tu operación",
-        subtitle: "Showcase: Consulta IA y Orquestación MCP",
+        title: "GLYNNE — How it builds your operation",
+        subtitle: "Showcase: AI Query and MCP Orchestration",
         backgroundColor: "#FFFFFF",
       };
     case "el-doks-part-1":
       return {
         id,
-        name: `9A. GLYNNE — Hero & Búsqueda`,
+        name: `9A. GLYNNE — Hero & Search`,
         type: "el-doks-part-1",
         durationInFrames: 142,
         transition: "none",
         transitionDurationInFrames: 0,
-        title: "GLYNNE — Ingeniería IA",
-        subtitle: "Hero y tarjetas apiladas con consulta IA",
+        title: "GLYNNE — AI Engineering",
+        subtitle: "Hero and stacked cards with AI query",
         backgroundColor: "#FFFFFF",
       };
     case "el-doks-part-2":
       return {
         id,
-        name: `9B. GLYNNE — Flujo de Chat IA`,
+        name: `9B. GLYNNE — AI Chat Flow`,
         type: "el-doks-part-2",
         durationInFrames: 100,
         transition: "none",
         transitionDurationInFrames: 0,
-        title: "Cómo GLYNNE construye tu operación",
-        subtitle: "Respuesta IA y plataforma axglynne.com",
+        title: "How GLYNNE builds your operation",
+        subtitle: "AI response and axglynne.com platform",
         backgroundColor: "#FFFFFF",
       };
     case "el-doks-part-3":
       return {
         id,
-        name: `9C. GLYNNE — El Futuro de tu Empresa`,
+        name: `9C. GLYNNE — The Future of Your Company`,
         type: "el-doks-part-3",
         durationInFrames: 114,
         transition: "none",
         transitionDurationInFrames: 0,
-        title: "El futuro de tu empresa ya está aquí",
-        subtitle: "Cierre con GLYNNE",
+        title: "The future of your company is already here",
+        subtitle: "Closing with GLYNNE",
         backgroundColor: "#FFFFFF",
       };
   }

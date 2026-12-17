@@ -9,35 +9,35 @@ import { FaTag, FaCalendarAlt, FaRocket, FaBug, FaMagic } from 'react-icons/fa';
 const RELEASES = [
   {
     version: 'v2.4.0',
-    date: 'Octubre 2026',
-    title: 'Soporte para Qwen 2.5 0.5B / 1.5B y ElevenLabs Turbo v2.5',
+    date: 'October 2026',
+    title: 'Support for Qwen 2.5 0.5B / 1.5B and ElevenLabs Turbo v2.5',
     type: 'Feature Release',
     changes: [
-      'Incorporación de nuevos modelos base ultra-ligeros en el creador QLoRA.',
-      'Mejora de latencia en AX Voice reduciendo el tiempo de respuesta a < 230ms.',
-      'Nueva consola de depuración de prompts en tiempo real dentro del Panel Assembly.'
+      'Added new ultra-lightweight base models in the QLoRA Fine-Tuning Studio.',
+      'Improved AX Voice latency, reducing response time to < 230ms.',
+      'New real-time prompt debugging console inside the Assembly Panel.'
     ]
   },
   {
     version: 'v2.3.0',
-    date: 'Septiembre 2026',
-    title: 'Integración Nativa con Supabase Vector DB',
+    date: 'September 2026',
+    title: 'Native Supabase Vector DB Integration',
     type: 'Integration Release',
     changes: [
-      'Sincronización automática de embeddings pgvector.',
-      'Soporte multi-tenant para historial conversacional en AX Chat.',
-      'Actualización de la interfaz gráfica a modo oscuro hiper-estético con Glassmorphism.'
+      'Automatic pgvector embedding synchronization.',
+      'Multi-tenant support for conversational history in AX Chat.',
+      'Updated UI to hyper-aesthetic dark mode with Glassmorphism.'
     ]
   },
   {
     version: 'v2.2.0',
-    date: 'Agosto 2026',
-    title: 'Lanzamiento Inicial del Agente de Voz AX Voice',
+    date: 'August 2026',
+    title: 'Initial Release of the AX Voice Agent',
     type: 'Major Release',
     changes: [
-      'Esfera interactiva animada VoiceOrb con detección de voz (VAD).',
-      'Conexión bi-direccional WebSockets de baja latencia.',
-      'Soporte para cambio dinámico de idioma Español / Inglés.'
+      'Interactive animated VoiceOrb sphere with Voice Activity Detection (VAD).',
+      'Low-latency bi-directional WebSocket connection.',
+      'Support for dynamic Spanish / English language switching.'
     ]
   }
 ];
@@ -69,10 +69,10 @@ export default function NovedadesPage() {
               display: 'inline-block',
               marginBottom: '16px'
             }}>
-              Changelog & Novedades
+              Changelog & Releases
             </span>
             <h1 style={{ fontSize: 'clamp(32px, 5vw, 48px)', fontWeight: 700, letterSpacing: '-0.03em' }}>
-              Historial de Actualizaciones de AX GLYNNE
+              AX GLYNNE Release History
             </h1>
           </div>
 

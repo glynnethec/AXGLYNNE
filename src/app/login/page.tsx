@@ -199,9 +199,9 @@ export default function LoginPage() {
             type="button"
             className="panel-exit-btn"
             onClick={handleExitToHome}
-            title="Regresar a la página principal"
+            title="Return to main page"
           >
-            [ &larr; VOLVER AL INICIO ]
+            [ &larr; BACK TO HOME ]
           </button>
 
           <button
@@ -223,8 +223,8 @@ export default function LoginPage() {
           type="button"
           className="panel-card-close-btn"
           onClick={handleExitToHome}
-          title="Cerrar y volver al inicio"
-          aria-label="Cerrar y volver al inicio"
+          title="Close and return to home"
+          aria-label="Close and return to home"
         >
           ✕
         </button>
@@ -270,9 +270,9 @@ export default function LoginPage() {
               type="button"
               className="panel-btn-cancel"
               onClick={handleExitToHome}
-              title="Cancelar autenticación y volver al inicio"
+              title="Cancel authentication and return to home"
             >
-              [ &larr; CANCELAR Y VOLVER AL INICIO ]
+              [ &larr; CANCEL AND RETURN HOME ]
             </button>
           </div>
 

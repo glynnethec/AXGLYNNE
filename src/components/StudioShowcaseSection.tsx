@@ -55,7 +55,7 @@ const SLIDES: SlideData[] = [
     number: '03',
     total: '03',
     title: 'Building the deterministic ecosystem that turns AI into auditable autonomy.',
-    desc: 'Our mission is to eliminate technical friction and closed-vendor lock-in. We put NVIDIA H100 compute clusters, QLoRA retraining studios, and zero-trust MCP agent pipelines within your reach so your enterprise can transform manual workflows into intelligent systems while retaining 100% data sovereignty.',
+    desc: 'Our mission is to eliminate technical friction and closed-vendor lock-in. We orchestrate inference and QLoRA fine-tuning on dedicated NVIDIA H100 SXM5 bare-metal and private-cloud clusters, alongside zero-trust MCP agent pipelines, so your enterprise can transform manual workflows into intelligent systems while retaining 100% data sovereignty.',
     badge: '03 // OUR MISSION & GOVERNANCE',
     primaryCta: { label: 'Enterprise Solutions', href: '/Servex_solution' },
     secondaryCta: { label: 'Security & Governance •', href: '/Segurity' },

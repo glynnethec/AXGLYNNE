@@ -9,46 +9,46 @@ import {
 } from 'react-icons/fi';
 import { useTheme } from '@/lib/ThemeContext';
 
-const CATEGORIES = ['La Premisa', 'Sectores', 'Filosofía GLYNNE'];
+const CATEGORIES = ['The Premise', 'Sectors', 'GLYNNE Philosophy'];
 
 const SECTIONS = [
-  // La Premisa
-  { id: 'intro', title: 'La Premisa', category: 'La Premisa', icon: <FiTarget /> },
+  // The Premise
+  { id: 'intro', title: 'The Premise', category: 'The Premise', icon: <FiTarget /> },
 
-  // Sectores
-  { id: 'finanzas', title: '01. Finanzas', category: 'Sectores', icon: <FiBriefcase /> },
-  { id: 'legal', title: '02. Abogacía y Jurídico', category: 'Sectores', icon: <FiBriefcase /> },
-  { id: 'salud', title: '03. Salud', category: 'Sectores', icon: <FiBriefcase /> },
-  { id: 'manufactura', title: '04. Manufactura', category: 'Sectores', icon: <FiBriefcase /> },
-  { id: 'logistica', title: '05. Logística', category: 'Sectores', icon: <FiBriefcase /> },
-  { id: 'retail', title: '06. Retail y E-commerce', category: 'Sectores', icon: <FiBriefcase /> },
-  { id: 'seguros', title: '07. Seguros', category: 'Sectores', icon: <FiBriefcase /> },
-  { id: 'inmobiliario', title: '08. Inmobiliario', category: 'Sectores', icon: <FiBriefcase /> },
-  { id: 'educacion', title: '09. Educación', category: 'Sectores', icon: <FiBriefcase /> },
-  { id: 'rrhh', title: '10. Recursos Humanos', category: 'Sectores', icon: <FiBriefcase /> },
-  { id: 'ventas', title: '11. Ventas y Comercial', category: 'Sectores', icon: <FiBriefcase /> },
-  { id: 'marketing', title: '12. Marketing', category: 'Sectores', icon: <FiBriefcase /> },
-  { id: 'energia', title: '13. Energía y Utilities', category: 'Sectores', icon: <FiBriefcase /> },
-  { id: 'telecom', title: '14. Telecomunicaciones', category: 'Sectores', icon: <FiBriefcase /> },
-  { id: 'software', title: '15. Tecnología y Software', category: 'Sectores', icon: <FiBriefcase /> },
-  { id: 'agro', title: '16. Agroindustria', category: 'Sectores', icon: <FiBriefcase /> },
-  { id: 'industrial', title: '17. Industrial', category: 'Sectores', icon: <FiBriefcase /> },
-  { id: 'banca', title: '18. Banca', category: 'Sectores', icon: <FiBriefcase /> },
-  { id: 'gobierno', title: '19. Gobierno', category: 'Sectores', icon: <FiBriefcase /> },
-  { id: 'turismo', title: '20. Turismo', category: 'Sectores', icon: <FiBriefcase /> },
-  { id: 'automocion', title: '21. Automoción', category: 'Sectores', icon: <FiBriefcase /> },
-  { id: 'farma', title: '22. Farmacéutica', category: 'Sectores', icon: <FiBriefcase /> },
-  { id: 'outsourcing', title: '23. Outsourcing', category: 'Sectores', icon: <FiBriefcase /> },
-  { id: 'support', title: '24. Customer Service', category: 'Sectores', icon: <FiBriefcase /> },
+  // Sectors
+  { id: 'finanzas', title: '01. Finance', category: 'Sectors', icon: <FiBriefcase /> },
+  { id: 'legal', title: '02. Legal & Compliance', category: 'Sectors', icon: <FiBriefcase /> },
+  { id: 'salud', title: '03. Healthcare', category: 'Sectors', icon: <FiBriefcase /> },
+  { id: 'manufactura', title: '04. Manufacturing', category: 'Sectors', icon: <FiBriefcase /> },
+  { id: 'logistica', title: '05. Logistics', category: 'Sectors', icon: <FiBriefcase /> },
+  { id: 'retail', title: '06. Retail & E-commerce', category: 'Sectors', icon: <FiBriefcase /> },
+  { id: 'seguros', title: '07. Insurance', category: 'Sectors', icon: <FiBriefcase /> },
+  { id: 'inmobiliario', title: '08. Real Estate', category: 'Sectors', icon: <FiBriefcase /> },
+  { id: 'educacion', title: '09. Education', category: 'Sectors', icon: <FiBriefcase /> },
+  { id: 'rrhh', title: '10. Human Resources', category: 'Sectors', icon: <FiBriefcase /> },
+  { id: 'ventas', title: '11. Sales & Commercial', category: 'Sectors', icon: <FiBriefcase /> },
+  { id: 'marketing', title: '12. Marketing', category: 'Sectors', icon: <FiBriefcase /> },
+  { id: 'energia', title: '13. Energy & Utilities', category: 'Sectors', icon: <FiBriefcase /> },
+  { id: 'telecom', title: '14. Telecommunications', category: 'Sectors', icon: <FiBriefcase /> },
+  { id: 'software', title: '15. Tech & Software', category: 'Sectors', icon: <FiBriefcase /> },
+  { id: 'agro', title: '16. Agribusiness', category: 'Sectors', icon: <FiBriefcase /> },
+  { id: 'industrial', title: '17. Industrial', category: 'Sectors', icon: <FiBriefcase /> },
+  { id: 'banca', title: '18. Banking', category: 'Sectors', icon: <FiBriefcase /> },
+  { id: 'gobierno', title: '19. Government', category: 'Sectors', icon: <FiBriefcase /> },
+  { id: 'turismo', title: '20. Tourism & Hospitality', category: 'Sectors', icon: <FiBriefcase /> },
+  { id: 'automocion', title: '21. Automotive', category: 'Sectors', icon: <FiBriefcase /> },
+  { id: 'farma', title: '22. Pharmaceuticals', category: 'Sectors', icon: <FiBriefcase /> },
+  { id: 'outsourcing', title: '23. Outsourcing', category: 'Sectors', icon: <FiBriefcase /> },
+  { id: 'support', title: '24. Customer Service', category: 'Sectors', icon: <FiBriefcase /> },
 
-  // Filosofía
-  { id: 'filosofia-1', title: '25. La Aplicación Real', category: 'Filosofía GLYNNE', icon: <FiCpu /> },
-  { id: 'filosofia-2', title: '26. ¿Qué automatizar?', category: 'Filosofía GLYNNE', icon: <FiCpu /> },
-  { id: 'filosofia-3', title: '27. Adaptabilidad', category: 'Filosofía GLYNNE', icon: <FiCpu /> },
-  { id: 'filosofia-4', title: '28. IA donde tiene sentido', category: 'Filosofía GLYNNE', icon: <FiCpu /> },
-  { id: 'filosofia-5', title: '29. Arquitectura específica', category: 'Filosofía GLYNNE', icon: <FiCpu /> },
-  { id: 'filosofia-6', title: '30. Evolución inteligente', category: 'Filosofía GLYNNE', icon: <FiCpu /> },
-  { id: 'filosofia-7', title: '31. Conclusión', category: 'Filosofía GLYNNE', icon: <FiCheckCircle /> }
+  // Philosophy
+  { id: 'filosofia-1', title: '25. Real-World Application', category: 'GLYNNE Philosophy', icon: <FiCpu /> },
+  { id: 'filosofia-2', title: '26. What to Automate?', category: 'GLYNNE Philosophy', icon: <FiCpu /> },
+  { id: 'filosofia-3', title: '27. Adaptability', category: 'GLYNNE Philosophy', icon: <FiCpu /> },
+  { id: 'filosofia-4', title: '28. AI Where It Makes Sense', category: 'GLYNNE Philosophy', icon: <FiCpu /> },
+  { id: 'filosofia-5', title: '29. Specific Architecture', category: 'GLYNNE Philosophy', icon: <FiCpu /> },
+  { id: 'filosofia-6', title: '30. Intelligent Evolution', category: 'GLYNNE Philosophy', icon: <FiCpu /> },
+  { id: 'filosofia-7', title: '31. Conclusion', category: 'GLYNNE Philosophy', icon: <FiCheckCircle /> }
 ];
 
 export default function B2BProcessManifesto() {
@@ -280,434 +280,434 @@ export default function B2BProcessManifesto() {
             <article className="methodology-article" style={{ fontSize: '17px', lineHeight: 1.7, color: isDark ? '#a1a1aa' : '#1d1d1f', fontWeight: 300 }}>
 
               <div id="intro">
-                <h1>Inteligencia artificial aplicada a industrias reales</h1>
+                <h1>Artificial Intelligence Applied to Real Industries</h1>
 
-                <p>La inteligencia artificial no tiene el mismo propósito en todas las industrias.</p>
-                <p>Una empresa financiera no enfrenta los mismos problemas que un despacho jurídico. Una compañía logística no funciona como una organización de salud. Una fábrica no necesita la misma arquitectura que una empresa de servicios profesionales.</p>
-                <p>Por eso GLYNNE no comienza con una tecnología.</p>
-                <p><strong>Comienza con una industria, un proceso y un problema concreto.</strong></p>
-                <p>El objetivo es identificar dónde existe una operación que consume tiempo, requiere grandes cantidades de información, depende de decisiones repetitivas o necesita conectar múltiples sistemas y, a partir de ahí, construir una infraestructura tecnológica capaz de automatizarla.</p>
+                <p>Artificial intelligence does not serve the same purpose across every industry.</p>
+                <p>A financial firm does not face the same problems as a law firm. A logistics company does not operate like a healthcare organization. A factory does not need the same architecture as a professional services firm.</p>
+                <p>That is why GLYNNE does not start with a technology.</p>
+                <p><strong>It starts with an industry, a process, and a concrete problem.</strong></p>
+                <p>The goal is to identify where an operation consumes time, requires large volumes of information, relies on repetitive decisions, or needs to connect multiple systems—and from there, build a technological infrastructure capable of automating it.</p>
 
                 <span className="workflow-step">
-                  La IA puede interpretar información.<br />
-                  El software puede ejecutar reglas.<br />
-                  Los sistemas pueden almacenar y consultar datos.<br />
-                  Los agentes pueden utilizar herramientas.
+                  AI can interpret information.<br />
+                  Software can execute rules.<br />
+                  Systems can store and query data.<br />
+                  Agents can use tools.
                 </span>
 
-                <p>Y GLYNNE puede conectar todos estos componentes dentro de una arquitectura diseñada específicamente para cada organización.</p>
+                <p>And GLYNNE connects all of these components within an architecture engineered specifically for each organization.</p>
               </div>
 
               <div id="finanzas">
-                <h2>01. Finanzas</h2>
+                <h2>01. Finance</h2>
 
-                <h3>El problema</h3>
-                <p>Las organizaciones financieras trabajan con enormes cantidades de información estructurada y no estructurada. Facturas, extractos, comprobantes, contratos, transacciones, solicitudes, reportes, correos electrónicos y documentos deben ser procesados constantemente.</p>
-                <p>Una parte importante de estas operaciones todavía depende de personas que revisan información, comparan datos, clasifican documentos, verifican condiciones y posteriormente introducen resultados en diferentes sistemas. Esto genera operaciones repetitivas y múltiples puntos donde pueden producirse errores.</p>
+                <h3>The Problem</h3>
+                <p>Financial organizations work with massive volumes of structured and unstructured information. Invoices, statements, receipts, contracts, transactions, requests, reports, emails, and documents must be processed constantly.</p>
+                <p>A significant share of these operations still depends on people reviewing information, comparing data, classifying documents, checking conditions, and manually entering results into different systems. This creates repetitive work and multiple points where errors can occur.</p>
 
-                <h3>¿Dónde puede intervenir GLYNNE?</h3>
-                <p>GLYNNE puede construir una infraestructura que conecte:</p>
+                <h3>Where Can GLYNNE Intervene?</h3>
+                <p>GLYNNE can build an infrastructure that connects:</p>
 
                 <span className="workflow-step">
-                  Documentos → sistemas financieros → reglas → IA → automatización → auditoría
+                  Documents → financial systems → rules → AI → automation → audit
                 </span>
 
-                <p>Por ejemplo, una factura puede ingresar automáticamente al ecosistema. El sistema identifica el documento, extrae la información, la estructura, la compara con los registros existentes, verifica reglas, consulta el ERP y detecta inconsistencias.</p>
+                <p>For example, an invoice can enter the ecosystem automatically. The system identifies the document, extracts and structures the data, compares it against existing records, checks rules, queries the ERP, and flags inconsistencies.</p>
 
-                <p>Y, dependiendo de las condiciones establecidas, puede:</p>
+                <p>Depending on the configured conditions, it can:</p>
                 <ul>
-                  <li>registrar la información;</li>
-                  <li>solicitar aprobación;</li>
-                  <li>clasificar el gasto;</li>
-                  <li>generar una alerta;</li>
-                  <li>enviar información a otro sistema;</li>
-                  <li>o detener el proceso.</li>
+                  <li>record the information;</li>
+                  <li>request approval;</li>
+                  <li>classify the expense;</li>
+                  <li>trigger an alert;</li>
+                  <li>send information to another system;</li>
+                  <li>or halt the process.</li>
                 </ul>
 
-                <h3>¿Dónde aporta la IA?</h3>
-                <p>La IA puede utilizarse para comprender información que tradicionalmente requeriría lectura humana. Puede ayudar a interpretar documentos, clasificar transacciones, extraer información, detectar patrones, resumir reportes, analizar solicitudes, identificar anomalías para revisión y generar explicaciones o reportes.</p>
-                <p>Pero las reglas financieras críticas permanecen en software.</p>
+                <h3>Where Does AI Add Value?</h3>
+                <p>AI can be used to understand information that would traditionally require human reading. It can help interpret documents, classify transactions, extract fields, detect patterns, summarize reports, analyze requests, flag anomalies for review, and generate explanations or reports.</p>
+                <p>Meanwhile, critical financial rules remain in software.</p>
 
                 <span className="workflow-step">
-                  La IA interpreta.<br />
-                  El sistema valida.<br />
-                  La infraestructura controla.
+                  AI interprets.<br />
+                  The system validates.<br />
+                  The infrastructure governs.
                 </span>
 
-                <h3>¿Por qué es una buena aplicación?</h3>
-                <p>Porque las finanzas combinan tres elementos particularmente adecuados para una arquitectura inteligente:</p>
-                <p><strong>gran volumen de información + procesos repetitivos + reglas claramente definibles.</strong></p>
-                <p>Eso permite utilizar IA donde existe ambigüedad e interpretación, mientras el software mantiene el control sobre las operaciones determinísticas.</p>
+                <h3>Why Is It a Strong Fit?</h3>
+                <p>Because finance combines three elements particularly suited to an intelligent architecture:</p>
+                <p><strong>high volume of information + repetitive processes + clearly definable rules.</strong></p>
+                <p>This makes it possible to use AI where ambiguity and interpretation exist, while software maintains control over deterministic operations.</p>
               </div>
 
               <div id="legal">
-                <h2>02. Abogacía y servicios jurídicos</h2>
+                <h2>02. Legal & Compliance Services</h2>
 
-                <h3>El problema</h3>
-                <p>Los despachos jurídicos trabajan principalmente con información. Contratos, demandas, expedientes, jurisprudencia, comunicaciones, documentos corporativos, normativas y diferentes versiones de archivos pueden convertirse en grandes volúmenes de información difíciles de gestionar manualmente.</p>
-                <p>El problema no es únicamente encontrar documentos. Es comprenderlos dentro de un contexto.</p>
+                <h3>The Problem</h3>
+                <p>Law firms work primarily with information. Contracts, lawsuits, case files, case law, communications, corporate documents, regulations, and multiple file revisions can turn into massive volumes of information that are difficult to manage manually.</p>
+                <p>The challenge is not just finding documents—it is understanding them in context.</p>
 
-                <h3>¿Cómo lo haría GLYNNE?</h3>
-                <p>GLYNNE puede construir un ecosistema jurídico donde los documentos sean procesados y estructurados. Por ejemplo:</p>
+                <h3>How Would GLYNNE Approach It?</h3>
+                <p>GLYNNE can build a legal ecosystem where documents are processed and structured. For example:</p>
 
                 <span className="workflow-step">
-                  Documento → Extracción → Clasificación → Indexación → Búsqueda contextual → Análisis → Revisión profesional
+                  Document → Extraction → Classification → Indexing → Contextual Search → Analysis → Professional Review
                 </span>
 
-                <p>El sistema puede identificar: partes, fechas, obligaciones, cláusulas, referencias, riesgos potenciales para revisión, inconsistencias, relaciones entre documentos y elementos relevantes según el proceso configurado.</p>
+                <p>The system can identify: parties, dates, obligations, clauses, references, potential risks for review, inconsistencies, relationships between documents, and relevant elements according to the configured workflow.</p>
 
-                <h3>¿Dónde interviene la IA?</h3>
-                <p>La IA puede actuar como una capa de análisis documental. Puede ayudar a: resumir documentos, localizar información, comparar versiones, clasificar expedientes, extraer cláusulas, preparar borradores, organizar información y responder preguntas utilizando fuentes autorizadas.</p>
-                <p>Pero GLYNNE puede diseñar la arquitectura para que el modelo no tenga acceso indiscriminado a todos los expedientes. Un abogado puede acceder a determinados casos. Un agente puede acceder únicamente a la documentación necesaria. Un proceso puede consultar únicamente una fuente autorizada. Esto permite que la IA funcione dentro de límites definidos.</p>
+                <h3>Where Does AI Step In?</h3>
+                <p>AI can act as a document analysis layer. It can help summarize documents, locate information, compare versions, classify case files, extract clauses, prepare drafts, organize records, and answer questions using authorized sources.</p>
+                <p>However, GLYNNE designs the architecture so that the model never has indiscriminate access to all case files. A lawyer can access specific matters. An agent can access only the required documentation. A process can query only an authorized source. This ensures AI operates within strict boundaries.</p>
 
-                <h3>¿Por qué es una buena aplicación?</h3>
-                <p>Porque el trabajo jurídico tiene un enorme componente de:</p>
-                <p><strong>lectura + análisis + búsqueda + comparación + organización de información.</strong></p>
-                <p>La IA puede reducir el trabajo repetitivo de procesamiento de información y permitir que los profesionales concentren más tiempo en el análisis jurídico y la toma de decisiones que requiere criterio profesional. La IA no sustituye el criterio jurídico. <strong>Amplía la capacidad tecnológica alrededor de él.</strong></p>
+                <h3>Why Is It a Strong Fit?</h3>
+                <p>Because legal work involves a heavy component of:</p>
+                <p><strong>reading + analysis + search + comparison + information organization.</strong></p>
+                <p>AI can reduce repetitive information-processing work and allow professionals to focus more time on legal analysis and decisions requiring professional judgment. AI does not replace legal judgment. <strong>It expands the technological capacity around it.</strong></p>
               </div>
 
               <div id="salud">
-                <h2>03. Salud</h2>
+                <h2>03. Healthcare</h2>
 
-                <h3>El problema</h3>
-                <p>La salud genera cantidades enormes de información. Historias, documentos administrativos, órdenes, resultados, comunicaciones, citas y diferentes sistemas pueden formar ecosistemas complejos. La dificultad está en integrar información sin comprometer la privacidad, la seguridad ni la responsabilidad profesional.</p>
+                <h3>The Problem</h3>
+                <p>Healthcare generates enormous amounts of information. Medical records, administrative documents, orders, lab results, communications, appointments, and disparate systems can form complex ecosystems. The difficulty lies in integrating information without compromising privacy, security, or professional accountability.</p>
 
-                <h3>¿Cómo puede intervenir GLYNNE?</h3>
-                <p>GLYNNE puede diseñar capas específicas para gestión administrativa, clasificación documental, programación, procesamiento de solicitudes, organización de información, automatización de comunicaciones, gestión de procesos internos y análisis operativo.</p>
-
-                <span className="workflow-step">
-                  Solicitud de paciente → Clasificación → Identificación del proceso → Consulta de información autorizada → Automatización → Respuesta o escalamiento
-                </span>
-
-                <h3>¿Dónde aporta la IA?</h3>
-                <p>Puede ayudar a interpretar lenguaje, clasificar documentos, organizar información y asistir determinados procesos administrativos.</p>
-                <p>En escenarios clínicos, cualquier uso de IA debe incorporar controles específicos, validación profesional, privacidad, seguridad y cumplimiento de las normas aplicables. GLYNNE puede diseñar la arquitectura para separar claramente:</p>
+                <h3>How Can GLYNNE Intervene?</h3>
+                <p>GLYNNE can design dedicated layers for administrative management, document classification, scheduling, request processing, information organization, communication automation, internal workflow management, and operational analytics.</p>
 
                 <span className="workflow-step">
-                  información clínica<br />
-                  (de)<br />
-                  procesos administrativos<br />
-                  (y)<br />
-                  capacidades de IA
+                  Patient Request → Classification → Process Identification → Authorized Data Query → Automation → Response or Escalation
                 </span>
 
-                <h3>¿Por qué es una buena aplicación?</h3>
-                <p>Porque existen numerosos procesos administrativos repetitivos que requieren procesamiento de información y coordinación entre sistemas. La oportunidad no consiste en permitir que una IA tome decisiones médicas sin control. Consiste en construir infraestructura que permita <strong>automatizar lo automatizable y mantener las decisiones sensibles bajo supervisión profesional.</strong></p>
+                <h3>Where Does AI Add Value?</h3>
+                <p>It can help interpret language, classify documents, organize information, and assist specific administrative workflows.</p>
+                <p>In clinical settings, any use of AI must incorporate strict controls, professional validation, privacy, security, and regulatory compliance. GLYNNE designs the architecture to clearly separate:</p>
+
+                <span className="workflow-step">
+                  clinical information<br />
+                  (from)<br />
+                  administrative processes<br />
+                  (and)<br />
+                  AI capabilities
+                </span>
+
+                <h3>Why Is It a Strong Fit?</h3>
+                <p>Because there are numerous repetitive administrative processes that require information processing and cross-system coordination. The opportunity is not to let AI make unchecked medical decisions—it is to build infrastructure that <strong>automates what can be automated while keeping sensitive decisions under professional supervision.</strong></p>
               </div>
 
               <div id="manufactura">
-                <h2>04. Manufactura</h2>
+                <h2>04. Manufacturing</h2>
 
-                <h3>El problema</h3>
-                <p>Una fábrica puede contener múltiples sistemas funcionando simultáneamente: ERP, inventario, producción, mantenimiento, calidad, proveedores y logística. Cuando estos sistemas no están correctamente conectados, gran parte de la información debe ser revisada y transferida manualmente.</p>
+                <h3>The Problem</h3>
+                <p>A factory can run multiple systems simultaneously: ERP, inventory, production, maintenance, quality, suppliers, and logistics. When these systems are not properly connected, much of the information must be reviewed and transferred manually.</p>
 
-                <h3>¿Cómo lo haría GLYNNE?</h3>
-                <p>GLYNNE puede construir una arquitectura que conecte:</p>
+                <h3>How Would GLYNNE Approach It?</h3>
+                <p>GLYNNE can build an architecture that connects:</p>
 
                 <span className="workflow-step">
-                  Producción ↔ Inventario ↔ Mantenimiento ↔ Calidad ↔ ERP ↔ Logística
+                  Production ↔ Inventory ↔ Maintenance ↔ Quality ↔ ERP ↔ Logistics
                 </span>
 
-                <p>Los eventos de un sistema pueden generar automáticamente acciones en otro. Por ejemplo: una orden de producción cambia de estado → el sistema actualiza inventario → se detecta una necesidad de material → se consulta disponibilidad → se genera una alerta o solicitud → el proceso continúa automáticamente según las reglas configuradas.</p>
+                <p>Events in one system can automatically trigger actions in another. For example: a production order changes status → the system updates inventory → a material requirement is detected → availability is checked → an alert or purchase request is generated → the workflow continues automatically according to configured rules.</p>
 
-                <h3>¿Dónde aporta la IA?</h3>
-                <p>La IA puede ayudar a analizar incidencias, reportes, datos históricos, patrones operativos, documentación técnica, solicitudes y anomalías. También puede apoyar procesos predictivos cuando existen datos suficientes y modelos apropiados.</p>
+                <h3>Where Does AI Add Value?</h3>
+                <p>AI can help analyze incidents, reports, historical data, operational patterns, technical documentation, requests, and anomalies. It can also support predictive workflows when sufficient data and appropriate models are available.</p>
 
-                <h3>¿Por qué es una buena aplicación?</h3>
-                <p>Porque la manufactura genera procesos estructurados, eventos constantes y grandes cantidades de datos. Esto permite combinar <strong>automatización determinística + análisis inteligente + sistemas conectados.</strong></p>
+                <h3>Why Is It a Strong Fit?</h3>
+                <p>Because manufacturing generates structured processes, constant events, and large volumes of data—allowing you to combine <strong>deterministic automation + intelligent analysis + connected systems.</strong></p>
               </div>
 
               <div id="logistica">
-                <h2>05. Logística y transporte</h2>
-                <h3>El problema</h3>
-                <p>La logística es una cadena de decisiones: Pedidos, inventario, rutas, vehículos, proveedores, almacenes, tiempos, incidencias y clientes. Un pequeño retraso puede afectar múltiples etapas posteriores.</p>
+                <h2>05. Logistics & Transportation</h2>
+                <h3>The Problem</h3>
+                <p>Logistics is a chain of decisions: orders, inventory, routes, vehicles, suppliers, warehouses, timelines, incidents, and customers. A small delay can cascade across multiple downstream stages.</p>
 
-                <h3>¿Cómo lo haría GLYNNE?</h3>
-                <p>GLYNNE puede crear un sistema que conecte todas las etapas:</p>
+                <h3>How Would GLYNNE Approach It?</h3>
+                <p>GLYNNE can build a system that connects every stage:</p>
 
                 <span className="workflow-step">
-                  Pedido recibido → Validación → Inventario → Asignación → Transporte → Seguimiento → Entrega → Confirmación
+                  Order Received → Validation → Inventory → Assignment → Transport → Tracking → Delivery → Confirmation
                 </span>
 
-                <p>Cada evento puede actualizar automáticamente el siguiente componente.</p>
+                <p>Each event can automatically update the next component.</p>
 
-                <h3>¿Dónde interviene la IA?</h3>
-                <p>Puede analizar incidencias, solicitudes de clientes, patrones históricos, información logística, clasificación de pedidos, prioridades, documentación y diferentes señales operativas.</p>
-                <p>Un agente podría recibir una incidencia y utilizar herramientas para consultar el estado de un pedido, verificar información y generar la acción correspondiente. El agente no necesita acceder directamente a toda la infraestructura. Puede tener herramientas específicas.</p>
+                <h3>Where Does AI Step In?</h3>
+                <p>It can analyze incidents, customer inquiries, historical patterns, logistics data, order classification, priorities, documentation, and operational signals.</p>
+                <p>An agent can receive an incident and use tools to check order status, verify details, and trigger the appropriate action—without needing direct access to the entire infrastructure, only to specific scoped tools.</p>
 
-                <h3>¿Por qué es una buena aplicación?</h3>
-                <p>Porque logística significa coordinar múltiples sistemas y decisiones. La combinación de automatización, integración y análisis inteligente puede reducir la cantidad de intervención manual necesaria para coordinar la operación.</p>
+                <h3>Why Is It a Strong Fit?</h3>
+                <p>Because logistics means coordinating multiple systems and decisions. Combining automation, integration, and intelligent analysis reduces the manual intervention required to keep operations running.</p>
               </div>
 
               <div id="retail">
-                <h2>06. Retail y comercio electrónico</h2>
-                <h3>El problema</h3>
-                <p>Un comercio necesita coordinar clientes, productos, inventario, pedidos, pagos, logística y atención. Cuando estos sistemas están separados, los equipos terminan actuando como intermediarios entre plataformas.</p>
+                <h2>06. Retail & E-Commerce</h2>
+                <h3>The Problem</h3>
+                <p>A retail business must coordinate customers, products, inventory, orders, payments, logistics, and support. When these systems are disconnected, teams end up acting as intermediaries between platforms.</p>
 
-                <h3>¿Cómo lo haría GLYNNE?</h3>
-                <p>GLYNNE puede conectar:</p>
+                <h3>How Would GLYNNE Approach It?</h3>
+                <p>GLYNNE can connect:</p>
 
                 <span className="workflow-step">
-                  Cliente → E-commerce → Inventario → Pedidos → Logística → Facturación → Soporte
+                  Customer → E-commerce → Inventory → Orders → Logistics → Billing → Support
                 </span>
-                <p>La arquitectura permite que un evento desencadene automáticamente otros procesos.</p>
+                <p>The architecture enables one event to automatically trigger downstream processes.</p>
 
-                <h3>IA aplicada</h3>
-                <p>La IA puede ayudar con clasificación de solicitudes, atención automatizada, análisis de comportamiento, recomendaciones, procesamiento de comentarios, análisis de productos, clasificación de incidencias, generación de contenido y asistencia interna.</p>
+                <h3>Applied AI</h3>
+                <p>AI can assist with inquiry classification, automated support, behavioral analysis, recommendations, review processing, product analysis, issue triage, content generation, and internal assistance.</p>
 
-                <h3>¿Por qué?</h3>
-                <p>Porque el comercio genera enormes cantidades de interacciones y operaciones repetitivas. La IA puede encargarse de interpretar gran parte de esa información mientras el software controla las transacciones.</p>
+                <h3>Why?</h3>
+                <p>Because commerce generates massive volumes of interactions and repetitive operations. AI can interpret much of that information while software governs the transactions.</p>
               </div>
 
               <div id="seguros">
-                <h2>07. Seguros</h2>
-                <h3>El problema</h3>
-                <p>Las aseguradoras procesan grandes volúmenes de documentos, solicitudes, pólizas, comunicaciones y datos. Muchos procesos requieren revisar múltiples fuentes antes de avanzar.</p>
+                <h2>07. Insurance</h2>
+                <h3>The Problem</h3>
+                <p>Insurers process high volumes of documents, claims, policies, communications, and data. Many workflows require cross-checking multiple sources before moving forward.</p>
 
-                <h3>GLYNNE puede construir</h3>
-                <p>Un sistema donde:</p>
+                <h3>GLYNNE Can Build</h3>
+                <p>A system where:</p>
                 <span className="workflow-step">
-                  Solicitud → Documentos → Extracción → Validación → Reglas → Análisis → Escalamiento o automatización
+                  Request → Documents → Extraction → Validation → Rules → Analysis → Escalation or Automation
                 </span>
-                <p>La IA puede interpretar documentación y detectar información relevante. El motor de software puede aplicar las reglas correspondientes.</p>
+                <p>AI can interpret documentation and extract relevant information, while the software engine enforces the corresponding business rules.</p>
 
-                <h3>¿Por qué?</h3>
-                <p>Porque el sector combina grandes volúmenes de información con procesos altamente estructurados. Es un escenario donde la separación entre IA y reglas de negocio resulta especialmente importante.</p>
+                <h3>Why?</h3>
+                <p>Because insurance combines large information volumes with highly structured processes—a scenario where separating AI from business rules is especially critical.</p>
               </div>
 
               <div id="inmobiliario">
-                <h2>08. Inmobiliario y construcción</h2>
-                <h3>El problema</h3>
-                <p>Construcción e inmobiliario combinan contratos, planos, presupuestos, proveedores, materiales, clientes, cronogramas y documentación. La información suele distribuirse entre múltiples actores.</p>
+                <h2>08. Real Estate & Construction</h2>
+                <h3>The Problem</h3>
+                <p>Construction and real estate combine contracts, blueprints, budgets, suppliers, materials, clients, schedules, and documentation—often scattered across multiple stakeholders.</p>
 
-                <h3>¿Cómo lo haría GLYNNE?</h3>
-                <p>GLYNNE puede crear una plataforma que conecte:</p>
+                <h3>How Would GLYNNE Approach It?</h3>
+                <p>GLYNNE can build a platform that connects:</p>
                 <span className="workflow-step">
-                  Proyecto → documentación → proveedores → presupuesto → materiales → cronograma → avances → incidencias → clientes
+                  Project → documentation → suppliers → budget → materials → schedule → progress → incidents → clients
                 </span>
-                <p>La IA puede interpretar documentos, resumir avances, clasificar incidencias y ayudar a localizar información. El software controla estados, permisos, presupuestos y procesos.</p>
+                <p>AI can interpret documents, summarize progress, classify incidents, and help locate information, while software governs statuses, permissions, budgets, and workflows.</p>
               </div>
 
               <div id="educacion">
-                <h2>09. Educación</h2>
-                <h3>El problema</h3>
-                <p>Las instituciones educativas gestionan estudiantes, docentes, documentos, evaluaciones, comunicaciones, horarios y procesos administrativos. Muchos de estos procesos son repetitivos.</p>
+                <h2>09. Education</h2>
+                <h3>The Problem</h3>
+                <p>Educational institutions manage students, faculty, documents, assessments, communications, schedules, and administrative workflows—many of them repetitive.</p>
 
-                <h3>GLYNNE puede automatizar</h3>
-                <p>Solicitudes, comunicaciones, clasificación documental, procesos administrativos, generación de reportes, gestión de información, programación y asistencia interna.</p>
-                <p>La IA puede interpretar solicitudes y ayudar a organizar información. La institución mantiene control sobre los datos y las decisiones.</p>
+                <h3>GLYNNE Can Automate</h3>
+                <p>Requests, communications, document classification, administrative workflows, report generation, information management, scheduling, and internal assistance.</p>
+                <p>AI can interpret inquiries and help organize information, while the institution retains full control over data and decisions.</p>
               </div>
 
               <div id="rrhh">
-                <h2>10. Recursos humanos</h2>
-                <h3>El problema</h3>
-                <p>RR. HH. recibe constantemente solicitudes, documentos y preguntas. Vacaciones, contratación, incapacidades, documentación, beneficios, procesos internos, consultas.</p>
+                <h2>10. Human Resources</h2>
+                <h3>The Problem</h3>
+                <p>HR constantly receives requests, documents, and questions: PTO, hiring, medical leave, documentation, benefits, internal policies, and employee inquiries.</p>
 
-                <h3>GLYNNE puede construir</h3>
-                <p>Un ecosistema donde el empleado pueda iniciar una solicitud y el sistema determine automáticamente:</p>
+                <h3>GLYNNE Can Build</h3>
+                <p>An ecosystem where an employee initiates a request and the system automatically determines:</p>
                 <span className="workflow-step">
-                  qué proceso corresponde → qué información necesita → qué sistema debe consultar → qué reglas debe aplicar → qué acción puede ejecutar → si requiere aprobación humana
+                  which process applies → what data is needed → which system to query → which rules apply → what action to execute → whether human approval is required
                 </span>
 
-                <h3>IA aplicada</h3>
-                <p>Puede interpretar solicitudes en lenguaje natural. Por ejemplo: <em>"Necesito saber cuántos días de vacaciones tengo disponibles."</em> El agente puede utilizar una herramienta específica para consultar esa información, sin necesitar acceder a toda la base de datos de empleados.</p>
+                <h3>Applied AI</h3>
+                <p>It can interpret natural-language requests. For example: <em>“I need to know how many vacation days I have available.”</em> The agent can invoke a dedicated tool to look up that information without needing access to the entire employee database.</p>
               </div>
 
               <div id="ventas">
-                <h2>11. Ventas y desarrollo comercial</h2>
-                <h3>El problema</h3>
-                <p>Los equipos comerciales reciben información desde múltiples canales: Correos, WhatsApp, CRM, Formularios, Reuniones, Documentos, Propuestas. El reto consiste en transformar esa información en acciones.</p>
+                <h2>11. Sales & Commercial Development</h2>
+                <h3>The Problem</h3>
+                <p>Commercial teams receive information across multiple channels: email, WhatsApp, CRM, forms, meetings, documents, and proposals. The challenge is turning that information into action.</p>
 
-                <h3>GLYNNE puede construir</h3>
+                <h3>GLYNNE Can Build</h3>
                 <span className="workflow-step">
-                  Lead → Clasificación → Enriquecimiento → CRM → Prioridad → Seguimiento → Propuesta → Conversión
+                  Lead → Classification → Enrichment → CRM → Priority → Follow-up → Proposal → Conversion
                 </span>
-                <p>La IA puede analizar conversaciones y solicitudes. El software actualiza automáticamente el CRM. Un agente puede generar una propuesta utilizando información autorizada. Otro puede preparar un seguimiento.</p>
+                <p>AI can analyze conversations and inquiries. Software automatically updates the CRM. One agent can draft a proposal using authorized data, while another prepares follow-up.</p>
               </div>
 
               <div id="marketing">
                 <h2>12. Marketing</h2>
-                <p>Marketing produce y analiza enormes cantidades de información: campañas, clientes, resultados, contenido, audiencias, interacciones, métricas.</p>
-                <p>GLYNNE puede crear una infraestructura que integre las diferentes fuentes y permita automatizar clasificación, análisis, reportes, generación de contenido, segmentación, seguimiento y procesamiento de información. La IA analiza y el software controla publicación y métricas.</p>
+                <p>Marketing produces and analyzes massive amounts of data: campaigns, customers, outcomes, content, audiences, interactions, and metrics.</p>
+                <p>GLYNNE can build an infrastructure that integrates these sources to automate classification, analysis, reporting, content generation, segmentation, tracking, and data processing. AI analyzes while software controls publishing and metrics.</p>
               </div>
 
               <div id="energia">
-                <h2>13. Energía y utilities</h2>
-                <p>Las empresas energéticas gestionan infraestructura física, consumo, mantenimiento, clientes y grandes cantidades de datos.</p>
+                <h2>13. Energy & Utilities</h2>
+                <p>Energy companies manage physical infrastructure, consumption, maintenance, customers, and large volumes of telemetry data.</p>
                 <span className="workflow-step">
-                  Sensores → datos → sistemas operativos → analítica → alertas → acciones
+                  Sensors → data → operating systems → analytics → alerts → actions
                 </span>
-                <p>La IA puede analizar patrones y ayudar a detectar anomalías. Los sistemas determinísticos mantienen el control de las operaciones críticas.</p>
+                <p>AI can analyze patterns and help detect anomalies, while deterministic systems maintain control over critical operations.</p>
               </div>
 
               <div id="telecom">
-                <h2>14. Telecomunicaciones</h2>
-                <p>Las telecomunicaciones operan enormes infraestructuras y atienden grandes cantidades de solicitudes. Una pequeña incidencia puede generar miles de interacciones.</p>
-                <p>GLYNNE puede automatizar clasificación de incidencias, soporte, análisis de solicitudes, gestión de tickets, diagnóstico asistido, documentación y comunicación. Un agente puede interpretar una solicitud y utilizar herramientas para consultar sistemas internos.</p>
+                <h2>14. Telecommunications</h2>
+                <p>Telecom providers operate massive infrastructure and handle huge volumes of requests. A single incident can trigger thousands of customer interactions.</p>
+                <p>GLYNNE can automate incident classification, support, request analysis, ticket management, assisted diagnostics, documentation, and communication. An agent can interpret a request and use tools to query internal systems.</p>
               </div>
 
               <div id="software">
-                <h2>15. Tecnología y empresas de software</h2>
-                <p>Incluso las empresas tecnológicas tienen procesos manuales: Soporte, QA, DevOps, Documentación, Ventas, Onboarding, Análisis, Incidencias.</p>
-                <p>GLYNNE puede convertirse en una capa de automatización interna:</p>
+                <h2>15. Technology & Software Companies</h2>
+                <p>Even software companies have manual processes: support, QA, DevOps, documentation, sales, onboarding, analytics, and incident response.</p>
+                <p>GLYNNE can become an internal automation layer:</p>
                 <span className="workflow-step">
-                  GitHub → tickets → documentación → monitorización → bases de datos → agentes → automatización
+                  GitHub → tickets → documentation → monitoring → databases → agents → automation
                 </span>
-                <p>La IA puede ayudar a analizar incidencias, documentación y código, mientras las herramientas controlan qué operaciones puede ejecutar.</p>
+                <p>AI can help analyze incidents, documentation, and code, while tools strictly control which operations it can execute.</p>
               </div>
 
               <div id="agro">
-                <h2>16. Recursos naturales y agroindustria</h2>
-                <p>La agroindustria combina información climática, producción, inventarios, logística, proveedores y operaciones físicas.</p>
-                <p>GLYNNE puede integrar información de producción, inventarios, logística, sensores y sistemas administrativos. La IA puede ayudar a interpretar datos y detectar patrones. La infraestructura puede convertir esos análisis en alertas y flujos operativos.</p>
+                <h2>16. Natural Resources & Agribusiness</h2>
+                <p>Agribusiness combines weather data, production, inventory, logistics, suppliers, and physical field operations.</p>
+                <p>GLYNNE can integrate production, inventory, logistics, sensor, and administrative systems. AI helps interpret data and spot patterns, while the infrastructure turns those insights into alerts and operational workflows.</p>
               </div>
 
               <div id="industrial">
-                <h2>17. Energía, petróleo y sectores industriales</h2>
-                <p>Las operaciones industriales generan grandes cantidades de datos y requieren procedimientos estrictos. La automatización debe diseñarse con especial cuidado porque algunas operaciones pueden tener consecuencias físicas o económicas importantes.</p>
-                <p>GLYNNE puede intervenir en análisis, documentación, mantenimiento, reportes y monitoreo, donde la IA ayuda a interpretar información pero los sistemas determinísticos mantienen el control de operaciones críticas.</p>
+                <h2>17. Energy, Oil & Industrial Sectors</h2>
+                <p>Industrial operations generate vast amounts of data and require strict procedures. Automation must be engineered carefully because certain operations carry significant physical or financial consequences.</p>
+                <p>GLYNNE can support analysis, documentation, maintenance, reporting, and monitoring—where AI helps interpret information while deterministic systems retain control over critical operations.</p>
               </div>
 
               <div id="banca">
-                <h2>18. Banca y servicios financieros</h2>
-                <p>Aunque comparte elementos con finanzas corporativas, la banca tiene una característica adicional: <strong>escala.</strong> Miles o millones de operaciones pueden ejecutarse constantemente.</p>
-                <p>GLYNNE puede diseñar capas de automatización, clasificación, atención, detección de anomalías y orquestación. La escala hace que incluso pequeñas mejoras en procesos repetitivos puedan representar grandes diferencias operativas, todo bajo controles de seguridad y cumplimiento sumamente rigurosos.</p>
+                <h2>18. Banking & Financial Services</h2>
+                <p>While it shares traits with corporate finance, banking has an additional defining factor: <strong>scale.</strong> Thousands or millions of operations execute continuously.</p>
+                <p>GLYNNE designs layers for automation, classification, customer service, anomaly detection, and orchestration. At scale, even small improvements in repetitive processes yield major operational gains—all under rigorous security and compliance controls.</p>
               </div>
 
               <div id="gobierno">
-                <h2>19. Gobierno y administración</h2>
-                <p>Las organizaciones públicas manejan enormes cantidades de solicitudes, documentos y procedimientos. GLYNNE puede ayudar a construir sistemas para gestión documental, automatización administrativa, y seguimiento público. La IA interpreta solicitudes, la infraestructura determina qué información puede utilizarse.</p>
+                <h2>19. Government & Public Administration</h2>
+                <p>Public-sector organizations handle massive volumes of requests, documents, and procedures. GLYNNE helps build systems for document management, administrative automation, and public case tracking. AI interprets requests, while the infrastructure governs which data may be used.</p>
               </div>
 
               <div id="turismo">
-                <h2>20. Hotelería y turismo</h2>
-                <p>La industria turística combina reservas, clientes, habitaciones, proveedores, pagos y comunicaciones.</p>
-                <p>GLYNNE puede conectar estos sistemas. Un agente puede interpretar una solicitud del cliente. El sistema consulta disponibilidad. Las reglas determinan qué puede ofrecerse. La plataforma registra la operación. Y el cliente recibe una respuesta inmediata y adaptada.</p>
+                <h2>20. Hospitality & Tourism</h2>
+                <p>The tourism industry combines reservations, guests, rooms, suppliers, payments, and communications.</p>
+                <p>GLYNNE connects these systems. An agent interprets a customer request. The system checks availability. Business rules determine what can be offered. The platform logs the transaction, and the customer receives an immediate, tailored response.</p>
               </div>
 
               <div id="automocion">
-                <h2>21. Automoción</h2>
-                <p>En automoción existen procesos de producción, inventario, mantenimiento, ventas, servicio, garantías, proveedores y logística. GLYNNE puede construir una arquitectura que conecte estos procesos. La IA analiza documentación e incidencias, el software controla inventarios y reglas.</p>
+                <h2>21. Automotive</h2>
+                <p>Automotive operations span production, inventory, maintenance, sales, service, warranties, suppliers, and logistics. GLYNNE builds an architecture that connects these workflows: AI analyzes documentation and incidents, while software controls inventory and rules.</p>
               </div>
 
               <div id="farma">
-                <h2>22. Farmacéutica</h2>
-                <p>Trabaja con documentación, investigación, producción, distribución y procesos regulatorios. GLYNNE puede utilizarse para trazabilidad, gestión documental y automatización interna, siempre cumpliendo marcos regulatorios (compliance).</p>
+                <h2>22. Pharmaceuticals</h2>
+                <p>Pharma operates with documentation, research, manufacturing, distribution, and regulatory processes. GLYNNE supports traceability, document management, and internal automation—always adhering to strict compliance frameworks.</p>
               </div>
 
               <div id="outsourcing">
-                <h2>23. Recursos humanos y outsourcing</h2>
-                <p>Las compañías que gestionan grandes cantidades de empleados o procesos tercerizados pueden tener cientos de operaciones repetitivas.</p>
+                <h2>23. Human Resources & Outsourcing</h2>
+                <p>Organizations managing large workforces or outsourced operations often handle hundreds of repetitive workflows.</p>
                 <span className="workflow-step">
-                  Empleado → solicitud → validación → reglas → sistema → aprobación → ejecución → trazabilidad
+                  Employee → request → validation → rules → system → approval → execution → traceability
                 </span>
-                <p>La escala convierte procesos aparentemente pequeños en grandes cargas operativas.</p>
+                <p>Scale turns seemingly small processes into massive operational workloads.</p>
               </div>
 
               <div id="support">
-                <h2>24. Centros de atención y customer service</h2>
-                <h3>El problema</h3>
-                <p>Los equipos de soporte reciben constantemente preguntas repetitivas. Pero no todas las solicitudes son iguales. Algunas necesitan información, otras necesitan una operación, otras requieren un humano.</p>
+                <h2>24. Contact Centers & Customer Service</h2>
+                <h3>The Problem</h3>
+                <p>Support teams constantly receive repetitive questions. Yet not all requests are alike: some require information, others require an operation, and others require a human.</p>
 
-                <h3>GLYNNE puede diferenciar cada escenario</h3>
+                <h3>GLYNNE Differentiates Each Scenario</h3>
                 <ul>
-                  <li><strong>informativa</strong> → responder.</li>
-                  <li><strong>operativa</strong> → utilizar una herramienta.</li>
-                  <li><strong>compleja</strong> → recopilar información y escalar.</li>
-                  <li><strong>sensible</strong> → detener automatización y solicitar intervención.</li>
+                  <li><strong>informational</strong> → respond.</li>
+                  <li><strong>operational</strong> → invoke a tool.</li>
+                  <li><strong>complex</strong> → gather context and escalate.</li>
+                  <li><strong>sensitive</strong> → pause automation and request human intervention.</li>
                 </ul>
-                <p>La IA interpreta la intención. El software controla la operación. El humano interviene cuando corresponde. Permite pasar de un simple chatbot a un sistema capaz de <strong>entender y operar dentro de una arquitectura empresarial</strong>.</p>
+                <p>AI interprets intent. Software controls the operation. Humans step in when appropriate. This elevates a basic chatbot into a system capable of <strong>understanding and operating inside an enterprise architecture</strong>.</p>
               </div>
 
               <div id="filosofia-1">
-                <h2>25. La verdadera aplicación de GLYNNE no es una industria</h2>
-                <p>Aunque GLYNNE puede aplicarse a múltiples sectores, existe una característica común. No se trata de encontrar industrias donde “la IA esté de moda”.</p>
-                <p>Se trata de encontrar procesos donde exista una combinación de:</p>
+                <h2>25. GLYNNE’s Real Application Is Not a Single Industry</h2>
+                <p>Although GLYNNE applies across many sectors, there is a common thread. It is not about finding industries where “AI is trendy.”</p>
+                <p>It is about finding processes where there is a combination of:</p>
                 <span className="workflow-step">
-                  información * reglas * repetición * sistemas * decisiones * acciones
+                  information * rules * repetition * systems * decisions * actions
                 </span>
-                <p>Cuando estos elementos existen, aparece una oportunidad para construir una arquitectura inteligente.</p>
+                <p>Wherever these elements exist, there is an opportunity to build an intelligent architecture.</p>
               </div>
 
               <div id="filosofia-2">
-                <h2>26. ¿Cómo determina GLYNNE qué automatizar?</h2>
-                <p>GLYNNE puede clasificar cada proceso según diferentes características:</p>
+                <h2>26. How Does GLYNNE Determine What to Automate?</h2>
+                <p>GLYNNE classifies each process according to its characteristics:</p>
                 <ul>
-                  <li><strong>Nivel 01 — Automatización determinística:</strong> Procesos completamente definidos. Se automatizan mediante software.</li>
-                  <li><strong>Nivel 02 — Automatización asistida:</strong> El sistema ejecuta gran parte del proceso, pero requiere intervención humana.</li>
-                  <li><strong>Nivel 03 — Inteligencia artificial:</strong> La IA interpreta información, clasifica, analiza o recomienda.</li>
-                  <li><strong>Nivel 04 — Agentes:</strong> La IA puede utilizar herramientas para ejecutar acciones autorizadas.</li>
-                  <li><strong>Nivel 05 — Sistemas autónomos controlados:</strong> Diferentes componentes trabajan coordinadamente con reglas, permisos, supervisión y escalamiento.</li>
+                  <li><strong>Level 01 — Deterministic Automation:</strong> Fully defined processes. Automated purely through software.</li>
+                  <li><strong>Level 02 — Assisted Automation:</strong> The system executes most of the process, but requires human input.</li>
+                  <li><strong>Level 03 — Artificial Intelligence:</strong> AI interprets information, classifies, analyzes, or recommends.</li>
+                  <li><strong>Level 04 — Agents:</strong> AI invokes tools to execute authorized actions.</li>
+                  <li><strong>Level 05 — Governed Autonomous Systems:</strong> Multiple components work in coordination with rules, permissions, supervision, and escalation.</li>
                 </ul>
-                <p>No todos los procesos deben llegar al nivel cinco. La arquitectura correcta es la que utiliza <strong>el nivel adecuado para cada problema.</strong></p>
+                <p>Not every process needs to reach level five. The right architecture is the one that applies <strong>the right level to each problem.</strong></p>
               </div>
 
               <div id="filosofia-3">
-                <h2>27. ¿Por qué GLYNNE puede adaptarse a diferentes industrias?</h2>
-                <p>Porque GLYNNE no vende una única automatización. Construye infraestructura. La misma filosofía puede aplicarse a diferentes organizaciones:</p>
+                <h2>27. Why Can GLYNNE Adapt Across Different Industries?</h2>
+                <p>Because GLYNNE does not sell a single prepackaged automation. It builds infrastructure. The same philosophy applies across organizations:</p>
 
                 <span className="workflow-step">
-                  Auditar → Comprender → Diseñar → Construir → Integrar → Automatizar → Incorporar IA → Controlar → Medir → Evolucionar
+                  Audit → Understand → Design → Build → Integrate → Automate → Incorporate AI → Govern → Measure → Evolve
                 </span>
 
-                <p>Lo que cambia es la arquitectura específica. En finanzas serán diferentes los datos. En derecho los documentos. En logística los eventos. Pero el principio arquitectónico permanece.</p>
+                <p>What changes is the specific architecture. In finance, it is transactions; in legal, documents; in logistics, events. Yet the architectural principle remains constant.</p>
               </div>
 
               <div id="filosofia-4">
-                <h2>28. El objetivo no es poner IA en todas partes</h2>
-                <p>GLYNNE no busca colocar inteligencia artificial en cada proceso simplemente porque sea posible. Busca determinar <strong>dónde tiene sentido</strong>.</p>
+                <h2>28. The Goal Is Not to Put AI Everywhere</h2>
+                <p>GLYNNE does not place artificial intelligence into every process just because it is possible. It determines <strong>where it actually makes sense</strong>.</p>
                 <ul>
-                  <li>Si una operación puede resolverse con una regla: <strong>software.</strong></li>
-                  <li>Si necesita interpretar lenguaje: <strong>IA.</strong></li>
-                  <li>Si necesita consultar información: <strong>herramienta.</strong></li>
-                  <li>Si necesita una decisión sensible: <strong>supervisión humana.</strong></li>
-                  <li>Si necesita coordinación: <strong>orquestación.</strong></li>
-                  <li>Si necesita datos: <strong>infraestructura.</strong></li>
-                  <li>Si necesita trazabilidad: <strong>observabilidad.</strong></li>
+                  <li>If an operation can be solved with a rule: <strong>software.</strong></li>
+                  <li>If it needs language interpretation: <strong>AI.</strong></li>
+                  <li>If it needs to query information: <strong>tool.</strong></li>
+                  <li>If it needs a sensitive decision: <strong>human supervision.</strong></li>
+                  <li>If it needs coordination: <strong>orchestration.</strong></li>
+                  <li>If it needs data: <strong>infrastructure.</strong></li>
+                  <li>If it needs traceability: <strong>observability.</strong></li>
                 </ul>
-                <p>Esta separación permite construir sistemas más eficientes, controlables y mantenibles.</p>
+                <p>This separation makes it possible to build systems that are more efficient, controllable, and maintainable.</p>
               </div>
 
               <div id="filosofia-5">
-                <h2>29. Una arquitectura diferente para cada problema</h2>
-                <p>Una empresa no necesita simplemente “una IA”. Necesita una arquitectura. Puede requerir:</p>
+                <h2>29. A Different Architecture for Every Problem</h2>
+                <p>A business does not simply need “an AI.” It needs an architecture. It may require:</p>
                 <ul>
-                  <li><strong>Frontend</strong> para interactuar con el sistema.</li>
-                  <li><strong>Backend</strong> para ejecutar la lógica.</li>
-                  <li><strong>Database</strong> para gestionar información.</li>
-                  <li><strong>APIs</strong> para conectar sistemas.</li>
-                  <li><strong>Microservicios</strong> para separar capacidades.</li>
-                  <li><strong>AI Layer</strong> para interpretar información.</li>
-                  <li><strong>Agent Layer</strong> para ejecutar herramientas.</li>
-                  <li><strong>Security Layer</strong> para controlar acceso.</li>
-                  <li><strong>Integration Layer</strong> para conectar infraestructura.</li>
-                  <li><strong>Observability Layer</strong> para registrar y analizar.</li>
+                  <li><strong>Frontend</strong> to interact with the system.</li>
+                  <li><strong>Backend</strong> to execute business logic.</li>
+                  <li><strong>Database</strong> to manage information.</li>
+                  <li><strong>APIs</strong> to connect systems.</li>
+                  <li><strong>Microservices</strong> to decouple capabilities.</li>
+                  <li><strong>AI Layer</strong> to interpret information.</li>
+                  <li><strong>Agent Layer</strong> to execute tools.</li>
+                  <li><strong>Security Layer</strong> to control access.</li>
+                  <li><strong>Integration Layer</strong> to connect infrastructure.</li>
+                  <li><strong>Observability Layer</strong> to log and analyze.</li>
                 </ul>
-                <p>GLYNNE combina estas capas según las necesidades reales de cada empresa.</p>
+                <p>GLYNNE combines these layers according to each enterprise’s real needs.</p>
               </div>
 
               <div id="filosofia-6">
-                <h2>30. De industria tradicional a ecosistema inteligente</h2>
-                <p>La transformación puede representarse de manera sencilla:</p>
+                <h2>30. From Traditional Industry to Intelligent Ecosystem</h2>
+                <p>The transformation can be represented simply:</p>
 
-                <h3>Empresa tradicional</h3>
+                <h3>Traditional Enterprise</h3>
                 <span className="workflow-step">
-                  Personas → Herramientas aisladas → Procesos manuales → Información dispersa → Decisiones → Acciones
+                  People → Isolated Tools → Manual Processes → Scattered Information → Decisions → Actions
                 </span>
 
-                <h3>Empresa evolucionada con GLYNNE</h3>
+                <h3>Enterprise Evolved with GLYNNE</h3>
                 <span className="workflow-step">
-                  Personas → Ecosistema tecnológico → Datos estructurados → Software → Automatización → IA → Agentes → Herramientas → Reglas → Supervisión → Trazabilidad → Evolución
+                  People → Technology Ecosystem → Structured Data → Software → Automation → AI → Agents → Tools → Rules → Supervision → Traceability → Evolution
                 </span>
 
-                <p>La diferencia no está únicamente en utilizar inteligencia artificial. Está en construir una infraestructura donde esa inteligencia pueda operar de manera controlada.</p>
+                <p>The difference is not merely using artificial intelligence. It is building an infrastructure where that intelligence can operate in a controlled way.</p>
               </div>
 
               <div id="filosofia-7">
-                <h2>31. GLYNNE no automatiza empresas. Automatiza lo que hace funcionar a una empresa.</h2>
-                <p>Cada organización tiene procesos que pueden evolucionar. Algunos son administrativos. Otros financieros. Otros operativos. GLYNNE estudia cada uno de ellos y determina cómo convertirlos en sistemas.</p>
-                <p>Porque la automatización real no consiste en agregar un botón que diga: <strong>“Usar IA”.</strong></p>
-                <p>Consiste en rediseñar la manera en que la información entra, se procesa, se valida, se transforma y finalmente produce una acción. Ese es el punto donde la inteligencia artificial deja de ser una herramienta aislada. Y empieza a convertirse en infraestructura.</p>
+                <h2>31. GLYNNE Does Not Automate Companies. It Automates What Makes a Company Run.</h2>
+                <p>Every organization has processes that can evolve. Some are administrative. Others are financial. Others are operational. GLYNNE studies each one and determines how to turn it into a system.</p>
+                <p>Because real automation is not about adding a button that says: <strong>“Use AI.”</strong></p>
+                <p>It is about redesigning how information enters, is processed, validated, transformed, and ultimately produces an action. That is the point where artificial intelligence stops being an isolated tool—and begins becoming infrastructure.</p>
 
                 <div style={{
                   marginTop: '80px',
@@ -718,21 +718,21 @@ export default function B2BProcessManifesto() {
                 }}>
                   <h2 style={{ margin: '0 0 24px 0', border: 'none', padding: 0, color: isDark ? '#ffffff' : '#111111' }}>AXGLYNNE</h2>
                   <p style={{ fontWeight: 500, fontSize: '18px', color: isDark ? '#ffffff' : '#111111' }}>
-                    Entendemos la industria.<br />
-                    Auditamos el proceso.<br />
-                    Diseñamos la arquitectura.<br />
-                    Construimos la infraestructura.<br />
-                    Integramos los sistemas.<br />
-                    Automatizamos las operaciones.<br />
-                    Incorporamos inteligencia.<br />
-                    Controlamos cada interacción.<br />
-                    Y construimos el ecosistema que la empresa necesita para evolucionar.
+                    We understand the industry.<br />
+                    We audit the process.<br />
+                    We design the architecture.<br />
+                    We build the infrastructure.<br />
+                    We integrate the systems.<br />
+                    We automate operations.<br />
+                    We incorporate intelligence.<br />
+                    We govern every interaction.<br />
+                    And we build the ecosystem the enterprise needs to evolve.
                   </p>
-                  <p style={{ color: isDark ? '#a1a1aa' : '#1d1d1f' }}>Porque cada industria tiene problemas diferentes. Pero todas tienen algo en común: <strong>procesos que pueden funcionar mejor.</strong></p>
-                  <p style={{ color: isDark ? '#a1a1aa' : '#1d1d1f' }}>GLYNNE convierte esos procesos en sistemas tecnológicos capaces de comprender información, ejecutar operaciones, conectar infraestructura y utilizar inteligencia artificial de manera controlada.</p>
+                  <p style={{ color: isDark ? '#a1a1aa' : '#1d1d1f' }}>Because every industry has different problems. Yet they all share one thing in common: <strong>processes that can work better.</strong></p>
+                  <p style={{ color: isDark ? '#a1a1aa' : '#1d1d1f' }}>GLYNNE turns those processes into technological systems capable of understanding information, executing operations, connecting infrastructure, and using artificial intelligence under strict control.</p>
                   <p style={{ fontSize: '20px', fontWeight: 500, color: isDark ? '#ffffff' : '#111111', marginTop: '32px' }}>
-                    No construimos una IA para tu empresa.<br />
-                    Construimos la infraestructura donde la IA puede trabajar para tu empresa.
+                    We do not build an AI for your company.<br />
+                    We build the infrastructure where AI can work for your company.
                   </p>
                 </div>
               </div>

@@ -8,20 +8,20 @@ import {
 } from "remotion";
 
 const PILLARS = [
-  "Infraestructura NVIDIA H100",
+  "NVIDIA H100 Infrastructure",
   "API Key",
-  "Modelos Open-Weights",
-  "Motor de Inferencia",
-  "Fine-Tuning QLoRA",
-  "Soberanía de Datos",
-  "Nube Privada Dedicada",
-  "Biblioteca de Modelos",
-  "Cero Retención de Datos",
-  "Agentes Autónomos",
-  "Chat IA",
-  "Orquestación Multi-Agente",
-  "Voz en Tiempo Real",
-  "Gobernanza de Modelos",
+  "Open-Weights Models",
+  "Inference Engine",
+  "QLoRA Fine-Tuning",
+  "Data Sovereignty",
+  "Dedicated Private Cloud",
+  "Model Library",
+  "Zero Data Retention",
+  "Autonomous Agents",
+  "AI Chat",
+  "Multi-Agent Orchestration",
+  "Real-Time Voice",
+  "Model Governance",
 ];
 
 export const PillarsWheelScene: React.FC = () => {

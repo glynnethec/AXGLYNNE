@@ -23,216 +23,216 @@ interface ModelSpec {
 
 const MODELS: ModelSpec[] = [
   {
-    tag: "/// LISTO PARA EL AISLAMIENTO DE AIRE",
-    params: "70 MIL MILLONES",
-    name: "Llama 3.3 70B Instrucciones",
-    provider: "Meta IA / GGUF cuantificado",
+    tag: "/// AIR-GAP READY",
+    params: "70 BILLION",
+    name: "Llama 3.3 70B Instruct",
+    provider: "Meta AI / Quantized GGUF",
     description:
-      "Razonamiento complejo, análisis de documentos empresariales y orquestación autónoma de flujos de trabajo en centros de datos privados.",
-    context: "128.000 tokens",
-    vram: "40 GB de VRAM (Q4) / 80 GB de VRAM (FP16)",
-    license: "Comunidad Llama 3",
-    quants: ["GGUF Q4_K_M", "Q8_0", "FP16", "EXL2 4,5 bpw"],
+      "Complex reasoning, enterprise document analysis, and autonomous workflow orchestration in private data centers.",
+    context: "128,000 tokens",
+    vram: "40 GB VRAM (Q4) / 80 GB VRAM (FP16)",
+    license: "Llama 3 Community",
+    quants: ["GGUF Q4_K_M", "Q8_0", "FP16", "EXL2 4.5 bpw"],
   },
   {
-    tag: "/// RAZONAMIENTO AVANZADO",
-    params: "70 MIL MILLONES",
-    name: "Destilador DeepSeek R1 70B",
+    tag: "/// ADVANCED REASONING",
+    params: "70 BILLION",
+    name: "DeepSeek R1 Distill 70B",
     provider: "DeepSeek AI / Unsloth Quant",
     description:
-      "Razonamiento matemático secuencial, síntesis lógica y generación automatizada de código en entornos cerrados.",
-    context: "128.000 tokens",
-    vram: "42 GB de VRAM (Q4) / Doble RTX 4090",
-    license: "Licencia MIT",
+      "Sequential mathematical reasoning, logical synthesis, and automated code generation in closed environments.",
+    context: "128,000 tokens",
+    vram: "42 GB VRAM (Q4) / Dual RTX 4090",
+    license: "MIT License",
     quants: ["GGUF Q4_K_M", "Q8_0", "GGUF Q5_K_M"],
   },
   {
-    tag: "/// RAZONAMIENTO LIGERO",
-    params: "14 MIL MILLONES",
-    name: "Destilador DeepSeek R1 14B",
+    tag: "/// LIGHTWEIGHT REASONING",
+    params: "14 BILLION",
+    name: "DeepSeek R1 Distill 14B",
     provider: "DeepSeek AI / Unsloth Quant",
     description:
-      "Extracción matemática y lógica de cadena de pensamiento local y rápida en estaciones de trabajo sin clústeres de servidores.",
-    context: "128.000 tokens",
-    vram: "10 GB de VRAM (Q4) / Una sola RTX 3060/4060",
-    license: "Licencia MIT",
+      "Fast local chain-of-thought math and logic extraction on workstations without server clusters.",
+    context: "128,000 tokens",
+    vram: "10 GB VRAM (Q4) / Single RTX 3060/4060",
+    license: "MIT License",
     quants: ["GGUF Q4_K_M", "Q8_0", "FP16"],
   },
   {
-    tag: "/// ESPECIALISTA EN CÓDIGO",
-    params: "32 MIL MILLONES",
-    name: "Instrucciones para el programador Qwen 2.5 32B",
-    provider: "Alibaba Cloud / Cuantizado",
+    tag: "/// CODE SPECIALIST",
+    params: "32 BILLION",
+    name: "Qwen 2.5 Coder 32B Instruct",
+    provider: "Alibaba Cloud / Quantized",
     description:
-      "Automatización de código, refactorización, análisis de vulnerabilidades y desarrollo interno en las instalaciones del cliente, sin dependencias de la nube.",
-    context: "128.000 tokens",
-    vram: "20 GB de VRAM (Q4) / Una sola RTX 3090/4090",
+      "Code automation, refactoring, vulnerability analysis, and on-premises internal development with zero cloud dependencies.",
+    context: "128,000 tokens",
+    vram: "20 GB VRAM (Q4) / Single RTX 3090/4090",
     license: "Apache 2.0",
     quants: ["GGUF Q4_K_M", "Q8_0", "FP16"],
   },
   {
-    tag: "/// MULTILINGÜE Y RAG",
-    params: "72 MIL MILLONES",
-    name: "Instrucciones Qwen 2.5 72B",
-    provider: "Alibaba Cloud / Cuantizado",
+    tag: "/// MULTILINGUAL & RAG",
+    params: "72 BILLION",
+    name: "Qwen 2.5 72B Instruct",
+    provider: "Alibaba Cloud / Quantized",
     description:
-      "Búsqueda RAG de alto rendimiento sobre bases de datos PDF/vectoriales propietarias en redes locales completamente aisladas.",
-    context: "128.000 tokens",
-    vram: "44 GB VRAM (Q4) / RTX 6000 Adda",
+      "High-performance RAG search over proprietary PDF/vector databases on completely isolated local networks.",
+    context: "128,000 tokens",
+    vram: "44 GB VRAM (Q4) / RTX 6000 Ada",
     license: "Apache 2.0",
     quants: ["GGUF Q4_K_M", "Q8_0", "EXL2"],
   },
   {
-    tag: "/// EMPRESA PESADA",
-    params: "123 MIL MILLONES",
-    name: "Mistral Grande 2 (123B)",
-    provider: "Mistral AI / Cuantizado",
+    tag: "/// ENTERPRISE HEAVY",
+    params: "123 BILLION",
+    name: "Mistral Large 2 (123B)",
+    provider: "Mistral AI / Quantized",
     description:
-      "Auditoría jurídica multilingüe, análisis de contratos financieros y procesamiento de datos corporativos a gran escala.",
-    context: "128.000 tokens",
-    vram: "64 GB de VRAM (Q4) / Doble A100/H100",
-    license: "Mistral Comercial / Pesos Abiertos",
+      "Multilingual legal auditing, financial contract analysis, and large-scale corporate data processing.",
+    context: "128,000 tokens",
+    vram: "64 GB VRAM (Q4) / Dual A100/H100",
+    license: "Mistral Commercial / Open-Weights",
     quants: ["GGUF Q4_K_M", "EXL2 4.0 bpw"],
   },
   {
-    tag: "/// CONVERSACIÓN DE ALTA VELOCIDAD",
-    params: "12 MIL MILLONES",
-    name: "Instrucciones del Mistral NeMo 12B",
-    provider: "Mistral AI y NVIDIA",
+    tag: "/// HIGH-SPEED CONVERSATION",
+    params: "12 BILLION",
+    name: "Mistral NeMo 12B Instruct",
+    provider: "Mistral AI & NVIDIA",
     description:
-      "Interfaz conversacional local ultrarrápida y resumen de documentos con alto nivel de contexto.",
-    context: "128.000 tokens",
-    vram: "8 GB de VRAM / GPU única para portátil",
+      "Ultra-fast local conversational interface and high-context document summarization.",
+    context: "128,000 tokens",
+    vram: "8 GB VRAM / Single laptop GPU",
     license: "Apache 2.0",
     quants: ["GGUF Q4_K_M", "Q8_0", "FP16"],
   },
   {
-    tag: "/// LOCAL EN EL DISPOSITIVO",
-    params: "14 MIL MILLONES",
-    name: "Razonamiento Phi-4 14B",
+    tag: "/// ON-DEVICE LOCAL",
+    params: "14 BILLION",
+    name: "Phi-4 14B Reasoning",
     provider: "Microsoft Research / Unsloth",
     description:
-      "Computación perimetral, ejecución local en estaciones de trabajo, auditoría de archivos locales confidenciales e integración de estaciones de trabajo móviles sin conexión.",
-    context: "16.000 tokens",
-    vram: "10 GB de VRAM (Q4) / Mac M1/M2/M3 16 GB",
-    license: "Licencia MIT",
+      "Edge computing, local workstation execution, confidential file auditing, and offline mobile workstation integration.",
+    context: "16,000 tokens",
+    vram: "10 GB VRAM (Q4) / Mac M1/M2/M3 16 GB",
+    license: "MIT License",
     quants: ["GGUF Q4_K_M", "Q8_0", "FP16"],
   },
   {
-    tag: "/// FUNDACIÓN GOOGLE",
-    params: "27 MIL MILLONES",
-    name: "Gemma 2 27B Instrucción",
+    tag: "/// GOOGLE FOUNDATION",
+    params: "27 BILLION",
+    name: "Gemma 2 27B Instruct",
     provider: "Google DeepMind",
     description:
-      "Arquitectura abierta de alta precisión de Google, optimizada para tareas analíticas, traducción y extracción estructurada.",
+      "Google's high-precision open architecture, optimized for analytical tasks, translation, and structured extraction.",
     context: "8K tokens",
-    vram: "18 GB de VRAM (Q4) / RTX 3090",
-    license: "Condiciones de uso de Gemma",
+    vram: "18 GB VRAM (Q4) / RTX 3090",
+    license: "Gemma Terms of Use",
     quants: ["GGUF Q4_K_M", "Q8_0", "FP16"],
   },
   {
-    tag: "/// EFICIENTE EN EL DISPOSITIVO",
-    params: "9 MIL MILLONES",
-    name: "Instrucción de Gemma 2 9B",
+    tag: "/// ON-DEVICE EFFICIENT",
+    params: "9 BILLION",
+    name: "Gemma 2 9B Instruct",
     provider: "Google DeepMind",
     description:
-      "Modelo abierto y compacto de Google para asistentes locales en estaciones de trabajo, enrutamiento de agentes e inferencia local de baja latencia.",
+      "Google's compact open model for local workstation assistants, agent routing, and low-latency local inference.",
     context: "8K tokens",
-    vram: "6 GB de VRAM / Mac M1 8 GB",
-    license: "Condiciones de uso de Gemma",
+    vram: "6 GB VRAM / Mac M1 8 GB",
+    license: "Gemma Terms of Use",
     quants: ["GGUF Q4_K_M", "Q8_0"],
   },
   {
-    tag: "/// COMPATIBLE CON DISPOSITIVOS MÓVILES Y EDGE",
-    params: "3 MIL MILLONES",
-    name: "Llama 3.2 3B Instrucción",
-    provider: "Meta IA / Cuantizado",
+    tag: "/// MOBILE & EDGE READY",
+    params: "3 BILLION",
+    name: "Llama 3.2 3B Instruct",
+    provider: "Meta AI / Quantized",
     description:
-      "Integración nativa de aplicaciones móviles, ejecución de IoT en el borde de la red y procesamiento local de mensajes con latencia cero.",
-    context: "128.000 tokens",
-    vram: "3 GB de VRAM / iOS y Android nativo",
-    license: "Comunidad Llama 3.2",
+      "Native mobile app integration, edge IoT execution, and zero-latency local message processing.",
+    context: "128,000 tokens",
+    vram: "3 GB VRAM / Native iOS & Android",
+    license: "Llama 3.2 Community",
     quants: ["GGUF Q4_K_M", "Q8_0", "FP16"],
   },
   {
-    tag: "/// BORDE ULTRA RÁPIDO",
-    params: "1 MIL MILLONES",
-    name: "Llama 3.2 1B Instrucción",
-    provider: "Meta IA / Cuantizado",
+    tag: "/// ULTRA-FAST EDGE",
+    params: "1 BILLION",
+    name: "Llama 3.2 1B Instruct",
+    provider: "Meta AI / Quantized",
     description:
-      "Hardware periférico ultraligero, dispositivos portátiles inteligentes y generación de texto estructurado en tiempo real.",
-    context: "128.000 tokens",
-    vram: "1,2 GB de VRAM / Dispositivos integrados",
-    license: "Comunidad Llama 3.2",
+      "Ultra-lightweight edge hardware, smart wearables, and real-time structured text generation.",
+    context: "128,000 tokens",
+    vram: "1.2 GB VRAM / Embedded devices",
+    license: "Llama 3.2 Community",
     quants: ["GGUF Q4_K_M", "Q8_0", "FP16"],
   },
   {
-    tag: "/// TRAPOS Y HERRAMIENTAS EMPRESARIALES",
-    params: "104 MIL MILLONES",
-    name: "Comando R+ (104B)",
-    provider: "Cohere AI / Cuantizado",
+    tag: "/// ENTERPRISE RAG & TOOLS",
+    params: "104 BILLION",
+    name: "Command R+ (104B)",
+    provider: "Cohere AI / Quantized",
     description:
-      "Pipelines RAG empresariales, uso de herramientas de varios pasos, llamada a funciones y automatización corporativa multilingüe.",
-    context: "128.000 tokens",
-    vram: "58 GB de VRAM (Q4) / Doble A100",
+      "Enterprise RAG pipelines, multi-step tool use, function calling, and multilingual corporate automation.",
+    context: "128,000 tokens",
+    vram: "58 GB VRAM (Q4) / Dual A100",
     license: "CC-BY-NC-4.0 / Cohere Open",
     quants: ["GGUF Q4_K_M", "Q8_0"],
   },
   {
-    tag: "/// AGENTE SIN RESTRICCIONES",
-    params: "70 MIL MILLONES",
+    tag: "/// UNRESTRICTED AGENT",
+    params: "70 BILLION",
     name: "Hermes 3 Llama 3.1 70B",
-    provider: "Investigación Nous",
+    provider: "Nous Research",
     description:
-      "Juego de roles de agente avanzado, ejecución autónoma de código, control de sistemas complejos y llamadas a funciones no alineadas.",
-    context: "128.000 tokens",
-    vram: "40 GB de VRAM (Q4) / RTX 6000",
-    license: "Comunidad Llama 3.1",
+      "Advanced agent roleplay, autonomous code execution, complex system control, and unaligned function calling.",
+    context: "128,000 tokens",
+    vram: "40 GB VRAM (Q4) / RTX 6000",
+    license: "Llama 3.1 Community",
     quants: ["GGUF Q4_K_M", "Q8_0"],
   },
   {
-    tag: "/// DISCURSO Y TRANSCRIPCIÓN",
-    params: "809 MILLONES",
-    name: "Turbo Whisper Large V3",
-    provider: "OpenAI / Puente AXGLYNNE",
+    tag: "/// SPEECH & TRANSCRIPTION",
+    params: "809 MILLION",
+    name: "Whisper Large V3 Turbo",
+    provider: "OpenAI / AXGLYNNE Bridge",
     description:
-      "Reconocimiento de voz multilingüe en tiempo real, transcripción de audio mediante agente de voz y generación de subtítulos sin conexión.",
-    context: "Transmisión de audio",
-    vram: "4 GB de VRAM / CPU en tiempo real",
-    license: "Licencia MIT",
-    quants: ["Pesos de PyTorch", "Tensores seguros", "ONNX"],
+      "Real-time multilingual speech recognition, voice-agent audio transcription, and offline subtitle generation.",
+    context: "Audio streaming",
+    vram: "4 GB VRAM / Real-time CPU",
+    license: "MIT License",
+    quants: ["PyTorch Weights", "Safetensors", "ONNX"],
   },
 ];
 
 const FEATURE_BOXES = [
   {
-    title: "SEGURIDAD AISLADA",
-    desc: "Telemetría externa cero o llamadas web",
+    title: "AIR-GAPPED SECURITY",
+    desc: "Zero external telemetry or web callbacks",
     icon: "lock",
   },
   {
-    title: "GGUF/EXL2 CUANTIFICADO",
-    desc: "Optimizado para entornos de ejecución locales vLLM y Ollama.",
+    title: "GGUF/EXL2 QUANTIZED",
+    desc: "Optimized for local vLLM and Ollama runtimes.",
     icon: "db",
   },
   {
-    title: "LICENCIAS COMERCIALES",
-    desc: "Apache 2.0, MIT y Open-Weights permisivas",
+    title: "COMMERCIAL LICENSES",
+    desc: "Permissive Apache 2.0, MIT, and Open-Weights",
     icon: "shield",
   },
   {
-    title: "REENTRENAMIENTO PRIVADO",
-    desc: "Adaptadores LoRA compatibles con QLoRA",
+    title: "PRIVATE RETRAINING",
+    desc: "QLoRA-compatible LoRA adapters",
     icon: "cpu",
   },
 ];
 
 const FILTER_TABS = [
-  "TODO",
-  "RAZONAMIENTO Y GENERAL",
-  "RAZONAMIENTO Y MATEMÁTICAS",
-  "CÓDIGO Y SOFTWARE",
-  "LIGERO Y LOCAL",
+  "ALL",
+  "REASONING & GENERAL",
+  "REASONING & MATH",
+  "CODE & SOFTWARE",
+  "LIGHTWEIGHT & LOCAL",
 ];
 
 interface WeightVariantSpec {
@@ -246,46 +246,46 @@ interface WeightVariantSpec {
 const HERMES_WEIGHT_VARIANTS: WeightVariantSpec[] = [
   {
     filename: "Hermes-3-Llama-3.1-70B-Q2_K.gguf",
-    size: "24,56 GB",
+    size: "24.56 GB",
     bits: "2-BIT",
     hardware: "CPU / 32 GB RAM",
   },
   {
     filename: "Hermes-3-Llama-3.1-70B-Q3_K_S.gguf",
-    size: "28,79 GB",
+    size: "28.79 GB",
     bits: "3-BIT",
     hardware: "GPU 32 GB / Mac Studio",
   },
   {
     filename: "Hermes-3-Llama-3.1-70B-Q3_K_M.gguf",
-    size: "31,91 GB",
+    size: "31.91 GB",
     bits: "3-BIT",
-    hardware: "Equilibrado · CPU + GPU",
+    hardware: "Balanced · CPU + GPU",
   },
   {
     filename: "Hermes-3-Llama-3.1-70B-IQ4_XS.gguf",
-    size: "35,33 GB",
+    size: "35.33 GB",
     bits: "4-BIT",
-    hardware: "Alta eficiencia · 40 GB VRAM",
+    hardware: "High efficiency · 40 GB VRAM",
   },
   {
     filename: "Hermes-3-Llama-3.1-70B-Q4_K_M.gguf",
-    size: "39,60 GB",
+    size: "39.60 GB",
     bits: "4-BIT",
-    hardware: "Recomendado · RTX 4090 / A100",
+    hardware: "Recommended · RTX 4090 / A100",
     recommended: true,
   },
   {
     filename: "Hermes-3-Llama-3.1-70B-Q5_K_M.gguf",
-    size: "48,20 GB",
+    size: "48.20 GB",
     bits: "5-BIT",
-    hardware: "Alta precisión · 64 GB VRAM",
+    hardware: "High precision · 64 GB VRAM",
   },
   {
     filename: "Hermes-3-Llama-3.1-70B-Q8_0.gguf",
-    size: "74,98 GB",
+    size: "74.98 GB",
     bits: "8-BIT",
-    hardware: "Calidad máxima · Clúster 80 GB",
+    hardware: "Maximum quality · 80 GB Cluster",
   },
 ];
 
@@ -405,7 +405,7 @@ const ModelCard: React.FC<ModelCardProps> = ({
             gap: 8,
           }}
         >
-          <span style={{ color: "#71717A" }}>{"CONTEXTO //"}</span>
+          <span style={{ color: "#71717A" }}>{"CONTEXT //"}</span>
           <span
             style={{
               color: "#111111",
@@ -424,7 +424,7 @@ const ModelCard: React.FC<ModelCardProps> = ({
           }}
         >
           <span style={{ color: "#71717A", flexShrink: 0 }}>
-            {"VRAM MÍNIMA //"}
+            {"MIN VRAM //"}
           </span>
           <span
             style={{
@@ -443,7 +443,7 @@ const ModelCard: React.FC<ModelCardProps> = ({
             gap: 8,
           }}
         >
-          <span style={{ color: "#71717A" }}>{"LICENCIA //"}</span>
+          <span style={{ color: "#71717A" }}>{"LICENSE //"}</span>
           <span
             style={{
               color: "#111111",
@@ -502,7 +502,7 @@ const ModelCard: React.FC<ModelCardProps> = ({
           }}
         >
           <span>↓</span>
-          <span>DESCARGAR PESOS</span>
+          <span>DOWNLOAD WEIGHTS</span>
         </div>
         <div
           style={{
@@ -774,7 +774,7 @@ export const ImageGeneratorGalleryScene: React.FC = () => {
                     marginBottom: 8,
                   }}
                 >
-                  {"/// DEPÓSITO DE PESOS ABIERTOS DE AXGLYNNE"}
+                  {"/// AXGLYNNE OPEN-WEIGHTS REPOSITORY"}
                 </div>
 
                 <div
@@ -788,7 +788,7 @@ export const ImageGeneratorGalleryScene: React.FC = () => {
                     maxWidth: 1120,
                   }}
                 >
-                  BIBLIOTECA DE MODELOS DE PESOS ABIERTOS
+                  OPEN-WEIGHTS MODEL LIBRARY
                 </div>
 
                 <p
@@ -800,12 +800,11 @@ export const ImageGeneratorGalleryScene: React.FC = () => {
                     color: "#52525B",
                   }}
                 >
-                  Acceda a modelos base de ponderación abierta para empresas
-                  (formatos GGUF de 4 bits/8 bits, FP16 y EXL2) para
-                  implementaciones 100 % sin conexión, aisladas de la red y en
-                  centros de datos cerrados. Ejecute IA de alto rendimiento en su
-                  hardware privado sin conexión a internet externa ni fugas de
-                  datos.
+                  Access enterprise open-weights foundation models (4-bit/8-bit
+                  GGUF, FP16, and EXL2 formats) for 100% offline, air-gapped,
+                  closed-datacenter deployments. Run high-performance AI on your
+                  private hardware with no external internet connection or data
+                  leaks.
                 </p>
               </div>
 
@@ -953,7 +952,7 @@ export const ImageGeneratorGalleryScene: React.FC = () => {
                     <circle cx="11" cy="11" r="8" />
                     <path d="M21 21l-4.35-4.35" />
                   </svg>
-                  <span>PESOS DEL MODELO DE BÚSQUEDA...</span>
+                  <span>SEARCH MODEL WEIGHTS...</span>
                 </div>
               </div>
 
@@ -1094,7 +1093,7 @@ export const ImageGeneratorGalleryScene: React.FC = () => {
                           marginBottom: 6,
                         }}
                       >
-                        {"/// PUENTE BACKEND GLYNNE // INSPECTOR DE PESOS"}
+                        {"/// GLYNNE BACKEND BRIDGE // WEIGHTS INSPECTOR"}
                       </div>
                       <div
                         style={{
@@ -1117,7 +1116,7 @@ export const ImageGeneratorGalleryScene: React.FC = () => {
                           letterSpacing: "0.04em",
                         }}
                       >
-                        {"REPOSITORIO // NousResearch/Hermes-3-Llama-3.1-70B-GGUF"}
+                        {"REPOSITORY // NousResearch/Hermes-3-Llama-3.1-70B-GGUF"}
                       </div>
                     </div>
                     <div
@@ -1151,9 +1150,9 @@ export const ImageGeneratorGalleryScene: React.FC = () => {
                       color: "#52525B",
                     }}
                   >
-                    Selecciona los pesos cuantizados (2-bit a 8-bit) ajustados a
-                    tu GPU, CPU o RAM disponible para transmitir descargas de
-                    alta velocidad a través del puente GLYNNE.
+                    Select quantized weights (2-bit to 8-bit) tuned to your
+                    available GPU, CPU, or RAM to stream high-speed downloads
+                    through the GLYNNE bridge.
                   </p>
 
                   {/* Quantized Weight Variants List */}
@@ -1250,7 +1249,7 @@ export const ImageGeneratorGalleryScene: React.FC = () => {
                                 letterSpacing: "0.04em",
                               }}
                             >
-                              {`TAMAÑO // ${variant.size} · ${variant.hardware}`}
+                              {`SIZE // ${variant.size} · ${variant.hardware}`}
                             </div>
                           </div>
 
@@ -1282,7 +1281,7 @@ export const ImageGeneratorGalleryScene: React.FC = () => {
                           >
                             <span>{isRowDownloading ? "✓" : "↓"}</span>
                             <span>
-                              {isRowDownloading ? "DESCARGANDO" : "DESCARGAR"}
+                              {isRowDownloading ? "DOWNLOADING" : "DOWNLOAD"}
                             </span>
                           </div>
                         </div>
@@ -1323,7 +1322,7 @@ export const ImageGeneratorGalleryScene: React.FC = () => {
                     color: "#6B7280",
                   }}
                 >
-                  <span>{"/// DESPLIEGUE EN CLÚSTER PRIVADO"}</span>
+                  <span>{"/// PRIVATE CLUSTER DEPLOYMENT"}</span>
                   <span
                     style={{
                       color: deployProgress >= 99 ? "#16A34A" : "#111111",
@@ -1331,7 +1330,7 @@ export const ImageGeneratorGalleryScene: React.FC = () => {
                     }}
                   >
                     {deployProgress >= 99
-                      ? "LISTO"
+                      ? "READY"
                       : `${Math.round(deployProgress)}%`}
                   </span>
                 </div>
@@ -1353,7 +1352,7 @@ export const ImageGeneratorGalleryScene: React.FC = () => {
                     marginBottom: 12,
                   }}
                 >
-                  Hermes-3-Llama-3.1-70B-Q4_K_M.gguf • 39,60 GB • Nodo Aislado
+                  Hermes-3-Llama-3.1-70B-Q4_K_M.gguf • 39.60 GB • Isolated Node
                 </div>
                 <div
                   style={{

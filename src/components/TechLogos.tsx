@@ -11,7 +11,7 @@ import { useTheme } from '@/lib/ThemeContext';
 
 const techCategories = [
   {
-    title: '⚡ Hardware & Aceleración',
+    title: '⚡ Hardware & Acceleration',
     techs: [
       { name: 'NVIDIA (CUDA & NIM)', Icon: SiNvidia, url: 'https://www.nvidia.com' },
       { name: 'PyTorch', Icon: SiPytorch, url: 'https://pytorch.org' },
@@ -23,7 +23,7 @@ const techCategories = [
     ]
   },
   {
-    title: '🧠 Modelos & Pesos Abiertos',
+    title: '🧠 Models & Open Weights',
     techs: [
       { name: 'Hugging Face', Icon: SiHuggingface, url: 'https://huggingface.co' },
       { name: 'Meta Llama', Icon: SiMeta, url: 'https://llama.meta.com' },
@@ -35,7 +35,7 @@ const techCategories = [
     ]
   },
   {
-    title: '🤖 Agentes & Orquestación',
+    title: '🤖 Agents & Orchestration',
     techs: [
       { name: 'LangChain', Icon: SiLangchain, url: 'https://www.langchain.com' },
       { name: 'LangGraph', Icon: FaNetworkWired, url: 'https://www.langchain.com/langgraph' },
@@ -244,7 +244,7 @@ export default function TechLogos() {
               color: isDark ? '#a1a1aa' : '#333333',
               margin: 0 
             }}>
-              Desde aceleración en hardware NVIDIA y kernels de entrenamiento QLoRA, hasta orquestación de agentes autónomos y bases vectoriales de alta velocidad. Implementamos el estándar técnico más avanzado de inteligencia artificial para entornos corporativos.
+              From NVIDIA hardware acceleration and QLoRA training kernels to autonomous agent orchestration and high-speed vector databases. We implement the most advanced technical AI standard for enterprise environments.
             </p>
           </div>
         </div>

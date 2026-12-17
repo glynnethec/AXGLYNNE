@@ -138,7 +138,7 @@ export default function ServexCaseStudy() {
                   <div style={{ margin: '24px auto 16px auto', width: '100%', maxWidth: '1100px', boxShadow: 'none' }}>
                     <Image 
                       src="/SERVEX/modulos.png" 
-                      alt="Módulos de Servex" 
+                      alt="Servex Modules" 
                       width={1100}
                       height={583}
                       sizes="(max-width: 1200px) 100vw, 1100px"

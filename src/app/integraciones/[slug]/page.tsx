@@ -15,15 +15,15 @@ const INTEGRATION_DETAILS: Record<string, {
 }> = {
   'whatsapp': {
     name: 'WhatsApp Business AI Integration',
-    category: 'Mensajería & Conversación',
-    desc: 'Permite desplegar agentes de chat y voz AX en números oficiales de WhatsApp Business mediante Webhooks de Meta y Supabase.',
+    category: 'Messaging & Conversation',
+    desc: 'Deploy AX chat and voice agents on official WhatsApp Business numbers using Meta Webhooks and Supabase.',
     steps: [
-      'Crea una cuenta en Meta for Developers y configura el número de WhatsApp Business.',
-      'Genera el Token de Acceso Permanente e ingrésalo en tu Panel AX GLYNNE.',
-      'Configura la URL del Webhook entrante apuntando a https://axglynne.com/api/v1/whatsapp/webhook.',
-      'Selecciona el modelo fine-tuned o el agente de voz AX que responderá las conversaciones.'
+      'Create a Meta for Developers account and configure your WhatsApp Business number.',
+      'Generate a Permanent Access Token and enter it in your AX GLYNNE Dashboard.',
+      'Set the inbound Webhook URL to https://axglynne.com/api/v1/whatsapp/webhook.',
+      'Select the fine-tuned model or AX voice agent that will handle conversations.'
     ],
-    codeSnippet: `// Ejemplo de Webhook Payload para WhatsApp API
+    codeSnippet: `// Example Webhook Payload for WhatsApp API
 POST /api/v1/whatsapp/webhook
 Headers:
   Authorization: Bearer ax_live_key_9f8d...
@@ -32,20 +32,20 @@ Body:
   "messaging_product": "whatsapp",
   "to": "+573000000000",
   "type": "text",
-  "text": { "body": "Hola, ¿en qué puedo ayudarte hoy?" }
+  "text": { "body": "Hello, how can I help you today?" }
 }`
   },
   'supabase': {
     name: 'Supabase Vector DB Integration',
-    category: 'Bases de Datos & RAG',
-    desc: 'Integra Supabase como almacenamiento primario de vectores embeddings pgvector e historial conversacional de usuarios.',
+    category: 'Databases & RAG',
+    desc: 'Integrate Supabase as your primary storage for pgvector embeddings and user conversation history.',
     steps: [
-      'Obtén la URL de tu proyecto y la Anon/Service Role Key desde el panel de Supabase.',
-      'Ejecuta el script SQL de migración provisto por AX GLYNNE para habilitar la extensión vector.',
-      'Configura la variable SUPABASE_URL y SUPABASE_ANON_KEY en la sección de Integraciones.',
-      'Vincula las colecciones RAG a tus agentes AX Chat y AX Voice.'
+      'Obtain your project URL and Anon/Service Role Key from the Supabase dashboard.',
+      'Run the migration SQL script provided by AX GLYNNE to enable the vector extension.',
+      'Configure SUPABASE_URL and SUPABASE_ANON_KEY in the Integrations section.',
+      'Link your RAG collections to your AX Chat and AX Voice agents.'
     ],
-    codeSnippet: `-- SQL de Inicialización pgvector en Supabase
+    codeSnippet: `-- pgvector Initialization SQL in Supabase
 CREATE EXTENSION IF NOT EXISTS vector;
 
 CREATE TABLE ax_embeddings (
@@ -57,12 +57,12 @@ CREATE TABLE ax_embeddings (
   },
   'twilio': {
     name: 'Twilio Voice Gateway',
-    category: 'Telefonía & VOIP',
-    desc: 'Enruta llamadas telefónicas tradicionales directamente a la esfera de voz AX Voice usando TwiML y WebSockets.',
+    category: 'Telephony & VOIP',
+    desc: 'Route traditional phone calls directly to the AX Voice sphere using TwiML and WebSockets.',
     steps: [
-      'Conecta tu Account SID y Auth Token de Twilio en el Panel de Administración.',
-      'Configura la URL de respuesta de llamadas entrantes con la dirección WebSocket de AX Voice.',
-      'Elige el motor de voz (ElevenLabs o Edge TTS) y el idioma predeterminado.'
+      'Connect your Twilio Account SID and Auth Token in the Admin Panel.',
+      'Configure the inbound call response URL with the AX Voice WebSocket address.',
+      'Choose the voice engine (ElevenLabs or Edge TTS) and default language.'
     ],
     codeSnippet: `<!-- TwiML Response Template for AX Voice Stream -->
 <Response>
@@ -73,58 +73,58 @@ CREATE TABLE ax_embeddings (
   },
   'hubspot': {
     name: 'HubSpot CRM Sync',
-    category: 'CRM & Ventas',
-    desc: 'Sincronización bidireccional de leads, resúmenes de llamadas impulsados por IA y calificación automática de prospectos.',
+    category: 'CRM & Sales',
+    desc: 'Bi-directional synchronization of leads, AI-powered call summaries, and automated prospect qualification.',
     steps: [
-      'Autoriza la aplicación privada de AX GLYNNE en tu portal de HubSpot.',
-      'Mapea los campos de contacto con las variables extraídas por el agente conversacional.',
-      'Activa la creación automática de tareas y notas de llamada tras cada interacción.'
+      'Authorize the AX GLYNNE private app in your HubSpot portal.',
+      'Map contact fields to the variables extracted by the conversational agent.',
+      'Enable automatic creation of tasks and call notes after every interaction.'
     ],
-    codeSnippet: `// Evento automático enviado a HubSpot CRM
+    codeSnippet: `// Automated event sent to HubSpot CRM
 {
   "event": "call.completed",
-  "lead_email": "cliente@empresa.com",
-  "summary": "El cliente solicitó una demo de Fine-Tuning QLoRA para 5,000 minutos.",
-  "sentiment": "Positivo",
+  "lead_email": "client@company.com",
+  "summary": "The client requested a QLoRA Fine-Tuning demo for 5,000 minutes.",
+  "sentiment": "Positive",
   "score": 92
 }`
   },
   'python-sdk': {
     name: 'AX Python SDK Integration',
-    category: 'Desarrolladores & SDKs',
-    desc: 'SDK oficial en Python para científicos de datos e ingenieros de IA. Entrena adaptadores QLoRA y ejecuta inferencias.',
+    category: 'Developers & SDKs',
+    desc: 'Official Python SDK for data scientists and AI engineers. Train QLoRA adapters and run inference.',
     steps: [
-      'Instala el paquete mediante pip: pip install axglynne-sdk.',
-      'Inicializa el cliente con tu clave API.',
-      'Carga tu dataset en formato JSONL y lanza la tarea de Fine-Tuning en la GPU remota.'
+      'Install the package via pip: pip install axglynne-sdk.',
+      'Initialize the client with your API key.',
+      'Upload your JSONL dataset and launch the Fine-Tuning job on the remote GPU.'
     ],
     codeSnippet: `from axglynne import AXClient
 
 client = AXClient(api_key="ax_live_key_9f8d...")
 
-# Iniciar entrenamiento QLoRA
+# Start QLoRA training
 job = client.trainer.create_job(
     base_model="unsloth/Qwen2.5-1.5B-Instruct",
     dataset_path="./dataset.jsonl",
     epochs=3
 )
-print(f"Job iniciado con ID: {job.id}")`
+print(f"Job started with ID: {job.id}")`
   },
   'rest-api': {
     name: 'AX REST & Webhooks API',
     category: 'APIs & Webhooks',
-    desc: 'API RESTful completa con soporte para Server-Sent Events (SSE) y llamadas síncronas de baja latencia.',
+    desc: 'Full RESTful API with support for Server-Sent Events (SSE) and low-latency synchronous calls.',
     steps: [
-      'Genera tus credenciales API en el Panel AX.',
-      'Usa el endpoint POST /v1/chat/completions para respuestas de texto.',
-      'Suscríbete a eventos de Webhooks para notificaciones en segundo plano.'
+      'Generate your API credentials in the AX Dashboard.',
+      'Use the POST /v1/chat/completions endpoint for text responses.',
+      'Subscribe to Webhook events for background notifications.'
     ],
     codeSnippet: `curl -X POST https://axglynne.com/api/v1/chat/completions \\
   -H "Authorization: Bearer ax_live_key_9f8d..." \\
   -H "Content-Type: application/json" \\
   -d '{
     "model": "ax-qwen-2.5-custom",
-    "messages": [{"role": "user", "content": "Hola AX"}]
+    "messages": [{"role": "user", "content": "Hello AX"}]
   }'`
   }
 };
@@ -169,7 +169,7 @@ export default async function IntegrationDetailPage({ params }: PageProps) {
             }}
           >
             <FaArrowLeft size={12} />
-            Volver al Catálogo de Integraciones
+            Back to Integrations Catalog
           </Link>
 
           <div style={{
@@ -202,7 +202,7 @@ export default async function IntegrationDetailPage({ params }: PageProps) {
             </p>
 
             <h3 style={{ fontSize: '20px', fontWeight: 700, marginBottom: '20px' }}>
-              Pasos para la Configuración
+              Configuration Steps
             </h3>
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: '14px', marginBottom: '40px' }}>
@@ -215,7 +215,7 @@ export default async function IntegrationDetailPage({ params }: PageProps) {
             </div>
 
             <h3 style={{ fontSize: '20px', fontWeight: 700, marginBottom: '16px', display: 'flex', alignItems: 'center', gap: '10px' }}>
-              <FaCode /> Código / Payload de Integración
+              <FaCode /> Integration Code / Payload
             </h3>
 
             <pre style={{

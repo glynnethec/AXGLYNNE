@@ -16,14 +16,14 @@ interface LinPromptSectionProps {
 
 const LIN_PROMPT_TEXT = {
   es: {
-    tag: "AXGLYNNE // ASESOR DE ARQUITECTURA",
-    title: "Razonamiento de IA Empresarial",
-    description: "Consulta directamente a AX sobre automatización B2B, modelos abiertos o entrenamiento QLoRA.",
-    placeholder: 'Escribe tu consulta sobre arquitectura, modelos o automatización...',
+    tag: "AXGLYNNE // ARCHITECTURE ADVISOR",
+    title: "Enterprise AI Reasoning",
+    description: "Ask AX directly about B2B automation, open-weights models, or custom QLoRA deployment.",
+    placeholder: 'Ask AX about architecture, open models, or automation...',
     tags: [
-      { label: '/ automatizacion-b2b', prompt: '¿Cómo automatizar flujos operativos complejos bajo control determinista?' },
-      { label: '/ modelos-abiertos', prompt: '¿Cómo descargar y ejecutar modelos GGUF en local desde Model Library?' },
-      { label: '/ fine-tuning-qlora', prompt: '¿Cómo entrenar un modelo propio con mis documentos usando QLoRA?' }
+      { label: '/ enterprise-b2b', prompt: 'How does GLYNNE automate mission-critical workflows under deterministic control?' },
+      { label: '/ open-weights', prompt: 'How can I download and run local GGUF weights from the Model Library?' },
+      { label: '/ qlora-training', prompt: 'How do I fine-tune a custom model on private documents with QLoRA?' }
     ]
   },
   en: {
@@ -42,7 +42,7 @@ const LIN_PROMPT_TEXT = {
 export default function LinPromptSection({
   customTitle,
   customDescription,
-  lang = 'es'
+  lang = 'en'
 }: LinPromptSectionProps = {}) {
   const t = LIN_PROMPT_TEXT[lang];
   customTitle = customTitle ?? t.title;
@@ -478,7 +478,7 @@ export default function LinPromptSection({
               <button
                 type="button"
                 onClick={() => router.push('/AX_voice')}
-                title="Ir a AX Voice"
+                title="Go to AX Voice"
                 style={{
                   background: isDark ? '#2c2c2e' : '#e5e7eb',
                   border: isDark ? '1px solid rgba(255,255,255,0.05)' : '1px solid rgba(0,0,0,0.06)',

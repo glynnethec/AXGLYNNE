@@ -757,9 +757,9 @@ export const HairlineAiMcpScene: React.FC = () => {
           [168, 240],
         ]}
         baseDuration={baseDuration}
-        step="01 · IA INTEGRADA"
-        headline="Ahora sí: integras la IA"
-        caption="Operando con tu lógica de negocio y tus propios datos."
+        step="01 · INTEGRATED AI"
+        headline="Now you integrate AI"
+        caption="Operating with your business logic and your own data."
       >
         <Cabinet play={false} theme="light" intensity={0.8} style={figureStyle} />
       </FloatingFigure>
@@ -773,9 +773,9 @@ export const HairlineAiMcpScene: React.FC = () => {
         dockFrame={146}
         dimWindows={[[168, 240]]}
         baseDuration={baseDuration}
-        step="02 · HERRAMIENTAS COMPETENTES"
-        headline="Revolucionas la operación"
-        caption="Capa MCP orquestando herramientas para máxima eficiencia."
+        step="02 · CAPABLE TOOLS"
+        headline="Transform your operations"
+        caption="MCP layer orchestrating tools for maximum efficiency."
       >
         <Branches play={false} theme="light" intensity={0.8} style={figureStyle} />
       </FloatingFigure>
@@ -788,9 +788,9 @@ export const HairlineAiMcpScene: React.FC = () => {
         enterFrame={168}
         dockFrame={228}
         baseDuration={baseDuration}
-        step="03 · MENOR COSTO Y CONTROL"
-        headline="Minimizas costos bajo tus normas"
-        caption="Infraestructura independiente, segura y 100 % autónoma."
+        step="03 · LOWER COST & CONTROL"
+        headline="Minimize costs under your rules"
+        caption="Independent, secure, and 100% autonomous infrastructure."
       >
         <Padlock play={false} theme="light" intensity={0.8} style={figureStyle} />
       </FloatingFigure>

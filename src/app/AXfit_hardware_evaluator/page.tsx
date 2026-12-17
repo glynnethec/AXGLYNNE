@@ -38,31 +38,31 @@ interface SetupStep {
 const CLI_COMMANDS = [
   {
     cmd: 'glynne-ax-fit',
-    desc: 'Audita tu CPU, RAM libre, GPU/VRAM y ancho de banda; evalúa 30 modelos open-source con su % de memoria y muestra el diagnóstico completo.',
+    desc: 'Audits your CPU, free RAM, GPU/VRAM, and bandwidth; evaluates 30 open-source models with their memory % and displays the full diagnostic.',
   },
   {
     cmd: 'glynne-ax-fit recommend --use-case coding',
-    desc: 'Filtra recomendaciones por especialidad (--use-case coding | reasoning | chat).',
+    desc: 'Filters recommendations by specialty (--use-case coding | reasoning | chat).',
   },
   {
     cmd: 'glynne-ax-fit search deepseek',
-    desc: 'Busca repositorios GGUF en tiempo real a través del puente GLYNNE Bridge.',
+    desc: 'Searches GGUF repositories in real time through the GLYNNE Bridge.',
   },
   {
     cmd: 'glynne-ax-fit download qwen2.5-coder-7b-instruct-q8_0.gguf',
-    desc: 'Descarga el archivo .gguf óptimo directamente desde el proxy de alta velocidad de GLYNNE.',
+    desc: 'Downloads the optimal .gguf file directly from the high-speed GLYNNE proxy.',
   },
   {
     cmd: 'glynne-ax-fit open',
-    desc: 'Abre https://axglynne.com/Librarymodel directamente en tu navegador.',
+    desc: 'Opens https://axglynne.com/Librarymodel directly in your browser.',
   },
   {
     cmd: 'glynne-ax-fit doctor',
-    desc: 'Muestra el reporte técnico de hardware, instrucciones SIMD, ancho de banda y runtimes detectados (Ollama / llama.cpp).',
+    desc: 'Displays the technical hardware report, SIMD instructions, bandwidth, and detected runtimes (Ollama / llama.cpp).',
   },
   {
     cmd: 'glynne-ax-fit --json',
-    desc: 'Exporta perfil de hardware, puntajes de modelos y diagnóstico en formato JSON.',
+    desc: 'Exports hardware profile, model scores, and diagnostics in JSON format.',
   },
 ];
 
@@ -90,31 +90,31 @@ export default function AXFitHardwareEvaluatorPage() {
     {
       id: 'mac-1',
       stepNum: '01',
-      title: 'Instalar pipx (gestor aislado de herramientas CLI)',
+      title: 'Install pipx (isolated CLI tool manager)',
       command: 'brew install pipx',
-      why: 'pipx crea una burbuja aislada para glynne-ax-fit para que sus librerías nunca choquen ni ensucien el Python de tu Mac ni otros proyectos.',
-      extraNote: '¿Sin Homebrew? Ejecuta: python3 -m pip install --user pipx',
+      why: 'pipx creates an isolated environment for glynne-ax-fit so its libraries never conflict with or clutter your Mac Python installation or other projects.',
+      extraNote: 'No Homebrew? Run: python3 -m pip install --user pipx',
     },
     {
       id: 'mac-2',
       stepNum: '02',
-      title: 'Registrar el comando en tu sistema y recargar la terminal',
+      title: 'Register the command in your system and reload the terminal',
       command: 'pipx ensurepath && source ~/.zshrc',
-      why: 'pipx ensurepath guarda la ruta ~/.local/bin (donde se guarda glynne-ax-fit) dentro de tu archivo ~/.zshrc para que macOS reconozca el comando desde cualquier carpeta. source ~/.zshrc recarga esa configuración al instante sin tener que cerrar y abrir la terminal.',
+      why: 'pipx ensurepath adds ~/.local/bin (where glynne-ax-fit is installed) to your ~/.zshrc file so macOS recognizes the command from any folder. source ~/.zshrc reloads that configuration immediately without restarting your terminal.',
     },
     {
       id: 'mac-3',
       stepNum: '03',
-      title: 'Instalar glynne-ax-fit desde GLYNNE Core',
+      title: 'Install glynne-ax-fit from GLYNNE Core',
       command: `pipx install ${pkgUrl}`,
-      why: 'Descarga el paquete ligero de GLYNNE (~12 KB) directamente desde nuestro servidor hacia tu Mac para que pueda inspeccionar tu hardware físico localmente.',
+      why: 'Downloads the lightweight GLYNNE package (~12 KB) directly from our server to your Mac so it can inspect your physical hardware locally.',
     },
     {
       id: 'mac-4',
       stepNum: '04',
-      title: 'Ejecutar el evaluador de hardware y modelos',
+      title: 'Run the hardware and model evaluator',
       command: 'glynne-ax-fit',
-      why: 'Escanea tu chip Apple Silicon / CPU, RAM libre, memoria unificada Metal y ancho de banda, y te dice exactamente qué modelos de /Librarymodel corren y en qué cuantización .gguf.',
+      why: 'Scans your Apple Silicon / CPU chip, free RAM, Metal unified memory, and bandwidth, and tells you exactly which /Librarymodel models run and in which .gguf quantization.',
     },
   ];
 
@@ -145,7 +145,7 @@ export default function AXFitHardwareEvaluatorPage() {
               </Link>
               <span className="axfit-pill-btn">
                 <FiShield size={12} />
-                <span>Utilidad CLI · Panel GLYNNE</span>
+                <span>CLI Utility · GLYNNE Panel</span>
               </span>
             </div>
 
@@ -161,77 +161,77 @@ export default function AXFitHardwareEvaluatorPage() {
             hideCard={true}
             hideOrbCard={true}
             customTitle="AX-FIT Hardware Evaluator"
-            customDescription="Herramienta de respaldo por línea de comandos (CLI) desarrollada con tecnología propia de GLYNNE para auditar tu computadora física—CPU, RAM libre, GPU/VRAM y ancho de banda real—y determinar exactamente qué modelos de /Librarymodel funcionan en tu sistema, cuánto porcentaje de memoria ocupan y en qué cuantización .gguf."
-            primaryButtonText="Explorar Open-Weights Library"
+            customDescription="Command-line utility (CLI) built with GLYNNE's proprietary technology to audit your physical machine—CPU, free RAM, GPU/VRAM, and real bandwidth—and determine exactly which models from /Librarymodel work on your system, how much memory percentage they use, and in which .gguf quantization."
+            primaryButtonText="Explore Open-Weights Library"
             primaryButtonUrl="/Librarymodel"
           />
 
-          {/* Cómo funciona (Frosted Glass Card estilo Servex) */}
+          {/* How it works (Servex-style Frosted Glass Card) */}
           <section className="axfit-card">
             <div className="axfit-status-row">
               <div className="axfit-status-dot" />
               <p className="axfit-eyebrow">GLYNNE Autonomous Hardware Audit</p>
             </div>
-            <h2 className="axfit-section-title">Qué es y cómo funciona</h2>
+            <h2 className="axfit-section-title">What it is & how it works</h2>
             <p className="axfit-subtitle">
-              Antes de descargar gigabytes de pesos o sufrir errores de memoria (OOM),{' '}
-              <code style={{ fontFamily: 'monospace' }}>glynne-ax-fit</code> analiza tu hardware localmente y cruza tu
-              capacidad real contra 30 modelos open-source del mercado (de 1B a 123B, densos y MoE).
+              Before downloading gigabytes of weights or hitting out-of-memory (OOM) errors,{' '}
+              <code style={{ fontFamily: 'monospace' }}>glynne-ax-fit</code> analyzes your hardware locally and benchmarks your
+              real capacity against 30 open-source models on the market (from 1B to 123B, dense and MoE).
             </p>
 
             <div className="axfit-grid-4">
               <div className="axfit-subcard">
                 <div className="axfit-subcard-head">
                   <FiCpu size={16} />
-                  <span>1. Escaneo Local</span>
+                  <span>1. Local Scan</span>
                 </div>
                 <p className="axfit-subcard-text">
-                  Inspecciona CPU, extensiones SIMD, RAM libre real, GPU/VRAM (NVIDIA, AMD, Apple Silicon) y mide el
-                  ancho de banda efectivo de memoria en GB/s.
+                  Inspects CPU, SIMD extensions, actual free RAM, GPU/VRAM (NVIDIA, AMD, Apple Silicon), and measures
+                  effective memory bandwidth in GB/s.
                 </p>
               </div>
               <div className="axfit-subcard">
                 <div className="axfit-subcard-head">
                   <FiLayers size={16} />
-                  <span>2. 30+ Modelos</span>
+                  <span>2. 30+ Models</span>
                 </div>
                 <p className="axfit-subcard-text">
-                  Cruza tu hardware contra 30 modelos open-source (1B a 123B, densos y MoE) y sus archivos{' '}
-                  <code style={{ fontFamily: 'monospace' }}>.gguf</code> reales de{' '}
+                  Evaluates your hardware against 30 open-source models (1B to 123B, dense and MoE) and their actual{' '}
+                  <code style={{ fontFamily: 'monospace' }}>.gguf</code> files from{' '}
                   <Link href="/Librarymodel" style={{ textDecoration: 'underline' }}>/Librarymodel</Link>.
                 </p>
               </div>
               <div className="axfit-subcard">
                 <div className="axfit-subcard-head">
                   <FiActivity size={16} />
-                  <span>3. Cálculo de % y Bits</span>
+                  <span>3. % & Bit Calculation</span>
                 </div>
                 <p className="axfit-subcard-text">
-                  Calcula <code style={{ fontFamily: 'monospace' }}>Peso + KV Cache + Overhead</code>, muestra el{' '}
-                  <strong>Mem%</strong> exacto y selecciona la cuantización óptima sin causar OOM.
+                  Calculates <code style={{ fontFamily: 'monospace' }}>Weights + KV Cache + Overhead</code>, displays exact{' '}
+                  <strong>Mem%</strong>, and selects the optimal quantization without causing OOM.
                 </p>
               </div>
               <div className="axfit-subcard">
                 <div className="axfit-subcard-head">
                   <FiZap size={16} />
-                  <span>4. Ecosistema GLYNNE</span>
+                  <span>4. GLYNNE Ecosystem</span>
                 </div>
                 <p className="axfit-subcard-text">
-                  Permite descargar el <code style={{ fontFamily: 'monospace' }}>.gguf</code> directo, integrarlo con
-                  nuestra API gratuita o reentrenarlo con <strong>QLoRA GLYNNE</strong>.
+                  Allows direct <code style={{ fontFamily: 'monospace' }}>.gguf</code> downloads, integration with
+                  our free API, or fine-tuning with <strong>GLYNNE QLoRA</strong>.
                 </p>
               </div>
             </div>
           </section>
 
-          {/* Paso a Paso exclusivo para macOS */}
+          {/* Step-by-Step exclusive for macOS */}
           <section className="axfit-card">
             <div className="axfit-os-header">
               <div>
-                <p className="axfit-eyebrow">INSTALACIÓN PASO A PASO · MACOS</p>
-                <h2 className="axfit-section-title">Cómo instalar y ejecutar en tu Mac</h2>
+                <p className="axfit-eyebrow">STEP-BY-STEP INSTALLATION · MACOS</p>
+                <h2 className="axfit-section-title">How to install and run on your Mac</h2>
                 <p className="axfit-subcard-text">
-                  Diseñado para macOS (Apple Silicon M1–M5 e Intel). Cada paso explica qué hace el comando y por qué es necesario:
+                  Designed for macOS (Apple Silicon M1–M5 and Intel). Each step explains what the command does and why it is needed:
                 </p>
               </div>
 
@@ -245,7 +245,7 @@ export default function AXFitHardwareEvaluatorPage() {
               {macSteps.map((step) => (
                 <div key={step.id} className="axfit-step-card">
                   <div className="axfit-step-head">
-                    <span className="axfit-step-badge">PASO {step.stepNum}</span>
+                    <span className="axfit-step-badge">STEP {step.stepNum}</span>
                     <h3 className="axfit-step-title">{step.title}</h3>
                   </div>
 
@@ -255,7 +255,7 @@ export default function AXFitHardwareEvaluatorPage() {
                       type="button"
                       onClick={() => handleCopy(step.id, step.command)}
                       className="axfit-copy-btn"
-                      title="Copiar comando"
+                      title="Copy command"
                     >
                       {copiedId === step.id ? <FiCheck size={15} /> : <FiCopy size={15} />}
                     </button>
@@ -282,11 +282,11 @@ export default function AXFitHardwareEvaluatorPage() {
             <section className="axfit-card">
               <div className="axfit-subcard-head" style={{ fontSize: '18px' }}>
                 <FiHardDrive size={18} />
-                <span>Comandos disponibles</span>
+                <span>Available commands</span>
               </div>
               <p className="axfit-subcard-text" style={{ marginTop: '6px' }}>
-                Una vez instalado <code style={{ fontFamily: 'monospace' }}>glynne-ax-fit</code>, puedes usar cualquiera de
-                estos comandos:
+                Once <code style={{ fontFamily: 'monospace' }}>glynne-ax-fit</code> is installed, you can use any of
+                these commands:
               </p>
 
               <div className="axfit-cmd-list">
@@ -298,7 +298,7 @@ export default function AXFitHardwareEvaluatorPage() {
                         type="button"
                         onClick={() => handleCopy(item.cmd, item.cmd)}
                         className="axfit-copy-btn"
-                        title="Copiar comando"
+                        title="Copy command"
                       >
                         {copiedId === item.cmd ? <FiCheck size={13} /> : <FiCopy size={13} />}
                       </button>
@@ -312,40 +312,40 @@ export default function AXFitHardwareEvaluatorPage() {
             <section className="axfit-card">
               <div className="axfit-subcard-head" style={{ fontSize: '18px', marginBottom: '16px' }}>
                 <FiTerminal size={18} />
-                <span>Ejemplo de salida en terminal</span>
+                <span>Sample terminal output</span>
               </div>
 
               <pre className="axfit-terminal-pre">
-{`╭─────────── GLYNNE AX-FIT v0.1.0 · INSPECTOR DE HARDWARE ───────────╮
-│ Sistema: Darwin arm64 | CPU: Apple M5 Pro (18C/18T · NEON)         │
-│ RAM: 24.0 GB total (5.5 GB libres) | BW RAM: ~25.3 GB/s            │
+{`╭─────────── GLYNNE AX-FIT v0.1.0 · HARDWARE INSPECTOR ──────────────╮
+│ System: Darwin arm64 | CPU: Apple M5 Pro (18C/18T · NEON)          │
+│ RAM: 24.0 GB total (5.5 GB free) | RAM BW: ~25.3 GB/s              │
 │ GPU: Apple M5 Pro (Unified Metal) · 18.0 GB (~100 GB/s)            │
-│ Runtimes locales: ollama                                           │
+│ Local runtimes: ollama                                             │
 ╰────────────────────────────────────────────────────────────────────╯
-Evaluación Open-Weights (30 modelos · 8 Óptimos · 19 Ajustados · 3 OOM)
-Modelo               Cuant.   Peso   Mem%  Modo  Ctx  tok/s Score Estado
+Open-Weights Evaluation (30 models · 8 Optimal · 19 Tight · 3 OOM)
+Model                Quant.  Size   Mem%  Mode  Ctx  tok/s Score Status
 ─────────────────────────────────────────────────────────────────────────
-DeepSeek V2 Lite MoE Q8_0    16.7G   100%  VRAM  8K    21.5   84  ÓPTIMO
-Qwen 2.5 Coder 7B    Q8_0     8.1G    49%  VRAM  8K     6.8   77  AJUSTADO
-Llama 3.2 3B         Q8_0     3.4G    23%  VRAM  8K    16.1   76  ÓPTIMO
-Phi-4 14B Reasoning  Q8_0    15.6G    91%  VRAM  8K     3.5   74  AJUSTADO
-Qwen 2.5 Coder 32B   Q3_K_M  15.9G    96%  VRAM  8K     3.5   69  AJUSTADO
-Llama 3.3 70B        IQ1_M   15.6G    97%  VRAM  8K     3.5   59  AJUSTADO
-Qwen 2.5 72B         Q3_K_M  35.1G   202%  OOM   4K      -     -  NO CABE
+DeepSeek V2 Lite MoE Q8_0    16.7G   100%  VRAM  8K    21.5   84  OPTIMAL
+Qwen 2.5 Coder 7B    Q8_0     8.1G    49%  VRAM  8K     6.8   77  TIGHT
+Llama 3.2 3B         Q8_0     3.4G    23%  VRAM  8K    16.1   76  OPTIMAL
+Phi-4 14B Reasoning  Q8_0    15.6G    91%  VRAM  8K     3.5   74  TIGHT
+Qwen 2.5 Coder 32B   Q3_K_M  15.9G    96%  VRAM  8K     3.5   69  TIGHT
+Llama 3.3 70B        IQ1_M   15.6G    97%  VRAM  8K     3.5   59  TIGHT
+Qwen 2.5 72B         Q3_K_M  35.1G   202%  OOM   4K      -     -  NO FIT
 
-╭────────────────── DIAGNÓSTICO INTELIGENTE GLYNNE ──────────────────╮
-│ Tu mejor opción equilibrada hoy es DeepSeek V2 Lite (16B MoE) en   │
-│ Q8_0 (16.70 GB), logrando ~21.5 tok/s con contexto de 8192 tokens. │
+╭────────────────── GLYNNE SMART DIAGNOSTICS ────────────────────────╮
+│ Your best balanced option today is DeepSeek V2 Lite (16B MoE) in   │
+│ Q8_0 (16.70 GB), achieving ~21.5 tok/s with an 8192-token context. │
 │ 1. glynne-ax-fit download DeepSeek-V2-Lite-Chat-Q8_0.gguf          │
 │ 2. ollama create glynne-local -f Modelfile && ollama run ...       │
 ╰────────────────────────────────────────────────────────────────────╯
-╭─────── ECOSISTEMA GLYNNE · API GRATUITA & REENTRENAMIENTO QLORA ───╮
-│ • API Gratuita: https://axglynne.com/models_provider               │
+╭─────── GLYNNE ECOSYSTEM · FREE API & QLORA FINE-TUNING ────────────╮
+│ • Free API: https://axglynne.com/models_provider                   │
 │ • QLoRA GLYNNE: https://axglynne.com/Create_you_GLYNNE_model       │
 ╰────────────────────────────────────────────────────────────────────╯
-╭────────────────── BIBLIOTECA OPEN-WEIGHTS GLYNNE ──────────────────╮
-│ https://axglynne.com/Librarymodel    [  ↗ ABRIR LIBRARYMODEL  ]    │
-│ Haz Cmd+Click / Click en el botón o ejecuta: glynne-ax-fit open    │
+╭────────────────── GLYNNE OPEN-WEIGHTS LIBRARY ─────────────────────╮
+│ https://axglynne.com/Librarymodel    [  ↗ OPEN LIBRARYMODEL  ]     │
+│ Cmd+Click / Click the button or run: glynne-ax-fit open            │
 ╰────────────────────────────────────────────────────────────────────╯`}
               </pre>
             </section>

@@ -226,8 +226,8 @@ export default function HomeNvidiaInfraSection() {
             <strong style={{ color: textColor, fontWeight: 500 }}> model APIs </strong>
             and enterprise
             <strong style={{ color: textColor, fontWeight: 500 }}> custom Fine-Tuning workflows </strong>
-            run directly on <strong style={{ color: textColor, fontWeight: 600 }}>NVIDIA H100 SXM5</strong> supercomputing architecture,
-            delivering minimal latency, industrial thermal headroom, and secure data isolation.
+            are orchestrated on dedicated <strong style={{ color: textColor, fontWeight: 600 }}>NVIDIA H100 SXM5</strong> bare-metal &amp; private-cloud clusters,
+            delivering minimal latency, predictable throughput, and secure data isolation.
           </p>
         </div>
 
