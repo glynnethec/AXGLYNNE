@@ -5,7 +5,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { AbsoluteFill } from 'remotion';
 import { Player } from '@remotion/player';
-import { FiArrowUpRight, FiMessageSquare } from 'react-icons/fi';
+import { FiArrowUpRight, FiMessageSquare, FiCompass, FiShield, FiCpu, FiServer } from 'react-icons/fi';
 import { HairlineIndustryRevolutionScene } from '@/app/Methodology/components/harness_ai_video/compositions/elevenlabs/HairlineMapScenes';
 
 const DarkBackdropFrame: React.FC = () => (
@@ -67,20 +67,22 @@ export default function HomeMethodologyBanner() {
       ref={sectionRef}
       id="glynne-methodology-banner"
       style={{
-        width: '90vw',
-        maxWidth: '90vw',
-        margin: '4.5rem auto',
+        width: '100%',
+        maxWidth: '100%',
+        margin: '0',
         position: 'relative',
         minHeight: '78vh',
-        backgroundColor: '#0b0b0d',
+        backgroundColor: '#000000',
         color: '#f5f5f7',
-        borderRadius: '20px',
-        border: '1px solid rgba(255, 255, 255, 0.14)',
+        borderRadius: '0',
+        borderTop: '1px solid rgba(255, 255, 255, 0.14)',
+        borderBottom: '1px solid rgba(255, 255, 255, 0.14)',
+        padding: '0 clamp(20px, 4.5vw, 64px)',
+        boxSizing: 'border-box',
         overflow: 'hidden',
         display: 'flex',
         flexDirection: 'column',
         justifyContent: 'space-between',
-        boxShadow: '0 30px 90px rgba(0, 0, 0, 0.45)',
       }}
     >
       {/* Subtle Live Methodology Video Texture (Desktop >= 800px only) */}
@@ -92,7 +94,7 @@ export default function HomeMethodologyBanner() {
           style={{
             position: 'absolute',
             inset: 0,
-            opacity: 0.14,
+            opacity: 0.08,
             pointerEvents: 'none',
             zIndex: 0,
           }}
@@ -124,7 +126,7 @@ export default function HomeMethodologyBanner() {
           width: '68%',
           height: '58%',
           background:
-            'radial-gradient(ellipse 65% 24% at 50% 50%, rgba(255,255,255,0.42) 0%, rgba(220,220,228,0.16) 45%, rgba(11,11,13,0) 78%)',
+            'radial-gradient(ellipse 65% 24% at 50% 50%, rgba(255,255,255,0.28) 0%, rgba(255,255,255,0.08) 45%, rgba(0,0,0,0) 78%)',
           transform: 'rotate(-36deg)',
           filter: 'blur(38px)',
           pointerEvents: 'none',
@@ -402,6 +404,73 @@ export default function HomeMethodologyBanner() {
             </Link>
           </div>
         </div>
+      </div>
+
+      {/* 4-Card Editorial Architecture Grid (Servex / AX-FIT Style) */}
+      <div
+        style={{
+          position: 'relative',
+          zIndex: 4,
+          display: 'grid',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))',
+          gap: '1.25rem',
+          padding: '0 clamp(20px, 3.5vw, 44px) 32px',
+        }}
+      >
+        {[
+          {
+            icon: <FiCompass size={16} color="#ffffff" />,
+            title: '01. Operational Process Audit',
+            desc: 'We map your real-world ERP, database, and XML workflows before writing a single prompt—identifying deterministic boundaries and human-in-the-loop checkpoints.',
+          },
+          {
+            icon: <FiShield size={16} color="#ffffff" />,
+            title: '02. Deterministic MCP Tool Harness',
+            desc: 'Instead of letting LLMs guess raw mutations, GLYNNE wraps models inside strict Model Context Protocol tools with schema validation and rollback safety.',
+          },
+          {
+            icon: <FiCpu size={16} color="#ffffff" />,
+            title: '03. Private QLoRA Adaptation',
+            desc: 'Fine-tune open-weights models on your proprietary manuals and catalogs using 4-bit QLoRA—retaining full ownership of your datasets and custom adapters.',
+          },
+          {
+            icon: <FiServer size={16} color="#ffffff" />,
+            title: '04. Cloud or Air-Gapped Deployment',
+            desc: 'Deploy orchestrated inference on dedicated NVIDIA H100 SXM5 bare-metal clusters or export GGUF weights to run completely on-premise.',
+          },
+        ].map((item, idx) => (
+          <div
+            key={idx}
+            style={{
+              backgroundColor: 'rgba(12, 12, 14, 0.78)',
+              border: '1px solid rgba(255, 255, 255, 0.14)',
+              padding: '1.25rem',
+              borderRadius: '4px',
+              display: 'flex',
+              flexDirection: 'column',
+              gap: '10px',
+              transition: 'all 0.25s ease',
+            }}
+            onMouseEnter={(e) => {
+              e.currentTarget.style.borderColor = 'rgba(255, 255, 255, 0.38)';
+              e.currentTarget.style.transform = 'translateY(-2px)';
+            }}
+            onMouseLeave={(e) => {
+              e.currentTarget.style.borderColor = 'rgba(255, 255, 255, 0.14)';
+              e.currentTarget.style.transform = 'translateY(0)';
+            }}
+          >
+            <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+              {item.icon}
+              <h3 style={{ margin: 0, fontSize: '13px', fontWeight: 600, letterSpacing: '0.01em', color: '#ffffff' }}>
+                {item.title}
+              </h3>
+            </div>
+            <p style={{ margin: 0, fontSize: '12px', lineHeight: 1.55, color: 'rgba(255, 255, 255, 0.68)', fontWeight: 300 }}>
+              {item.desc}
+            </p>
+          </div>
+        ))}
       </div>
 
       {/* Bottom Editorial Footer Bar */}
