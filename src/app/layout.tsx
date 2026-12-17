@@ -119,6 +119,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           "https://www.crunchbase.com/organization/axglynne",
           "https://clutch.co/profile/axglynne",
           "https://github.com/glynnethec",
+          "https://huggingface.co/AXGLYNNE-AI",
           "https://www.linkedin.com/company/axglynne/",
           "https://www.youtube.com/@AXGLYNNE",
           "https://www.instagram.com/axglynne/",
@@ -196,7 +197,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           "@id": "https://axglynne.com/#organization"
         },
         "sameAs": [
-          "https://github.com/glynnethec"
+          "https://github.com/glynnethec",
+          "https://huggingface.co/AXGLYNNE-AI"
         ]
       },
       {
