@@ -40,32 +40,44 @@ type TerminalTab = 'scan' | 'doctor' | 'json';
 
 const CLI_COMMANDS = [
   {
-    cmd: 'glynne-ax-fit',
-    desc: 'Audits your CPU, free RAM, GPU/VRAM, and bandwidth; evaluates 30+ open-weights models with their memory % and displays the full diagnostic.',
+    cmd: 'pipx run glynne-ax-fit',
+    desc: 'Zero-install one-liner: audits CPU, RAM, GPU/VRAM, Docker/WSL2 limits, and ranks 30+ open-weights models instantly.',
   },
   {
-    cmd: 'glynne-ax-fit recommend --use-case coding',
-    desc: 'Filters recommendations by specialty (--use-case coding | reasoning | chat --context 8192).',
+    cmd: 'glynne-ax-fit --lang en',
+    desc: 'Runs the full audit in English (or --lang es) with responsive tables that adapt automatically to narrow/mobile terminals.',
+  },
+  {
+    cmd: 'glynne-ax-fit recommend --use-case coding --kv-quant q8_0',
+    desc: 'Filters by workload (all | coding | reasoning | chat) and simulates KV-cache quantization (f16 | q8_0 | q4_0).',
+  },
+  {
+    cmd: 'glynne-ax-fit --vram 24 --ram 64',
+    desc: 'What-If hardware simulator: test which models and quantizations fit on target hardware before upgrading or deploying.',
+  },
+  {
+    cmd: 'glynne-ax-fit download qwen2.5-coder-7b-instruct-q8_0.gguf',
+    desc: 'Downloads the optimal .gguf file with free disk-space checks and automatic resume (.part) on interrupted connections.',
+  },
+  {
+    cmd: 'glynne-ax-fit export "DeepSeek V2 Lite" --format modelfile',
+    desc: 'Generates a ready-to-use Ollama Modelfile or llama-server command with calculated GPU layers (-ngl) and context.',
   },
   {
     cmd: 'glynne-ax-fit search deepseek',
     desc: 'Searches GGUF repositories in real time through the GLYNNE Bridge.',
   },
   {
-    cmd: 'glynne-ax-fit download qwen2.5-coder-7b-instruct-q8_0.gguf',
-    desc: 'Downloads the optimal .gguf file directly into your local directory.',
+    cmd: 'glynne-ax-fit doctor',
+    desc: 'Displays the hardware inspector: SIMD flags, RAM/VRAM bandwidth, and detected runtimes (Ollama, llama.cpp, LM Studio, vLLM).',
+  },
+  {
+    cmd: 'glynne-ax-fit --offline --json',
+    desc: 'Exports hardware profile, diagnostic, and model recommendations in JSON format without network access.',
   },
   {
     cmd: 'glynne-ax-fit open',
     desc: 'Opens https://axglynne.com/Librarymodel directly in your browser.',
-  },
-  {
-    cmd: 'glynne-ax-fit doctor',
-    desc: 'Displays the technical hardware report, SIMD instructions, bandwidth, and detected runtimes (Ollama / llama.cpp).',
-  },
-  {
-    cmd: 'glynne-ax-fit --offline --json',
-    desc: 'Exports hardware profile, model scores, and diagnostics in JSON format without network access.',
   },
 ];
 
@@ -103,46 +115,46 @@ export default function AXFitHardwareEvaluatorPage() {
       {
         id: 'pipx-1',
         stepNum: '01',
-        title: 'Install pipx (isolated CLI manager)',
-        command: 'brew install pipx && pipx ensurepath && source ~/.zshrc',
-        why: 'pipx creates an isolated virtual environment for glynne-ax-fit so its dependencies never conflict with your system Python on macOS.',
-        extraNote: 'No Homebrew? Run: python3 -m pip install --user pipx',
+        title: 'Run instantly with one command (no permanent install)',
+        command: 'pipx run glynne-ax-fit',
+        why: 'Runs glynne-ax-fit in an isolated temporary environment directly from PyPI—zero setup, zero conflicts with your system Python.',
+        extraNote: 'Need pipx on macOS? Run: brew install pipx && pipx ensurepath && source ~/.zshrc',
       },
       {
         id: 'pipx-2',
         stepNum: '02',
-        title: 'Install glynne-ax-fit from PyPI',
+        title: 'Or install globally from PyPI',
         command: 'pipx install glynne-ax-fit',
-        why: 'Downloads the official signed wheel directly from PyPI (https://pypi.org/project/glynne-ax-fit/) and exposes the glynne-ax-fit binary globally.',
+        why: 'Installs the official PyPI release (https://pypi.org/project/glynne-ax-fit/) globally. To update later, run: pipx upgrade glynne-ax-fit.',
       },
       {
         id: 'pipx-3',
         stepNum: '03',
-        title: 'Run the local hardware & GGUF evaluator',
-        command: 'glynne-ax-fit',
-        why: 'Scans your CPU, free RAM, GPU/Metal unified memory, and bandwidth locally, then ranks 30+ open-weights models with exact Mem% and quantization fit.',
+        title: 'Audit hardware, simulate GPUs, or export Modelfiles',
+        command: 'glynne-ax-fit --lang en',
+        why: 'Scans CPU, free RAM, Metal/CUDA/ROCm/Vulkan VRAM, and already-downloaded local models ([LOCAL]), then prints exact Mem%, hybrid -ngl layers, and tok/s.',
       },
     ],
     pip: [
       {
         id: 'pip-1',
         stepNum: '01',
-        title: 'Install directly with pip (Python 3.9+)',
-        command: 'pip install glynne-ax-fit',
-        why: 'Installs glynne-ax-fit and its lightweight dependencies (rich, psutil, requests) directly from PyPI into your active Python environment or virtualenv.',
+        title: 'Install or upgrade with pip (Python 3.9+)',
+        command: 'pip install --upgrade glynne-ax-fit',
+        why: 'Installs glynne-ax-fit and its 3 lightweight dependencies (rich, psutil, requests) directly from PyPI into your active Python environment or virtualenv.',
       },
       {
         id: 'pip-2',
         stepNum: '02',
-        title: 'Verify hardware & runtimes',
+        title: 'Verify hardware, containers & runtimes',
         command: 'glynne-ax-fit doctor',
-        why: 'Confirms SIMD instructions, detected GPU/VRAM, memory bandwidth, and local runtimes (Ollama / llama.cpp).',
+        why: 'Confirms SIMD instructions, detected GPU/VRAM, Docker cgroup memory limits, bandwidth, and local runtimes (Ollama, llama.cpp, LM Studio, vLLM).',
       },
       {
         id: 'pip-3',
         stepNum: '03',
-        title: 'Run full model evaluation',
-        command: 'glynne-ax-fit recommend --use-case coding --context 8192',
+        title: 'Filter by workload or simulate KV quantization',
+        command: 'glynne-ax-fit recommend --use-case coding --kv-quant q8_0 --lang en',
         why: 'Evaluates your hardware against 30+ open-weights models and outputs optimal .gguf quantizations without OOM risk.',
       },
     ],
@@ -150,23 +162,23 @@ export default function AXFitHardwareEvaluatorPage() {
       {
         id: 'lw-1',
         stepNum: '01',
-        title: 'Install pipx on Ubuntu/Debian or Windows',
+        title: 'Ensure pipx is available on Linux, WSL2, or Windows',
         command: 'python3 -m pip install --user pipx && python3 -m pipx ensurepath',
-        why: 'Works on any Linux distribution or Windows PowerShell (Python 3.9+). On Ubuntu/Debian you can also use: sudo apt install -y pipx.',
+        why: 'Works on Ubuntu/Debian (or sudo apt install -y pipx), WSL2, and Windows PowerShell (use python instead of python3 on Windows).',
       },
       {
         id: 'lw-2',
         stepNum: '02',
-        title: 'Install official PyPI package',
-        command: 'pipx install glynne-ax-fit',
-        why: 'Installs the official PyPI release cleanly. You can also run it ephemerally without installing via: pipx run glynne-ax-fit.',
+        title: 'Run or install the official PyPI package',
+        command: 'pipx run glynne-ax-fit --lang en',
+        why: 'Executes v0.2.0 in one command. For permanent global access, run: pipx install glynne-ax-fit.',
       },
       {
         id: 'lw-3',
         stepNum: '03',
-        title: 'Inspect NVIDIA / AMD / CPU capacity',
+        title: 'Inspect CUDA, ROCm, Vulkan, Jetson, or cgroup RAM',
         command: 'glynne-ax-fit',
-        why: 'Detects NVIDIA CUDA VRAM, AMD ROCm, or system RAM and benchmarks which GGUF models fit cleanly in memory.',
+        why: 'Automatically detects NVIDIA CUDA (including WSL2 & Jetson), AMD ROCm, Windows/Linux Vulkan GPUs, and Docker cgroup RAM limits.',
       },
     ],
   };
@@ -203,7 +215,7 @@ export default function AXFitHardwareEvaluatorPage() {
                 className="axfit-pill-btn"
               >
                 <FiPackage size={12} />
-                <span>PyPI · v0.1.0</span>
+                <span>PyPI · v0.2.0</span>
                 <FiArrowUpRight size={12} />
               </a>
               <a
@@ -240,10 +252,21 @@ export default function AXFitHardwareEvaluatorPage() {
             <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '16px' }}>
               <div>
                 <p className="axfit-eyebrow" style={{ marginBottom: '4px' }}>OFFICIAL PYPI PACKAGE · ZERO CONFIGURATION</p>
-                <h2 style={{ margin: 0, fontSize: '18px', fontWeight: 600 }}>Install in one command on macOS, Linux, or Windows</h2>
+                <h2 style={{ margin: 0, fontSize: '18px', fontWeight: 600 }}>Run in one command on macOS, Linux, or Windows</h2>
               </div>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px', alignItems: 'center' }}>
-                <div className="axfit-code-bar" style={{ padding: '10px 14px', minWidth: '260px' }}>
+                <div className="axfit-code-bar" style={{ padding: '10px 14px', minWidth: '250px' }}>
+                  <code>pipx run glynne-ax-fit</code>
+                  <button
+                    type="button"
+                    onClick={() => handleCopy('hero-pipx-run', 'pipx run glynne-ax-fit')}
+                    className="axfit-copy-btn"
+                    title="Copy ephemeral run command"
+                  >
+                    {copiedId === 'hero-pipx-run' ? <FiCheck size={14} /> : <FiCopy size={14} />}
+                  </button>
+                </div>
+                <div className="axfit-code-bar" style={{ padding: '10px 14px', minWidth: '250px' }}>
                   <code>pipx install glynne-ax-fit</code>
                   <button
                     type="button"
@@ -254,11 +277,11 @@ export default function AXFitHardwareEvaluatorPage() {
                     {copiedId === 'hero-pipx' ? <FiCheck size={14} /> : <FiCopy size={14} />}
                   </button>
                 </div>
-                <div className="axfit-code-bar" style={{ padding: '10px 14px', minWidth: '240px' }}>
-                  <code>pip install glynne-ax-fit</code>
+                <div className="axfit-code-bar" style={{ padding: '10px 14px', minWidth: '250px' }}>
+                  <code>pip install --upgrade glynne-ax-fit</code>
                   <button
                     type="button"
-                    onClick={() => handleCopy('hero-pip', 'pip install glynne-ax-fit')}
+                    onClick={() => handleCopy('hero-pip', 'pip install --upgrade glynne-ax-fit')}
                     className="axfit-copy-btn"
                     title="Copy pip command"
                   >
@@ -304,8 +327,8 @@ export default function AXFitHardwareEvaluatorPage() {
                   <span>1. Local Scan</span>
                 </div>
                 <p className="axfit-subcard-text">
-                  Inspects CPU, SIMD extensions, actual free RAM, GPU/VRAM (NVIDIA, AMD, Apple Silicon), and measures
-                  effective memory bandwidth in GB/s.
+                  Inspects CPU, SIMD flags, Docker cgroup RAM limits, GPU/VRAM (CUDA, ROCm, Metal, Vulkan, Jetson),
+                  local runtimes, and already-downloaded <code style={{ fontFamily: 'monospace' }}>[LOCAL]</code> models.
                 </p>
               </div>
               <div className="axfit-subcard">
@@ -325,8 +348,9 @@ export default function AXFitHardwareEvaluatorPage() {
                   <span>3. % &amp; Bit Calculation</span>
                 </div>
                 <p className="axfit-subcard-text">
-                  Calculates <code style={{ fontFamily: 'monospace' }}>Weights + KV Cache + Overhead</code>, displays exact{' '}
-                  <strong>Mem%</strong>, and selects the optimal quantization without causing OOM.
+                  Calculates <code style={{ fontFamily: 'monospace' }}>Weights + KV Cache + Overhead</code> (including{' '}
+                  <code style={{ fontFamily: 'monospace' }}>--kv-quant</code>), exact hybrid <code style={{ fontFamily: 'monospace' }}>-ngl</code> layers, and{' '}
+                  <strong>Mem%</strong> without OOM.
                 </p>
               </div>
               <div className="axfit-subcard">
@@ -486,15 +510,15 @@ export default function AXFitHardwareEvaluatorPage() {
                     opacity: 0.7,
                   }}
                 >
-                  <span>$ {terminalTab === 'scan' ? 'glynne-ax-fit' : terminalTab === 'doctor' ? 'glynne-ax-fit doctor' : 'glynne-ax-fit --offline --json'}</span>
-                  <span>CLI v0.1.0</span>
+                  <span>$ {terminalTab === 'scan' ? 'glynne-ax-fit --lang en' : terminalTab === 'doctor' ? 'glynne-ax-fit doctor' : 'glynne-ax-fit --offline --json'}</span>
+                  <span>CLI v0.2.0</span>
                 </div>
 
                 {terminalTab === 'scan' && (
                   <>
                     <div style={{ border: '1px solid rgba(255,255,255,0.14)', borderRadius: '4px', padding: '10px 12px' }}>
                       <div style={{ fontWeight: 700, marginBottom: '4px', letterSpacing: '0.04em' }}>
-                        GLYNNE AX-FIT v0.1.0 · HARDWARE INSPECTOR
+                        GLYNNE AX-FIT v0.2.0 · INSPECTOR DE HARDWARE
                       </div>
                       <div style={{ opacity: 0.75 }}>System: Darwin arm64 | CPU: Apple M3 Pro (12C · NEON)</div>
                       <div style={{ opacity: 0.75 }}>RAM: 36.0 GB total (24.8 GB free) | Bandwidth: ~150.0 GB/s</div>
@@ -553,34 +577,36 @@ export default function AXFitHardwareEvaluatorPage() {
 
                 {terminalTab === 'doctor' && (
                   <div style={{ border: '1px solid rgba(255,255,255,0.14)', borderRadius: '4px', padding: '12px', display: 'flex', flexDirection: 'column', gap: '6px' }}>
-                    <div style={{ fontWeight: 700 }}>AX-FIT DOCTOR · SYSTEM DIAGNOSTICS</div>
-                    <div>[PASS] Architecture: arm64 (Apple Silicon NEON + AMX)</div>
-                    <div>[PASS] Unified Memory: 36.0 GB total · 27.0 GB Metal allocatable</div>
-                    <div>[PASS] Bandwidth Probe: 150.4 GB/s sustained read</div>
-                    <div>[PASS] Local Runtimes: ollama v0.5.7 detected</div>
-                    <div>[PASS] Catalog Source: Live Manifest + 30 embedded fallbacks</div>
+                    <div style={{ fontWeight: 700 }}>GLYNNE AX-FIT v0.2.0 · INSPECTOR DE HARDWARE</div>
+                    <div>Sistema: Darwin arm64  |  CPU: Apple M3 Pro (12C/12T · NEON)</div>
+                    <div>RAM: 36.0 GB total (24.8 GB libres)  |  Ancho de banda RAM: ~150.0 GB/s</div>
+                    <div>GPU / Backend: Apple M3 Pro (Unified Metal) · 27.0 GB Unificada (22.3 GB libres)  |  BW efectivo: ~150 GB/s (METAL)</div>
+                    <div>Runtimes locales: ollama, llama.cpp (llama-cli)</div>
                   </div>
                 )}
 
                 {terminalTab === 'json' && (
                   <pre style={{ margin: 0, fontSize: '11px', overflowX: 'auto', opacity: 0.9 }}>
 {`{
-  "tool": "glynne-ax-fit",
-  "version": "0.1.0",
   "hardware": {
-    "os": "Darwin arm64",
-    "cpu": "Apple M3 Pro (12 cores)",
-    "gpu": "Apple Silicon Metal",
-    "allocatable_vram_gb": 27.0,
-    "bandwidth_gb_s": 150.4
+    "os_name": "Darwin",
+    "arch": "arm64",
+    "cpu_name": "Apple M3 Pro",
+    "primary_backend": "metal",
+    "total_vram_gb": 27.0,
+    "vram_bandwidth_gbs": 150.0,
+    "runtimes_installed": ["ollama", "llama.cpp (llama-cli)"]
   },
-  "top_recommendation": {
-    "model": "DeepSeek V2 Lite MoE",
-    "quant": "Q8_0",
-    "mem_usage_pct": 92.0,
-    "est_tok_s": 21.5,
-    "status": "OPTIMAL"
-  }
+  "recommendations": [
+    {
+      "name": "DeepSeek V2 Lite (16B MoE)",
+      "best_quant": "Q8_0",
+      "mem_usage_pct": 92.0,
+      "run_mode": "VRAM",
+      "est_tok_s": 21.5,
+      "fit_status": "ÓPTIMO"
+    }
+  ]
 }`}
                   </pre>
                 )}

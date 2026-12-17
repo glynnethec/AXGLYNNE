@@ -43,7 +43,7 @@ export default function EvolveCard() {
           }}>
             <span style={{ fontSize: '11px', fontWeight: 500, color: isDark ? '#ffffff' : '#1d1d1f', letterSpacing: '0.05em', textTransform: 'uppercase' }}>Continuous Evolution</span>
           </div>
-          
+
           <h2 style={{
             fontSize: 'clamp(28px, 4vw, 40px)',
             fontWeight: 400,
@@ -72,7 +72,7 @@ export default function EvolveCard() {
             flexWrap: 'wrap',
             justifyContent: 'center'
           }}>
-            <button 
+            <button
               className="responsive-btn"
               onClick={() => router.push('/Servex_solution')}
               style={{
@@ -91,8 +91,8 @@ export default function EvolveCard() {
             >
               Discover our current projects
             </button>
-            
-            <button 
+
+            <button
               className="responsive-btn"
               onClick={() => router.push('/AX_chat')}
               style={{
