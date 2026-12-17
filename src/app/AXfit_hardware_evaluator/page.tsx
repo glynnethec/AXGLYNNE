@@ -243,7 +243,7 @@ export default function AXFitHardwareEvaluatorPage() {
                 <h2 style={{ margin: 0, fontSize: '18px', fontWeight: 600 }}>Install in one command on macOS, Linux, or Windows</h2>
               </div>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px', alignItems: 'center' }}>
-                <div className="axfit-code-bar" style={{ padding: '10px 14px', minWidth: '280px' }}>
+                <div className="axfit-code-bar" style={{ padding: '10px 14px', minWidth: '260px' }}>
                   <code>pipx install glynne-ax-fit</code>
                   <button
                     type="button"
@@ -254,7 +254,7 @@ export default function AXFitHardwareEvaluatorPage() {
                     {copiedId === 'hero-pipx' ? <FiCheck size={14} /> : <FiCopy size={14} />}
                   </button>
                 </div>
-                <div className="axfit-code-bar" style={{ padding: '10px 14px', minWidth: '260px' }}>
+                <div className="axfit-code-bar" style={{ padding: '10px 14px', minWidth: '240px' }}>
                   <code>pip install glynne-ax-fit</code>
                   <button
                     type="button"
@@ -265,6 +265,18 @@ export default function AXFitHardwareEvaluatorPage() {
                     {copiedId === 'hero-pip' ? <FiCheck size={14} /> : <FiCopy size={14} />}
                   </button>
                 </div>
+                <a
+                  href="https://github.com/AXGLYNNE/AX-fit-aimodels"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="axfit-pill-btn"
+                  style={{ padding: '6px 12px 6px 6px', borderRadius: '6px', textTransform: 'none' }}
+                >
+                  <span style={{ background: '#ffffff', padding: '3px', borderRadius: '3px', display: 'inline-flex' }}>
+                    <img src="/qr_axfit_github.png" alt="QR Code to GitHub Repo" style={{ width: '32px', height: '32px', display: 'block' }} />
+                  </span>
+                  <span style={{ fontFamily: 'monospace', fontSize: '11px' }}>AXGLYNNE/AX-fit-aimodels ↗</span>
+                </a>
               </div>
             </div>
           </section>
@@ -426,7 +438,7 @@ export default function AXFitHardwareEvaluatorPage() {
               </div>
             </section>
 
-            {/* Interactive Rich Terminal Window */}
+            {/* Monochrome Editorial Console (Matches Home Style, No Colors) */}
             <section className="axfit-card" style={{ padding: '24px' }}>
               <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '12px' }}>
                 <div className="axfit-subcard-head" style={{ fontSize: '18px' }}>
@@ -443,16 +455,14 @@ export default function AXFitHardwareEvaluatorPage() {
                       key={t.id}
                       type="button"
                       onClick={() => setTerminalTab(t.id)}
+                      className={terminalTab === t.id ? 'axfit-cta-primary' : 'axfit-pill-btn'}
                       style={{
-                        padding: '5px 11px',
-                        borderRadius: '8px',
+                        padding: '5px 12px',
+                        borderRadius: '4px',
                         fontSize: '11px',
                         fontFamily: 'monospace',
+                        textTransform: 'none',
                         cursor: 'pointer',
-                        border: '1px solid rgba(255,255,255,0.14)',
-                        background: terminalTab === t.id ? '#22d3ee' : 'rgba(255,255,255,0.06)',
-                        color: terminalTab === t.id ? '#09090b' : 'inherit',
-                        fontWeight: terminalTab === t.id ? 700 : 500,
                       }}
                     >
                       {t.label}
@@ -461,146 +471,96 @@ export default function AXFitHardwareEvaluatorPage() {
                 </div>
               </div>
 
-              {/* macOS Rich Terminal Frame */}
-              <div
-                style={{
-                  background: '#0b0d12',
-                  color: '#e4e4e7',
-                  borderRadius: '14px',
-                  border: '1px solid rgba(255,255,255,0.12)',
-                  overflow: 'hidden',
-                  fontFamily: "'SF Mono', Monaco, 'Courier New', monospace",
-                  fontSize: '11.5px',
-                  lineHeight: 1.55,
-                  boxShadow: '0 20px 50px rgba(0,0,0,0.45)',
-                }}
-              >
-                {/* Terminal Titlebar */}
+              <div className="axfit-terminal-pre" style={{ borderRadius: '4px', display: 'flex', flexDirection: 'column', gap: '14px' }}>
                 <div
                   style={{
                     display: 'flex',
-                    alignItems: 'center',
                     justifyContent: 'space-between',
-                    padding: '10px 14px',
-                    background: '#161922',
-                    borderBottom: '1px solid rgba(255,255,255,0.08)',
+                    alignItems: 'center',
+                    paddingBottom: '8px',
+                    borderBottom: '1px solid rgba(255,255,255,0.12)',
+                    fontSize: '11px',
+                    opacity: 0.7,
                   }}
                 >
-                  <div style={{ display: 'flex', gap: '7px', alignItems: 'center' }}>
-                    <span style={{ width: 10, height: 10, borderRadius: '50%', background: '#ff5f56' }} />
-                    <span style={{ width: 10, height: 10, borderRadius: '50%', background: '#ffbd2e' }} />
-                    <span style={{ width: 10, height: 10, borderRadius: '50%', background: '#27c93f' }} />
-                  </div>
-                  <span style={{ fontSize: '11px', color: '#9ca3af' }}>
-                    glynne@macbook — zsh — {terminalTab === 'scan' ? 'glynne-ax-fit' : terminalTab === 'doctor' ? 'glynne-ax-fit doctor' : 'glynne-ax-fit --offline --json'}
-                  </span>
-                  <span style={{ fontSize: '10px', color: '#22d3ee' }}>v0.1.0</span>
+                  <span>$ {terminalTab === 'scan' ? 'glynne-ax-fit' : terminalTab === 'doctor' ? 'glynne-ax-fit doctor' : 'glynne-ax-fit --offline --json'}</span>
+                  <span>CLI v0.1.0</span>
                 </div>
 
-                {/* Terminal Body */}
-                <div style={{ padding: '16px', overflowX: 'auto', display: 'flex', flexDirection: 'column', gap: '12px' }}>
-                  <div style={{ color: '#9ca3af' }}>
-                    <span style={{ color: '#22c55e' }}>➜</span> ~ <span style={{ color: '#ffffff' }}>
-                      {terminalTab === 'scan' ? 'glynne-ax-fit' : terminalTab === 'doctor' ? 'glynne-ax-fit doctor' : 'glynne-ax-fit --offline --json'}
-                    </span>
-                  </div>
-
-                  {terminalTab === 'scan' && (
-                    <>
-                      {/* Hardware Inspector Rich Panel */}
-                      <div style={{ border: '1px solid #06b6d4', borderRadius: '8px', padding: '10px 12px' }}>
-                        <div style={{ color: '#22d3ee', fontWeight: 700, marginBottom: '6px' }}>
-                          GLYNNE AX-FIT v0.1.0 · HARDWARE INSPECTOR
-                        </div>
-                        <div><span style={{ color: '#9ca3af' }}>System:</span> Darwin arm64 | <span style={{ color: '#9ca3af' }}>CPU:</span> Apple M3 Pro (12C · NEON)</div>
-                        <div><span style={{ color: '#9ca3af' }}>RAM:</span> 36.0 GB total (24.8 GB free) | <span style={{ color: '#9ca3af' }}>RAM BW:</span> ~150.0 GB/s</div>
-                        <div><span style={{ color: '#9ca3af' }}>GPU:</span> Apple Silicon Metal Unified · <span style={{ color: '#22c55e' }}>27.0 GB allocatable</span></div>
-                        <div><span style={{ color: '#9ca3af' }}>Local runtimes:</span> <span style={{ color: '#22d3ee' }}>ollama, llama.cpp</span></div>
+                {terminalTab === 'scan' && (
+                  <>
+                    <div style={{ border: '1px solid rgba(255,255,255,0.14)', borderRadius: '4px', padding: '10px 12px' }}>
+                      <div style={{ fontWeight: 700, marginBottom: '4px', letterSpacing: '0.04em' }}>
+                        GLYNNE AX-FIT v0.1.0 · HARDWARE INSPECTOR
                       </div>
-
-                      {/* Open-Weights Evaluation Table */}
-                      <div>
-                        <div style={{ marginBottom: '6px', color: '#e4e4e7' }}>
-                          Open-Weights Evaluation (30 models · <span style={{ color: '#22c55e' }}>3 Optimal</span> · <span style={{ color: '#facc15' }}>3 Tight</span> · <span style={{ color: '#ef4444' }}>1 OOM</span>)
-                        </div>
-                        <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '11px' }}>
-                          <thead>
-                            <tr style={{ color: '#22d3ee', borderBottom: '1px solid rgba(255,255,255,0.14)', textAlign: 'left' }}>
-                              <th style={{ padding: '4px 6px 4px 0' }}>Model</th>
-                              <th style={{ padding: '4px 6px' }}>Quant</th>
-                              <th style={{ padding: '4px 6px' }}>Size</th>
-                              <th style={{ padding: '4px 6px' }}>Mem%</th>
-                              <th style={{ padding: '4px 6px' }}>Mode</th>
-                              <th style={{ padding: '4px 6px' }}>tok/s</th>
-                              <th style={{ padding: '4px 0 4px 6px' }}>Status</th>
-                            </tr>
-                          </thead>
-                          <tbody>
-                            {SAMPLE_MODELS.map((m) => (
-                              <tr key={m.name} style={{ borderBottom: '1px solid rgba(255,255,255,0.05)' }}>
-                                <td style={{ padding: '4px 6px 4px 0', color: '#ffffff', fontWeight: 600 }}>{m.name}</td>
-                                <td style={{ padding: '4px 6px', color: '#e879f9' }}>{m.quant}</td>
-                                <td style={{ padding: '4px 6px' }}>{m.size}</td>
-                                <td style={{ padding: '4px 6px', color: m.memColor, fontWeight: 700 }}>{m.mem}</td>
-                                <td style={{ padding: '4px 6px', color: '#9ca3af' }}>{m.mode}</td>
-                                <td style={{ padding: '4px 6px' }}>{m.tok}</td>
-                                <td style={{ padding: '4px 0 4px 6px', color: m.statusColor, fontWeight: 700 }}>{m.status}</td>
-                              </tr>
-                            ))}
-                          </tbody>
-                        </table>
-                      </div>
-
-                      {/* Smart Diagnostics Rich Panel */}
-                      <div style={{ border: '1px solid #22c55e', borderRadius: '8px', padding: '10px 12px' }}>
-                        <div style={{ color: '#22c55e', fontWeight: 700, marginBottom: '4px' }}>
-                          GLYNNE SMART DIAGNOSTICS
-                        </div>
-                        <div style={{ color: '#d4d4d8' }}>
-                          Best balanced model: <strong>DeepSeek V2 Lite (16B MoE)</strong> in Q8_0 (16.7 GB) at ~21.5 tok/s (8K ctx).
-                        </div>
-                        <div style={{ color: '#9ca3af', marginTop: '4px' }}>
-                          1. <span style={{ color: '#22d3ee' }}>glynne-ax-fit download DeepSeek-V2-Lite-Chat-Q8_0.gguf</span>
-                        </div>
-                      </div>
-
-                      {/* Ecosystem & Library CTA */}
-                      <div style={{ border: '1px solid #d946ef', borderRadius: '8px', padding: '10px 12px', display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '8px' }}>
-                        <div>
-                          <div style={{ color: '#e879f9', fontWeight: 700 }}>GLYNNE OPEN-WEIGHTS LIBRARY</div>
-                          <div style={{ color: '#9ca3af', fontSize: '10.5px' }}>https://axglynne.com/Librarymodel · Run: glynne-ax-fit open</div>
-                        </div>
-                        <Link
-                          href="/Librarymodel"
-                          style={{
-                            background: '#22d3ee',
-                            color: '#09090b',
-                            padding: '5px 10px',
-                            borderRadius: '6px',
-                            fontWeight: 700,
-                            fontSize: '10.5px',
-                            textDecoration: 'none',
-                          }}
-                        >
-                          ↗ OPEN LIBRARYMODEL
-                        </Link>
-                      </div>
-                    </>
-                  )}
-
-                  {terminalTab === 'doctor' && (
-                    <div style={{ border: '1px solid #06b6d4', borderRadius: '8px', padding: '12px', display: 'flex', flexDirection: 'column', gap: '6px' }}>
-                      <div style={{ color: '#22d3ee', fontWeight: 700 }}>AX-FIT DOCTOR · SYSTEM DIAGNOSTICS</div>
-                      <div><span style={{ color: '#22c55e' }}>[PASS]</span> Architecture: arm64 (Apple Silicon NEON + AMX)</div>
-                      <div><span style={{ color: '#22c55e' }}>[PASS]</span> Unified Memory: 36.0 GB total · 27.0 GB Metal allocatable</div>
-                      <div><span style={{ color: '#22c55e' }}>[PASS]</span> Bandwidth Probe: 150.4 GB/s sustained read</div>
-                      <div><span style={{ color: '#22c55e' }}>[PASS]</span> Local Runtimes: ollama v0.5.7 detected</div>
-                      <div><span style={{ color: '#22c55e' }}>[PASS]</span> Catalog Source: Live Manifest + 30 embedded fallbacks</div>
+                      <div style={{ opacity: 0.75 }}>System: Darwin arm64 | CPU: Apple M3 Pro (12C · NEON)</div>
+                      <div style={{ opacity: 0.75 }}>RAM: 36.0 GB total (24.8 GB free) | Bandwidth: ~150.0 GB/s</div>
+                      <div style={{ opacity: 0.75 }}>GPU: Apple Silicon Metal · 27.0 GB allocatable | Runtimes: ollama, llama.cpp</div>
                     </div>
-                  )}
 
-                  {terminalTab === 'json' && (
-                    <pre style={{ margin: 0, color: '#a5f3fc', fontSize: '11px', overflowX: 'auto' }}>
+                    <div style={{ overflowX: 'auto' }}>
+                      <div style={{ marginBottom: '6px', opacity: 0.85 }}>
+                        Open-Weights Evaluation (30 models · 3 Optimal · 3 Tight · 1 OOM)
+                      </div>
+                      <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '11px', textAlign: 'left' }}>
+                        <thead>
+                          <tr style={{ borderBottom: '1px solid rgba(255,255,255,0.16)', opacity: 0.7 }}>
+                            <th style={{ padding: '4px 6px 4px 0' }}>Model</th>
+                            <th style={{ padding: '4px 6px' }}>Quant</th>
+                            <th style={{ padding: '4px 6px' }}>Size</th>
+                            <th style={{ padding: '4px 6px' }}>Mem%</th>
+                            <th style={{ padding: '4px 6px' }}>Mode</th>
+                            <th style={{ padding: '4px 6px' }}>tok/s</th>
+                            <th style={{ padding: '4px 0 4px 6px' }}>Status</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {SAMPLE_MODELS.map((m) => (
+                            <tr key={m.name} style={{ borderBottom: '1px solid rgba(255,255,255,0.06)' }}>
+                              <td style={{ padding: '4px 6px 4px 0', fontWeight: 600 }}>{m.name}</td>
+                              <td style={{ padding: '4px 6px', opacity: 0.75 }}>{m.quant}</td>
+                              <td style={{ padding: '4px 6px', opacity: 0.75 }}>{m.size}</td>
+                              <td style={{ padding: '4px 6px', fontWeight: 600 }}>{m.mem}</td>
+                              <td style={{ padding: '4px 6px', opacity: 0.7 }}>{m.mode}</td>
+                              <td style={{ padding: '4px 6px' }}>{m.tok}</td>
+                              <td style={{ padding: '4px 0 4px 6px', fontWeight: 600, opacity: m.status === 'NO FIT' ? 0.55 : 1 }}>{m.status}</td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+
+                    <div style={{ border: '1px solid rgba(255,255,255,0.14)', borderRadius: '4px', padding: '10px 12px', opacity: 0.85 }}>
+                      <div style={{ fontWeight: 700, marginBottom: '4px' }}>GLYNNE SMART DIAGNOSTICS</div>
+                      <div>Best balanced model: DeepSeek V2 Lite (16B MoE) in Q8_0 (16.7 GB) at ~21.5 tok/s (8K ctx).</div>
+                      <div style={{ opacity: 0.75, marginTop: '4px' }}>1. glynne-ax-fit download DeepSeek-V2-Lite-Chat-Q8_0.gguf</div>
+                    </div>
+
+                    <div style={{ border: '1px solid rgba(255,255,255,0.14)', borderRadius: '4px', padding: '10px 12px', display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '8px' }}>
+                      <div>
+                        <div style={{ fontWeight: 700 }}>GLYNNE OPEN-WEIGHTS LIBRARY</div>
+                        <div style={{ opacity: 0.7, fontSize: '10.5px' }}>https://axglynne.com/Librarymodel · Run: glynne-ax-fit open</div>
+                      </div>
+                      <Link href="/Librarymodel" className="axfit-cta-primary" style={{ padding: '6px 12px', fontSize: '10.5px' }}>
+                        <span>↗ OPEN LIBRARYMODEL</span>
+                      </Link>
+                    </div>
+                  </>
+                )}
+
+                {terminalTab === 'doctor' && (
+                  <div style={{ border: '1px solid rgba(255,255,255,0.14)', borderRadius: '4px', padding: '12px', display: 'flex', flexDirection: 'column', gap: '6px' }}>
+                    <div style={{ fontWeight: 700 }}>AX-FIT DOCTOR · SYSTEM DIAGNOSTICS</div>
+                    <div>[PASS] Architecture: arm64 (Apple Silicon NEON + AMX)</div>
+                    <div>[PASS] Unified Memory: 36.0 GB total · 27.0 GB Metal allocatable</div>
+                    <div>[PASS] Bandwidth Probe: 150.4 GB/s sustained read</div>
+                    <div>[PASS] Local Runtimes: ollama v0.5.7 detected</div>
+                    <div>[PASS] Catalog Source: Live Manifest + 30 embedded fallbacks</div>
+                  </div>
+                )}
+
+                {terminalTab === 'json' && (
+                  <pre style={{ margin: 0, fontSize: '11px', overflowX: 'auto', opacity: 0.9 }}>
 {`{
   "tool": "glynne-ax-fit",
   "version": "0.1.0",
@@ -619,9 +579,8 @@ export default function AXFitHardwareEvaluatorPage() {
     "status": "OPTIMAL"
   }
 }`}
-                    </pre>
-                  )}
-                </div>
+                  </pre>
+                )}
               </div>
             </section>
           </div>
