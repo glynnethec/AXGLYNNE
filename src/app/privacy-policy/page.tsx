@@ -8,41 +8,26 @@ import LinPromptSection from '@/components/LinPromptSection';
 import PolicyBrandBanner from '@/components/PolicyBrandBanner';
 import { useTheme } from '@/lib/ThemeContext';
 import {
-  FiFileText, FiUser, FiTarget, FiDatabase, FiBriefcase,
-  FiSettings, FiMinimize2, FiCpu, FiBookOpen, FiCloud,
-  FiGlobe, FiShield, FiLock, FiClock, FiUsers,
-  FiHelpCircle, FiAlertTriangle, FiLayout, FiMessageCircle,
-  FiExternalLink, FiAlertOctagon, FiEdit3, FiMail
+  FiFileText, FiUser, FiDatabase, FiSettings, FiCpu,
+  FiLayout, FiGlobe, FiClock, FiShield, FiUsers,
+  FiAlertTriangle
 } from 'react-icons/fi';
 
 const SECTIONS = [
-  { id: 'intro', title: 'Introduction', icon: <FiFileText /> },
-  { id: 'responsable', title: '1. Data Controller', icon: <FiUser /> },
-  { id: 'alcance', title: '2. Scope', icon: <FiTarget /> },
-  { id: 'info-recopilada', title: '3. Information Collected', icon: <FiDatabase /> },
-  { id: 'info-empresarial', title: '4. Business Information', icon: <FiBriefcase /> },
-  { id: 'finalidades', title: '5. Purposes of Processing', icon: <FiSettings /> },
-  { id: 'minimizacion', title: '6. Data Minimization', icon: <FiMinimize2 /> },
-  { id: 'ia-datos', title: '7. AI and Data', icon: <FiCpu /> },
-  { id: 'datos-entrenamiento', title: '8. Training Data', icon: <FiBookOpen /> },
-  { id: 'proveedores', title: '9. External Providers', icon: <FiCloud /> },
-  { id: 'transferencias', title: '10. International Transfers', icon: <FiGlobe /> },
-  { id: 'seguridad-info', title: '11. Information Security', icon: <FiShield /> },
-  { id: 'seguridad-ia', title: '12. AI Systems Security', icon: <FiLock /> },
-  { id: 'conservacion', title: '13. Information Retention', icon: <FiClock /> },
-  { id: 'derechos', title: '14. Data Subjects Rights', icon: <FiUsers /> },
-  { id: 'procedimiento', title: '15. Rights Procedure', icon: <FiHelpCircle /> },
-  { id: 'menores', title: '16. Data of Minors', icon: <FiAlertTriangle /> },
-  { id: 'cookies', title: '17. Cookies and Technologies', icon: <FiLayout /> },
-  { id: 'comunicaciones', title: '18. Commercial Communications', icon: <FiMessageCircle /> },
-  { id: 'enlaces', title: '19. Third-Party Links', icon: <FiExternalLink /> },
-  { id: 'incidentes', title: '20. Security Incidents', icon: <FiAlertOctagon /> },
-  { id: 'modificaciones', title: '21. Modifications', icon: <FiEdit3 /> },
-  { id: 'contacto', title: '22. Contact', icon: <FiMail /> }
+  { id: 'intro', title: 'Overview & Framework', icon: <FiFileText /> },
+  { id: 'corporate-scope', title: '1. Corporate ID & Scope', icon: <FiUser /> },
+  { id: 'data-categories', title: '2. Data Categories', icon: <FiDatabase /> },
+  { id: 'purposes-legal', title: '3. Purposes & Legal Bases', icon: <FiSettings /> },
+  { id: 'ai-training', title: '4. AI Usage & QLoRA Training', icon: <FiCpu /> },
+  { id: 'product-dpa', title: '5. Product DPA Annexes', icon: <FiLayout /> },
+  { id: 'transfers-subprocessors', title: '6. Transfers & Subprocessors', icon: <FiGlobe /> },
+  { id: 'retention-backups', title: '7. Retention & Backups', icon: <FiClock /> },
+  { id: 'security-incidents', title: '8. Security & Incident Response', icon: <FiShield /> },
+  { id: 'rights-ley1581', title: '9. Data Subject Rights', icon: <FiUsers /> },
+  { id: 'sensitive-control', title: '10. Sensitive Data & Control', icon: <FiAlertTriangle /> }
 ];
 
 export default function PrivacyPolicy() {
-  const currentDate = new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
   const [activeSection, setActiveSection] = useState('intro');
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   const { theme } = useTheme();
@@ -95,7 +80,7 @@ export default function PrivacyPolicy() {
           <PolicyBrandBanner
             titleLine1="Privacy"
             titleLine2="Policies"
-            subTitle="Data privacy & compliance governance standards"
+            subTitle="Data privacy, Ley 1581 de 2012 & enterprise DPA governance"
             brandLogoText="AXGLYNNE"
             badgeText="AX"
             section1Label="ELEMENTS OF GOVERNANCE & ARCHITECTURE"
@@ -226,338 +211,178 @@ export default function PrivacyPolicy() {
               padding: '0 0 80px 0',
             }}>
               <h1 style={{ fontSize: 'clamp(32px, 5vw, 48px)', fontWeight: 400, color: isDark ? '#ffffff' : '#111111', margin: '40px 0 16px 0', letterSpacing: '-0.02em', lineHeight: 1.1 }}>
-                Privacy Policy
+                Privacy Policy &amp; Data Processing Agreement
               </h1>
               <p style={{ fontSize: '12px', color: isDark ? '#a1a1aa' : '#86868b', marginBottom: '48px', fontWeight: 600, letterSpacing: '0.05em', textTransform: 'uppercase' }}>
-                Last updated: {currentDate}
+                Version 2.0 — Effective December 16, 2026
               </p>
 
               <div className="privacy-content" style={{ display: 'flex', flexDirection: 'column', gap: '32px', color: isDark ? '#a1a1aa' : '#1d1d1f', fontSize: '15px', lineHeight: 1.7, fontWeight: 300, letterSpacing: '0.01em' }}>
 
                 <section id="intro">
-                  <p>At GLYNNE S.A.S. we recognize that information is one of the most important assets of an organization.</p>
-                  <p>For this reason, we design our solutions under principles of security, access control, data minimization, and responsible data processing.</p>
-                  <p>This Privacy Policy explains how GLYNNE collects, uses, stores, protects, and, where applicable, shares personal information.</p>
+                  <p>At <strong>AXGLYNNE</strong> (operated by <strong>GLYNNE S.A.S.</strong>), enterprise information and personal data are treated as critical assets governed by strict confidentiality, least-privilege access control, architectural isolation, and data minimization.</p>
+                  <p>This document serves three integrated functions: (i) our global <strong>Privacy Policy</strong>, (ii) our statutory <strong>Personal Data Processing Policy</strong> pursuant to Colombian <strong>Ley 1581 de 2012</strong> and <strong>Decree 1074 of 2015</strong>, and (iii) our enterprise <strong>Data Processing Agreement (DPA) Overview</strong> governing AI inference, QLoRA fine-tuning, and software platforms.</p>
                 </section>
 
-                <section id="responsable">
-                  <h2>1. Data Controller</h2>
-                  <p>The party responsible for the processing of personal data shall be:</p>
+                <section id="corporate-scope">
+                  <h2>1. Corporate Identification &amp; Scope</h2>
+                  <p>The legal entity responsible for personal data processing (as Data Controller for its own operations and Data Processor for enterprise client workloads) is:</p>
                   <ul style={{ listStyle: 'none', padding: 0, margin: '16px 0', display: 'flex', flexDirection: 'column', gap: '8px' }}>
                     <li><strong>Corporate Name:</strong> GLYNNE S.A.S.</li>
+                    <li><strong>Commercial Brand:</strong> AXGLYNNE</li>
                     <li><strong>Tax ID (NIT):</strong> 901966512</li>
-                    <li><strong>Country:</strong> Colombia</li>
-                    <li><strong>Address:</strong> Carrera 2 A 1 24 Sur — Madrid, Cundinamarca · Colombia</li>
-                    <li><strong>Privacy Inquiries:</strong> gateway@axglynne.com</li>
-                    <li><strong>Website:</strong> <a href="https://glynneai.com">https://glynneai.com</a></li>
+                    <li><strong>Jurisdiction &amp; Domicile:</strong> Madrid, Cundinamarca / Bogotá, Colombia</li>
+                    <li><strong>Privacy &amp; Compliance Email:</strong> <a href="mailto:gateway@axglynne.com">gateway@axglynne.com</a></li>
+                    <li><strong>Telephone:</strong> +57 312 345 5328</li>
+                    <li><strong>Official Website:</strong> <a href="https://axglynne.com">https://axglynne.com</a></li>
                   </ul>
+                  <p>This Policy applies to all visitors, prospective customers, enterprise clients, authorized users, collaborators, and third parties interacting with AXGLYNNE websites, APIs, model gateways, fine-tuning studios, and enterprise AI deployments.</p>
                 </section>
 
-                <section id="alcance">
-                  <h2>2. Scope</h2>
-                  <p>This Policy applies to information collected through:</p>
-                  <ul style={{ paddingLeft: '20px', margin: '16px 0', display: 'flex', flexDirection: 'column', gap: '8px' }}>
-                    <li>GLYNNE websites.</li>
-                    <li>Forms.</li>
-                    <li>Platforms.</li>
-                    <li>Applications.</li>
-                    <li>Digital services.</li>
-                    <li>Communications.</li>
-                    <li>Business processes.</li>
-                    <li>Contracted services.</li>
-                    <li>Systems developed for clients, when GLYNNE is responsible for the corresponding processing.</li>
-                  </ul>
-                  <p>When GLYNNE processes information exclusively on behalf of a Client, the processing may be additionally regulated by the contract executed between both parties.</p>
-                </section>
+                <section id="data-categories">
+                  <h2>2. Categories of Data Collected</h2>
+                  <p>Depending on the contractual or operational relationship with AXGLYNNE, we process the following categories of data:</p>
 
-                <section id="info-recopilada">
-                  <h2>3. Information we may collect</h2>
-                  <p>Depending on the relationship with GLYNNE, we may collect:</p>
-
-                  <h3>Identifying Information</h3>
+                  <h3>Identification &amp; Contact Data</h3>
                   <ul style={{ paddingLeft: '20px', marginBottom: '16px', display: 'flex', flexDirection: 'column', gap: '4px' }}>
-                    <li>Name.</li>
-                    <li>Last names.</li>
-                    <li>Company.</li>
-                    <li>Job title.</li>
-                    <li>Email address.</li>
-                    <li>Phone number.</li>
-                    <li>Contact information.</li>
+                    <li>Full name, corporate affiliation, job title, and role.</li>
+                    <li>Business email address, telephone number, and physical or fiscal address.</li>
+                    <li>Identity verification records when required for statutory rights requests or enterprise onboarding.</li>
                   </ul>
 
-                  <h3>Commercial Information</h3>
+                  <h3>Billing, Contractual &amp; Commercial Data</h3>
                   <ul style={{ paddingLeft: '20px', marginBottom: '16px', display: 'flex', flexDirection: 'column', gap: '4px' }}>
-                    <li>Affiliated company.</li>
-                    <li>Information necessary to prepare proposals.</li>
-                    <li>Commercial communications.</li>
-                    <li>History of contractual relationship.</li>
+                    <li>Tax identification (NIT/EIN/VAT), invoicing details, payment status, and purchase order history.</li>
+                    <li>Master Service Agreements (MSAs), Statements of Work (SOWs), DPAs, and commercial correspondence.</li>
                   </ul>
 
-                  <h3>Technical Information</h3>
+                  <h3>Navigation, Technical Logs &amp; Metadata</h3>
                   <ul style={{ paddingLeft: '20px', marginBottom: '16px', display: 'flex', flexDirection: 'column', gap: '4px' }}>
-                    <li>IP address.</li>
-                    <li>Device type.</li>
-                    <li>Browser.</li>
-                    <li>Operating system.</li>
-                    <li>Connection information.</li>
-                    <li>Technical logs.</li>
-                    <li>Date and time of access.</li>
-                    <li>Security-related events.</li>
+                    <li>IP addresses, user-agent strings, browser and operating system telemetry, and session timestamps.</li>
+                    <li>API request metadata, latency metrics, token counts, HTTP status codes, authentication events, and security audit logs.</li>
                   </ul>
 
-                  <h3>Information provided by the user</h3>
-                  <p>We may receive information that the user voluntarily chooses to provide via:</p>
-                  <ul style={{ paddingLeft: '20px', margin: '8px 0', display: 'flex', flexDirection: 'column', gap: '4px' }}>
-                    <li>Forms.</li>
-                    <li>Emails.</li>
-                    <li>Chats.</li>
-                    <li>Commercial requests.</li>
-                    <li>Technical support.</li>
-                    <li>Hiring processes.</li>
+                  <h3>Collaborator &amp; Recruitment Data</h3>
+                  <ul style={{ paddingLeft: '20px', marginBottom: '16px', display: 'flex', flexDirection: 'column', gap: '4px' }}>
+                    <li>Resumes, professional credentials, background verification records, and payroll/contractual data of employees and contractors.</li>
+                  </ul>
+
+                  <h3>Enterprise Client Datasets &amp; Operational Inputs</h3>
+                  <ul style={{ paddingLeft: '20px', marginBottom: '16px', display: 'flex', flexDirection: 'column', gap: '4px' }}>
+                    <li>Prompts, system instructions, uploaded documents, knowledge bases, structured databases, fine-tuning datasets, and workflow telemetry submitted by enterprise clients under a service contract.</li>
                   </ul>
                 </section>
 
-                <section id="info-empresarial">
-                  <h2>4. Business Information Provided by Clients</h2>
-                  <p>In the development of enterprise solutions, GLYNNE may have access to information provided by its Clients.</p>
-                  <p>This information may include:</p>
+                <section id="purposes-legal">
+                  <h2>3. Purposes &amp; Legal Bases (Ley 1581 de 2012 &amp; Decree 1074 of 2015)</h2>
+                  <p>In accordance with Colombian <strong>Ley 1581 de 2012</strong>, <strong>Decree 1377 of 2013</strong> (compiled in <strong>Decree 1074 of 2015</strong>), and international enterprise standards, GLYNNE S.A.S. distinguishes between two legal capacities:</p>
+
+                  <h3>A. AXGLYNNE as Data Controller (Responsable del Tratamiento)</h3>
+                  <p>GLYNNE S.A.S. acts as Data Controller for website visitors, commercial leads, billing contacts, and internal personnel. Processing is grounded in prior, express, and informed authorization (consent), contractual necessity, and statutory compliance for:</p>
+                  <ul style={{ paddingLeft: '20px', margin: '12px 0 16px 0', display: 'flex', flexDirection: 'column', gap: '6px' }}>
+                    <li>Account provisioning, identity verification, billing, and tax reporting under Colombian law.</li>
+                    <li>Commercial proposals, enterprise support, and service-level communications.</li>
+                    <li>Platform security, fraud prevention, abuse detection, and infrastructure reliability.</li>
+                  </ul>
+
+                  <h3>B. AXGLYNNE as Data Processor (Encargado del Tratamiento)</h3>
+                  <p>When enterprise clients ingest business documents, end-user records, or proprietary datasets into AXGLYNNE platforms, the Client remains the <strong>Data Controller</strong> and GLYNNE S.A.S. acts strictly as <strong>Data Processor</strong>. In this capacity, GLYNNE processes data solely on documented Client instructions to execute inference, retrieval, fine-tuning, agent orchestration, and software delivery, never for independent commercial exploitation.</p>
+                </section>
+
+                <section id="ai-training">
+                  <h2>4. Customer Data Usage in AI Systems &amp; QLoRA Training</h2>
+                  <p><strong>Express Non-Training Commitment:</strong> AXGLYNNE does <strong>not</strong> use enterprise client confidential data, prompts, completions, uploaded files, or proprietary datasets to train, fine-tune, or improve general-purpose or public GLYNNE foundation models—nor does it authorize third-party model providers to do so—without prior, express, written contractual authorization from the Client.</p>
+
+                  <h3>Technical Lifecycle of Client Data in AI Workloads</h3>
                   <ul style={{ paddingLeft: '20px', margin: '16px 0', display: 'flex', flexDirection: 'column', gap: '8px' }}>
-                    <li>Documents.</li>
-                    <li>Databases.</li>
-                    <li>Operational information.</li>
-                    <li>Process information.</li>
-                    <li>Financial information.</li>
-                    <li>Commercial information.</li>
-                    <li>Employee information.</li>
-                    <li>Client's customer information.</li>
-                    <li>Technical information.</li>
-                    <li>System configurations.</li>
+                    <li><strong>Temporary Inference Processing:</strong> Prompts, context windows, and retrieval payloads transmitted to inference endpoints are processed transiently in volatile memory (GPU VRAM / RAM) to generate responses and are not persisted in shared training corpora.</li>
+                    <li><strong>Technical Logs &amp; Encrypted Backups:</strong> Minimal operational metadata (such as timestamps, latency, token consumption, error codes, and tenant identifiers) is recorded in isolated audit logs for billing, rate-limiting, and security monitoring. Where persistence is enabled by the Client (e.g., conversation history or knowledge-base storage), data resides in encrypted storage subject to scheduled backup rotation and contractual deletion.</li>
+                    <li><strong>Custom QLoRA Adapters &amp; Client Ownership:</strong> When a Client contracts dedicated fine-tuning services, Client datasets are processed inside tenant-isolated environments. All resulting custom LoRA/QLoRA weights, adapter artifacts, and evaluation outputs remain the exclusive intellectual property of the Client and are never shared across tenants.</li>
+                    <li><strong>Architectural Boundaries:</strong> AXGLYNNE implements strict tenant segmentation and role-based access controls, while transparently noting that no networked software environment can guarantee zero residual operational logging or absolute invulnerability against every emerging threat vector.</li>
                   </ul>
-                  <p>The processing of this information will be carried out in accordance with the scope of the contracted service and the applicable instructions of the Client.</p>
                 </section>
 
-                <section id="finalidades">
-                  <h2>5. Purposes of Processing</h2>
-                  <p>The information may be used to:</p>
+                <section id="product-dpa">
+                  <h2>5. Product-Specific Data Processing Annexes (DPA Summary)</h2>
+                  <p>The following technical boundaries apply across AXGLYNNE&apos;s enterprise product suite:</p>
+                  <ul style={{ paddingLeft: '20px', margin: '16px 0', display: 'flex', flexDirection: 'column', gap: '10px' }}>
+                    <li><strong>AX Advisor:</strong> Processes enterprise diagnostic inputs, architectural questionnaires, and strategic business context solely to generate tailored AI transformation roadmaps and executive deliverables for the requesting organization.</li>
+                    <li><strong>QLoRA Studio:</strong> Processes client-supplied training corpora, validation sets, and base model configurations within isolated GPU jobs. Resulting adapter weights are encrypted at rest and accessible only to the owning tenant.</li>
+                    <li><strong>Unified AI Gateway:</strong> Acts as a centralized routing, observability, and policy-enforcement layer. Logs request metadata, token usage, latency, and guardrail triggers; payload logging is configurable per tenant policy.</li>
+                    <li><strong>Open-Weights Library:</strong> Serves curated, open-weight model artifacts and benchmark metadata. Standard browsing and download telemetry is collected for integrity verification and abuse prevention without ingesting client proprietary data.</li>
+                    <li><strong>AX-FIT:</strong> Processes evaluation prompts, domain benchmarks, and model response scoring metrics to measure accuracy, safety, and latency across enterprise use cases.</li>
+                    <li><strong>GLYNNE Harness:</strong> Orchestrates multi-step agentic workflows, tool invocations, and execution sandboxes. Enforces permission boundaries between data sources, external tools, and model context windows.</li>
+                    <li><strong>SERVEXcopilot:</strong> Processes customer service transcripts, operational tickets, and enterprise knowledge bases strictly within the Client&apos;s authorized tenant scope to assist support agents and automate resolutions.</li>
+                  </ul>
+                </section>
+
+                <section id="transfers-subprocessors">
+                  <h2>6. International Transfers, Subprocessors &amp; Infrastructure</h2>
+                  <p>To deliver high-availability enterprise AI services, GLYNNE S.A.S. operates a hybrid infrastructure spanning Colombia and international jurisdictions (primarily the United States and the European Union), complying with Colombian Superintendencia de Industria y Comercio (SIC) rules on international data transmissions and transfers.</p>
+
+                  <h3>Core Infrastructure &amp; Authorized Subprocessors</h3>
                   <ul style={{ paddingLeft: '20px', margin: '16px 0', display: 'flex', flexDirection: 'column', gap: '8px' }}>
-                    <li>Provide services.</li>
-                    <li>Develop software.</li>
-                    <li>Execute automations.</li>
-                    <li>Configure systems.</li>
-                    <li>Provide support.</li>
-                    <li>Manage commercial relationships.</li>
-                    <li>Process requests.</li>
-                    <li>Maintain security.</li>
-                    <li>Detect fraudulent or abusive activities.</li>
-                    <li>Maintain and improve infrastructure.</li>
-                    <li>Comply with legal obligations.</li>
-                    <li>Manage contracts.</li>
-                    <li>Respond to requests from data subjects.</li>
-                    <li>Maintain technical records necessary to operate the services.</li>
+                    <li><strong>Dedicated GPU Compute:</strong> NVIDIA H100 SXM5 bare-metal and private-cloud clusters used for sovereign inference, QLoRA fine-tuning, and isolated enterprise workloads.</li>
+                    <li><strong>Application Hosting &amp; Edge Delivery:</strong> Vercel and Render for web interfaces, API orchestration, and edge routing.</li>
+                    <li><strong>Databases &amp; Authentication:</strong> Supabase for managed PostgreSQL, row-level security (RLS), vector storage, and identity management.</li>
+                    <li><strong>External Model Providers:</strong> Where a Client explicitly selects third-party frontier APIs through the Unified AI Gateway, routing is governed by enterprise zero-training API agreements with the respective provider.</li>
                   </ul>
-                  <p>GLYNNE will not use personal information for purposes incompatible with those informed to the data subject, unless there is a legal basis that allows such processing.</p>
+                  <p><strong>Client Notice &amp; Objection Rights:</strong> Enterprise clients under an active MSA/DPA receive advance written notice of any material addition or replacement of subprocessors and retain the right to object on reasonable data-protection grounds within 15 business days of notice.</p>
                 </section>
 
-                <section id="minimizacion">
-                  <h2>6. Principle of Minimization</h2>
-                  <p>GLYNNE seeks to limit the processed information to that which is strictly necessary to execute a specific function or service.</p>
-                  <p>In architectures that allow it, systems can be designed to prevent a component from having indiscriminate access to all available information.</p>
-                </section>
-
-                <section id="ia-datos">
-                  <h2>7. Artificial Intelligence and Data</h2>
-                  <p>Some of GLYNNE's services may incorporate artificial intelligence technologies.</p>
-                  <p>Depending on the architecture, the data may be processed by:</p>
+                <section id="retention-backups">
+                  <h2>7. Data Retention, Deletion &amp; Backups</h2>
+                  <p>AXGLYNNE enforces differentiated retention schedules aligned with operational necessity, contractual commitments, and Colombian statutory obligations:</p>
                   <ul style={{ paddingLeft: '20px', margin: '16px 0', display: 'flex', flexDirection: 'column', gap: '8px' }}>
-                    <li>Proprietary models.</li>
-                    <li>Third-party models.</li>
-                    <li>Artificial intelligence APIs.</li>
-                    <li>Information retrieval systems.</li>
-                    <li>Classification systems.</li>
-                    <li>Processing services.</li>
+                    <li><strong>Active Client &amp; Workspace Data:</strong> Retained for the duration of the active subscription or service contract. Upon termination or verified deletion request, active datasets and custom adapters are purged within 30 calendar days.</li>
+                    <li><strong>Technical &amp; Security Audit Logs:</strong> Retained for 90 to 365 days (depending on compliance tier) to support incident forensics, abuse prevention, and SLA verification, after which they are automatically rotated or anonymized.</li>
+                    <li><strong>Encrypted Backups:</strong> Automated encrypted snapshots are maintained on a rolling backup cycle (typically 30 to 90 days) for disaster recovery. Deleted records are excluded from new backups and permanently overwritten as older snapshots expire.</li>
+                    <li><strong>Accounting &amp; Tax Records:</strong> Invoicing and contractual records required under Colombian commercial and tax law are retained for the statutory minimum period (10 years under Law 962 of 2005 / Commercial Code).</li>
                   </ul>
-                  <p>GLYNNE will endeavor to implement technical mechanisms that allow controlling the information each component can receive.</p>
-                  <p>When a project requires the use of an external artificial intelligence provider, the processing of information will be subject to the contractual and technical conditions applicable to the service.</p>
                 </section>
 
-                <section id="datos-entrenamiento">
-                  <h2>8. Data Used for Training</h2>
-                  <p>GLYNNE shall not interpret technical access to Client information as automatic authorization to use such information to train general-purpose artificial intelligence models.</p>
-                  <p>When processing of this nature is necessary, there must be a legal basis, authorization, or contractual provision that allows it.</p>
-
-                  <div style={{ marginTop: '16px', padding: '16px', backgroundColor: 'rgba(255, 59, 48, 0.05)', borderLeft: '4px solid #ff3b30', borderRadius: '4px' }}>
-                    <p style={{ margin: 0, fontWeight: 500, color: '#ff3b30', fontSize: '13px' }}>[VALIDATE THIS SECTION WITH THE LAWYER AND ADAPT IT TO GLYNNE'S ACTUAL TECHNICAL POLICY.]</p>
-                  </div>
-                </section>
-
-                <section id="proveedores">
-                  <h2>9. External Providers</h2>
-                  <p>GLYNNE may use technological providers to deliver its services.</p>
-                  <p>These providers may render services related to:</p>
+                <section id="security-incidents">
+                  <h2>8. Information Security &amp; Incident Response</h2>
+                  <p>GLYNNE S.A.S. maintains a defense-in-depth security program incorporating technical and organizational safeguards proportionate to enterprise AI risk:</p>
                   <ul style={{ paddingLeft: '20px', margin: '16px 0', display: 'flex', flexDirection: 'column', gap: '8px' }}>
-                    <li>Infrastructure.</li>
-                    <li>Storage.</li>
-                    <li>Databases.</li>
-                    <li>Computing.</li>
-                    <li>Artificial intelligence.</li>
-                    <li>Authentication.</li>
-                    <li>Security.</li>
-                    <li>Analytics.</li>
-                    <li>Communication.</li>
-                    <li>Monitoring.</li>
-                    <li>Deployment.</li>
-                  </ul>
-                  <p>GLYNNE will seek to select appropriate providers for the nature of the service and establish the corresponding contractual and technical measures.</p>
-                </section>
-
-                <section id="transferencias">
-                  <h2>10. International Transfers and Transmissions</h2>
-                  <p>Some technological providers used by GLYNNE may operate infrastructure located outside of Colombia.</p>
-                  <p>When it is appropriate to carry out international transfers or transmissions of personal data, GLYNNE will apply the requirements established by Colombian legislation and the corresponding legal and contractual mechanisms.</p>
-                </section>
-
-                <section id="seguridad-info">
-                  <h2>11. Information Security</h2>
-                  <p>GLYNNE adopts reasonable technical and organizational measures aimed at protecting information against:</p>
-                  <ul style={{ paddingLeft: '20px', margin: '16px 0', display: 'flex', flexDirection: 'column', gap: '8px' }}>
-                    <li>Unauthorized access.</li>
-                    <li>Alteration.</li>
-                    <li>Loss.</li>
-                    <li>Improper disclosure.</li>
-                    <li>Destruction.</li>
-                    <li>Unauthorized use.</li>
-                  </ul>
-                  <p>Security measures may include:</p>
-                  <ul style={{ paddingLeft: '20px', margin: '16px 0', display: 'flex', flexDirection: 'column', gap: '8px' }}>
-                    <li>Authentication.</li>
-                    <li>Access control.</li>
-                    <li>Permission management.</li>
-                    <li>Credential protection.</li>
-                    <li>Encryption when applicable.</li>
-                    <li>Service segmentation.</li>
-                    <li>Monitoring.</li>
-                    <li>Event logging.</li>
-                    <li>Infrastructure management.</li>
-                    <li>Component updating.</li>
-                    <li>Incident management.</li>
-                  </ul>
-                  <p>The exact nature of the measures will depend on the service and the information processed.</p>
-                </section>
-
-                <section id="seguridad-ia">
-                  <h2>12. Security Applied to AI Systems</h2>
-                  <p>In projects where GLYNNE integrates artificial intelligence, security can be applied not only to the model but to the entire architecture.</p>
-                  <p>A model does not necessarily need direct access to all of an organization's information.</p>
-                  <p>Depending on the system, GLYNNE can design mechanisms through which:</p>
-                  <p style={{ fontWeight: 500, margin: '16px 0', padding: '16px', backgroundColor: isDark ? 'rgba(255, 255, 255, 0.05)' : 'rgba(0,0,0,0.03)', color: isDark ? '#ffffff' : '#111111', borderRadius: '8px', textAlign: 'center' }}>
-                    Information → permissions → software → tools → model → result
-                  </p>
-                  <p>This allows controlling what information can be queried, what tools an agent can use, and what actions it can execute.</p>
-                  <p>The specific implementation will depend on the contracted project.</p>
-                </section>
-
-                <section id="conservacion">
-                  <h2>13. Information Retention</h2>
-                  <p>GLYNNE will retain the information for the time necessary to fulfill the purpose for which it was collected, fulfill contractual obligations, address legal obligations, or protect its rights.</p>
-                  <p>Specific periods may vary depending on:</p>
-                  <ul style={{ paddingLeft: '20px', margin: '16px 0', display: 'flex', flexDirection: 'column', gap: '8px' }}>
-                    <li>Type of information.</li>
-                    <li>Nature of the service.</li>
-                    <li>Contractual relationship.</li>
-                    <li>Legal requirements.</li>
-                    <li>Security needs.</li>
-                    <li>Accounting or tax obligations.</li>
-                  </ul>
-                  <p>When it is no longer necessary, the information may be deleted, anonymized, or subjected to retention mechanisms when a legal obligation requires it.</p>
-                </section>
-
-                <section id="derechos">
-                  <h2>14. Rights of Data Subjects</h2>
-                  <p>In accordance with applicable Colombian legislation, data subjects may exercise their corresponding rights, including, when applicable:</p>
-                  <ul style={{ paddingLeft: '20px', margin: '16px 0', display: 'flex', flexDirection: 'column', gap: '8px' }}>
-                    <li>To know the processed information.</li>
-                    <li>To request updates.</li>
-                    <li>To request rectification.</li>
-                    <li>To request correction.</li>
-                    <li>To request information about the processing.</li>
-                    <li>To submit inquiries.</li>
-                    <li>To submit complaints.</li>
-                    <li>To request deletion when legally applicable.</li>
-                    <li>To revoke authorizations when applicable.</li>
+                    <li><strong>Access Governance:</strong> Mandatory Multi-Factor Authentication (MFA), Role-Based Access Control (RBAC), and strict least-privilege enforcement across production infrastructure.</li>
+                    <li><strong>Encryption:</strong> TLS 1.2/1.3 encryption for all data in transit and AES-256 (or equivalent industry-standard) encryption for databases, object storage, and backups at rest.</li>
+                    <li><strong>Secret Management &amp; Isolation:</strong> Centralized secret vaults for API keys and credentials, paired with logical tenant isolation (row-level security, namespace separation, and dedicated GPU job sandboxing).</li>
+                    <li><strong>Observability &amp; Vulnerability Management:</strong> Immutable security audit logs, continuous dependency scanning, and periodic infrastructure patching.</li>
+                    <li><strong>Breach Notification Protocol:</strong> In the event of a confirmed security incident affecting personal data or confidential Client assets, AXGLYNNE will initiate containment immediately, notify affected enterprise Clients without undue delay (and within contractual SLA windows, typically 48–72 hours of confirmation), and report to the Colombian Superintendencia de Industria y Comercio (SIC) when legally required.</li>
                   </ul>
                 </section>
 
-                <section id="procedimiento">
-                  <h2>15. Procedure to Exercise Rights</h2>
-                  <p>Data subjects may submit requests to the email:</p>
-                  <p style={{ fontWeight: 500, color: isDark ? '#ffffff' : '#111111' }}>gateway@axglynne.com</p>
-                  <p style={{ marginTop: '16px' }}>The request must contain, at a minimum:</p>
-                  <ul style={{ paddingLeft: '20px', margin: '16px 0', display: 'flex', flexDirection: 'column', gap: '8px' }}>
-                    <li>Name of the data subject.</li>
-                    <li>Applicable identification document or mechanism.</li>
-                    <li>Description of the request.</li>
-                    <li>Information that allows identifying the related data.</li>
-                    <li>Contact details to receive a response.</li>
+                <section id="rights-ley1581">
+                  <h2>9. Data Subject Rights &amp; Ley 1581 Procedures</h2>
+                  <p>Under Article 8 of Colombian <strong>Ley 1581 de 2012</strong>, data subjects have the right to:</p>
+                  <ul style={{ paddingLeft: '20px', margin: '16px 0', display: 'flex', flexDirection: 'column', gap: '6px' }}>
+                    <li><strong>Access (Conocer):</strong> Know, free of charge, what personal data is being processed and the conditions of its use.</li>
+                    <li><strong>Update &amp; Rectification (Actualizar y Rectificar):</strong> Request correction of partial, inaccurate, incomplete, or misleading data.</li>
+                    <li><strong>Suppression &amp; Revocation (Suprimir y Revocar):</strong> Request deletion of data or revoke authorization when processing violates constitutional or statutory principles and no legal or contractual duty requires retention.</li>
+                    <li><strong>Proof of Authorization &amp; Complaints:</strong> Request proof of consent granted and file complaints before the Superintendencia de Industria y Comercio (SIC) after exhausting the direct claim procedure with GLYNNE S.A.S.</li>
                   </ul>
-                  <p>When the request is submitted by a representative, the corresponding authorizations must be accredited.</p>
-                  <p>GLYNNE will address the requests within the terms established by applicable legislation.</p>
-                </section>
 
-                <section id="menores">
-                  <h2>16. Data of Minors</h2>
-                  <p>GLYNNE's enterprise services are not specifically designed for minors.</p>
-                  <p>GLYNNE does not seek to deliberately collect personal information from minors without the corresponding authorization or applicable legal basis.</p>
-                  <p>When GLYNNE participates in an enterprise project involving minors' information, the processing must comply with the special rules applicable to this type of information.</p>
-                </section>
-
-                <section id="cookies">
-                  <h2>17. Cookies and Similar Technologies</h2>
-                  <p>GLYNNE websites and platforms may use cookies and similar technologies to:</p>
-                  <ul style={{ paddingLeft: '20px', margin: '16px 0', display: 'flex', flexDirection: 'column', gap: '8px' }}>
-                    <li>Maintain functionalities.</li>
-                    <li>Remember preferences.</li>
-                    <li>Analyze usage.</li>
-                    <li>Improve performance.</li>
-                    <li>Protect services.</li>
-                    <li>Obtain statistics.</li>
+                  <h3>Statutory SLA &amp; Submission Channel</h3>
+                  <p>Requests must be submitted in writing to <a href="mailto:gateway@axglynne.com">gateway@axglynne.com</a> including the data subject&apos;s full name, identification document, clear description of the request, supporting evidence (if applicable), and response contact details.</p>
+                  <ul style={{ paddingLeft: '20px', margin: '12px 0', display: 'flex', flexDirection: 'column', gap: '6px' }}>
+                    <li><strong>Consultations (Consultas — Art. 14 Ley 1581):</strong> Answered within a maximum term of <strong>10 business days</strong> from receipt (extendable by up to 5 additional business days with prior notice).</li>
+                    <li><strong>Claims (Reclamos — Art. 15 Ley 1581):</strong> Answered within a maximum term of <strong>15 business days</strong> from the day following receipt of a complete claim (extendable by up to 8 additional business days with prior notice).</li>
                   </ul>
-                  <p>The specific use of cookies will depend on the tools implemented on each site.</p>
-                  <p>For more information, please refer to our Cookie Policy.</p>
                 </section>
 
-                <section id="comunicaciones">
-                  <h2>18. Commercial Communications</h2>
-                  <p>GLYNNE may send communications related to services, news, products, events, or commercial information when there is a legal basis or authorization that allows it.</p>
-                  <p>Users may request to stop receiving certain commercial communications through the mechanisms available in each communication or by contacting GLYNNE.</p>
-                </section>
+                <section id="sensitive-control" style={{ marginTop: '24px', paddingTop: '24px', borderTop: isDark ? '1px solid rgba(255, 255, 255, 0.1)' : '1px solid rgba(0,0,0,0.1)' }}>
+                  <h2>10. Sensitive Data, Minors &amp; Document Control</h2>
+                  <p><strong>Sensitive Data:</strong> In accordance with Articles 5 and 6 of Ley 1581 de 2012, AXGLYNNE does not require the disclosure of sensitive data (biometric, health, political, religious, or union data) for standard platform access. Where an enterprise client processes sensitive data through AXGLYNNE infrastructure, the Client is responsible for obtaining explicit, heightened authorization from data subjects.</p>
+                  <p><strong>Data of Minors:</strong> AXGLYNNE platforms are enterprise B2B services not directed at minors under 18 years of age. We do not knowingly collect personal data from minors without verifiable parental or legal guardian authorization and strict adherence to Article 7 of Ley 1581 de 2012.</p>
 
-                <section id="enlaces">
-                  <h2>19. Third-Party Links</h2>
-                  <p>GLYNNE's websites may contain links to external sites.</p>
-                  <p>GLYNNE does not control the privacy policies of such sites and recommends reviewing their respective policies before providing personal information.</p>
-                </section>
-
-                <section id="incidentes">
-                  <h2>20. Security Incidents</h2>
-                  <p>GLYNNE has internal procedures aimed at identifying and managing security incidents.</p>
-                  <p>When an incident may generate legal notification obligations, GLYNNE will carry out the corresponding communications in accordance with applicable legislation and current contractual obligations.</p>
-                </section>
-
-                <section id="modificaciones">
-                  <h2>21. Modifications</h2>
-                  <p>GLYNNE may update this Privacy Policy to reflect technological, operational, legal, or regulatory changes.</p>
-                  <p>The current version will be published indicating the date of update.</p>
-                </section>
-
-                <section id="contacto" style={{ marginTop: '24px', paddingTop: '24px', borderTop: isDark ? '1px solid rgba(255, 255, 255, 0.1)' : '1px solid rgba(0,0,0,0.1)' }}>
-                  <h2>22. Contact</h2>
-                  <p>For inquiries related to privacy and data protection:</p>
+                  <h3>Document Control &amp; Governance</h3>
                   <ul style={{ listStyle: 'none', padding: 0, margin: '16px 0 0 0', display: 'flex', flexDirection: 'column', gap: '8px' }}>
-                    <li><strong>Corporate Name:</strong> GLYNNE S.A.S.</li>
-                    <li><strong>Tax ID (NIT):</strong> 901966512</li>
-                    <li><strong>Privacy Email:</strong> gateway@axglynne.com</li>
-                    <li><strong>Website:</strong> <a href="https://glynneai.com">https://glynneai.com</a></li>
-                    <li><strong>Last Updated:</strong> {currentDate}</li>
+                    <li><strong>Document Version:</strong> Version 2.0</li>
+                    <li><strong>Effective Date:</strong> December 16, 2026</li>
+                    <li><strong>Review Schedule:</strong> Reviewed annually or upon material regulatory, architectural, or subprocessor changes.</li>
+                    <li><strong>Data Protection Contact:</strong> <a href="mailto:gateway@axglynne.com">gateway@axglynne.com</a> · +57 312 345 5328</li>
+                    <li><strong>Corporate Entity:</strong> GLYNNE S.A.S. (AXGLYNNE) · NIT 901966512 · <a href="https://axglynne.com">https://axglynne.com</a></li>
                   </ul>
                 </section>
 

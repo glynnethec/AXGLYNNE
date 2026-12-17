@@ -7,45 +7,27 @@ import LinPromptSection from '@/components/LinPromptSection';
 import PolicyBrandBanner from '@/components/PolicyBrandBanner';
 import { useTheme } from '@/lib/ThemeContext';
 import {
-  FiFileText, FiInfo, FiBriefcase, FiSettings, FiCpu, FiLayers,
-  FiDatabase, FiAlertCircle, FiCloud, FiActivity, FiShield, FiKey,
-  FiLock, FiCode, FiBox, FiCheckSquare, FiRefreshCw, FiTool,
-  FiXOctagon, FiEyeOff, FiPauseCircle, FiTrash2,
-  FiUserCheck, FiEdit3, FiGlobe, FiMail
+  FiFileText, FiLayers, FiShield, FiCpu, FiDatabase,
+  FiLock, FiEyeOff, FiActivity, FiBriefcase, FiAlertCircle,
+  FiGlobe, FiMail
 } from 'react-icons/fi';
 
 const SECTIONS = [
-  { id: 'intro', title: 'Introduction', icon: <FiFileText /> },
-  { id: 'identificacion', title: '1. Identification of GLYNNE', icon: <FiInfo /> },
-  { id: 'naturaleza', title: '2. Nature of Services', icon: <FiBriefcase /> },
-  { id: 'personalizados', title: '3. Customized Services', icon: <FiSettings /> },
-  { id: 'ia', title: '4. Artificial Intelligence', icon: <FiCpu /> },
-  { id: 'arquitectura-ia', title: '5. Controlled AI Architecture', icon: <FiLayers /> },
-  { id: 'datos-cliente', title: '6. Client-Provided Data', icon: <FiDatabase /> },
-  { id: 'responsabilidad-info', title: '7. Responsibility for Information', icon: <FiAlertCircle /> },
-  { id: 'proveedores', title: '8. Third-Party Technology Providers', icon: <FiCloud /> },
-  { id: 'disponibilidad', title: '9. Availability of External Services', icon: <FiActivity /> },
-  { id: 'seguridad', title: '10. Security', icon: <FiShield /> },
-  { id: 'credenciales', title: '11. Credentials and Access', icon: <FiKey /> },
-  { id: 'propiedad-intelectual', title: '12. Intellectual Property', icon: <FiLock /> },
-  { id: 'desarrollos', title: '13. Specific Developments', icon: <FiCode /> },
-  { id: 'codigo-abierto', title: '14. Open Source Technologies', icon: <FiBox /> },
-  { id: 'uso-permitido', title: '15. Permitted Use', icon: <FiCheckSquare /> },
-  { id: 'cambios', title: '16. Changes to Services', icon: <FiRefreshCw /> },
-  { id: 'mantenimiento', title: '17. Maintenance', icon: <FiTool /> },
-  { id: 'limitacion', title: '18. Limitation of Liability', icon: <FiXOctagon /> },
-  { id: 'resultados', title: '19. Automated Results', icon: <FiCpu /> },
-  { id: 'confidencialidad', title: '20. Confidentiality', icon: <FiEyeOff /> },
-  { id: 'suspension', title: '21. Suspension of Service', icon: <FiPauseCircle /> },
-  { id: 'terminacion', title: '22. Termination', icon: <FiTrash2 /> },
-  { id: 'proteccion-datos', title: '23. Personal Data Protection', icon: <FiUserCheck /> },
-  { id: 'modificaciones', title: '24. Modifications to these Terms', icon: <FiEdit3 /> },
-  { id: 'legislacion', title: '25. Applicable Law', icon: <FiGlobe /> },
-  { id: 'contacto', title: '26. Contact', icon: <FiMail /> }
+  { id: 'intro', title: 'Overview & Version Control', icon: <FiFileText /> },
+  { id: 'scope', title: '1. Scope & Covered Platforms', icon: <FiLayers /> },
+  { id: 'aup', title: '2. Accounts, Access & AUP', icon: <FiShield /> },
+  { id: 'ai-governance', title: '3. AI Governance & Matrix', icon: <FiCpu /> },
+  { id: 'qlora-training', title: '4. QLoRA Studio & Training', icon: <FiDatabase /> },
+  { id: 'intellectual-property', title: '5. IP & Open-Weights Licensing', icon: <FiLock /> },
+  { id: 'confidentiality', title: '6. Confidentiality & Subprocessors', icon: <FiEyeOff /> },
+  { id: 'sla-continuity', title: '7. SLA, Continuity & Support', icon: <FiActivity /> },
+  { id: 'commercial-terms', title: '8. Commercial Terms & Billing', icon: <FiBriefcase /> },
+  { id: 'vulnerability-disclosure', title: '9. Vulnerability Disclosure', icon: <FiAlertCircle /> },
+  { id: 'liability-law', title: '10. Liability & Governing Law', icon: <FiGlobe /> },
+  { id: 'contact', title: 'Corporate Identification', icon: <FiMail /> }
 ];
 
 export default function TermsOfService() {
-  const currentDate = new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
   const [activeSection, setActiveSection] = useState('intro');
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   const { theme } = useTheme();
@@ -70,18 +52,62 @@ export default function TermsOfService() {
         }
         .terms-content h2 {
           font-size: 20px;
-          font-weight: 400;
+          font-weight: 500;
           color: ${isDark ? '#ffffff' : '#111111'};
           margin-bottom: 16px;
           letter-spacing: -0.01em;
+        }
+        .terms-content h3 {
+          font-size: 16px;
+          font-weight: 500;
+          color: ${isDark ? '#e4e4e7' : '#1d1d1f'};
+          margin-top: 20px;
+          margin-bottom: 10px;
         }
         .terms-content strong {
           font-weight: 600;
           color: ${isDark ? '#ffffff' : '#111111'};
         }
+        .terms-content code {
+          font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+          font-size: 13px;
+          padding: 2px 6px;
+          border-radius: 6px;
+          background: ${isDark ? 'rgba(255, 255, 255, 0.08)' : 'rgba(0, 0, 0, 0.05)'};
+          color: ${isDark ? '#e4e4e7' : '#111111'};
+        }
         .terms-content a {
           color: ${isDark ? '#ffffff' : '#111111'};
           text-decoration: underline;
+        }
+        .terms-table-wrap {
+          width: 100%;
+          overflow-x: auto;
+          margin: 16px 0;
+          border-radius: 12px;
+          border: ${isDark ? '1px solid rgba(255, 255, 255, 0.12)' : '1px solid rgba(0, 0, 0, 0.08)'};
+        }
+        .terms-table {
+          width: 100%;
+          border-collapse: collapse;
+          font-size: 13.5px;
+          line-height: 1.5;
+          text-align: left;
+        }
+        .terms-table th {
+          padding: 12px 14px;
+          font-weight: 600;
+          color: ${isDark ? '#ffffff' : '#111111'};
+          background: ${isDark ? 'rgba(255, 255, 255, 0.05)' : 'rgba(0, 0, 0, 0.03)'};
+          border-bottom: ${isDark ? '1px solid rgba(255, 255, 255, 0.1)' : '1px solid rgba(0, 0, 0, 0.08)'};
+        }
+        .terms-table td {
+          padding: 12px 14px;
+          vertical-align: top;
+          border-bottom: ${isDark ? '1px solid rgba(255, 255, 255, 0.06)' : '1px solid rgba(0, 0, 0, 0.05)'};
+        }
+        .terms-table tr:last-child td {
+          border-bottom: none;
         }
       `}</style>
       <Header />
@@ -89,18 +115,18 @@ export default function TermsOfService() {
         {/* Full Width Brand Guidelines Banner matching Privacy Policy */}
         <div style={{ width: '100%', position: 'relative', zIndex: 10, paddingTop: '80px' }}>
           <PolicyBrandBanner
-            tagline="GLYNNE SERVICE TERMS"
-            desc1="Welcome to the GLYNNE S.A.S. Terms of Service framework. Governing enterprise service contracts, software solutions, and AI infrastructure integrations."
-            desc2="Our automation systems, agentic MCP architectures, and custom model developments operate with strict confidentiality and proprietary code governance."
-            desc3="Compliant with Colombian commercial legislation and global enterprise contracting standards."
+            tagline="AXGLYNNE ENTERPRISE TERMS"
+            desc1="Master Terms of Service, AI Governance, Intellectual Property, SLA, and Commercial Terms for the AXGLYNNE ecosystem operated by GLYNNE S.A.S."
+            desc2="Governing Unified AI Gateway, QLoRA Studio, AX Advisor, AX-FIT CLI, GLYNNE Harness, Open-Weights Library, Model Benchmarks, and SERVEXcopilot."
+            desc3="Aligned with Colombian Law (Law 527 of 1999, Ley 1581 de 2012), ISO/IEC 27001, 27701, 42001, NIST AI RMF, and OWASP Top 10 for LLM Applications."
             titleLine1="Terms of"
             titleLine2="Service"
-            subTitle="General terms of service, contracting & tech governance"
+            subTitle="Enterprise governance, AI responsibility, SLA & commercial terms"
             brandLogoText="AXGLYNNE"
             badgeText="AX"
             section1Label="ELEMENTS OF GOVERNANCE & ARCHITECTURE"
             footerLeftLabel="LEGAL CONTRACTING & ENTERPRISE TERMS"
-            footerRightLabel="INTELLECTUAL PROPERTY & DEPLOYMENT SCOPE"
+            footerRightLabel="AI GOVERNANCE, SLA & INTELLECTUAL PROPERTY"
           />
         </div>
 
@@ -229,235 +255,207 @@ export default function TermsOfService() {
                 Terms of Service
               </h1>
               <p style={{ fontSize: '12px', color: isDark ? '#a1a1aa' : '#86868b', marginBottom: '48px', fontWeight: 600, letterSpacing: '0.05em', textTransform: 'uppercase' }}>
-                Last updated: {currentDate}
+                Version 2.0 — Effective December 16, 2026
               </p>
 
-              <div className="terms-content" style={{ display: 'flex', flexDirection: 'column', gap: '32px', color: isDark ? '#a1a1aa' : '#1d1d1f', fontSize: '15px', lineHeight: 1.7, fontWeight: 300, letterSpacing: '0.01em' }}>
+              <div className="terms-content" style={{ display: 'flex', flexDirection: 'column', gap: '36px', color: isDark ? '#a1a1aa' : '#1d1d1f', fontSize: '15px', lineHeight: 1.7, fontWeight: 300, letterSpacing: '0.01em' }}>
 
                 <section id="intro">
-                  <p>These Terms of Service govern the access, contracting, and use of services, platforms, software solutions, automation systems, technological integrations, and related services provided by GLYNNE S.A.S. ("GLYNNE", "we", "us", or "the company").</p>
+                  <p>These Enterprise Terms of Service (&ldquo;Terms&rdquo;) constitute a legally binding agreement between <strong>GLYNNE S.A.S.</strong>, a Colombian simplified joint-stock company (<em>Sociedad por Acciones Simplificada</em>), Tax ID (NIT) <code>901966512</code>, operating under the commercial brand <strong>AXGLYNNE</strong> (&ldquo;GLYNNE&rdquo;, &ldquo;AXGLYNNE&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;, or &ldquo;Company&rdquo;), and the legal entity or authorized professional accessing or contracting our services (&ldquo;Client&rdquo;, &ldquo;Customer&rdquo;, or &ldquo;you&rdquo;).</p>
                   <br />
-                  <p>By contracting, accessing, or using any of GLYNNE's services, the client ("Client", "you", or "your") accepts these Terms of Service and any specific conditions that may be established through commercial proposals, service orders, contracts, technical annexes, service level agreements, or equivalent documents.</p>
+                  <p>These Terms govern access to and use of the AXGLYNNE platform ecosystem, APIs, developer tooling, model fine-tuning infrastructure, autonomous agent frameworks, and enterprise integrations available at <a href="https://axglynne.com">https://axglynne.com</a> and its associated endpoints.</p>
                   <br />
-                  <p>When a specific contract exists between GLYNNE and the Client, the conditions of said contract shall prevail over these Terms in case of contradiction.</p>
+                  <p>Where the Client and GLYNNE S.A.S. have executed a separate Master Services Agreement (MSA), Statement of Work (SOW), Data Processing Agreement (DPA), or Enterprise Order Form, the express terms of that executed instrument shall prevail over these Terms solely to the extent of any direct conflict.</p>
                 </section>
 
-                <section id="identificacion">
-                  <h2>1. Identification of GLYNNE</h2>
-                  <ul style={{ listStyle: 'none', padding: 0, margin: '0 0 16px 0', display: 'flex', flexDirection: 'column', gap: '8px' }}>
-                    <li><strong>Corporate Name:</strong> GLYNNE S.A.S.</li>
-                    <li><strong>Tax ID (NIT):</strong> 901966512</li>
-                    <li><strong>Country:</strong> Colombia</li>
-                    <li><strong>Website:</strong> <a href="https://glynneai.com" >https://glynneai.com</a></li>
-                    <li><strong>Contact Email:</strong> gateway@axglynne.com</li>
-                    <li><strong>Privacy Inquiries:</strong> gateway@axglynne.com</li>
-                    <li><strong>Address:</strong> Carrera 2 A 1 24 Sur — Madrid, Cundinamarca · Colombia</li>
+                <section id="scope">
+                  <h2>1. Scope, Eligibility &amp; Covered Platforms</h2>
+                  <p><strong>1.1 Eligibility &amp; Authority.</strong> AXGLYNNE services are designed for corporate, institutional, and professional engineering use. By accepting these Terms or provisioning an account, you represent that you are at least eighteen (18) years of age and possess full legal authority to bind the represented organization.</p>
+                  <h3>1.2 Covered Platforms &amp; Modules</h3>
+                  <p>These Terms govern all current and future modules within the AXGLYNNE suite, including:</p>
+                  <ul style={{ paddingLeft: '20px', margin: '12px 0', display: 'flex', flexDirection: 'column', gap: '8px' }}>
+                    <li><strong>AX Advisor:</strong> Architectural intelligence, strategic diagnostics, and guided engineering advisory workflows.</li>
+                    <li><strong>QLoRA Studio:</strong> Managed dataset preparation, quantized low-rank adaptation (QLoRA) fine-tuning pipelines, evaluation harnesses, and adapter artifact management.</li>
+                    <li><strong>Unified AI Gateway:</strong> Multi-provider routing, token metering, rate limiting, fallback orchestration, and policy enforcement APIs.</li>
+                    <li><strong>Open-Weights Library:</strong> Curated registry of open-weights foundation models hosted or orchestrated for enterprise inference and customization.</li>
+                    <li><strong>Model Benchmarks:</strong> Standardized latency, throughput, accuracy, and cost-efficiency evaluation suites.</li>
+                    <li><strong>AX-FIT CLI:</strong> Command-line developer interface for local/CI integration, model deployment, and workspace synchronization.</li>
+                    <li><strong>GLYNNE Harness:</strong> Deterministic execution runtime, tool-calling sandboxes, permission boundaries, and MCP/agentic orchestration infrastructure.</li>
+                    <li><strong>SERVEXcopilot:</strong> Specialized industrial and enterprise workflow copilot integrating ERP, CRM, and structured XML/document automation pipelines.</li>
                   </ul>
-                  <p>GLYNNE develops technological solutions oriented toward software architecture, process automation, artificial intelligence integration, enterprise system development, and the creation of custom technological infrastructure.</p>
+                  <p><strong>1.3 Modifications to Services.</strong> GLYNNE may enhance, deprecate, or update platform modules for security, regulatory, or architectural reasons. Materially adverse changes to contracted enterprise capabilities will be communicated with reasonable advance notice.</p>
                 </section>
 
-                <section id="naturaleza">
-                  <h2>2. Nature of Services</h2>
-                  <p>GLYNNE provides technological services that may include, but are not limited to:</p>
-                  <ul style={{ paddingLeft: '20px', margin: '16px 0', display: 'flex', flexDirection: 'column', gap: '8px' }}>
-                    <li>Software design and development.</li>
-                    <li>Systems architecture.</li>
-                    <li>Enterprise process automation.</li>
-                    <li>Development and integration of artificial intelligence agents.</li>
-                    <li>Integration of language models.</li>
-                    <li>API and microservices development.</li>
-                    <li>Integration with enterprise systems.</li>
-                    <li>Integration with CRM, ERP, and other platforms.</li>
-                    <li>Data processing and transformation.</li>
-                    <li>Web application and interface development.</li>
-                    <li>Data analysis and processing systems.</li>
-                    <li>Recommendation, classification, or prediction systems.</li>
-                    <li>Integration with external services.</li>
-                    <li>Software deployment and infrastructure.</li>
-                    <li>Systems maintenance and evolution.</li>
-                    <li>Technological consulting and process auditing.</li>
+                <section id="aup">
+                  <h2>2. Accounts, Access Control &amp; Acceptable Use Policy (AUP)</h2>
+                  <p><strong>2.1 Account Security &amp; Credentials.</strong> Clients are solely responsible for safeguarding API keys, OAuth tokens, SSH certificates, and role-based access control (RBAC) assignments within their tenant. Access granted to GLYNNE personnel for support or integration must follow the principle of least privilege and be revocable at any time.</p>
+                  <h3>2.2 Prohibited Uses</h3>
+                  <p>You shall not, and shall not permit any end user or automated agent to, use AXGLYNNE platforms to:</p>
+                  <ul style={{ paddingLeft: '20px', margin: '12px 0', display: 'flex', flexDirection: 'column', gap: '8px' }}>
+                    <li><strong>Unauthorized Access:</strong> Probe, scan, or test the vulnerability of any GLYNNE or third-party system without written authorization, or attempt to access cross-tenant data or weights.</li>
+                    <li><strong>API &amp; Compute Abuse:</strong> Circumvent rate limits, token quotas, billing meters, or concurrency caps; conduct denial-of-service (DoS) attacks; or engage in unauthorized cryptocurrency mining or compute arbitrage.</li>
+                    <li><strong>Bypassing Guardrails:</strong> Intentionally engineer prompt injections, jailbreaks, or adversarial payloads designed to disable safety filters, execution sandboxes, or tool-permission boundaries in <code>GLYNNE Harness</code>.</li>
+                    <li><strong>Illegal Activity:</strong> Facilitate fraud, money laundering, cyberattacks, malware generation, CSAM, non-consensual surveillance, or violations of export control and sanctions laws.</li>
+                    <li><strong>Infringing or Unlawful Content:</strong> Process personal data without a valid legal basis or upload datasets, code, or media that infringe third-party intellectual property, trade secrets, or privacy rights.</li>
+                    <li><strong>Shared-Infrastructure Abuse:</strong> Execute noisy-neighbor workloads, fork bombs, or unthrottled scraping loops that degrade service stability for other tenants.</li>
                   </ul>
-                  <p>The exact nature, scope, functionalities, and economic conditions of each project will be determined in the corresponding proposal, contract, or service order.</p>
+                  <p><strong>2.3 Suspension &amp; Investigation Procedures.</strong> GLYNNE reserves the right to immediately throttle or suspend API keys, sub-accounts, or tenant workspaces upon detecting anomalous security events, AUP violations, or imminent threats to infrastructure integrity. Where legally permissible and operationally safe, GLYNNE will notify the Client&rsquo;s designated security contact and provide an opportunity to remediate within a defined investigation window.</p>
                 </section>
 
-                <section id="personalizados">
-                  <h2>3. Customized Services</h2>
-                  <p>The projects developed by GLYNNE may require specific architecture according to the Client's processes, systems, information, and infrastructure.</p>
-                  <p>For this reason, not all services have the same technical characteristics. A solution may include components developed specifically for the Client, GLYNNE's reusable components, third-party technologies, external infrastructure, artificial intelligence models, and other technological services. The concrete scope of each project will be determined according to the corresponding contractual documents.</p>
+                <section id="ai-governance">
+                  <h2>3. AI Governance &amp; Autonomous Agent Responsibility Matrix</h2>
+                  <p>Artificial intelligence models—including large language models, multimodal systems, and fine-tuned adapters—are probabilistic systems capable of generating inaccurate, incomplete, or contextually inappropriate outputs. <strong>GLYNNE does not claim or warrant &ldquo;zero hallucinations.&rdquo;</strong> Instead, AXGLYNNE implements defense-in-depth engineering controls—including structured schema validation, retrieval grounding, deterministic tool gating, confidence thresholds, and audit logging—to materially reduce operational error rates.</p>
+                  <h3>3.1 Operational Responsibility Matrix</h3>
+                  <div className="terms-table-wrap">
+                    <table className="terms-table">
+                      <thead>
+                        <tr>
+                          <th>Execution Tier</th>
+                          <th>Technical Behavior</th>
+                          <th>Control &amp; Validation Mechanism</th>
+                          <th>Allocated Responsibility</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr>
+                          <td><strong>(a) AI-Generated Recommendations</strong></td>
+                          <td>Advisory outputs, code suggestions, diagnostics, or summaries produced by <code>AX Advisor</code> or gateway models.</td>
+                          <td>Retrieval grounding, citation linking, and output schema checks; non-binding on production state.</td>
+                          <td><strong>Client</strong> is solely responsible for independent verification before acting on or publishing outputs.</td>
+                        </tr>
+                        <tr>
+                          <td><strong>(b) User-Approved Operations</strong></td>
+                          <td>Agent-proposed mutations (e.g., PR merges, ERP updates, invoice drafts) queued for explicit operator sign-off.</td>
+                          <td>Interactive confirmation prompts, diff previews, and RBAC permission verification inside <code>GLYNNE Harness</code>.</td>
+                          <td><strong>Client</strong> assumes full operational liability upon user approval; GLYNNE ensures faithful execution of the approved payload.</td>
+                        </tr>
+                        <tr>
+                          <td><strong>(c) Automated Deterministic Executions</strong></td>
+                          <td>Rule-bound pipelines (e.g., XML parsing, schema transforms, scheduled routing) running without per-event prompts.</td>
+                          <td>Deterministic code paths, idempotency keys, circuit breakers, and strict input/output type contracts.</td>
+                          <td><strong>GLYNNE</strong> is responsible for conformance to documented deterministic specifications; <strong>Client</strong> is responsible for upstream data validity.</td>
+                        </tr>
+                        <tr>
+                          <td><strong>(d) Human-in-the-Loop (HITL) Required</strong></td>
+                          <td>High-impact actions affecting financial disbursements, legal compliance, clinical/safety systems, or irreversible deletions.</td>
+                          <td>Mandatory policy locks prohibiting autonomous execution; enforced multi-party approval gates.</td>
+                          <td><strong>Client</strong> must maintain qualified human oversight and never disable HITL gates for regulated or high-risk workflows.</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
                 </section>
 
-                <section id="ia">
-                  <h2>4. Artificial Intelligence</h2>
-                  <p>GLYNNE may integrate artificial intelligence technologies provided by GLYNNE or third parties. These technologies may include language models, multimodal models, classification models, recommendation systems, predictive models, computer vision systems, and other machine learning technologies.</p>
-                  <p>Artificial intelligence systems can produce results that are incorrect, incomplete, ambiguous, or unsuitable for certain contexts. Therefore, unless a specific contract expressly establishes otherwise, the results generated by artificial intelligence systems should not be considered a guarantee of absolute accuracy or a substitute for human supervision when necessary.</p>
+                <section id="qlora-training">
+                  <h2>4. Model Training &amp; Fine-Tuning Terms (<code>QLoRA Studio</code>)</h2>
+                  <p><strong>4.1 Client Ownership of Source Data.</strong> The Client retains all right, title, and interest in and to all training datasets, validation corpora, prompts, and domain documents uploaded to <code>QLoRA Studio</code> (&ldquo;Client Training Data&rdquo;). GLYNNE acquires no ownership rights in Client Training Data.</p>
+                  <p><strong>4.2 Purpose Limitation &amp; Tenant Isolation.</strong> Client Training Data is processed exclusively to execute the Client&rsquo;s requested fine-tuning, evaluation, and inference jobs. <strong>GLYNNE does not use Client Training Data, prompts, or outputs to train or improve foundation models for other customers or public release</strong> unless expressly authorized in a separate signed research agreement.</p>
+                  <p><strong>4.3 Ownership of LoRA Adapters.</strong> Subject to the underlying base model&rsquo;s license (Section 5), the Client owns all contractual rights to the resulting trained Low-Rank Adaptation (LoRA) weights and adapter artifacts generated exclusively from Client Training Data, provided all applicable fees are paid.</p>
+                  <p><strong>4.4 Checkpoint &amp; Backup Deletion.</strong> Upon job cancellation, workspace deletion, or contract termination, temporary training checkpoints, optimizer states, and ephemeral staging volumes are purged within thirty (30) days, and encrypted disaster-recovery backups are overwritten in accordance with our rolling retention cycle (maximum ninety (90) days), unless legal hold obligations apply.</p>
                 </section>
 
-                <section id="arquitectura-ia">
-                  <h2>5. Controlled AI Architecture</h2>
-                  <p>GLYNNE designs systems in which artificial intelligence models can operate through tools, services, and software components defined by the system's architecture. A model's access to external information, tools, functions, or systems may be limited through technical and authorization mechanisms.</p>
-                  <p>Depending on the project, these mechanisms may include:</p>
-                  <ul style={{ paddingLeft: '20px', margin: '16px 0', display: 'flex', flexDirection: 'column', gap: '8px' }}>
-                    <li>Access control.</li>
-                    <li>Authentication.</li>
-                    <li>Authorization.</li>
-                    <li>Service separation.</li>
-                    <li>Tool restriction.</li>
-                    <li>Input and output validation.</li>
-                    <li>Permission control.</li>
-                    <li>Operation logging.</li>
-                    <li>Information filtering.</li>
-                    <li>Context limitation.</li>
-                    <li>Specific execution policies.</li>
-                  </ul>
-                  <p>The concrete implementation will depend on the contracted architecture and the Client's needs. GLYNNE does not guarantee that any system cannot be compromised under all possible circumstances, but it designs its solutions applying reasonable security and control measures according to the project's scope.</p>
-                </section>
-
-                <section id="datos-cliente">
-                  <h2>6. Client-Provided Data</h2>
-                  <p>The Client retains their rights over the information, documents, databases, files, content, and other information provided to GLYNNE or processed within a solution developed for the Client.</p>
-                  <p>The Client declares that they possess the necessary rights, authorizations, or legal bases to provide such information and allow its processing within the contracted scope. GLYNNE does not acquire ownership of the Client's data simply by processing it.</p>
-                </section>
-
-                <section id="responsabilidad-info">
-                  <h2>7. Responsibility for Provided Information</h2>
-                  <p>The Client shall be responsible for:</p>
-                  <ul style={{ paddingLeft: '20px', margin: '16px 0', display: 'flex', flexDirection: 'column', gap: '8px' }}>
-                    <li>The legality of the provided information.</li>
-                    <li>The legitimacy of its collection.</li>
-                    <li>The existence of authorizations when necessary.</li>
-                    <li>The accuracy of the delivered information.</li>
-                    <li>The configuration of permissions on systems under their control.</li>
-                    <li>The use made of the results generated by the solution.</li>
-                  </ul>
-                  <p>GLYNNE may request additional information when necessary to develop, configure, maintain, or protect a system.</p>
-                </section>
-
-                <section id="proveedores">
-                  <h2>8. Third-Party Technology Providers</h2>
-                  <p>To provide certain services, GLYNNE may use external technology providers. These may include providers of: Cloud infrastructure, databases, authentication services, storage, communication, artificial intelligence models, APIs, monitoring, security, analytics, development, and deployment.</p>
-                  <p>When the architecture requires transmitting information to a third party, such transmission will be subject to the conditions applicable to the service and the corresponding contractual and legal obligations. The Client acknowledges that certain technological services depend on infrastructure and services provided by third parties.</p>
-                </section>
-
-                <section id="disponibilidad">
-                  <h2>9. Availability of External Services</h2>
-                  <p>GLYNNE does not control the availability, functionality, API changes, interruptions, policy modifications, or commercial conditions of external providers.</p>
-                  <p>Consequently, when a service depends on an external provider, certain interruptions or changes may affect the functioning of the solution. GLYNNE will make reasonable efforts to adapt or correct the solution when technically feasible and within the contracted scope.</p>
-                </section>
-
-                <section id="seguridad">
-                  <h2>10. Security</h2>
-                  <p>GLYNNE will implement reasonable technical and organizational measures according to the nature of the contracted service.</p>
-                  <p>These measures may include mechanisms for: Authentication, access control, credential management, communication protection, service segmentation, permission management, event logging, monitoring, infrastructure protection, backups where applicable, and incident management.</p>
-                  <p>The specific measures will depend on the architecture, criticality, and scope of each project. No system connected to the Internet can guarantee absolute security.</p>
-                </section>
-
-                <section id="credenciales">
-                  <h2>11. Credentials and Access</h2>
-                  <p>The Client shall be responsible for maintaining control over the credentials assigned to them.</p>
-                  <p>When GLYNNE requires access to the Client's systems to provide a service, such access must be limited, to the extent technically possible, to the resources necessary to execute the contracted work.</p>
-                  <p>GLYNNE may request the revocation, renewal, or modification of credentials when security reasons exist.</p>
-                </section>
-
-                <section id="propiedad-intelectual">
-                  <h2>12. GLYNNE's Intellectual Property</h2>
-                  <p>Unless a specific contract expressly establishes otherwise, GLYNNE retains its rights over: Pre-existing architectures, proprietary frameworks, libraries, reusable components, internal tools, methodologies, templates, internal systems, know-how, technical processes, previously developed code, generic components, technological infrastructure, and systems/technologies developed independently of the Client.</p>
-                  <p>Contracting a project does not automatically imply the transfer of all these rights.</p>
-                </section>
-
-                <section id="desarrollos">
-                  <h2>13. Specific Developments</h2>
-                  <p>The rights over software, code, documentation, interfaces, automations, and other components developed specifically for a Client will be determined by the corresponding contract or proposal.</p>
-                  <p>When there is no specific contractual provision, contracting development services should not be automatically interpreted as a universal transfer of all GLYNNE's intellectual property rights.</p>
-                </section>
-
-                <section id="codigo-abierto">
-                  <h2>14. Open Source Technologies</h2>
-                  <p>The solutions developed by GLYNNE may incorporate open-source software. The use of these components will be subject to their respective licenses. GLYNNE does not transfer rights it does not possess over third-party components.</p>
-                </section>
-
-                <section id="uso-permitido">
-                  <h2>15. Permitted Use</h2>
-                  <p>The Client commits to using GLYNNE's services lawfully and responsibly. It is prohibited to use the services for:</p>
-                  <ul style={{ paddingLeft: '20px', margin: '16px 0', display: 'flex', flexDirection: 'column', gap: '8px' }}>
-                    <li>Illegal activities.</li>
-                    <li>Unauthorized access to systems.</li>
-                    <li>Distribution of malicious software.</li>
-                    <li>Attacks against infrastructure.</li>
-                    <li>Violation of third-party rights.</li>
-                    <li>Unlawful processing of personal data.</li>
-                    <li>Evasion of security controls.</li>
-                    <li>Fraudulent activities.</li>
-                    <li>Deliberate interference with technological systems.</li>
-                    <li>Any activity contrary to applicable legislation.</li>
+                <section id="intellectual-property">
+                  <h2>5. Intellectual Property &amp; Open-Weights Licensing</h2>
+                  <p>Intellectual property rights across the AXGLYNNE ecosystem are strictly delineated across four distinct categories:</p>
+                  <ul style={{ paddingLeft: '20px', margin: '12px 0', display: 'flex', flexDirection: 'column', gap: '10px' }}>
+                    <li><strong>(1) GLYNNE Proprietary Platform &amp; Harness Code:</strong> GLYNNE S.A.S. retains exclusive ownership of the AXGLYNNE platform, <code>Unified AI Gateway</code>, <code>QLoRA Studio</code> orchestration engine, <code>AX-FIT CLI</code>, <code>GLYNNE Harness</code>, <code>SERVEXcopilot</code> core architecture, UI/UX designs, benchmarks methodology, and pre-existing reusable libraries. No implied license or transfer of source code is granted beyond the subscription right to access the service.</li>
+                    <li><strong>(2) Third-Party Licensed Technologies:</strong> Commercial APIs, cloud infrastructure, proprietary frontier models, and enterprise connectors integrated via the Gateway remain the intellectual property of their respective licensors and are governed by applicable pass-through terms.</li>
+                    <li><strong>(3) Open-Weights Models &amp; Attribution Rules:</strong> Models surfaced in the <code>Open-Weights Library</code> are governed by their respective upstream licenses, including <strong>MIT</strong>, <strong>Apache License 2.0</strong>, <strong>Meta Llama Community Licenses</strong>, and <strong>Alibaba Qwen Licenses</strong>. Clients deploying or redistributing fine-tuned derivatives must comply with all upstream commercial-use thresholds, acceptable-use restrictions, and mandatory attribution or notice requirements (e.g., &ldquo;Built with Llama&rdquo; or Apache <code>NOTICE</code> retention). GLYNNE makes no representation altering upstream open-weights license terms.</li>
+                    <li><strong>(4) Client-Supplied Data &amp; Custom Developments:</strong> Client retains full ownership of Client-supplied data, business logic, and any bespoke custom software deliverables expressly assigned to the Client under a paid SOW, excluding underlying GLYNNE background IP.</li>
                   </ul>
                 </section>
 
-                <section id="cambios">
-                  <h2>16. Changes to Services</h2>
-                  <p>GLYNNE may modify, update, improve, or withdraw components of its services when necessary for technical, security, legal, or commercial reasons. When a change materially affects a contracted service, GLYNNE will endeavor to communicate it to the Client when appropriate.</p>
+                <section id="confidentiality">
+                  <h2>6. Enterprise Confidentiality, NDA &amp; Subprocessors</h2>
+                  <p><strong>6.1 Mutual Confidentiality &amp; NDA Protection.</strong> Each party (&ldquo;Receiving Party&rdquo;) shall protect the non-public technical, financial, and operational information of the other party (&ldquo;Disclosing Party&rdquo;) using at least the same degree of care it uses to protect its own confidential information, and never less than reasonable care. Protected Confidential Information expressly includes Client source code, API credentials, system topologies, proprietary prompts, and industrial XML, ERP, and CRM payloads processed through <code>SERVEXcopilot</code> or <code>GLYNNE Harness</code>.</p>
+                  <p><strong>6.2 Exclusions &amp; Compelled Disclosure.</strong> Confidentiality obligations do not apply to information that is publicly available without breach, independently developed, or rightfully obtained from a third party. If disclosure is compelled by court order or regulatory authority, the Receiving Party will provide prompt prior notice (where legally permitted) to allow the Disclosing Party to seek protective relief.</p>
+                  <p><strong>6.3 Subprocessors.</strong> GLYNNE engages vetted cloud compute, storage, observability, and model-hosting subprocessors bound by written data protection and confidentiality obligations no less protective than these Terms. An up-to-date list of authorized subprocessors is available upon enterprise request via <a href="mailto:gateway@axglynne.com">gateway@axglynne.com</a>.</p>
                 </section>
 
-                <section id="mantenimiento">
-                  <h2>17. Maintenance</h2>
-                  <p>Services may require: Updates, preventive maintenance, corrections, infrastructure changes, dependency updates, provider changes, and migrations.</p>
-                  <p>Specific maintenance and support conditions will depend on the corresponding contract.</p>
+                <section id="sla-continuity">
+                  <h2>7. Service Level Agreement (SLA), Continuity &amp; Support</h2>
+                  <p><strong>7.1 Availability Commitment.</strong> For contracted production Enterprise plans, GLYNNE targets <strong>99.9% Monthly Uptime Percentage</strong> for the <code>Unified AI Gateway</code> and core control-plane APIs, excluding scheduled maintenance windows and force majeure events.</p>
+                  <p><strong>7.2 Scheduled Maintenance.</strong> Planned infrastructure upgrades requiring downtime will be scheduled during low-traffic windows (typically 01:00–05:00 COT) with at least seventy-two (72) hours&rsquo; advance notice.</p>
+                  <h3>7.3 Severity-Based Incident Response &amp; Resolution Targets</h3>
+                  <div className="terms-table-wrap">
+                    <table className="terms-table">
+                      <thead>
+                        <tr>
+                          <th>Severity</th>
+                          <th>Definition</th>
+                          <th>Initial Response</th>
+                          <th>Target Mitigation / Resolution</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr>
+                          <td><strong>Sev-1 (Critical)</strong></td>
+                          <td>Complete production outage of Gateway or core tenant workspace with no workaround.</td>
+                          <td>&le; 30 minutes (24/7)</td>
+                          <td>4 hours (workaround or restoration)</td>
+                        </tr>
+                        <tr>
+                          <td><strong>Sev-2 (High)</strong></td>
+                          <td>Severe degradation of throughput, elevated error rates (&gt;5%), or major module failure.</td>
+                          <td>&le; 2 hours</td>
+                          <td>8 business hours</td>
+                        </tr>
+                        <tr>
+                          <td><strong>Sev-3 (Medium)</strong></td>
+                          <td>Non-critical feature defect or intermittent issue with a functional workaround.</td>
+                          <td>&le; 1 business day</td>
+                          <td>5 business days</td>
+                        </tr>
+                        <tr>
+                          <td><strong>Sev-4 (Low)</strong></td>
+                          <td>General inquiries, documentation clarifications, or enhancement requests.</td>
+                          <td>&le; 2 business days</td>
+                          <td>Next scheduled release cycle</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                  <p><strong>7.4 SLA Exclusions.</strong> Uptime commitments do not apply to downtime caused by: (a) Client misconfigurations, invalid credentials, or AUP violations; (b) outages of third-party upstream model providers or public internet backbones; (c) beta, preview, or free-tier modules; or (d) force majeure events.</p>
+                  <p><strong>7.5 Business Continuity (RPO / RTO).</strong> GLYNNE maintains automated multi-zone backups and disaster-recovery runbooks targeting a <strong>Recovery Point Objective (RPO) of &le; 1 hour</strong> for transactional metadata and configuration state, and a <strong>Recovery Time Objective (RTO) of &le; 4 hours</strong> for core gateway routing services.</p>
                 </section>
 
-                <section id="limitacion">
-                  <h2>18. Limitation of Liability</h2>
-                  <p>GLYNNE shall be liable only under the terms established by applicable legislation and the contracts signed with the Client.</p>
-                  <p>Except for mandatory legal provisions or a different contractual agreement, GLYNNE shall not be liable for damages derived exclusively from: Third-party failures, external services, infrastructure not controlled by GLYNNE, incorrect information provided by the Client, configurations made by the Client, unintended use, unauthorized access caused by credentials under the Client's control, or decisions made exclusively by the Client based on automatically generated results.</p>
-                  <p>Specific liability limitations may be established contractually for each project.</p>
+                <section id="commercial-terms">
+                  <h2>8. Commercial Terms, Billing, Refunds &amp; Termination</h2>
+                  <p><strong>8.1 Pricing &amp; Taxes.</strong> Fees for platform subscriptions, token usage, GPU compute hours (<code>QLoRA Studio</code>), and custom engineering are set forth in the applicable Order Form or published pricing schedule. All fees are exclusive of applicable Colombian VAT (IVA), withholding taxes, or foreign indirect taxes, which shall be borne by the Client as required by law.</p>
+                  <p><strong>8.2 Renewals &amp; Plan Changes.</strong> Enterprise subscriptions renew automatically for successive terms equal to the initial term unless either party provides written notice of non-renewal at least thirty (30) days prior to expiration. Upgrades take effect immediately on a pro-rata basis; downgrades take effect at the start of the next billing cycle.</p>
+                  <p><strong>8.3 Cancellations &amp; Refunds.</strong> Except where expressly required by mandatory consumer protection law or an uncured material breach by GLYNNE, prepaid subscription fees and consumed compute/token credits are non-refundable. SLA service credits, where applicable under an Enterprise MSA, constitute the Client&rsquo;s sole financial remedy for availability shortfalls.</p>
+                  <p><strong>8.4 Termination &amp; Data Return/Deletion.</strong> Either party may terminate for cause upon thirty (30) days&rsquo; written notice of a material breach that remains uncured. Upon termination or expiration, Client has thirty (30) days to export LoRA adapters, logs, and configurations via <code>AX-FIT CLI</code> or dashboard tools; thereafter, GLYNNE will securely delete all remaining Client data in accordance with Section 4.4.</p>
                 </section>
 
-                <section id="resultados">
-                  <h2>19. Automated Results</h2>
-                  <p>When a solution includes automated processes, the Client will be responsible for determining the human controls, validations, and necessary procedures according to the criticality of the decisions the system can execute. In critical applications, GLYNNE may recommend mechanisms for human supervision, prior validation, or subsequent review.</p>
+                <section id="vulnerability-disclosure">
+                  <h2>9. Vulnerability Disclosure &amp; Security Channel</h2>
+                  <p><strong>9.1 Coordinated Disclosure &amp; Safe Harbor.</strong> GLYNNE values the security research community. We commit not to initiate legal action or AUP enforcement against researchers who conduct good-faith security testing on AXGLYNNE public-facing properties, provided they:</p>
+                  <ul style={{ paddingLeft: '20px', margin: '12px 0', display: 'flex', flexDirection: 'column', gap: '8px' }}>
+                    <li>Promptly report findings exclusively to <a href="mailto:gateway@axglynne.com">gateway@axglynne.com</a> with reproducible proof-of-concept details.</li>
+                    <li>Avoid accessing, modifying, or exfiltrating third-party tenant data or executing denial-of-service attacks.</li>
+                    <li>Allow GLYNNE a reasonable coordinated remediation window (minimum 90 days) prior to any public disclosure.</li>
+                  </ul>
                 </section>
 
-                <section id="confidencialidad">
-                  <h2>20. Confidentiality</h2>
-                  <p>GLYNNE will treat as confidential any non-public information provided by the Client when such information has a confidential nature or is contractually protected. Specific confidentiality obligations may be established through a non-disclosure agreement, main contract, or specific clauses.</p>
+                <section id="liability-law">
+                  <h2>10. Limitation of Liability, Indemnification &amp; Governing Law</h2>
+                  <p><strong>10.1 Limitation of Liability.</strong> To the maximum extent permitted by Colombian law, neither party shall be liable for any indirect, incidental, special, consequential, or punitive damages, including loss of profits, revenue, data, or business interruption. Except for indemnification obligations, confidentiality breaches, or gross negligence/willful misconduct, GLYNNE&rsquo;s aggregate cumulative liability arising out of or related to these Terms shall not exceed the total fees actually paid by the Client to GLYNNE during the twelve (12) months immediately preceding the event giving rise to liability.</p>
+                  <p><strong>10.2 Mutual Indemnification.</strong> Client shall defend and indemnify GLYNNE against third-party claims arising from Client Training Data, Client&rsquo;s breach of the AUP, or Client&rsquo;s unauthorized deployment of AI outputs in violation of HITL requirements. GLYNNE shall defend and indemnify Client against third-party claims alleging that GLYNNE&rsquo;s proprietary platform software directly infringes a valid patent or copyright, excluding claims arising from Client data or open-weights third-party models.</p>
+                  <p><strong>10.3 Governing Law &amp; Regulatory Alignment.</strong> These Terms are governed by and construed in accordance with the laws of the <strong>Republic of Colombia</strong>, including <strong>Law 527 of 1999</strong> (electronic commerce, data messages, and digital signatures) and <strong>Ley 1581 de 2012</strong> (personal data protection). Any dispute not resolved amicably within thirty (30) days shall be submitted to the competent courts of Bogotá D.C. / Cundinamarca, Colombia, unless arbitration is specified in an executed MSA.</p>
+                  <p><strong>10.4 International Standards Alignment.</strong> AXGLYNNE&rsquo;s governance, security, and AI risk management controls are engineered in alignment with <strong>ISO/IEC 27001</strong> (Information Security), <strong>ISO/IEC 27701</strong> (Privacy Information Management), <strong>ISO/IEC 42001</strong> (AI Management Systems), the <strong>NIST AI Risk Management Framework (AI RMF)</strong>, and the <strong>OWASP Top 10 for LLM Applications</strong>.</p>
                 </section>
 
-                <section id="suspension">
-                  <h2>21. Suspension of Service</h2>
-                  <p>GLYNNE may temporarily suspend a service when necessary to: Protect infrastructure security, prevent abuse, comply with legal obligations, address incidents, prevent harm to third parties, or perform critical maintenance.</p>
-                  <p>When reasonably possible, GLYNNE will inform the Client before carrying out a suspension.</p>
-                </section>
-
-                <section id="terminacion">
-                  <h2>22. Termination</h2>
-                  <p>The contractual relationship may be terminated according to the conditions established in the corresponding contract, proposal, or service order.</p>
-                  <p>When a project concludes, the parties must determine the treatment of: Client information, credentials, access, infrastructure, code, documentation, backups, and third-party services.</p>
-                </section>
-
-                <section id="proteccion-datos">
-                  <h2>23. Personal Data Protection</h2>
-                  <p>The processing of personal data carried out by GLYNNE is subject to its Privacy Policy, which is an integral part of the compliance framework applicable to its services.</p>
-                  <p>When GLYNNE processes personal data on behalf of a corporate Client, the responsibilities of each party may be determined through specific data processing agreements.</p>
-                </section>
-
-                <section id="modificaciones">
-                  <h2>24. Modifications to these Terms</h2>
-                  <p>GLYNNE may update these Terms of Service when necessary. The current version will be published on GLYNNE's official channels indicating its update date.</p>
-                  <p>When a specific contract exists, modifications will be governed by the conditions established in said contract.</p>
-                </section>
-
-                <section id="legislacion">
-                  <h2>25. Applicable Law</h2>
-                  <p>These Terms shall be interpreted in accordance with the applicable laws of Colombia, without prejudice to specific contractual provisions the parties may establish.</p>
-                </section>
-
-                <section id="contacto" style={{ marginTop: '24px', paddingTop: '24px', borderTop: isDark ? '1px solid rgba(255, 255, 255, 0.1)' : '1px solid rgba(0,0,0,0.1)' }}>
-                  <h2>26. Contact</h2>
-                  <p>For questions regarding these Terms of Service:</p>
+                <section id="contact" style={{ marginTop: '24px', paddingTop: '24px', borderTop: isDark ? '1px solid rgba(255, 255, 255, 0.1)' : '1px solid rgba(0,0,0,0.1)' }}>
+                  <h2>Corporate Identification &amp; Legal Contact</h2>
+                  <p>For enterprise contracting, DPA requests, SLA inquiries, or security disclosures:</p>
                   <ul style={{ listStyle: 'none', padding: 0, margin: '16px 0 0 0', display: 'flex', flexDirection: 'column', gap: '8px' }}>
-                    <li><strong>GLYNNE S.A.S.</strong></li>
+                    <li><strong>Corporate Entity:</strong> GLYNNE S.A.S. (Operating Brand: AXGLYNNE)</li>
                     <li><strong>Tax ID (NIT):</strong> 901966512</li>
-                    <li><strong>Email:</strong> gateway@axglynne.com</li>
-                    <li><strong>Web:</strong> <a href="https://glynneai.com" >https://glynneai.com</a></li>
-                    <li><strong>Last Updated:</strong> {currentDate}</li>
+                    <li><strong>Jurisdiction:</strong> Republic of Colombia</li>
+                    <li><strong>Official Website:</strong> <a href="https://axglynne.com">https://axglynne.com</a></li>
+                    <li><strong>Legal, Privacy &amp; Security Contact:</strong> <a href="mailto:gateway@axglynne.com">gateway@axglynne.com</a></li>
+                    <li><strong>Address:</strong> Carrera 2 A 1 24 Sur — Madrid, Cundinamarca · Colombia</li>
+                    <li><strong>Document Version:</strong> Version 2.0 — Effective December 16, 2026</li>
                   </ul>
                 </section>
 
