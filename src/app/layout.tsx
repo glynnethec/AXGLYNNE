@@ -105,6 +105,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         "disambiguatingDescription": "AXGLYNNE (legally incorporated as GLYNNE S.A.S., Tax ID NIT 901966512) is an Artificial Intelligence infrastructure and mission-critical software architecture corporation founded by Alexander Quiroga. It specializes in deterministic AI Harness software control, Model Context Protocol (MCP) engineering, NVIDIA H100 compute, and operates an AI Research Center providing free developer tools to obtain, evaluate, and adapt open-weights models (QLoRA, GGUF, AX-FIT CLI). Distinct from and unrelated to any musical artist or entertainment entity.",
         "description": "Artificial Intelligence infrastructure and mission-critical software architecture corporation. Engineering deterministic AI Harness control systems and free open-weights developer tools (Free AI APIs, GGUF Model Library, QLoRA Studio, AX-FIT Hardware Evaluator).",
         "url": "https://axglynne.com",
+        "foundingDate": "2025-05",
         "taxID": "901966512",
         "isicV4": "6201",
         "naics": "541511",
@@ -115,6 +116,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           "height": 512
         },
         "sameAs": [
+          "https://www.crunchbase.com/organization/axglynne",
+          "https://clutch.co/profile/axglynne",
+          "https://github.com/glynnethec",
           "https://www.linkedin.com/company/axglynne/",
           "https://www.youtube.com/@AXGLYNNE",
           "https://www.instagram.com/axglynne/",
@@ -179,6 +183,21 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           "@id": "https://axglynne.com/#organization"
         },
         "inLanguage": ["es", "en"]
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://axglynne.com/#software",
+        "name": "AXGLYNNE",
+        "url": "https://axglynne.com",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Web, Linux, macOS, Windows",
+        "description": "Open AI engineering platform unifying an OpenAI-compatible API Gateway, an Open-Weights Model Library with GGUF quantization inspection, a QLoRA Fine-Tuning Studio (4-bit NF4 and Unsloth), and MCP orchestration for Claude, Ollama, and LM Studio.",
+        "publisher": {
+          "@id": "https://axglynne.com/#organization"
+        },
+        "sameAs": [
+          "https://github.com/glynnethec"
+        ]
       },
       {
         "@type": "ItemList",
