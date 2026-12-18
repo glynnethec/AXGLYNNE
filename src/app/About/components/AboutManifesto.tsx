@@ -2,6 +2,7 @@
 
 import React from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
 import GsapCanvasSection from '@/components/GsapCanvasSection';
 import PcCardSection from '@/components/PcCardSection';
 import { useTheme } from '@/lib/ThemeContext';
@@ -201,9 +202,12 @@ export default function AboutManifesto() {
       {/* 1. Header */}
       <section className="glynne-section" style={{ paddingTop: '160px', paddingBottom: '40px' }}>
         <div className="glynne-label">About Glynne</div>
-        <h1 className="glynne-title" style={{ maxWidth: '800px', fontSize: 'clamp(40px, 6vw, 72px)' }}>
-          Engineering intelligence<br />from Bogotá to the world.
+        <h1 className="glynne-title" style={{ maxWidth: '880px', fontSize: 'clamp(40px, 6vw, 72px)' }}>
+          Engineering Intelligence.<br />Built for a Changing World.
         </h1>
+        <p className="glynne-text" style={{ maxWidth: '760px' }}>
+          GLYNNE is a Colombian technology company focused on engineering intelligent software systems, enterprise automation, and AI-powered infrastructure for businesses operating in an increasingly complex digital environment.
+        </p>
 
         <div className="glynne-arrow">↓</div>
       </section>
@@ -215,13 +219,13 @@ export default function AboutManifesto() {
         <div className="glynne-label">Who We Are</div>
 
         <p className="glynne-text">
-          <strong style={{ color: isDark ? '#ffffff' : '#111111', fontWeight: 400 }}>GLYNNE S.A.S.</strong> is an enterprise software architecture and autonomous intelligence engineering firm founded in Bogotá, Colombia.
+          <strong style={{ color: isDark ? '#ffffff' : '#111111', fontWeight: 400 }}>GLYNNE S.A.S.</strong> is a Colombian technology company specializing in enterprise software engineering, intelligent automation, and AI-driven systems.
         </p>
         <p className="glynne-text">
-          We do not sell superficial AI wrappers or generic SaaS subscriptions. Our core business is designing and building mission-critical software ecosystems tailored for organizations that need artificial intelligence to operate, decide, and execute complex workflows with mathematical precision, strict deterministic containment, and absolute data sovereignty.
+          We design and develop technology that helps organizations simplify complex operations, connect existing systems, and transform specialized business knowledge into reliable digital workflows.
         </p>
         <p className="glynne-text">
-          Although we were born in Colombia, our engineering operates globally. We partner with enterprises worldwide, turning chaotic operational bottlenecks into fully autonomous, auditable technological platforms.
+          Our work combines software architecture, applied artificial intelligence, automation engineering, and controlled system integration.
         </p>
 
         {/* The Two Symmetrical Engines */}
@@ -234,7 +238,7 @@ export default function AboutManifesto() {
               GLYNNE S.A.S.
             </h3>
             <p style={{ fontSize: '14px', lineHeight: 1.6, color: isDark ? '#a1a1aa' : '#86868b', margin: 0, fontWeight: 300 }}>
-              Tailored software ecosystems for corporations. We engineer the underlying architecture, data pipelines, and deterministic guardrails required for autonomous AI agents to run back-office operations without human latency or data leakage.
+              Tailored software ecosystems for organizations. We engineer the underlying architecture, data pipelines, and validation guardrails required for intelligent systems to support back-office operations reliably.
             </p>
           </div>
 
@@ -246,7 +250,46 @@ export default function AboutManifesto() {
               AX GLYNNE
             </h3>
             <p style={{ fontSize: '14px', lineHeight: 1.6, color: isDark ? '#a1a1aa' : '#86868b', margin: 0, fontWeight: 300 }}>
-              Our public technological frontier. We provide developers, researchers, and creators with open-weights repositories, QLoRA fine-tuning studios, and GPU-accelerated sub-APIs to stimulate independent technological innovation and build an open AI community.
+              Our public technological frontier. We provide developers, researchers, and creators with open-weights repositories, QLoRA fine-tuning studios, and open-source developer tools.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <div className="glynne-arrow">↓</div>
+
+      {/* 1.5 The Origins of GLYNNE & AI-Native Engineering Model */}
+      <section className="glynne-section" style={{ paddingTop: '40px' }}>
+        <div className="glynne-label">Company Story</div>
+        <h2 className="glynne-title" style={{ fontSize: 'clamp(28px, 4vw, 44px)' }}>
+          The Origins of GLYNNE
+        </h2>
+        <p className="glynne-text">
+          GLYNNE was founded with a clear vision: to build intelligent software systems that solve real operational problems rather than simply add another layer of technology.
+        </p>
+        <p className="glynne-text">
+          From its beginnings in Colombia, the company has focused on software architecture, applied AI research, and enterprise automation.
+        </p>
+        <p className="glynne-text">
+          Its development has been driven by a human-led engineering approach, combining technical expertise with AI-powered execution to accelerate research, development, and the creation of specialized solutions.
+        </p>
+
+        <div className="dual-engine-grid" style={{ gridTemplateColumns: '1fr', marginTop: '40px' }}>
+          <div className="dual-engine-card">
+            <span style={{ fontFamily: 'monospace', fontSize: '11px', letterSpacing: '0.15em', textTransform: 'uppercase', color: isDark ? '#ffffff' : '#111111', opacity: 0.7 }}>
+              {"// OPERATING MODEL"}
+            </span>
+            <h3 style={{ fontSize: '22px', fontWeight: 400, color: isDark ? '#ffffff' : '#111111', margin: 0, letterSpacing: '-0.01em' }}>
+              Our AI-Native Engineering Model
+            </h3>
+            <p style={{ fontSize: '14.5px', lineHeight: 1.65, color: isDark ? '#a1a1aa' : '#86868b', margin: 0, fontWeight: 300 }}>
+              GLYNNE operates through a human-led, AI-powered engineering model.
+            </p>
+            <p style={{ fontSize: '14.5px', lineHeight: 1.65, color: isDark ? '#a1a1aa' : '#86868b', margin: 0, fontWeight: 300 }}>
+              Technical leadership defines architecture, system requirements, and quality standards. AI-powered tools and specialized workflows accelerate development, research, testing, and execution.
+            </p>
+            <p style={{ fontSize: '14.5px', lineHeight: 1.65, color: isDark ? '#a1a1aa' : '#86868b', margin: 0, fontWeight: 300 }}>
+              As the company grows, specialized developers and collaborators will progressively expand its engineering capacity.
             </p>
           </div>
         </div>
@@ -288,8 +331,23 @@ export default function AboutManifesto() {
           We work with a modern and constantly evolving technological ecosystem. Our stack combines frontend and backend development technologies, cloud infrastructure, databases, machine learning, language models, intelligent agents, automation, and distributed architectures.
         </p>
 
-        <div className="tech-monospace">
-          Next.js · React · Python · FastAPI · Node.js · AWS · GCP · Vercel · Render · Supabase · PostgreSQL · SQL · LangChain · LangGraph · OpenAI · Gemini · Groq · Scikit-learn · APIs · Microservices · AI Agents
+        <div className="dual-engine-grid" style={{ marginTop: '36px' }}>
+          {[
+            { cat: 'Software Engineering', items: 'Python, TypeScript, React, Next.js, FastAPI' },
+            { cat: 'Data & Infrastructure', items: 'PostgreSQL, SQL, AWS, GCP' },
+            { cat: 'AI & Orchestration', items: 'LangGraph, AI Agents, MCP' },
+            { cat: 'Model Engineering', items: 'OpenAI, Gemini, Groq, Open-Weights' },
+            { cat: 'Systems Integration', items: 'APIs, Microservices, Enterprise Systems' },
+          ].map((tech) => (
+            <div key={tech.cat} className="dual-engine-card" style={{ padding: '24px' }}>
+              <span style={{ fontFamily: 'monospace', fontSize: '11px', letterSpacing: '0.12em', textTransform: 'uppercase', color: isDark ? '#ffffff' : '#111111', opacity: 0.7 }}>
+                {tech.cat}
+              </span>
+              <span style={{ fontFamily: 'monospace', fontSize: '13.5px', lineHeight: 1.6, color: isDark ? '#e4e4e7' : '#27272a' }}>
+                {tech.items}
+              </span>
+            </div>
+          ))}
         </div>
 
         <p className="glynne-text" style={{ marginTop: '24px' }}>
@@ -330,7 +388,7 @@ export default function AboutManifesto() {
         </div>
 
         <p className="glynne-text" style={{ marginTop: '60px' }}>
-          Our process combines research, analysis, and engineering.
+          Each stage combines engineering judgment, structured development workflows, and AI-assisted execution under defined technical and quality controls.
         </p>
 
         <div className="process-grid">
@@ -388,22 +446,22 @@ export default function AboutManifesto() {
           Enterprise transformation is measured in operational reality, not theoretical benchmarks. In contract furniture modeling and CET extensions for US manufacturers, validating and synchronizing complex technical catalogs and multi-layered XML matrices historically took three weeks of tedious manual human auditing.
         </p>
         <p className="glynne-text">
-          GLYNNE engineered an autonomous backend ecosystem where artificial intelligence operates invisibly inside deterministic software rails: extracting matrix structures, comparing delta catalogs, and generating audit traces with zero human intervention.
+          GLYNNE engineered an automated backend ecosystem where artificial intelligence operates inside controlled software rails: extracting matrix structures, comparing delta catalogs, and generating audit traces with reduced manual work.
         </p>
 
         {/* Impact Metrics Banner */}
         <div className="metric-banner">
           <div className="metric-item">
-            <span className="metric-val">99%</span>
-            <span className="metric-label">Operational Time Saved</span>
+            <span className="metric-val">90%+</span>
+            <span className="metric-label">Workflow Coverage</span>
           </div>
           <div className="metric-item">
-            <span className="metric-val">3 Wks → 4 Min</span>
+            <span className="metric-val">3 Wks → Min</span>
             <span className="metric-label">Cycle Compression</span>
           </div>
           <div className="metric-item">
-            <span className="metric-val">100%</span>
-            <span className="metric-label">Deterministic XML Precision</span>
+            <span className="metric-val">Schema-Checked</span>
+            <span className="metric-label">Rule-Based Validation</span>
           </div>
         </div>
 
@@ -435,6 +493,38 @@ export default function AboutManifesto() {
           <span>Bogotá, Colombia</span>
           <span style={{ color: isDark ? '#52525b' : '#d2d2d7' }}>↓</span>
           <span>THE WORLD</span>
+        </div>
+      </section>
+
+      <div className="glynne-arrow">↓</div>
+
+      {/* 6.5 Verifiable Milestones */}
+      <section className="glynne-section" style={{ paddingTop: '40px', paddingBottom: '40px' }}>
+        <div className="glynne-label">Milestones</div>
+        <h2 className="glynne-title" style={{ fontSize: 'clamp(28px, 4vw, 40px)' }}>
+          Verifiable Engineering Milestones
+        </h2>
+        <div className="dual-engine-grid" style={{ marginTop: '24px' }}>
+          {[
+            { num: '01', title: 'Company established in Colombia', desc: 'Formal incorporation of GLYNNE S.A.S. focused on software architecture and applied AI.' },
+            { num: '02', title: 'First international enterprise engagement', desc: 'Delivered remote enterprise AI automation engineering for US operations.' },
+            { num: '03', title: 'SERVEXCOPILOT × ALYSA development', desc: 'Built an end-to-end catalog automation platform for contract furniture workflows.' },
+            { num: '04', title: 'GLYNNE HARNESS engineering', desc: 'Structured our proprietary methodology for governed, tool-based AI execution.' },
+            { num: '05', title: 'Publication of AX-FIT', desc: 'Released glynne-ax-fit on PyPI as an open-source hardware & GGUF quantization evaluator.' },
+            { num: '06', title: 'Publication of GLYNNE AI-Offline', desc: 'Released glynne-ai-offline on PyPI for local, air-gapped LLM execution.' },
+          ].map((m) => (
+            <div key={m.num} className="dual-engine-card" style={{ padding: '24px' }}>
+              <span style={{ fontFamily: 'monospace', fontSize: '11px', letterSpacing: '0.12em', color: isDark ? '#ffffff' : '#111111', opacity: 0.65 }}>
+                {m.num} // MILESTONE
+              </span>
+              <h3 style={{ margin: 0, fontSize: '16px', fontWeight: 500, color: isDark ? '#ffffff' : '#111111' }}>
+                {m.title}
+              </h3>
+              <p style={{ margin: 0, fontSize: '13.5px', lineHeight: 1.55, color: isDark ? '#a1a1aa' : '#86868b', fontWeight: 300 }}>
+                {m.desc}
+              </p>
+            </div>
+          ))}
         </div>
       </section>
 
@@ -515,9 +605,23 @@ export default function AboutManifesto() {
         <div className="glynne-arrow" style={{ margin: '0 0 120px 0' }}>↓</div>
 
         <div className="glynne-label" style={{ fontSize: '16px', letterSpacing: '0.2em' }}>GLYNNE</div>
-        <h2 style={{ fontSize: 'clamp(40px, 6vw, 72px)', fontWeight: 400, color: isDark ? '#ffffff' : '#111111', letterSpacing: '-0.02em', lineHeight: 1.1, margin: '24px 0 0 0' }}>
-          Engineers. Researchers.<br />Builders.
+        <h2 style={{ fontSize: 'clamp(36px, 5vw, 60px)', fontWeight: 400, color: isDark ? '#ffffff' : '#111111', letterSpacing: '-0.02em', lineHeight: 1.1, margin: '24px 0 32px 0' }}>
+          Let&apos;s Build Intelligent<br />Systems Together.
         </h2>
+        <Link
+          href="/contact"
+          style={{
+            padding: '15px 30px',
+            borderRadius: '999px',
+            backgroundColor: isDark ? '#ffffff' : '#111111',
+            color: isDark ? '#111111' : '#ffffff',
+            fontSize: '14px',
+            fontWeight: 600,
+            textDecoration: 'none',
+          }}
+        >
+          Discuss an Enterprise Project →
+        </Link>
       </section>
 
     </div>
