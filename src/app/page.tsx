@@ -79,6 +79,9 @@ export default function Home() {
           <OrbCardSection />
         </div>
 
+        {/* NVIDIA DIRECT COMPUTE & ACCELERATED INFRASTRUCTURE (APIs & FINE-TUNING) */}
+        <HomeNvidiaInfraSection />
+
         {/* 3. HOW DOES IT WORK? */}
         <div className="home-section-container" style={{
           width: '80vw',
@@ -89,9 +92,6 @@ export default function Home() {
         }}>
           <HomeAuditSection />
         </div>
-
-        {/* NVIDIA DIRECT COMPUTE & ACCELERATED INFRASTRUCTURE (APIs & FINE-TUNING) */}
-        <HomeNvidiaInfraSection />
 
         {/* 4. HOW IS AI CONTROLLED? */}
         <WorkflowDiagram />
