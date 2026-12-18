@@ -232,8 +232,17 @@ export default function AssemblyDashboard() {
         {/* ── TOP EDITORIAL BAR ── */}
         <header className="hub-topbar">
           <div className="hub-topbar-left">
-            <Link href="/" className="hub-brand-link">
-              AX GLYNNE
+            <Link href="/" className="hub-brand-link" title="AX GLYNNE · Home" style={{ display: 'inline-flex', alignItems: 'center' }}>
+              <img
+                src="/GLYNNE.svg"
+                alt="AX GLYNNE"
+                style={{
+                  width: '28px',
+                  height: '28px',
+                  display: 'block',
+                  filter: theme === 'dark' ? 'invert(1)' : 'none',
+                }}
+              />
             </Link>
             <button
               type="button"

@@ -1,9 +1,7 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
-import { getCurrentUser } from '@/lib/supabaseClient';
 import Header from '@/app/components/Header';
 import Footer from '@/app/components/Footer';
 import BackgroundWrapper from '@/components/BackgroundWrapper';
@@ -59,22 +57,8 @@ const SAMPLE_MODELS = [
 ];
 
 export default function AXFitHardwareEvaluatorPage() {
-  const router = useRouter();
-  const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [terminalTab, setTerminalTab] = useState<TerminalTab>('scan');
-
-  useEffect(() => {
-    const checkUser = async () => {
-      const user = await getCurrentUser();
-      if (!user) {
-        router.replace('/login');
-      } else {
-        setIsAuthenticated(true);
-      }
-    };
-    checkUser();
-  }, [router]);
 
   const handleCopy = async (id: string, text: string) => {
     try {
@@ -85,8 +69,6 @@ export default function AXFitHardwareEvaluatorPage() {
       // Clipboard API may be unavailable in restricted contexts
     }
   };
-
-  if (!isAuthenticated) return null;
 
   return (
     <BackgroundWrapper>
