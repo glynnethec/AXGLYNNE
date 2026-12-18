@@ -246,38 +246,28 @@
   border-color: #ffffff;
 }
 
-/* ── EDITORIAL BENTO 12-COL ASYMMETRIC GRID (SEPARATED OVER BACKGROUND) ──── */
+/* ── UNIFORM ORDERED CARD GRID ──────────────────────────────────────────── */
 .hub-editorial-grid {
   display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 16px;
   background: transparent;
   border: none;
 }
 
-.hub-span-4 {
-  grid-column: span 4;
-  min-height: 270px;
-}
-
-.hub-span-8 {
-  grid-column: span 8;
-  min-height: 270px;
-}
-
-.hub-span-7 {
-  grid-column: span 7;
-  min-height: 215px;
-}
-
-.hub-span-5 {
-  grid-column: span 5;
-  min-height: 215px;
-}
-
+.hub-span-4,
+.hub-span-8,
+.hub-span-7,
+.hub-span-5,
 .hub-span-12 {
-  grid-column: span 12;
-  min-height: 180px;
+  grid-column: span 1;
+  min-height: 255px;
+}
+
+@media (max-width: 1100px) {
+  .hub-editorial-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 .hub-cell {
