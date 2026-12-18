@@ -117,6 +117,20 @@ export default function AssemblyDashboard() {
       details: 'Pipx-isolated CLI utility for local hardware profiling, tok/s estimation, and GGUF sizing.',
       metrics: { latency: '<1s Scan', security: 'Local CLI', status: 'Operational' },
       icon: <FiTerminal size={14} />
+    },
+    {
+      num: '005',
+      name: 'AX_ai_offline',
+      shortTitle: 'AI-Offline CLI',
+      label: 'GLYNNE AI-Offline · Zero-Internet Local AI',
+      tag: 'One-Command Local AI · <=30% RAM/VRAM & Graph Memory',
+      category: 'engines',
+      badge: 'OFFLINE CLI',
+      desc: 'Install via pip/pipx and run one command to auto-select, download, and chat with a private AI model 100% offline.',
+      model: 'glynne-ai-offline',
+      details: 'Auto-installs optimal <=30% local model with Markdown graph memory, Code Mode sandbox, and clean uninstall.',
+      metrics: { latency: '100% Local', security: 'Air-Gapped', status: 'Operational' },
+      icon: <FiTerminal size={14} />
     }
   ];
 
