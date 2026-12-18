@@ -21,6 +21,8 @@ const INTERNAL_ROUTES = new Set([
   '/Create_you_GLYNNE_model',
   '/TrainModel',
   '/Librarymodel',
+  '/AXfit_hardware_evaluator',
+  '/AX_ai_offline',
   '/AX_voice',
   '/AX_chat',
   '/AX_chat_public',

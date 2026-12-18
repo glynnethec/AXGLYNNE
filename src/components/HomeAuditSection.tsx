@@ -3,8 +3,6 @@
 import React, { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { useTheme } from '@/lib/ThemeContext';
-import UncommonlyGoodResultsSection from './UncommonlyGoodResultsSection';
-import GridAnalyticsSection from './GridAnalyticsSection';
 
 const CODE_TOKENS = [
   { t: "import ", c: "#999999" },
@@ -108,9 +106,6 @@ export default function HomeAuditSection() {
       `}</style>
       <div className="responsive-solutions-width" style={{ width: '100%', maxWidth: '1200px', margin: '0 auto', display: 'flex', flexDirection: 'column' }}>
 
-        {/* Uncommonly Good Results Section */}
-        <UncommonlyGoodResultsSection />
-
         {/* Console Section (Floating without Card) */}
         <div style={{ position: 'relative', zIndex: 10, width: '100%', minHeight: '80vh', boxSizing: 'border-box', margin: '0 auto', display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '60px', padding: '0', backgroundColor: 'transparent' }}>
           <div style={{ flex: '1 1 300px', textAlign: 'left', position: 'relative', zIndex: 11 }}>
@@ -167,9 +162,6 @@ export default function HomeAuditSection() {
             </div>
           </div>
         </div>
-
-        {/* Grid Analytics Section (Not Just Control. Clarity.) */}
-        <GridAnalyticsSection />
 
         {/* Cognitive Automation & Dedicated AI Development */}
         <div style={{

@@ -54,13 +54,7 @@ export default function UncommonlyGoodResultsSection() {
   return (
     <section
       style={{
-        width: '100vw',
-        maxWidth: '100vw',
-        position: 'relative',
-        left: '50%',
-        right: '50%',
-        marginLeft: '-50vw',
-        marginRight: '-50vw',
+        width: '100%',
         boxSizing: 'border-box',
         borderTop: `1px solid ${borderLine}`,
         borderBottom: `1px solid ${borderLine}`,

@@ -3,20 +3,22 @@
 import React from 'react';
 import Link from 'next/link';
 import { useTheme } from '@/lib/ThemeContext';
+import { FiArrowRight, FiLayers } from 'react-icons/fi';
 
 export default function GridAnalyticsSection() {
   const { theme } = useTheme();
   const isDark = theme === 'dark';
 
-  const cardBg = isDark ? 'rgba(18, 18, 22, 0.6)' : '#ffffff';
-  const cardBorder = isDark ? 'rgba(255, 255, 255, 0.12)' : 'rgba(0, 0, 0, 0.12)';
   const textColor = isDark ? '#ffffff' : '#111111';
-  const subtextColor = isDark ? '#a1a1aa' : '#666666';
-  const diagramBg = isDark ? 'rgba(255, 255, 255, 0.02)' : '#f8f9fa';
-  const diagramBorder = isDark ? 'rgba(255, 255, 255, 0.08)' : 'rgba(0, 0, 0, 0.06)';
+  const subtextColor = isDark ? '#a1a1aa' : '#52525b';
+  const borderLine = isDark ? 'rgba(255, 255, 255, 0.14)' : 'rgba(0, 0, 0, 0.12)';
+  const cardBg = isDark ? 'rgba(18, 18, 22, 0.55)' : 'rgba(255, 255, 255, 0.65)';
+  const diagramBg = isDark ? 'rgba(10, 10, 14, 0.72)' : 'rgba(248, 249, 252, 0.85)';
+  const diagramBorder = isDark ? 'rgba(255, 255, 255, 0.1)' : 'rgba(0, 0, 0, 0.08)';
   const svgStroke = isDark ? '#e4e4e7' : '#27272a';
   const svgFaint = isDark ? 'rgba(255, 255, 255, 0.15)' : 'rgba(0, 0, 0, 0.15)';
-  const svgFill = isDark ? 'rgba(255, 255, 255, 0.08)' : 'rgba(0, 0, 0, 0.05)';
+  const svgFill = isDark ? 'rgba(255, 255, 255, 0.06)' : 'rgba(0, 0, 0, 0.04)';
+  const monoFont = "'SF Mono', Monaco, 'Courier New', monospace";
 
   const cards = [
     {
@@ -312,106 +314,327 @@ export default function GridAnalyticsSection() {
   ];
 
   return (
-    <section style={{
-      width: '100vw',
-      maxWidth: '100vw',
-      position: 'relative',
-      left: '50%',
-      right: '50%',
-      marginLeft: '-50vw',
-      marginRight: '-50vw',
-      padding: '80px clamp(16px, 4vw, 64px) 60px',
-      boxSizing: 'border-box',
-      zIndex: 10
-    }}>
+    <section
+      className="open-weights-banner-section"
+      style={{
+        width: '100%',
+        boxSizing: 'border-box',
+        borderTop: `1px solid ${borderLine}`,
+        borderBottom: `1px solid ${borderLine}`,
+        padding: '5rem clamp(20px, 4.5vw, 64px) 5.5rem clamp(20px, 4.5vw, 64px)',
+        backgroundColor: 'transparent',
+        overflow: 'hidden',
+      }}
+    >
       <style>{`
-        .grid-analytics-header {
-          text-align: center;
-          margin-bottom: 60px;
-        }
-        .grid-analytics-container {
-          display: grid;
-          grid-template-columns: repeat(4, 1fr);
-          gap: 20px;
-          width: 100%;
-        }
-        .grid-analytics-card {
-          position: relative;
-          background-color: ${cardBg};
-          padding: 28px 24px 20px 24px;
-          display: flex;
-          flex-direction: column;
-          justify-content: space-between;
-          min-height: 490px;
-          transition: transform 0.3s ease, border-color 0.3s ease;
-          clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 0 100%);
-        }
-        .grid-analytics-card::before {
-          content: '';
-          position: absolute;
-          inset: 0;
-          pointer-events: none;
-          border-radius: 0;
-          border: 1px solid ${cardBorder};
-          clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 0 100%);
-        }
-        .grid-analytics-card:hover {
-          transform: translateY(-4px);
-        }
-        @media (max-width: 1100px) {
-          .grid-analytics-container {
-            grid-template-columns: repeat(2, 1fr);
+        @media (max-width: 700px) {
+          .open-weights-banner-section {
+            padding: 3rem 1.15rem 3.25rem 1.15rem !important;
           }
-        }
-        @media (max-width: 640px) {
-          .grid-analytics-container {
-            grid-template-columns: 1fr;
+          .open-weights-banner-inner {
+            gap: 1.75rem !important;
+          }
+          .open-weights-editorial-title {
+            font-size: clamp(24px, 6.2vw, 32px) !important;
+            line-height: 1.15 !important;
+          }
+          .open-weights-editorial-desc {
+            font-size: 13.5px !important;
+            line-height: 1.55 !important;
           }
         }
       `}</style>
 
-      {/* Main Section Header */}
-      <div className="grid-analytics-header">
-        <h2 style={{
-          fontSize: 'clamp(36px, 5vw, 56px)',
-          fontWeight: 400,
-          color: textColor,
-          letterSpacing: '-0.02em',
-          lineHeight: 1.1,
-          margin: '0 0 16px 0',
-          fontFamily: "var(--font-serif), Georgia, 'Times New Roman', serif"
-        }}>
-          Open Weights. Total Sovereignty.
-        </h2>
-        <p style={{
-          fontSize: 'clamp(14px, 1.5vw, 16px)',
-          color: subtextColor,
-          fontWeight: 300,
-          lineHeight: 1.6,
-          margin: '0 auto 24px auto',
-          maxWidth: '720px'
-        }}>
-          Explore and download our curated catalog of open-source LLM architectures. From ultra-lightweight models for local device execution to heavy foundation engines pre-configured for retraining.
-        </p>
+      <div
+        className="open-weights-banner-inner"
+        style={{
+          width: '100%',
+          maxWidth: '100%',
+          margin: '0 auto',
+          display: 'flex',
+          flexDirection: 'column',
+          gap: '3rem',
+          boxSizing: 'border-box',
+        }}
+      >
+        {/* 01. GLYNNE × OPEN WEIGHTS BRANDING HEADER */}
+        <div
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            flexWrap: 'wrap',
+            gap: '24px',
+            paddingBottom: '2rem',
+            borderBottom: `1px solid ${borderLine}`,
+          }}
+        >
+          <div style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: '20px' }}>
+            <Link
+              href="/Librarymodel"
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '14px',
+                textDecoration: 'none',
+              }}
+            >
+              <img
+                src="/logos/GLYNNE.svg"
+                alt="GLYNNE"
+                style={{
+                  height: '28px',
+                  width: 'auto',
+                  objectFit: 'contain',
+                  filter: isDark ? 'invert(1)' : 'none',
+                }}
+              />
+              <span
+                style={{
+                  fontFamily: monoFont,
+                  fontSize: '12px',
+                  color: subtextColor,
+                }}
+              >
+                ×
+              </span>
+              <span
+                style={{
+                  fontFamily: monoFont,
+                  fontSize: '14px',
+                  fontWeight: 700,
+                  letterSpacing: '0.12em',
+                  color: textColor,
+                }}
+              >
+                OPEN WEIGHTS
+              </span>
+            </Link>
 
-        <div style={{ display: 'flex', gap: '28px', justifyContent: 'center', flexWrap: 'wrap', alignItems: 'center' }}>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
+              <div
+                style={{
+                  fontFamily: monoFont,
+                  fontSize: '11px',
+                  letterSpacing: '0.14em',
+                  color: subtextColor,
+                  fontWeight: 600,
+                  textTransform: 'uppercase',
+                }}
+              >
+                CURATED GGUF &amp; FOUNDATION CATALOG
+              </div>
+              <div
+                style={{
+                  fontSize: '14px',
+                  color: textColor,
+                  fontWeight: 500,
+                  letterSpacing: '-0.01em',
+                }}
+              >
+                Zero-Token-Fee Local Weights &amp; Enterprise Retraining Stack — Built by GLYNNE
+              </div>
+            </div>
+          </div>
+
+          <div
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              gap: '10px',
+              padding: '8px 16px',
+              borderRadius: '999px',
+              backgroundColor: isDark ? 'rgba(255, 255, 255, 0.04)' : 'rgba(0, 0, 0, 0.03)',
+              border: `1px solid ${borderLine}`,
+              fontFamily: monoFont,
+              fontSize: '11px',
+              color: subtextColor,
+            }}
+          >
+            <span
+              style={{
+                width: '7px',
+                height: '7px',
+                borderRadius: '50%',
+                backgroundColor: isDark ? 'rgba(255, 255, 255, 0.7)' : 'rgba(0, 0, 0, 0.6)',
+              }}
+            />
+            <span>OPEN-WEIGHTS // GGUF · SAFETENSORS</span>
+          </div>
+        </div>
+
+        {/* 02. EDITORIAL HEADLINE & STORY */}
+        <div
+          style={{
+            display: 'flex',
+            flexDirection: 'column',
+            gap: '16px',
+            maxWidth: '880px',
+          }}
+        >
+          <div
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '8px',
+              fontFamily: monoFont,
+              fontSize: '11px',
+              letterSpacing: '0.14em',
+              textTransform: 'uppercase',
+              color: subtextColor,
+              fontWeight: 600,
+            }}
+          >
+            <FiLayers size={13} />
+            <span>OPEN-SOURCE LLM ARCHITECTURES // SOVEREIGNTY</span>
+          </div>
+
+          <h2
+            className="open-weights-editorial-title"
+            style={{
+              margin: 0,
+              fontSize: 'clamp(28px, 3.4vw, 44px)',
+              fontWeight: 400,
+              lineHeight: 1.12,
+              letterSpacing: '-0.03em',
+              color: textColor,
+            }}
+          >
+            Open Weights. Total Sovereignty.
+          </h2>
+
+          <p
+            className="open-weights-editorial-desc"
+            style={{
+              margin: 0,
+              fontSize: 'clamp(14.5px, 1.2vw, 16px)',
+              lineHeight: 1.65,
+              color: subtextColor,
+              fontWeight: 300,
+              maxWidth: '820px',
+            }}
+          >
+            Explore and download our curated catalog of open-source LLM architectures. From ultra-lightweight models for local device execution to heavy foundation engines pre-configured for retraining.
+          </p>
+        </div>
+
+        {/* 03. 4-CARD ARCHITECTURE GRID (WITH TECHNICAL DIAGRAMS) */}
+        <div
+          style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))',
+            gap: '1.25rem',
+          }}
+        >
+          {cards.map((card) => (
+            <div
+              key={card.id}
+              style={{
+                backgroundColor: cardBg,
+                border: `1px solid ${borderLine}`,
+                padding: '1.25rem',
+                borderRadius: '4px',
+                display: 'flex',
+                flexDirection: 'column',
+                justifyContent: 'space-between',
+                gap: '18px',
+                transition: 'all 0.25s ease',
+              }}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.borderColor = isDark
+                  ? 'rgba(255, 255, 255, 0.35)'
+                  : 'rgba(0, 0, 0, 0.3)';
+                e.currentTarget.style.transform = 'translateY(-2px)';
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.borderColor = borderLine;
+                e.currentTarget.style.transform = 'translateY(0)';
+              }}
+            >
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+                <div
+                  style={{
+                    display: 'flex',
+                    alignItems: 'flex-start',
+                    justifyContent: 'space-between',
+                    gap: '10px',
+                  }}
+                >
+                  <h3
+                    style={{
+                      margin: 0,
+                      fontSize: '12.5px',
+                      fontFamily: monoFont,
+                      fontWeight: 600,
+                      letterSpacing: '0.06em',
+                      textTransform: 'uppercase',
+                      color: textColor,
+                      lineHeight: 1.35,
+                    }}
+                  >
+                    {card.title}
+                  </h3>
+                  <div style={{ flexShrink: 0 }}>{card.icon}</div>
+                </div>
+                <p
+                  style={{
+                    margin: 0,
+                    fontSize: '12px',
+                    lineHeight: 1.55,
+                    color: subtextColor,
+                    fontWeight: 300,
+                  }}
+                >
+                  {card.desc}
+                </p>
+              </div>
+
+              {/* Diagram Area */}
+              <div
+                style={{
+                  width: '100%',
+                  backgroundColor: diagramBg,
+                  border: `1px solid ${diagramBorder}`,
+                  borderRadius: '4px',
+                  padding: '10px',
+                  boxSizing: 'border-box',
+                  overflow: 'hidden',
+                }}
+              >
+                {card.diagram}
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {/* 04. ACTION LINKS */}
+        <div
+          style={{
+            display: 'flex',
+            flexWrap: 'wrap',
+            gap: '14px',
+            paddingTop: '0.5rem',
+          }}
+        >
           <Link
             href="/ia_vailable"
             style={{
               display: 'inline-flex',
               alignItems: 'center',
               gap: '8px',
-              color: textColor,
-              fontSize: '14px',
-              fontWeight: 500,
+              padding: '11px 20px',
+              fontSize: '13px',
+              fontWeight: 600,
+              color: isDark ? '#000000' : '#ffffff',
+              backgroundColor: isDark ? '#ffffff' : '#111111',
+              border: `1px solid ${textColor}`,
+              borderRadius: '999px',
               textDecoration: 'none',
-              letterSpacing: '0.01em',
-              transition: 'opacity 0.2s ease',
+              transition: 'all 0.2s ease',
             }}
-            onMouseOver={(e) => { e.currentTarget.style.opacity = '0.7'; }}
-            onMouseOut={(e) => { e.currentTarget.style.opacity = '1'; }}
           >
-            Compare Model Benchmarks <span style={{ fontSize: '15px' }}>→</span>
+            <span>Compare Model Benchmarks</span>
+            <FiArrowRight size={14} />
           </Link>
 
           <Link
@@ -420,76 +643,21 @@ export default function GridAnalyticsSection() {
               display: 'inline-flex',
               alignItems: 'center',
               gap: '8px',
-              color: subtextColor,
-              fontSize: '14px',
+              padding: '11px 20px',
+              fontSize: '13px',
               fontWeight: 500,
+              color: textColor,
+              backgroundColor: isDark ? 'rgba(255, 255, 255, 0.08)' : 'rgba(0, 0, 0, 0.06)',
+              border: `1px solid ${borderLine}`,
+              borderRadius: '999px',
               textDecoration: 'none',
-              letterSpacing: '0.01em',
-              transition: 'opacity 0.2s ease',
+              transition: 'all 0.2s ease',
             }}
-            onMouseOver={(e) => { e.currentTarget.style.opacity = '0.7'; e.currentTarget.style.color = textColor; }}
-            onMouseOut={(e) => { e.currentTarget.style.opacity = '1'; e.currentTarget.style.color = subtextColor; }}
           >
-            Download Open-Weights (.GGUF) <span style={{ fontSize: '15px' }}>→</span>
+            <span>Download Open-Weights (.GGUF)</span>
+            <FiArrowRight size={14} />
           </Link>
         </div>
-      </div>
-
-      {/* 4 Cards Grid */}
-      <div className="grid-analytics-container">
-        {cards.map((card) => (
-          <div key={card.id} className="grid-analytics-card">
-            <div>
-              {/* Card Header (Title + Icon) */}
-              <div style={{
-                display: 'flex',
-                justifyContent: 'space-between',
-                alignItems: 'flex-start',
-                marginBottom: '24px',
-                gap: '12px'
-              }}>
-                <h3 style={{
-                  fontSize: '13px',
-                  fontFamily: "'SF Mono', monospace",
-                  fontWeight: 600,
-                  color: textColor,
-                  letterSpacing: '0.06em',
-                  textTransform: 'uppercase',
-                  margin: 0,
-                  lineHeight: 1.3,
-                  maxWidth: '170px'
-                }}>
-                  {card.title}
-                </h3>
-                <div>{card.icon}</div>
-              </div>
-
-              {/* Card Description */}
-              <p style={{
-                fontSize: '13px',
-                color: subtextColor,
-                fontWeight: 300,
-                lineHeight: 1.6,
-                margin: '0 0 28px 0'
-              }}>
-                {card.desc}
-              </p>
-            </div>
-
-            {/* Diagram Area */}
-            <div style={{
-              width: '100%',
-              backgroundColor: diagramBg,
-              border: `1px solid ${diagramBorder}`,
-              borderRadius: '8px',
-              padding: '12px',
-              boxSizing: 'border-box',
-              overflow: 'hidden'
-            }}>
-              {card.diagram}
-            </div>
-          </div>
-        ))}
       </div>
     </section>
   );

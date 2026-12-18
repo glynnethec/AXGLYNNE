@@ -12,6 +12,8 @@ import HomeNvidiaInfraSection from '@/components/HomeNvidiaInfraSection';
 import HomeAxFitBanner from '@/components/HomeAxFitBanner';
 import HomeAiOfflineBanner from '@/components/HomeAiOfflineBanner';
 import GraphitePlatformSection from '@/components/GraphitePlatformSection';
+import UncommonlyGoodResultsSection from '@/components/UncommonlyGoodResultsSection';
+import GridAnalyticsSection from '@/components/GridAnalyticsSection';
 import HomeAuditSection from '@/components/HomeAuditSection';
 import ClientLogosSection from '@/components/ClientLogosSection';
 import HomeTaskAuditSection from '@/components/HomeTaskAuditSection';
@@ -50,6 +52,12 @@ export default function Home() {
 
         {/* GRAPHITE PLATFORM SHOWCASE SECTION */}
         <GraphitePlatformSection />
+
+        {/* QLORA STUDIO SHOWCASE SECTION */}
+        <UncommonlyGoodResultsSection />
+
+        {/* OPEN WEIGHTS & TOTAL SOVEREIGNTY SECTION */}
+        <GridAnalyticsSection />
 
         {/* AX-FIT HARDWARE EVALUATOR PROMO BANNER */}
         <HomeAxFitBanner />
