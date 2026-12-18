@@ -10,6 +10,7 @@ import HomeMethodologyBanner from '@/components/HomeMethodologyBanner';
 import ServexAlysaBanner from '@/components/ServexAlysaBanner';
 import HomeNvidiaInfraSection from '@/components/HomeNvidiaInfraSection';
 import HomeAxFitBanner from '@/components/HomeAxFitBanner';
+import HomeAiOfflineBanner from '@/components/HomeAiOfflineBanner';
 import GraphitePlatformSection from '@/components/GraphitePlatformSection';
 import HomeAuditSection from '@/components/HomeAuditSection';
 import ClientLogosSection from '@/components/ClientLogosSection';
@@ -55,6 +56,9 @@ export default function Home() {
 
         {/* AX-FIT HARDWARE EVALUATOR PROMO BANNER */}
         <HomeAxFitBanner />
+
+        {/* GLYNNE AI-OFFLINE PROMO BANNER */}
+        <HomeAiOfflineBanner />
 
         {/* ORB SECTION (VOICE CALL) */}
         <div className="home-section-container home-orb-wrapper" style={{
