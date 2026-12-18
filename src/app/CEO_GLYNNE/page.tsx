@@ -11,7 +11,12 @@ import {
   FiLayers,
   FiShield,
   FiTerminal,
+  FiDatabase,
+  FiSliders,
+  FiServer,
+  FiCheckCircle,
   FiArrowRight,
+  FiArrowUpRight,
   FiArrowLeft,
 } from 'react-icons/fi';
 
@@ -27,31 +32,78 @@ export default function AlexanderQuirogaProfile() {
 
   const competencies = [
     {
-      icon: <FiTerminal style={{ color: textColor }} size={18} />,
-      title: 'Deterministic AI Harnesses (MCP)',
-      desc: 'Architecting strict software guardrails and Model Context Protocol tool harnesses so LLMs execute real operations with zero hallucinations.',
+      icon: <FiLayers style={{ color: textColor }} size={17} />,
+      title: 'Software Architecture',
+      desc: 'Designing modular, maintainable, and scalable software foundations for enterprise systems.',
     },
     {
-      icon: <FiLayers style={{ color: textColor }} size={18} />,
-      title: 'B2B Process Audit & Automation',
-      desc: 'Following the "Audit Before AI" methodology—transforming mission-critical ERP, XML, and back-office bottlenecks as proven in SERVEXcopilot × ALYSA.',
+      icon: <FiTerminal style={{ color: textColor }} size={17} />,
+      title: 'Enterprise Automation',
+      desc: 'Transforming complex manual workflows, legacy databases, and file operations into controlled pipelines.',
     },
     {
-      icon: <FiCpu style={{ color: textColor }} size={18} />,
-      title: 'Private QLoRA & Sovereign Weights',
-      desc: 'Enabling enterprises and developers to fine-tune open-weights models on private data or deploy quantized GGUF weights air-gapped.',
+      icon: <FiCpu style={{ color: textColor }} size={17} />,
+      title: 'AI Systems Engineering',
+      desc: 'Integrating applied AI into production software with clear operational boundaries and measurable utility.',
     },
     {
-      icon: <FiShield style={{ color: textColor }} size={18} />,
-      title: 'Enterprise Software Infrastructure',
-      desc: 'Over 9 years building scalable full-stack platforms, real-time voice/chat cores, and isolated GPU pipelines (Next.js, Python, FastAPI, NVIDIA NIM).',
+      icon: <FiShield style={{ color: textColor }} size={17} />,
+      title: 'MCP & Agent Orchestration',
+      desc: 'Building Model Context Protocol tool harnesses where AI coordinates authorized software operations.',
+    },
+    {
+      icon: <FiDatabase style={{ color: textColor }} size={17} />,
+      title: 'Data Engineering',
+      desc: 'Structuring SQL, PostgreSQL, XML, and vectorized catalog pipelines for reliable data transformation.',
+    },
+    {
+      icon: <FiSliders style={{ color: textColor }} size={17} />,
+      title: 'Model Integration & Fine-Tuning',
+      desc: 'Working with OpenAI, Gemini, Groq, and Open-Weights models including QLoRA adaptation workflows.',
+    },
+    {
+      icon: <FiServer style={{ color: textColor }} size={17} />,
+      title: 'Infrastructure & Deployment',
+      desc: 'Deploying cloud and local AI environments across AWS, GCP, Ollama, vLLM, and private servers.',
+    },
+    {
+      icon: <FiCheckCircle style={{ color: textColor }} size={17} />,
+      title: 'Software Quality & Validation',
+      desc: 'Enforcing deterministic validation, schema checks, pre-audits, and human-led engineering review.',
+    },
+  ];
+
+  const selectedProjects = [
+    {
+      title: 'SERVEXCOPILOT × ALYSA',
+      desc: 'Enterprise catalog automation and AI harness engineering.',
+      href: '/Servex_solution',
+      cta: 'View Case Study',
+    },
+    {
+      title: 'GLYNNE HARNESS',
+      desc: 'Controlled AI orchestration and execution architecture.',
+      href: '/Methodology',
+      cta: 'View Methodology',
+    },
+    {
+      title: 'AX-FIT',
+      desc: 'Hardware evaluation for local AI and open-weights models.',
+      href: '/AXfit_hardware_evaluator',
+      cta: 'View Documentation',
+    },
+    {
+      title: 'GLYNNE AI-Offline',
+      desc: 'Local AI execution and offline model deployment.',
+      href: '/AX_ai_offline',
+      cta: 'View Documentation',
     },
   ];
 
   const socialLinks = [
     {
       href: 'https://www.linkedin.com/in/alexander-quiroga-a992452b4/',
-      label: 'LinkedIn (CEO)',
+      label: 'LinkedIn (Alexander)',
       primary: true,
     },
     {
@@ -60,13 +112,18 @@ export default function AlexanderQuirogaProfile() {
       primary: false,
     },
     {
-      href: 'https://www.instagram.com/axglynne/',
-      label: 'Instagram (@axglynne)',
+      href: 'https://github.com/AXGLYNNE',
+      label: 'GitHub (AXGLYNNE)',
       primary: false,
     },
     {
       href: 'https://www.youtube.com/@AXGLYNNE',
       label: 'YouTube (@AXGLYNNE)',
+      primary: false,
+    },
+    {
+      href: 'https://www.instagram.com/axglynne/',
+      label: 'Instagram (@axglynne)',
       primary: false,
     },
   ];
@@ -227,13 +284,26 @@ export default function AlexanderQuirogaProfile() {
                   fontSize: '13px',
                   fontWeight: 500,
                   color: subtextColor,
-                  margin: '0 0 24px 0',
+                  margin: '0 0 12px 0',
                   letterSpacing: '0.08em',
                   textTransform: 'uppercase',
                 }}
               >
-                CEO, Software Architect &amp; Lead AI Researcher
+                Founder &amp; CEO · Software Architect · AI Engineering Lead
               </h2>
+
+              <p
+                style={{
+                  margin: '0 0 22px 0',
+                  fontSize: '14.5px',
+                  lineHeight: 1.6,
+                  color: subtextColor,
+                  fontWeight: 300,
+                  maxWidth: '680px',
+                }}
+              >
+                Founder of GLYNNE S.A.S., leading the company&apos;s technology vision, software architecture, applied AI research, and development of intelligent enterprise systems.
+              </p>
 
               <div className="ceo-social-row" style={{ display: 'flex', flexWrap: 'wrap', gap: '10px' }}>
                 {socialLinks.map((item) => (
@@ -293,11 +363,7 @@ export default function AlexanderQuirogaProfile() {
                 fontWeight: 300,
               }}
             >
-              <strong style={{ color: textColor, fontWeight: 500 }}>Alexander Quiroga</strong> is the Founder, CEO, and
-              Lead AI Researcher behind <strong style={{ color: textColor, fontWeight: 500 }}>GLYNNE S.A.S.</strong> and{' '}
-              <strong style={{ color: textColor, fontWeight: 500 }}>AX GLYNNE</strong>. With over 9 years leading
-              high-stakes software engineering across North America and Latin America, his work focuses on replacing
-              fragile AI wrappers with deterministic software architecture.
+              <strong style={{ color: textColor, fontWeight: 500 }}>Alexander Quiroga</strong> is the founder and technology leader behind <strong style={{ color: textColor, fontWeight: 500 }}>GLYNNE S.A.S.</strong> With more than nine years of experience in software engineering, his work focuses on designing intelligent systems, developing specialized software architectures, and integrating artificial intelligence into complex business operations.
             </p>
 
             <p
@@ -309,12 +375,51 @@ export default function AlexanderQuirogaProfile() {
                 fontWeight: 300,
               }}
             >
-              Under his leadership, GLYNNE operates a dual model: custom B2B harness engineering—highlighted by the{' '}
-              <strong style={{ color: textColor, fontWeight: 500 }}>SERVEXcopilot × ALYSA</strong> deployment that cut
-              3-week catalog updates down to minutes—and an open R&amp;D ecosystem offering{' '}
-              <strong style={{ color: textColor, fontWeight: 500 }}>Sub-API Gateways</strong>,{' '}
-              <strong style={{ color: textColor, fontWeight: 500 }}>QLoRA Fine-Tuning</strong>, and local{' '}
-              <strong style={{ color: textColor, fontWeight: 500 }}>GGUF</strong> weights.
+              His engineering approach combines software architecture, automation, AI orchestration, and deterministic execution mechanisms to transform complex operational challenges into structured technological solutions. At GLYNNE, Alexander leads technical strategy, architecture design, applied AI research, and engineering direction.
+            </p>
+          </div>
+
+          {/* Engineering Beyond Code (Philosophy) */}
+          <div
+            style={{
+              backgroundColor: cardBg,
+              border: `1px solid ${borderLine}`,
+              borderRadius: '4px',
+              padding: '28px',
+              marginBottom: '44px',
+              display: 'flex',
+              flexDirection: 'column',
+              gap: '12px',
+            }}
+          >
+            <div
+              style={{
+                fontFamily: monoFont,
+                fontSize: '11px',
+                letterSpacing: '0.14em',
+                textTransform: 'uppercase',
+                color: subtextColor,
+                fontWeight: 600,
+              }}
+            >
+              PHILOSOPHY // ENGINEERING BEYOND CODE
+            </div>
+            <h2
+              style={{
+                margin: 0,
+                fontSize: 'clamp(22px, 2.6vw, 30px)',
+                fontWeight: 400,
+                letterSpacing: '-0.02em',
+                color: textColor,
+              }}
+            >
+              Engineering Beyond Code
+            </h2>
+            <p style={{ margin: 0, fontSize: '14.5px', lineHeight: 1.65, color: subtextColor, fontWeight: 300 }}>
+              Alexander&apos;s vision is based on a simple principle: technology should not merely respond to instructions; it should help organizations operate more intelligently.
+            </p>
+            <p style={{ margin: 0, fontSize: '14.5px', lineHeight: 1.65, color: subtextColor, fontWeight: 300 }}>
+              By combining engineering expertise with AI-powered development and execution, he is building a model where human technical judgment directs increasingly capable automated systems.
             </p>
           </div>
 
@@ -392,6 +497,157 @@ export default function AlexanderQuirogaProfile() {
                 </div>
               ))}
             </div>
+          </div>
+
+          {/* Selected Engineering Projects */}
+          <div style={{ marginBottom: '44px' }}>
+            <div
+              style={{
+                fontFamily: monoFont,
+                fontSize: '11px',
+                letterSpacing: '0.14em',
+                textTransform: 'uppercase',
+                color: subtextColor,
+                marginBottom: '16px',
+                fontWeight: 600,
+              }}
+            >
+              SELECTED ENGINEERING PROJECTS
+            </div>
+
+            <div
+              style={{
+                display: 'grid',
+                gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))',
+                gap: '1.25rem',
+              }}
+            >
+              {selectedProjects.map((project) => (
+                <Link
+                  key={project.title}
+                  href={project.href}
+                  style={{
+                    backgroundColor: cardBg,
+                    border: `1px solid ${borderLine}`,
+                    padding: '1.25rem',
+                    borderRadius: '4px',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    justifyContent: 'space-between',
+                    gap: '14px',
+                    textDecoration: 'none',
+                  }}
+                >
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+                    <h3 style={{ margin: 0, fontSize: '14px', fontWeight: 600, color: textColor }}>
+                      {project.title}
+                    </h3>
+                    <p style={{ margin: 0, fontSize: '12.5px', lineHeight: 1.55, color: subtextColor, fontWeight: 300 }}>
+                      {project.desc}
+                    </p>
+                  </div>
+                  <span
+                    style={{
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      gap: '6px',
+                      fontFamily: monoFont,
+                      fontSize: '11px',
+                      color: textColor,
+                    }}
+                  >
+                    <span>{project.cta}</span>
+                    <FiArrowRight size={12} />
+                  </span>
+                </Link>
+              ))}
+            </div>
+          </div>
+
+          {/* Building GLYNNE (Growth Vision) */}
+          <div
+            style={{
+              backgroundColor: cardBg,
+              border: `1px solid ${borderLine}`,
+              borderRadius: '4px',
+              padding: '28px',
+              marginBottom: '44px',
+              display: 'flex',
+              flexDirection: 'column',
+              gap: '12px',
+            }}
+          >
+            <div
+              style={{
+                fontFamily: monoFont,
+                fontSize: '11px',
+                letterSpacing: '0.14em',
+                textTransform: 'uppercase',
+                color: subtextColor,
+                fontWeight: 600,
+              }}
+            >
+              LONG-TERM VISION // SCALABLE ORGANIZATION
+            </div>
+            <h2
+              style={{
+                margin: 0,
+                fontSize: 'clamp(22px, 2.6vw, 30px)',
+                fontWeight: 400,
+                letterSpacing: '-0.02em',
+                color: textColor,
+              }}
+            >
+              Building GLYNNE
+            </h2>
+            <p style={{ margin: 0, fontSize: '14.5px', lineHeight: 1.65, color: subtextColor, fontWeight: 300 }}>
+              The long-term vision is to evolve GLYNNE into a scalable engineering organization where specialized human expertise and AI-powered systems work together to deliver multiple complex projects simultaneously.
+            </p>
+            <p style={{ margin: 0, fontSize: '14.5px', lineHeight: 1.65, color: subtextColor, fontWeight: 300 }}>
+              As the company expands, new engineering specialists and collaborators will strengthen its technical and operational capabilities.
+            </p>
+          </div>
+
+          {/* Technical Links & Repositories */}
+          <div
+            style={{
+              display: 'flex',
+              flexWrap: 'wrap',
+              gap: '12px',
+              marginBottom: '36px',
+              paddingBottom: '28px',
+              borderBottom: `1px solid ${borderLine}`,
+            }}
+          >
+            {[
+              { label: 'GitHub Repositories (AXGLYNNE)', href: 'https://github.com/AXGLYNNE' },
+              { label: 'PyPI: glynne-ax-fit', href: 'https://pypi.org/project/glynne-ax-fit/' },
+              { label: 'PyPI: glynne-ai-offline', href: 'https://pypi.org/project/glynne-ai-offline/' },
+              { label: 'Demo Videos (YouTube)', href: 'https://www.youtube.com/@AXGLYNNE' },
+            ].map((ext) => (
+              <a
+                key={ext.href}
+                href={ext.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '6px',
+                  padding: '8px 14px',
+                  borderRadius: '4px',
+                  border: `1px solid ${borderLine}`,
+                  backgroundColor: cardBg,
+                  fontFamily: monoFont,
+                  fontSize: '11.5px',
+                  color: textColor,
+                  textDecoration: 'none',
+                }}
+              >
+                <span>{ext.label}</span>
+                <FiArrowUpRight size={12} />
+              </a>
+            ))}
           </div>
 
           {/* Thesis Quote */}
