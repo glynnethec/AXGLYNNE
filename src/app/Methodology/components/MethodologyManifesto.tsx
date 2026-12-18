@@ -402,10 +402,10 @@ export default function MethodologyManifesto() {
                 <h3>05. Technological Sovereignty, Privacy, and Private Deployment (vLLM / Ollama)</h3>
                 <p>Once training is complete, GLYNNE deploys the models into the company’s private infrastructure (VPC or physical On-Premise servers):</p>
                 <ul>
-                  <li><strong>Total Privacy & Compliance:</strong> Your data never leaves your infrastructure. Zero data sent to third-party servers.</li>
+                  <li><strong>Private Infrastructure &amp; Compliance:</strong> Your operational data stays within your controlled infrastructure rather than being routed to external third-party SaaS endpoints.</li>
                   <li><strong>High-Speed Inference Engines:</strong> Deployment on <strong>vLLM</strong> (with PagedAttention) and <strong>Ollama / TensorRT-LLM</strong> for low latency and high concurrency.</li>
                   <li><strong>Cost Predictability:</strong> Unlimited inference with no recurring per-token charges.</li>
-                  <li><strong>Technological Immunity:</strong> The model becomes a software asset 100% owned by the enterprise.</li>
+                  <li><strong>Reduced Vendor Dependency:</strong> Fine-tuned adapters and configurations become software assets controlled by the enterprise.</li>
                 </ul>
               </section>
 

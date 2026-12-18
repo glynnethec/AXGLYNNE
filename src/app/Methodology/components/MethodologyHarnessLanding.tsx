@@ -330,16 +330,16 @@ export default function MethodologyHarnessLanding() {
 
         <h1
           style={{
-            fontSize: 'clamp(32px, 5vw, 66px)',
+            fontSize: 'clamp(32px, 5vw, 62px)',
             fontWeight: 400,
             letterSpacing: '-0.03em',
-            lineHeight: 1.05,
+            lineHeight: 1.06,
             margin: 0,
             maxWidth: '1120px',
             color: textMain,
           }}
         >
-          Model benchmarks don&apos;t scale your enterprise. Building the AI Harness does.
+          Our Engineering Methodology: From Business Complexity to Intelligent Operations.
         </h1>
 
         <p
@@ -352,7 +352,7 @@ export default function MethodologyHarnessLanding() {
             color: textMuted,
           }}
         >
-          Most organizations chase the newest model on a leaderboard while their operations stay trapped in cluttered queues, external SaaS costs, and zero independence. GLYNNE&apos;s methodology flips the equation: we engineer the <strong style={{ color: textMain, fontWeight: 500 }}>custom software harness</strong>—parsers, state machines, security boundaries, and deterministic tools—so AI operates your core systems with zero guesswork.
+          Every GLYNNE solution begins with understanding the real business process. We investigate operational requirements, design the system architecture, integrate AI where it adds measurable value, and build controlled workflows that can be validated, monitored, and improved—with <strong style={{ color: textMain, fontWeight: 500 }}>reduced operational uncertainty</strong>.
         </p>
 
         <div
@@ -413,19 +413,19 @@ export default function MethodologyHarnessLanding() {
               detail: 'An average model inside an exact tool harness outperforms a frontier model in a generic chat box.',
             },
             {
-              metric: 'Zero Lock-In',
-              label: 'Sovereign Stack',
-              detail: 'Swap foundation models or run open-weights locally without rewriting business logic.',
+              metric: 'Reduced Dependency',
+              label: 'Reduced Vendor Dependency',
+              detail: 'Swap foundation models or run open-weights locally without rewriting core business logic.',
             },
             {
-              metric: '100% Auditable',
-              label: 'Deterministic Execution',
-              detail: 'Every action passes through typed tools, pre-audits, and human-in-the-loop gates.',
+              metric: 'Governed Execution',
+              label: 'Rule-Based Accuracy',
+              detail: 'Every action passes through typed tools, pre-audits, and human-in-the-loop review gates.',
             },
             {
-              metric: 'End-to-End',
-              label: 'Full AI Lifecycle',
-              detail: 'From facility blueprint and data ingestion to live production deployment and telemetry.',
+              metric: '6 Phases',
+              label: 'Full Engineering Lifecycle',
+              detail: 'From process discovery and technical blueprint to validated deployment and continuous evolution.',
             },
           ].map((kpi) => (
             <div
@@ -469,6 +469,183 @@ export default function MethodologyHarnessLanding() {
         </div>
       </section>
 
+      {/* 1.5 SIX-PHASE ENGINEERING METHODOLOGY + DELIVERABLES */}
+      <section
+        className="meth-w90"
+        style={{
+          width: '90vw',
+          margin: '0 auto',
+          padding: '0 0 84px 0',
+          display: 'flex',
+          flexDirection: 'column',
+          gap: '32px',
+        }}
+      >
+        <div style={{ maxWidth: '860px' }}>
+          <span style={{ fontFamily: monoFont, fontSize: '11px', letterSpacing: '0.16em', color: textMuted, textTransform: 'uppercase' }}>
+            01.5 // STRUCTURED DELIVERY — SIX ENGINEERING PHASES
+          </span>
+          <h2 style={{ fontSize: 'clamp(26px, 3.6vw, 42px)', fontWeight: 400, letterSpacing: '-0.025em', lineHeight: 1.12, margin: '10px 0 0 0', color: textMain }}>
+            Six Phases from Operational Audit to Production Evolution
+          </h2>
+        </div>
+
+        <div className="meth-grid-3">
+          {[
+            {
+              phase: '01 // DISCOVERY & PROCESS AUDIT',
+              title: 'Discovery & Process Audit',
+              desc: 'Understand the company, operational processes, people, data sources, and bottlenecks before writing code.',
+              deliverable: 'Process Assessment',
+            },
+            {
+              phase: '02 // ARCHITECTURE & SYSTEM DESIGN',
+              title: 'Architecture & System Design',
+              desc: 'Design the software architecture, infrastructure, system integrations, databases, and permission boundaries.',
+              deliverable: 'Technical Blueprint',
+            },
+            {
+              phase: '03 // AI RESEARCH & INTEGRATION',
+              title: 'AI Research & Integration',
+              desc: 'Select appropriate models, design specialized agents, configure MCP tools, and evaluate domain adaptations.',
+              deliverable: 'AI System Specification',
+            },
+            {
+              phase: '04 // CONTROLLED ENGINEERING & VALIDATION',
+              title: 'Controlled Engineering & Validation',
+              desc: 'Build, test, validate, and govern every operation through deterministic rules and verification gates.',
+              deliverable: 'Working Software · Test & Validation Report',
+            },
+            {
+              phase: '05 // DEPLOYMENT & OPERATIONS',
+              title: 'Deployment & Operations',
+              desc: 'Deploy into production, configure monitoring and observability, and document operational workflows.',
+              deliverable: 'Production Documentation',
+            },
+            {
+              phase: '06 // OPTIMIZATION & EVOLUTION',
+              title: 'Optimization & Evolution',
+              desc: 'Measure operational results, resolve edge cases, and expand system capabilities as the business grows.',
+              deliverable: 'Telemetry & Evolution Roadmap',
+            },
+          ].map((item) => (
+            <div
+              key={item.phase}
+              style={{
+                padding: '24px',
+                borderRadius: '20px',
+                border: `1px solid ${borderSubtle}`,
+                backgroundColor: cardSurface,
+                display: 'flex',
+                flexDirection: 'column',
+                justifyContent: 'space-between',
+                gap: '16px',
+              }}
+            >
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+                <span style={{ fontFamily: monoFont, fontSize: '10.5px', letterSpacing: '0.12em', color: textMuted }}>
+                  {item.phase}
+                </span>
+                <h3 style={{ margin: 0, fontSize: '18px', fontWeight: 500, color: textMain }}>
+                  {item.title}
+                </h3>
+                <p style={{ margin: 0, fontSize: '13.5px', lineHeight: 1.6, color: textMuted, fontWeight: 300 }}>
+                  {item.desc}
+                </p>
+              </div>
+              <div
+                style={{
+                  paddingTop: '12px',
+                  borderTop: `1px solid ${borderSubtle}`,
+                  fontFamily: monoFont,
+                  fontSize: '11px',
+                  color: textMain,
+                }}
+              >
+                Deliverable: {item.deliverable}
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* 1.8 HUMAN-LED. AI-POWERED. ENGINEERING-CONTROLLED. */}
+      <section
+        className="meth-w90"
+        style={{
+          width: '90vw',
+          margin: '0 auto',
+          padding: '0 0 84px 0',
+        }}
+      >
+        <div
+          style={{
+            padding: '40px 32px',
+            borderRadius: '24px',
+            border: `1px solid ${borderSubtle}`,
+            backgroundColor: cardSurface,
+            display: 'flex',
+            flexDirection: 'column',
+            gap: '28px',
+          }}
+        >
+          <div style={{ maxWidth: '860px', display: 'flex', flexDirection: 'column', gap: '12px' }}>
+            <span style={{ fontFamily: monoFont, fontSize: '11px', letterSpacing: '0.16em', color: textMuted, textTransform: 'uppercase' }}>
+              OUR OPERATING MODEL
+            </span>
+            <h2 style={{ fontSize: 'clamp(26px, 3.4vw, 42px)', fontWeight: 400, letterSpacing: '-0.025em', lineHeight: 1.12, margin: 0, color: textMain }}>
+              Human-Led. AI-Powered. Engineering-Controlled.
+            </h2>
+            <p style={{ fontSize: '15px', fontWeight: 300, lineHeight: 1.65, margin: 0, color: textMuted }}>
+              GLYNNE applies a human-led engineering model in which specialized technical leadership defines architecture, requirements, and quality standards, while AI-powered systems accelerate research, development, testing, and execution. Every critical component is subject to engineering review, validation, and controlled deployment.
+            </p>
+          </div>
+
+          <div className="meth-grid-3">
+            {[
+              {
+                tag: '01 // DIRECTION',
+                title: 'Human Engineering Direction',
+                desc: 'Specialized technical leadership defines system architecture, business requirements, security boundaries, and acceptance criteria.',
+              },
+              {
+                tag: '02 // ACCELERATION',
+                title: 'AI-Assisted Development & Execution',
+                desc: 'AI-powered workflows accelerate technical research, code synthesis, test generation, and structured operational tasks.',
+              },
+              {
+                tag: '03 // GOVERNANCE',
+                title: 'Validation, Oversight & Quality Assurance',
+                desc: 'Every critical component undergoes deterministic validation, engineering review, and controlled production deployment.',
+              },
+            ].map((block) => (
+              <div
+                key={block.title}
+                style={{
+                  padding: '22px',
+                  borderRadius: '16px',
+                  border: `1px solid ${borderSubtle}`,
+                  backgroundColor: isDark ? 'rgba(255,255,255,0.02)' : 'rgba(0,0,0,0.02)',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: '8px',
+                }}
+              >
+                <span style={{ fontFamily: monoFont, fontSize: '10.5px', letterSpacing: '0.12em', color: textMuted }}>
+                  {block.tag}
+                </span>
+                <h3 style={{ margin: 0, fontSize: '16px', fontWeight: 500, color: textMain }}>
+                  {block.title}
+                </h3>
+                <p style={{ margin: 0, fontSize: '13.5px', lineHeight: 1.55, color: textMuted, fontWeight: 300 }}>
+                  {block.desc}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* 2. FULL-BLEED 100VW DARK BANNER — WHY GENERIC AI FAILS */}
       <section
         className="meth-full-banner"
@@ -488,10 +665,10 @@ export default function MethodologyHarnessLanding() {
           <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'flex-end', gap: '24px' }}>
             <div style={{ maxWidth: '780px' }}>
               <span style={{ fontFamily: monoFont, fontSize: '11px', letterSpacing: '0.16em', color: '#a1a1aa', textTransform: 'uppercase' }}>
-                02 // DIAGNOSING THE INDUSTRY BOTTLENECK
+                02 // TECHNOLOGY PHILOSOPHY — WHY THE AI HARNESS MATTERS
               </span>
               <h2 style={{ fontSize: 'clamp(28px, 3.8vw, 48px)', fontWeight: 400, letterSpacing: '-0.025em', lineHeight: 1.1, margin: '12px 0 0 0', color: '#ffffff' }}>
-                Why Buying Model Tokens Alone Never Solves Operations
+                Model benchmarks don&apos;t scale your enterprise. Building the AI Harness does.
               </h2>
             </div>
             <p style={{ maxWidth: '480px', fontSize: '15px', fontWeight: 300, lineHeight: 1.6, margin: 0, color: '#a1a1aa' }}>
@@ -544,12 +721,189 @@ export default function MethodologyHarnessLanding() {
               </div>
               <div style={{ padding: '0 4px' }}>
                 <div style={{ fontFamily: monoFont, fontSize: '11px', color: '#71717a', marginBottom: '4px' }}>03 / EXTERNAL DEPENDENCY</div>
-                <div style={{ fontSize: '17px', fontWeight: 500, color: '#ffffff' }}>Breaking Vendor Lock-In</div>
+                <div style={{ fontSize: '17px', fontWeight: 500, color: '#ffffff' }}>Reduced Vendor Dependency</div>
                 <p style={{ fontSize: '13.5px', color: '#a1a1aa', margin: '6px 0 0 0', lineHeight: 1.55 }}>
                   Own the orchestration layer so you control cost, latency, and security—regardless of which model runs underneath.
                 </p>
               </div>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 1.5 SIX-PHASE ENGINEERING METHODOLOGY + DELIVERABLES */}
+      <section
+        className="meth-w90"
+        style={{
+          width: '90vw',
+          margin: '0 auto',
+          padding: '0 0 84px 0',
+          display: 'flex',
+          flexDirection: 'column',
+          gap: '32px',
+        }}
+      >
+        <div style={{ maxWidth: '860px' }}>
+          <span style={{ fontFamily: monoFont, fontSize: '11px', letterSpacing: '0.16em', color: textMuted, textTransform: 'uppercase' }}>
+            01.5 // STRUCTURED DELIVERY — SIX ENGINEERING PHASES
+          </span>
+          <h2 style={{ fontSize: 'clamp(26px, 3.6vw, 42px)', fontWeight: 400, letterSpacing: '-0.025em', lineHeight: 1.12, margin: '10px 0 0 0', color: textMain }}>
+            Six Phases from Operational Audit to Production Evolution
+          </h2>
+        </div>
+
+        <div className="meth-grid-3">
+          {[
+            {
+              phase: '01 // DISCOVERY & PROCESS AUDIT',
+              title: 'Discovery & Process Audit',
+              desc: 'Understand the company, operational processes, people, data sources, and bottlenecks before writing code.',
+              deliverable: 'Process Assessment',
+            },
+            {
+              phase: '02 // ARCHITECTURE & SYSTEM DESIGN',
+              title: 'Architecture & System Design',
+              desc: 'Design the software architecture, infrastructure, system integrations, databases, and permission boundaries.',
+              deliverable: 'Technical Blueprint',
+            },
+            {
+              phase: '03 // AI RESEARCH & INTEGRATION',
+              title: 'AI Research & Integration',
+              desc: 'Select appropriate models, design specialized agents, configure MCP tools, and evaluate domain adaptations.',
+              deliverable: 'AI System Specification',
+            },
+            {
+              phase: '04 // CONTROLLED ENGINEERING & VALIDATION',
+              title: 'Controlled Engineering & Validation',
+              desc: 'Build, test, validate, and govern every operation through deterministic rules and verification gates.',
+              deliverable: 'Working Software · Test & Validation Report',
+            },
+            {
+              phase: '05 // DEPLOYMENT & OPERATIONS',
+              title: 'Deployment & Operations',
+              desc: 'Deploy into production, configure monitoring and observability, and document operational workflows.',
+              deliverable: 'Production Documentation',
+            },
+            {
+              phase: '06 // OPTIMIZATION & EVOLUTION',
+              title: 'Optimization & Evolution',
+              desc: 'Measure operational results, resolve edge cases, and expand system capabilities as the business grows.',
+              deliverable: 'Telemetry & Evolution Roadmap',
+            },
+          ].map((item) => (
+            <div
+              key={item.phase}
+              style={{
+                padding: '24px',
+                borderRadius: '20px',
+                border: `1px solid ${borderSubtle}`,
+                backgroundColor: cardSurface,
+                display: 'flex',
+                flexDirection: 'column',
+                justifyContent: 'space-between',
+                gap: '16px',
+              }}
+            >
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+                <span style={{ fontFamily: monoFont, fontSize: '10.5px', letterSpacing: '0.12em', color: textMuted }}>
+                  {item.phase}
+                </span>
+                <h3 style={{ margin: 0, fontSize: '18px', fontWeight: 500, color: textMain }}>
+                  {item.title}
+                </h3>
+                <p style={{ margin: 0, fontSize: '13.5px', lineHeight: 1.6, color: textMuted, fontWeight: 300 }}>
+                  {item.desc}
+                </p>
+              </div>
+              <div
+                style={{
+                  paddingTop: '12px',
+                  borderTop: `1px solid ${borderSubtle}`,
+                  fontFamily: monoFont,
+                  fontSize: '11px',
+                  color: textMain,
+                }}
+              >
+                Deliverable: {item.deliverable}
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* 1.8 HUMAN-LED. AI-POWERED. ENGINEERING-CONTROLLED. */}
+      <section
+        className="meth-w90"
+        style={{
+          width: '90vw',
+          margin: '0 auto',
+          padding: '0 0 84px 0',
+        }}
+      >
+        <div
+          style={{
+            padding: '40px 32px',
+            borderRadius: '24px',
+            border: `1px solid ${borderSubtle}`,
+            backgroundColor: cardSurface,
+            display: 'flex',
+            flexDirection: 'column',
+            gap: '28px',
+          }}
+        >
+          <div style={{ maxWidth: '860px', display: 'flex', flexDirection: 'column', gap: '12px' }}>
+            <span style={{ fontFamily: monoFont, fontSize: '11px', letterSpacing: '0.16em', color: textMuted, textTransform: 'uppercase' }}>
+              OUR OPERATING MODEL
+            </span>
+            <h2 style={{ fontSize: 'clamp(26px, 3.4vw, 42px)', fontWeight: 400, letterSpacing: '-0.025em', lineHeight: 1.12, margin: 0, color: textMain }}>
+              Human-Led. AI-Powered. Engineering-Controlled.
+            </h2>
+            <p style={{ fontSize: '15px', fontWeight: 300, lineHeight: 1.65, margin: 0, color: textMuted }}>
+              GLYNNE applies a human-led engineering model in which specialized technical leadership defines architecture, requirements, and quality standards, while AI-powered systems accelerate research, development, testing, and execution. Every critical component is subject to engineering review, validation, and controlled deployment.
+            </p>
+          </div>
+
+          <div className="meth-grid-3">
+            {[
+              {
+                tag: '01 // DIRECTION',
+                title: 'Human Engineering Direction',
+                desc: 'Specialized technical leadership defines system architecture, business requirements, security boundaries, and acceptance criteria.',
+              },
+              {
+                tag: '02 // ACCELERATION',
+                title: 'AI-Assisted Development & Execution',
+                desc: 'AI-powered workflows accelerate technical research, code synthesis, test generation, and structured operational tasks.',
+              },
+              {
+                tag: '03 // GOVERNANCE',
+                title: 'Validation, Oversight & Quality Assurance',
+                desc: 'Every critical component undergoes deterministic validation, engineering review, and controlled production deployment.',
+              },
+            ].map((block) => (
+              <div
+                key={block.title}
+                style={{
+                  padding: '22px',
+                  borderRadius: '16px',
+                  border: `1px solid ${borderSubtle}`,
+                  backgroundColor: isDark ? 'rgba(255,255,255,0.02)' : 'rgba(0,0,0,0.02)',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: '8px',
+                }}
+              >
+                <span style={{ fontFamily: monoFont, fontSize: '10.5px', letterSpacing: '0.12em', color: textMuted }}>
+                  {block.tag}
+                </span>
+                <h3 style={{ margin: 0, fontSize: '16px', fontWeight: 500, color: textMain }}>
+                  {block.title}
+                </h3>
+                <p style={{ margin: 0, fontSize: '13.5px', lineHeight: 1.55, color: textMuted, fontWeight: 300 }}>
+                  {block.desc}
+                </p>
+              </div>
+            ))}
           </div>
         </div>
       </section>
@@ -609,6 +963,183 @@ export default function MethodologyHarnessLanding() {
         </div>
       </section>
 
+      {/* 1.5 SIX-PHASE ENGINEERING METHODOLOGY + DELIVERABLES */}
+      <section
+        className="meth-w90"
+        style={{
+          width: '90vw',
+          margin: '0 auto',
+          padding: '0 0 84px 0',
+          display: 'flex',
+          flexDirection: 'column',
+          gap: '32px',
+        }}
+      >
+        <div style={{ maxWidth: '860px' }}>
+          <span style={{ fontFamily: monoFont, fontSize: '11px', letterSpacing: '0.16em', color: textMuted, textTransform: 'uppercase' }}>
+            01.5 // STRUCTURED DELIVERY — SIX ENGINEERING PHASES
+          </span>
+          <h2 style={{ fontSize: 'clamp(26px, 3.6vw, 42px)', fontWeight: 400, letterSpacing: '-0.025em', lineHeight: 1.12, margin: '10px 0 0 0', color: textMain }}>
+            Six Phases from Operational Audit to Production Evolution
+          </h2>
+        </div>
+
+        <div className="meth-grid-3">
+          {[
+            {
+              phase: '01 // DISCOVERY & PROCESS AUDIT',
+              title: 'Discovery & Process Audit',
+              desc: 'Understand the company, operational processes, people, data sources, and bottlenecks before writing code.',
+              deliverable: 'Process Assessment',
+            },
+            {
+              phase: '02 // ARCHITECTURE & SYSTEM DESIGN',
+              title: 'Architecture & System Design',
+              desc: 'Design the software architecture, infrastructure, system integrations, databases, and permission boundaries.',
+              deliverable: 'Technical Blueprint',
+            },
+            {
+              phase: '03 // AI RESEARCH & INTEGRATION',
+              title: 'AI Research & Integration',
+              desc: 'Select appropriate models, design specialized agents, configure MCP tools, and evaluate domain adaptations.',
+              deliverable: 'AI System Specification',
+            },
+            {
+              phase: '04 // CONTROLLED ENGINEERING & VALIDATION',
+              title: 'Controlled Engineering & Validation',
+              desc: 'Build, test, validate, and govern every operation through deterministic rules and verification gates.',
+              deliverable: 'Working Software · Test & Validation Report',
+            },
+            {
+              phase: '05 // DEPLOYMENT & OPERATIONS',
+              title: 'Deployment & Operations',
+              desc: 'Deploy into production, configure monitoring and observability, and document operational workflows.',
+              deliverable: 'Production Documentation',
+            },
+            {
+              phase: '06 // OPTIMIZATION & EVOLUTION',
+              title: 'Optimization & Evolution',
+              desc: 'Measure operational results, resolve edge cases, and expand system capabilities as the business grows.',
+              deliverable: 'Telemetry & Evolution Roadmap',
+            },
+          ].map((item) => (
+            <div
+              key={item.phase}
+              style={{
+                padding: '24px',
+                borderRadius: '20px',
+                border: `1px solid ${borderSubtle}`,
+                backgroundColor: cardSurface,
+                display: 'flex',
+                flexDirection: 'column',
+                justifyContent: 'space-between',
+                gap: '16px',
+              }}
+            >
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+                <span style={{ fontFamily: monoFont, fontSize: '10.5px', letterSpacing: '0.12em', color: textMuted }}>
+                  {item.phase}
+                </span>
+                <h3 style={{ margin: 0, fontSize: '18px', fontWeight: 500, color: textMain }}>
+                  {item.title}
+                </h3>
+                <p style={{ margin: 0, fontSize: '13.5px', lineHeight: 1.6, color: textMuted, fontWeight: 300 }}>
+                  {item.desc}
+                </p>
+              </div>
+              <div
+                style={{
+                  paddingTop: '12px',
+                  borderTop: `1px solid ${borderSubtle}`,
+                  fontFamily: monoFont,
+                  fontSize: '11px',
+                  color: textMain,
+                }}
+              >
+                Deliverable: {item.deliverable}
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* 1.8 HUMAN-LED. AI-POWERED. ENGINEERING-CONTROLLED. */}
+      <section
+        className="meth-w90"
+        style={{
+          width: '90vw',
+          margin: '0 auto',
+          padding: '0 0 84px 0',
+        }}
+      >
+        <div
+          style={{
+            padding: '40px 32px',
+            borderRadius: '24px',
+            border: `1px solid ${borderSubtle}`,
+            backgroundColor: cardSurface,
+            display: 'flex',
+            flexDirection: 'column',
+            gap: '28px',
+          }}
+        >
+          <div style={{ maxWidth: '860px', display: 'flex', flexDirection: 'column', gap: '12px' }}>
+            <span style={{ fontFamily: monoFont, fontSize: '11px', letterSpacing: '0.16em', color: textMuted, textTransform: 'uppercase' }}>
+              OUR OPERATING MODEL
+            </span>
+            <h2 style={{ fontSize: 'clamp(26px, 3.4vw, 42px)', fontWeight: 400, letterSpacing: '-0.025em', lineHeight: 1.12, margin: 0, color: textMain }}>
+              Human-Led. AI-Powered. Engineering-Controlled.
+            </h2>
+            <p style={{ fontSize: '15px', fontWeight: 300, lineHeight: 1.65, margin: 0, color: textMuted }}>
+              GLYNNE applies a human-led engineering model in which specialized technical leadership defines architecture, requirements, and quality standards, while AI-powered systems accelerate research, development, testing, and execution. Every critical component is subject to engineering review, validation, and controlled deployment.
+            </p>
+          </div>
+
+          <div className="meth-grid-3">
+            {[
+              {
+                tag: '01 // DIRECTION',
+                title: 'Human Engineering Direction',
+                desc: 'Specialized technical leadership defines system architecture, business requirements, security boundaries, and acceptance criteria.',
+              },
+              {
+                tag: '02 // ACCELERATION',
+                title: 'AI-Assisted Development & Execution',
+                desc: 'AI-powered workflows accelerate technical research, code synthesis, test generation, and structured operational tasks.',
+              },
+              {
+                tag: '03 // GOVERNANCE',
+                title: 'Validation, Oversight & Quality Assurance',
+                desc: 'Every critical component undergoes deterministic validation, engineering review, and controlled production deployment.',
+              },
+            ].map((block) => (
+              <div
+                key={block.title}
+                style={{
+                  padding: '22px',
+                  borderRadius: '16px',
+                  border: `1px solid ${borderSubtle}`,
+                  backgroundColor: isDark ? 'rgba(255,255,255,0.02)' : 'rgba(0,0,0,0.02)',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: '8px',
+                }}
+              >
+                <span style={{ fontFamily: monoFont, fontSize: '10.5px', letterSpacing: '0.12em', color: textMuted }}>
+                  {block.tag}
+                </span>
+                <h3 style={{ margin: 0, fontSize: '16px', fontWeight: 500, color: textMain }}>
+                  {block.title}
+                </h3>
+                <p style={{ margin: 0, fontSize: '13.5px', lineHeight: 1.55, color: textMuted, fontWeight: 300 }}>
+                  {block.desc}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* 4. FACILITY READY & UNIFIED FLOW (STATIC SNAPSHOTS) */}
       <section
         className="meth-w90"
@@ -661,6 +1192,183 @@ export default function MethodologyHarnessLanding() {
         </div>
       </section>
 
+      {/* 1.5 SIX-PHASE ENGINEERING METHODOLOGY + DELIVERABLES */}
+      <section
+        className="meth-w90"
+        style={{
+          width: '90vw',
+          margin: '0 auto',
+          padding: '0 0 84px 0',
+          display: 'flex',
+          flexDirection: 'column',
+          gap: '32px',
+        }}
+      >
+        <div style={{ maxWidth: '860px' }}>
+          <span style={{ fontFamily: monoFont, fontSize: '11px', letterSpacing: '0.16em', color: textMuted, textTransform: 'uppercase' }}>
+            01.5 // STRUCTURED DELIVERY — SIX ENGINEERING PHASES
+          </span>
+          <h2 style={{ fontSize: 'clamp(26px, 3.6vw, 42px)', fontWeight: 400, letterSpacing: '-0.025em', lineHeight: 1.12, margin: '10px 0 0 0', color: textMain }}>
+            Six Phases from Operational Audit to Production Evolution
+          </h2>
+        </div>
+
+        <div className="meth-grid-3">
+          {[
+            {
+              phase: '01 // DISCOVERY & PROCESS AUDIT',
+              title: 'Discovery & Process Audit',
+              desc: 'Understand the company, operational processes, people, data sources, and bottlenecks before writing code.',
+              deliverable: 'Process Assessment',
+            },
+            {
+              phase: '02 // ARCHITECTURE & SYSTEM DESIGN',
+              title: 'Architecture & System Design',
+              desc: 'Design the software architecture, infrastructure, system integrations, databases, and permission boundaries.',
+              deliverable: 'Technical Blueprint',
+            },
+            {
+              phase: '03 // AI RESEARCH & INTEGRATION',
+              title: 'AI Research & Integration',
+              desc: 'Select appropriate models, design specialized agents, configure MCP tools, and evaluate domain adaptations.',
+              deliverable: 'AI System Specification',
+            },
+            {
+              phase: '04 // CONTROLLED ENGINEERING & VALIDATION',
+              title: 'Controlled Engineering & Validation',
+              desc: 'Build, test, validate, and govern every operation through deterministic rules and verification gates.',
+              deliverable: 'Working Software · Test & Validation Report',
+            },
+            {
+              phase: '05 // DEPLOYMENT & OPERATIONS',
+              title: 'Deployment & Operations',
+              desc: 'Deploy into production, configure monitoring and observability, and document operational workflows.',
+              deliverable: 'Production Documentation',
+            },
+            {
+              phase: '06 // OPTIMIZATION & EVOLUTION',
+              title: 'Optimization & Evolution',
+              desc: 'Measure operational results, resolve edge cases, and expand system capabilities as the business grows.',
+              deliverable: 'Telemetry & Evolution Roadmap',
+            },
+          ].map((item) => (
+            <div
+              key={item.phase}
+              style={{
+                padding: '24px',
+                borderRadius: '20px',
+                border: `1px solid ${borderSubtle}`,
+                backgroundColor: cardSurface,
+                display: 'flex',
+                flexDirection: 'column',
+                justifyContent: 'space-between',
+                gap: '16px',
+              }}
+            >
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+                <span style={{ fontFamily: monoFont, fontSize: '10.5px', letterSpacing: '0.12em', color: textMuted }}>
+                  {item.phase}
+                </span>
+                <h3 style={{ margin: 0, fontSize: '18px', fontWeight: 500, color: textMain }}>
+                  {item.title}
+                </h3>
+                <p style={{ margin: 0, fontSize: '13.5px', lineHeight: 1.6, color: textMuted, fontWeight: 300 }}>
+                  {item.desc}
+                </p>
+              </div>
+              <div
+                style={{
+                  paddingTop: '12px',
+                  borderTop: `1px solid ${borderSubtle}`,
+                  fontFamily: monoFont,
+                  fontSize: '11px',
+                  color: textMain,
+                }}
+              >
+                Deliverable: {item.deliverable}
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* 1.8 HUMAN-LED. AI-POWERED. ENGINEERING-CONTROLLED. */}
+      <section
+        className="meth-w90"
+        style={{
+          width: '90vw',
+          margin: '0 auto',
+          padding: '0 0 84px 0',
+        }}
+      >
+        <div
+          style={{
+            padding: '40px 32px',
+            borderRadius: '24px',
+            border: `1px solid ${borderSubtle}`,
+            backgroundColor: cardSurface,
+            display: 'flex',
+            flexDirection: 'column',
+            gap: '28px',
+          }}
+        >
+          <div style={{ maxWidth: '860px', display: 'flex', flexDirection: 'column', gap: '12px' }}>
+            <span style={{ fontFamily: monoFont, fontSize: '11px', letterSpacing: '0.16em', color: textMuted, textTransform: 'uppercase' }}>
+              OUR OPERATING MODEL
+            </span>
+            <h2 style={{ fontSize: 'clamp(26px, 3.4vw, 42px)', fontWeight: 400, letterSpacing: '-0.025em', lineHeight: 1.12, margin: 0, color: textMain }}>
+              Human-Led. AI-Powered. Engineering-Controlled.
+            </h2>
+            <p style={{ fontSize: '15px', fontWeight: 300, lineHeight: 1.65, margin: 0, color: textMuted }}>
+              GLYNNE applies a human-led engineering model in which specialized technical leadership defines architecture, requirements, and quality standards, while AI-powered systems accelerate research, development, testing, and execution. Every critical component is subject to engineering review, validation, and controlled deployment.
+            </p>
+          </div>
+
+          <div className="meth-grid-3">
+            {[
+              {
+                tag: '01 // DIRECTION',
+                title: 'Human Engineering Direction',
+                desc: 'Specialized technical leadership defines system architecture, business requirements, security boundaries, and acceptance criteria.',
+              },
+              {
+                tag: '02 // ACCELERATION',
+                title: 'AI-Assisted Development & Execution',
+                desc: 'AI-powered workflows accelerate technical research, code synthesis, test generation, and structured operational tasks.',
+              },
+              {
+                tag: '03 // GOVERNANCE',
+                title: 'Validation, Oversight & Quality Assurance',
+                desc: 'Every critical component undergoes deterministic validation, engineering review, and controlled production deployment.',
+              },
+            ].map((block) => (
+              <div
+                key={block.title}
+                style={{
+                  padding: '22px',
+                  borderRadius: '16px',
+                  border: `1px solid ${borderSubtle}`,
+                  backgroundColor: isDark ? 'rgba(255,255,255,0.02)' : 'rgba(0,0,0,0.02)',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: '8px',
+                }}
+              >
+                <span style={{ fontFamily: monoFont, fontSize: '10.5px', letterSpacing: '0.12em', color: textMuted }}>
+                  {block.tag}
+                </span>
+                <h3 style={{ margin: 0, fontSize: '16px', fontWeight: 500, color: textMain }}>
+                  {block.title}
+                </h3>
+                <p style={{ margin: 0, fontSize: '13.5px', lineHeight: 1.55, color: textMuted, fontWeight: 300 }}>
+                  {block.desc}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* 5. CRUCIAL LIVE PROCESS #2 — WIRING AI INTO DAILY WORKFLOWS */}
       <section
         className="meth-w90"
@@ -695,6 +1403,183 @@ export default function MethodologyHarnessLanding() {
             <p style={{ fontSize: '15px', fontWeight: 300, lineHeight: 1.65, margin: 0, color: textMuted }}>
               Instead of forcing your company into rigid SaaS templates, GLYNNE wires AI prompts and MCP tools directly into your proprietary schemas, ERPs, and validation rules.
             </p>
+          </div>
+        </div>
+      </section>
+
+      {/* 1.5 SIX-PHASE ENGINEERING METHODOLOGY + DELIVERABLES */}
+      <section
+        className="meth-w90"
+        style={{
+          width: '90vw',
+          margin: '0 auto',
+          padding: '0 0 84px 0',
+          display: 'flex',
+          flexDirection: 'column',
+          gap: '32px',
+        }}
+      >
+        <div style={{ maxWidth: '860px' }}>
+          <span style={{ fontFamily: monoFont, fontSize: '11px', letterSpacing: '0.16em', color: textMuted, textTransform: 'uppercase' }}>
+            01.5 // STRUCTURED DELIVERY — SIX ENGINEERING PHASES
+          </span>
+          <h2 style={{ fontSize: 'clamp(26px, 3.6vw, 42px)', fontWeight: 400, letterSpacing: '-0.025em', lineHeight: 1.12, margin: '10px 0 0 0', color: textMain }}>
+            Six Phases from Operational Audit to Production Evolution
+          </h2>
+        </div>
+
+        <div className="meth-grid-3">
+          {[
+            {
+              phase: '01 // DISCOVERY & PROCESS AUDIT',
+              title: 'Discovery & Process Audit',
+              desc: 'Understand the company, operational processes, people, data sources, and bottlenecks before writing code.',
+              deliverable: 'Process Assessment',
+            },
+            {
+              phase: '02 // ARCHITECTURE & SYSTEM DESIGN',
+              title: 'Architecture & System Design',
+              desc: 'Design the software architecture, infrastructure, system integrations, databases, and permission boundaries.',
+              deliverable: 'Technical Blueprint',
+            },
+            {
+              phase: '03 // AI RESEARCH & INTEGRATION',
+              title: 'AI Research & Integration',
+              desc: 'Select appropriate models, design specialized agents, configure MCP tools, and evaluate domain adaptations.',
+              deliverable: 'AI System Specification',
+            },
+            {
+              phase: '04 // CONTROLLED ENGINEERING & VALIDATION',
+              title: 'Controlled Engineering & Validation',
+              desc: 'Build, test, validate, and govern every operation through deterministic rules and verification gates.',
+              deliverable: 'Working Software · Test & Validation Report',
+            },
+            {
+              phase: '05 // DEPLOYMENT & OPERATIONS',
+              title: 'Deployment & Operations',
+              desc: 'Deploy into production, configure monitoring and observability, and document operational workflows.',
+              deliverable: 'Production Documentation',
+            },
+            {
+              phase: '06 // OPTIMIZATION & EVOLUTION',
+              title: 'Optimization & Evolution',
+              desc: 'Measure operational results, resolve edge cases, and expand system capabilities as the business grows.',
+              deliverable: 'Telemetry & Evolution Roadmap',
+            },
+          ].map((item) => (
+            <div
+              key={item.phase}
+              style={{
+                padding: '24px',
+                borderRadius: '20px',
+                border: `1px solid ${borderSubtle}`,
+                backgroundColor: cardSurface,
+                display: 'flex',
+                flexDirection: 'column',
+                justifyContent: 'space-between',
+                gap: '16px',
+              }}
+            >
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+                <span style={{ fontFamily: monoFont, fontSize: '10.5px', letterSpacing: '0.12em', color: textMuted }}>
+                  {item.phase}
+                </span>
+                <h3 style={{ margin: 0, fontSize: '18px', fontWeight: 500, color: textMain }}>
+                  {item.title}
+                </h3>
+                <p style={{ margin: 0, fontSize: '13.5px', lineHeight: 1.6, color: textMuted, fontWeight: 300 }}>
+                  {item.desc}
+                </p>
+              </div>
+              <div
+                style={{
+                  paddingTop: '12px',
+                  borderTop: `1px solid ${borderSubtle}`,
+                  fontFamily: monoFont,
+                  fontSize: '11px',
+                  color: textMain,
+                }}
+              >
+                Deliverable: {item.deliverable}
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* 1.8 HUMAN-LED. AI-POWERED. ENGINEERING-CONTROLLED. */}
+      <section
+        className="meth-w90"
+        style={{
+          width: '90vw',
+          margin: '0 auto',
+          padding: '0 0 84px 0',
+        }}
+      >
+        <div
+          style={{
+            padding: '40px 32px',
+            borderRadius: '24px',
+            border: `1px solid ${borderSubtle}`,
+            backgroundColor: cardSurface,
+            display: 'flex',
+            flexDirection: 'column',
+            gap: '28px',
+          }}
+        >
+          <div style={{ maxWidth: '860px', display: 'flex', flexDirection: 'column', gap: '12px' }}>
+            <span style={{ fontFamily: monoFont, fontSize: '11px', letterSpacing: '0.16em', color: textMuted, textTransform: 'uppercase' }}>
+              OUR OPERATING MODEL
+            </span>
+            <h2 style={{ fontSize: 'clamp(26px, 3.4vw, 42px)', fontWeight: 400, letterSpacing: '-0.025em', lineHeight: 1.12, margin: 0, color: textMain }}>
+              Human-Led. AI-Powered. Engineering-Controlled.
+            </h2>
+            <p style={{ fontSize: '15px', fontWeight: 300, lineHeight: 1.65, margin: 0, color: textMuted }}>
+              GLYNNE applies a human-led engineering model in which specialized technical leadership defines architecture, requirements, and quality standards, while AI-powered systems accelerate research, development, testing, and execution. Every critical component is subject to engineering review, validation, and controlled deployment.
+            </p>
+          </div>
+
+          <div className="meth-grid-3">
+            {[
+              {
+                tag: '01 // DIRECTION',
+                title: 'Human Engineering Direction',
+                desc: 'Specialized technical leadership defines system architecture, business requirements, security boundaries, and acceptance criteria.',
+              },
+              {
+                tag: '02 // ACCELERATION',
+                title: 'AI-Assisted Development & Execution',
+                desc: 'AI-powered workflows accelerate technical research, code synthesis, test generation, and structured operational tasks.',
+              },
+              {
+                tag: '03 // GOVERNANCE',
+                title: 'Validation, Oversight & Quality Assurance',
+                desc: 'Every critical component undergoes deterministic validation, engineering review, and controlled production deployment.',
+              },
+            ].map((block) => (
+              <div
+                key={block.title}
+                style={{
+                  padding: '22px',
+                  borderRadius: '16px',
+                  border: `1px solid ${borderSubtle}`,
+                  backgroundColor: isDark ? 'rgba(255,255,255,0.02)' : 'rgba(0,0,0,0.02)',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: '8px',
+                }}
+              >
+                <span style={{ fontFamily: monoFont, fontSize: '10.5px', letterSpacing: '0.12em', color: textMuted }}>
+                  {block.tag}
+                </span>
+                <h3 style={{ margin: 0, fontSize: '16px', fontWeight: 500, color: textMain }}>
+                  {block.title}
+                </h3>
+                <p style={{ margin: 0, fontSize: '13.5px', lineHeight: 1.55, color: textMuted, fontWeight: 300 }}>
+                  {block.desc}
+                </p>
+              </div>
+            ))}
           </div>
         </div>
       </section>
@@ -744,6 +1629,356 @@ export default function MethodologyHarnessLanding() {
               durationInFrames={798}
               badge="Live Process · Custom Architecture"
             />
+          </div>
+        </div>
+      </section>
+
+      {/* 1.5 SIX-PHASE ENGINEERING METHODOLOGY + DELIVERABLES */}
+      <section
+        className="meth-w90"
+        style={{
+          width: '90vw',
+          margin: '0 auto',
+          padding: '0 0 84px 0',
+          display: 'flex',
+          flexDirection: 'column',
+          gap: '32px',
+        }}
+      >
+        <div style={{ maxWidth: '860px' }}>
+          <span style={{ fontFamily: monoFont, fontSize: '11px', letterSpacing: '0.16em', color: textMuted, textTransform: 'uppercase' }}>
+            01.5 // STRUCTURED DELIVERY — SIX ENGINEERING PHASES
+          </span>
+          <h2 style={{ fontSize: 'clamp(26px, 3.6vw, 42px)', fontWeight: 400, letterSpacing: '-0.025em', lineHeight: 1.12, margin: '10px 0 0 0', color: textMain }}>
+            Six Phases from Operational Audit to Production Evolution
+          </h2>
+        </div>
+
+        <div className="meth-grid-3">
+          {[
+            {
+              phase: '01 // DISCOVERY & PROCESS AUDIT',
+              title: 'Discovery & Process Audit',
+              desc: 'Understand the company, operational processes, people, data sources, and bottlenecks before writing code.',
+              deliverable: 'Process Assessment',
+            },
+            {
+              phase: '02 // ARCHITECTURE & SYSTEM DESIGN',
+              title: 'Architecture & System Design',
+              desc: 'Design the software architecture, infrastructure, system integrations, databases, and permission boundaries.',
+              deliverable: 'Technical Blueprint',
+            },
+            {
+              phase: '03 // AI RESEARCH & INTEGRATION',
+              title: 'AI Research & Integration',
+              desc: 'Select appropriate models, design specialized agents, configure MCP tools, and evaluate domain adaptations.',
+              deliverable: 'AI System Specification',
+            },
+            {
+              phase: '04 // CONTROLLED ENGINEERING & VALIDATION',
+              title: 'Controlled Engineering & Validation',
+              desc: 'Build, test, validate, and govern every operation through deterministic rules and verification gates.',
+              deliverable: 'Working Software · Test & Validation Report',
+            },
+            {
+              phase: '05 // DEPLOYMENT & OPERATIONS',
+              title: 'Deployment & Operations',
+              desc: 'Deploy into production, configure monitoring and observability, and document operational workflows.',
+              deliverable: 'Production Documentation',
+            },
+            {
+              phase: '06 // OPTIMIZATION & EVOLUTION',
+              title: 'Optimization & Evolution',
+              desc: 'Measure operational results, resolve edge cases, and expand system capabilities as the business grows.',
+              deliverable: 'Telemetry & Evolution Roadmap',
+            },
+          ].map((item) => (
+            <div
+              key={item.phase}
+              style={{
+                padding: '24px',
+                borderRadius: '20px',
+                border: `1px solid ${borderSubtle}`,
+                backgroundColor: cardSurface,
+                display: 'flex',
+                flexDirection: 'column',
+                justifyContent: 'space-between',
+                gap: '16px',
+              }}
+            >
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+                <span style={{ fontFamily: monoFont, fontSize: '10.5px', letterSpacing: '0.12em', color: textMuted }}>
+                  {item.phase}
+                </span>
+                <h3 style={{ margin: 0, fontSize: '18px', fontWeight: 500, color: textMain }}>
+                  {item.title}
+                </h3>
+                <p style={{ margin: 0, fontSize: '13.5px', lineHeight: 1.6, color: textMuted, fontWeight: 300 }}>
+                  {item.desc}
+                </p>
+              </div>
+              <div
+                style={{
+                  paddingTop: '12px',
+                  borderTop: `1px solid ${borderSubtle}`,
+                  fontFamily: monoFont,
+                  fontSize: '11px',
+                  color: textMain,
+                }}
+              >
+                Deliverable: {item.deliverable}
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* 1.8 HUMAN-LED. AI-POWERED. ENGINEERING-CONTROLLED. */}
+      <section
+        className="meth-w90"
+        style={{
+          width: '90vw',
+          margin: '0 auto',
+          padding: '0 0 84px 0',
+        }}
+      >
+        <div
+          style={{
+            padding: '40px 32px',
+            borderRadius: '24px',
+            border: `1px solid ${borderSubtle}`,
+            backgroundColor: cardSurface,
+            display: 'flex',
+            flexDirection: 'column',
+            gap: '28px',
+          }}
+        >
+          <div style={{ maxWidth: '860px', display: 'flex', flexDirection: 'column', gap: '12px' }}>
+            <span style={{ fontFamily: monoFont, fontSize: '11px', letterSpacing: '0.16em', color: textMuted, textTransform: 'uppercase' }}>
+              OUR OPERATING MODEL
+            </span>
+            <h2 style={{ fontSize: 'clamp(26px, 3.4vw, 42px)', fontWeight: 400, letterSpacing: '-0.025em', lineHeight: 1.12, margin: 0, color: textMain }}>
+              Human-Led. AI-Powered. Engineering-Controlled.
+            </h2>
+            <p style={{ fontSize: '15px', fontWeight: 300, lineHeight: 1.65, margin: 0, color: textMuted }}>
+              GLYNNE applies a human-led engineering model in which specialized technical leadership defines architecture, requirements, and quality standards, while AI-powered systems accelerate research, development, testing, and execution. Every critical component is subject to engineering review, validation, and controlled deployment.
+            </p>
+          </div>
+
+          <div className="meth-grid-3">
+            {[
+              {
+                tag: '01 // DIRECTION',
+                title: 'Human Engineering Direction',
+                desc: 'Specialized technical leadership defines system architecture, business requirements, security boundaries, and acceptance criteria.',
+              },
+              {
+                tag: '02 // ACCELERATION',
+                title: 'AI-Assisted Development & Execution',
+                desc: 'AI-powered workflows accelerate technical research, code synthesis, test generation, and structured operational tasks.',
+              },
+              {
+                tag: '03 // GOVERNANCE',
+                title: 'Validation, Oversight & Quality Assurance',
+                desc: 'Every critical component undergoes deterministic validation, engineering review, and controlled production deployment.',
+              },
+            ].map((block) => (
+              <div
+                key={block.title}
+                style={{
+                  padding: '22px',
+                  borderRadius: '16px',
+                  border: `1px solid ${borderSubtle}`,
+                  backgroundColor: isDark ? 'rgba(255,255,255,0.02)' : 'rgba(0,0,0,0.02)',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: '8px',
+                }}
+              >
+                <span style={{ fontFamily: monoFont, fontSize: '10.5px', letterSpacing: '0.12em', color: textMuted }}>
+                  {block.tag}
+                </span>
+                <h3 style={{ margin: 0, fontSize: '16px', fontWeight: 500, color: textMain }}>
+                  {block.title}
+                </h3>
+                <p style={{ margin: 0, fontSize: '13.5px', lineHeight: 1.55, color: textMuted, fontWeight: 300 }}>
+                  {block.desc}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 6.5 TECHNICAL DOMAINS — INFRASTRUCTURE, PROCESSES, RULES & OPERATIONS */}
+      <section
+        className="meth-w90"
+        style={{
+          width: '90vw',
+          margin: '0 auto',
+          padding: '88px 0 0 0',
+          display: 'flex',
+          flexDirection: 'column',
+          gap: '32px',
+        }}
+      >
+        <div style={{ maxWidth: '860px' }}>
+          <span style={{ fontFamily: monoFont, fontSize: '11px', letterSpacing: '0.16em', color: textMuted, textTransform: 'uppercase' }}>
+            06.5 // TECHNICAL ARCHITECTURE PILLARS
+          </span>
+          <h2 style={{ fontSize: 'clamp(26px, 3.6vw, 42px)', fontWeight: 400, letterSpacing: '-0.025em', lineHeight: 1.12, margin: '10px 0 0 0', color: textMain }}>
+            How Each Technical Layer Works for Your Business
+          </h2>
+        </div>
+
+        <div className="meth-grid-2-equal">
+          {[
+            {
+              domain: '01 // INFRASTRUCTURE',
+              what: 'Designs private cloud, bare-metal GPU, or on-premise execution environments tailored to your security and latency needs.',
+              why: 'To maintain enterprise data governance, predictable performance, and reduced vendor dependency.',
+              tech: 'NVIDIA H100 SXM5, vLLM, TensorRT-LLM, Ollama, GGUF / Safetensors, Row-Level Security.',
+              receives: 'Dedicated, documented deployment architecture owned and controlled by your organization.',
+            },
+            {
+              domain: '02 // PROCESSES',
+              what: 'Audits manual workflows, legacy databases, and file pipelines before designing automated orchestration.',
+              why: 'Automating a broken or undocumented process creates technical debt instead of operational value.',
+              tech: 'Process Assessment mapping, vectorized in-memory matrices, state-machine workflows.',
+              receives: 'A clear Process Assessment and streamlined end-to-end automated pipeline.',
+            },
+            {
+              domain: '03 // RULES & VALIDATION',
+              what: 'Encodes business constraints, pricing formulas, and schema checks into deterministic software tools.',
+              why: 'Ensures rule-based accuracy and reduced operational uncertainty rather than relying on raw LLM guesses.',
+              tech: 'Model Context Protocol (MCP) tool harnesses, XML/JSON schema validators, pre-audit diff checks.',
+              receives: 'Validated outputs, structured change logs, and human-in-the-loop approval checkpoints.',
+            },
+            {
+              domain: '04 // OPERATIONS & EVOLUTION',
+              what: 'Deploys monitoring, telemetry, and structured documentation so teams can operate and evolve the system.',
+              why: 'Enterprise systems must remain observable, auditable, and adaptable as business rules change.',
+              tech: 'Audit logs, executive PDF/CSV reporting, modular QLoRA fine-tuning pipelines.',
+              receives: 'Production Documentation, operational telemetry, and a continuous improvement roadmap.',
+            },
+          ].map((pillar) => (
+            <div
+              key={pillar.domain}
+              style={{
+                padding: '28px',
+                borderRadius: '20px',
+                border: `1px solid ${borderSubtle}`,
+                backgroundColor: cardSurface,
+                display: 'flex',
+                flexDirection: 'column',
+                gap: '14px',
+              }}
+            >
+              <div style={{ fontFamily: monoFont, fontSize: '12px', fontWeight: 600, letterSpacing: '0.1em', color: textMain }}>
+                {pillar.domain}
+              </div>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', fontSize: '13.5px', lineHeight: 1.55 }}>
+                <div>
+                  <strong style={{ color: textMain, fontWeight: 500 }}>What GLYNNE does: </strong>
+                  <span style={{ color: textMuted, fontWeight: 300 }}>{pillar.what}</span>
+                </div>
+                <div>
+                  <strong style={{ color: textMain, fontWeight: 500 }}>Why it does it: </strong>
+                  <span style={{ color: textMuted, fontWeight: 300 }}>{pillar.why}</span>
+                </div>
+                <div>
+                  <strong style={{ color: textMain, fontWeight: 500 }}>Technology used: </strong>
+                  <span style={{ color: textMuted, fontWeight: 300 }}>{pillar.tech}</span>
+                </div>
+                <div>
+                  <strong style={{ color: textMain, fontWeight: 500 }}>What the client receives: </strong>
+                  <span style={{ color: textMuted, fontWeight: 300 }}>{pillar.receives}</span>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* 6.8 METHODOLOGY IN PRACTICE: SERVEX US */}
+      <section
+        className="meth-w90"
+        style={{
+          width: '90vw',
+          margin: '0 auto',
+          padding: '64px 0 0 0',
+        }}
+      >
+        <div
+          style={{
+            padding: '40px 32px',
+            borderRadius: '24px',
+            border: `1px solid ${borderSubtle}`,
+            backgroundColor: cardSurface,
+            display: 'flex',
+            flexDirection: 'column',
+            gap: '24px',
+          }}
+        >
+          <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'flex-end', gap: '20px' }}>
+            <div style={{ maxWidth: '720px' }}>
+              <span style={{ fontFamily: monoFont, fontSize: '11px', letterSpacing: '0.16em', color: textMuted, textTransform: 'uppercase' }}>
+                07 // METHODOLOGY IN PRACTICE
+              </span>
+              <h2 style={{ fontSize: 'clamp(24px, 3.2vw, 38px)', fontWeight: 400, letterSpacing: '-0.025em', lineHeight: 1.12, margin: '8px 0 0 0', color: textMain }}>
+                Methodology in Practice: SERVEX US
+              </h2>
+            </div>
+            <Link
+              href="/Servex_solution"
+              style={{
+                padding: '12px 24px',
+                borderRadius: '999px',
+                backgroundColor: textMain,
+                color: isDark ? '#111111' : '#ffffff',
+                fontSize: '13.5px',
+                fontWeight: 600,
+                textDecoration: 'none',
+              }}
+            >
+              Explore the Full SERVEX Case Study →
+            </Link>
+          </div>
+
+          <div
+            style={{
+              display: 'grid',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(190px, 1fr))',
+              gap: '12px',
+            }}
+          >
+            {[
+              { k: 'Problem', v: 'Manual catalog processing across complex product lines' },
+              { k: 'Diagnosis', v: 'DB3 databases, OFDA XML trees, and repetitive operations' },
+              { k: 'Architecture', v: 'ALYSA AI agent and deterministic MCP Tool Harness' },
+              { k: 'Validation', v: 'Business rules, pre-audit diffs, and structural checks' },
+              { k: 'Result', v: 'Automated task execution and 4 structured deliverables' },
+            ].map((item) => (
+              <div
+                key={item.k}
+                style={{
+                  padding: '16px',
+                  borderRadius: '14px',
+                  border: `1px solid ${borderSubtle}`,
+                  backgroundColor: isDark ? 'rgba(255,255,255,0.02)' : 'rgba(0,0,0,0.02)',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: '6px',
+                }}
+              >
+                <span style={{ fontFamily: monoFont, fontSize: '10.5px', letterSpacing: '0.12em', textTransform: 'uppercase', color: textMuted }}>
+                  {item.k}
+                </span>
+                <span style={{ fontSize: '13.5px', lineHeight: 1.5, color: textMain, fontWeight: 400 }}>
+                  {item.v}
+                </span>
+              </div>
+            ))}
           </div>
         </div>
       </section>
@@ -819,6 +2054,183 @@ export default function MethodologyHarnessLanding() {
             >
               View SERVEX Case Study →
             </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* 1.5 SIX-PHASE ENGINEERING METHODOLOGY + DELIVERABLES */}
+      <section
+        className="meth-w90"
+        style={{
+          width: '90vw',
+          margin: '0 auto',
+          padding: '0 0 84px 0',
+          display: 'flex',
+          flexDirection: 'column',
+          gap: '32px',
+        }}
+      >
+        <div style={{ maxWidth: '860px' }}>
+          <span style={{ fontFamily: monoFont, fontSize: '11px', letterSpacing: '0.16em', color: textMuted, textTransform: 'uppercase' }}>
+            01.5 // STRUCTURED DELIVERY — SIX ENGINEERING PHASES
+          </span>
+          <h2 style={{ fontSize: 'clamp(26px, 3.6vw, 42px)', fontWeight: 400, letterSpacing: '-0.025em', lineHeight: 1.12, margin: '10px 0 0 0', color: textMain }}>
+            Six Phases from Operational Audit to Production Evolution
+          </h2>
+        </div>
+
+        <div className="meth-grid-3">
+          {[
+            {
+              phase: '01 // DISCOVERY & PROCESS AUDIT',
+              title: 'Discovery & Process Audit',
+              desc: 'Understand the company, operational processes, people, data sources, and bottlenecks before writing code.',
+              deliverable: 'Process Assessment',
+            },
+            {
+              phase: '02 // ARCHITECTURE & SYSTEM DESIGN',
+              title: 'Architecture & System Design',
+              desc: 'Design the software architecture, infrastructure, system integrations, databases, and permission boundaries.',
+              deliverable: 'Technical Blueprint',
+            },
+            {
+              phase: '03 // AI RESEARCH & INTEGRATION',
+              title: 'AI Research & Integration',
+              desc: 'Select appropriate models, design specialized agents, configure MCP tools, and evaluate domain adaptations.',
+              deliverable: 'AI System Specification',
+            },
+            {
+              phase: '04 // CONTROLLED ENGINEERING & VALIDATION',
+              title: 'Controlled Engineering & Validation',
+              desc: 'Build, test, validate, and govern every operation through deterministic rules and verification gates.',
+              deliverable: 'Working Software · Test & Validation Report',
+            },
+            {
+              phase: '05 // DEPLOYMENT & OPERATIONS',
+              title: 'Deployment & Operations',
+              desc: 'Deploy into production, configure monitoring and observability, and document operational workflows.',
+              deliverable: 'Production Documentation',
+            },
+            {
+              phase: '06 // OPTIMIZATION & EVOLUTION',
+              title: 'Optimization & Evolution',
+              desc: 'Measure operational results, resolve edge cases, and expand system capabilities as the business grows.',
+              deliverable: 'Telemetry & Evolution Roadmap',
+            },
+          ].map((item) => (
+            <div
+              key={item.phase}
+              style={{
+                padding: '24px',
+                borderRadius: '20px',
+                border: `1px solid ${borderSubtle}`,
+                backgroundColor: cardSurface,
+                display: 'flex',
+                flexDirection: 'column',
+                justifyContent: 'space-between',
+                gap: '16px',
+              }}
+            >
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+                <span style={{ fontFamily: monoFont, fontSize: '10.5px', letterSpacing: '0.12em', color: textMuted }}>
+                  {item.phase}
+                </span>
+                <h3 style={{ margin: 0, fontSize: '18px', fontWeight: 500, color: textMain }}>
+                  {item.title}
+                </h3>
+                <p style={{ margin: 0, fontSize: '13.5px', lineHeight: 1.6, color: textMuted, fontWeight: 300 }}>
+                  {item.desc}
+                </p>
+              </div>
+              <div
+                style={{
+                  paddingTop: '12px',
+                  borderTop: `1px solid ${borderSubtle}`,
+                  fontFamily: monoFont,
+                  fontSize: '11px',
+                  color: textMain,
+                }}
+              >
+                Deliverable: {item.deliverable}
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* 1.8 HUMAN-LED. AI-POWERED. ENGINEERING-CONTROLLED. */}
+      <section
+        className="meth-w90"
+        style={{
+          width: '90vw',
+          margin: '0 auto',
+          padding: '0 0 84px 0',
+        }}
+      >
+        <div
+          style={{
+            padding: '40px 32px',
+            borderRadius: '24px',
+            border: `1px solid ${borderSubtle}`,
+            backgroundColor: cardSurface,
+            display: 'flex',
+            flexDirection: 'column',
+            gap: '28px',
+          }}
+        >
+          <div style={{ maxWidth: '860px', display: 'flex', flexDirection: 'column', gap: '12px' }}>
+            <span style={{ fontFamily: monoFont, fontSize: '11px', letterSpacing: '0.16em', color: textMuted, textTransform: 'uppercase' }}>
+              OUR OPERATING MODEL
+            </span>
+            <h2 style={{ fontSize: 'clamp(26px, 3.4vw, 42px)', fontWeight: 400, letterSpacing: '-0.025em', lineHeight: 1.12, margin: 0, color: textMain }}>
+              Human-Led. AI-Powered. Engineering-Controlled.
+            </h2>
+            <p style={{ fontSize: '15px', fontWeight: 300, lineHeight: 1.65, margin: 0, color: textMuted }}>
+              GLYNNE applies a human-led engineering model in which specialized technical leadership defines architecture, requirements, and quality standards, while AI-powered systems accelerate research, development, testing, and execution. Every critical component is subject to engineering review, validation, and controlled deployment.
+            </p>
+          </div>
+
+          <div className="meth-grid-3">
+            {[
+              {
+                tag: '01 // DIRECTION',
+                title: 'Human Engineering Direction',
+                desc: 'Specialized technical leadership defines system architecture, business requirements, security boundaries, and acceptance criteria.',
+              },
+              {
+                tag: '02 // ACCELERATION',
+                title: 'AI-Assisted Development & Execution',
+                desc: 'AI-powered workflows accelerate technical research, code synthesis, test generation, and structured operational tasks.',
+              },
+              {
+                tag: '03 // GOVERNANCE',
+                title: 'Validation, Oversight & Quality Assurance',
+                desc: 'Every critical component undergoes deterministic validation, engineering review, and controlled production deployment.',
+              },
+            ].map((block) => (
+              <div
+                key={block.title}
+                style={{
+                  padding: '22px',
+                  borderRadius: '16px',
+                  border: `1px solid ${borderSubtle}`,
+                  backgroundColor: isDark ? 'rgba(255,255,255,0.02)' : 'rgba(0,0,0,0.02)',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: '8px',
+                }}
+              >
+                <span style={{ fontFamily: monoFont, fontSize: '10.5px', letterSpacing: '0.12em', color: textMuted }}>
+                  {block.tag}
+                </span>
+                <h3 style={{ margin: 0, fontSize: '16px', fontWeight: 500, color: textMain }}>
+                  {block.title}
+                </h3>
+                <p style={{ margin: 0, fontSize: '13.5px', lineHeight: 1.55, color: textMuted, fontWeight: 300 }}>
+                  {block.desc}
+                </p>
+              </div>
+            ))}
           </div>
         </div>
       </section>
