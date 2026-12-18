@@ -50,6 +50,18 @@
     <priority>0.90</priority>
   </url>
   <url>
+    <loc>https://axglynne.com/AX_ai_offline</loc>
+    <lastmod>2026-12-18T00:00:00.000Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.90</priority>
+  </url>
+  <url>
+    <loc>https://axglynne.com/AXfit_hardware_evaluator</loc>
+    <lastmod>2026-12-18T00:00:00.000Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.90</priority>
+  </url>
+  <url>
     <loc>https://axglynne.com/AX_voice</loc>
     <lastmod>2026-12-16T00:00:00.000Z</lastmod>
     <changefreq>weekly</changefreq>

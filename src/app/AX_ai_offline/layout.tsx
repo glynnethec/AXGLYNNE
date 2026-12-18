@@ -1,0 +1,50 @@
+import type { Metadata } from 'next';
+
+export const metadata: Metadata = {
+  title: 'GLYNNE AI-Offline · Private Zero-Internet Local AI CLI | AXGLYNNE',
+  description:
+    'Install with pip (glynne-ai-offline) and run one command (glynne-ai) to auto-select, download, and chat with a private open-weights AI model 100% offline (<=30% RAM/VRAM).',
+  keywords: [
+    'glynne-ai-offline',
+    'offline AI CLI',
+    'local AI without internet',
+    'private LLM chat',
+    'pip install glynne-ai-offline',
+    'GGUF offline chat',
+    'AXGLYNNE',
+  ],
+  alternates: {
+    canonical: 'https://axglynne.com/AX_ai_offline',
+  },
+  openGraph: {
+    title: 'GLYNNE AI-Offline · Private Local AI in One Command | AXGLYNNE',
+    description:
+      'Zero weird setups. Installs via pip/pipx, inspects your hardware, picks an optimal <=30% memory model, and runs 100% offline with graph memory.',
+    url: 'https://axglynne.com/AX_ai_offline',
+    siteName: 'AXGLYNNE',
+    locale: 'en_US',
+    type: 'website',
+    images: [
+      {
+        url: '/logos/GLYNNE.svg',
+        width: 1200,
+        height: 630,
+        alt: 'GLYNNE AI-Offline by AXGLYNNE',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'GLYNNE AI-Offline | AXGLYNNE',
+    description: 'Run your own private AI locally with zero internet in one command: pip install glynne-ai-offline.',
+    images: ['/logos/GLYNNE.svg'],
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
+};
+
+export default function AXAiOfflineLayout({ children }: { children: React.ReactNode }) {
+  return <>{children}</>;
+}
