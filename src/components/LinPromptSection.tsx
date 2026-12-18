@@ -16,25 +16,25 @@ interface LinPromptSectionProps {
 
 const LIN_PROMPT_TEXT = {
   es: {
-    tag: "AXGLYNNE // ARCHITECTURE ADVISOR",
-    title: "Enterprise AI Reasoning",
-    description: "Ask AX directly about B2B automation, open-weights models, or custom QLoRA deployment.",
-    placeholder: 'Ask AX about architecture, open models, or automation...',
+    tag: "AXGLYNNE // AI ARCHITECTURE ASSISTANT",
+    title: "Meet AX — GLYNNE's AI Architecture Assistant",
+    description: "Explore GLYNNE's engineering approach, discover our technology, and learn how intelligent systems can transform your business operations. AX provides an initial technical orientation and helps identify potential automation opportunities.",
+    placeholder: 'Ask AX about GLYNNE engineering, automation opportunities, or our technology...',
     tags: [
       { label: '/ enterprise-b2b', prompt: 'How does GLYNNE automate mission-critical workflows under deterministic control?' },
-      { label: '/ open-weights', prompt: 'How can I download and run local GGUF weights from the Model Library?' },
-      { label: '/ qlora-training', prompt: 'How do I fine-tune a custom model on private documents with QLoRA?' }
+      { label: '/ harness-architecture', prompt: 'How does GLYNNE HARNESS connect business data, tools, and operational rules?' },
+      { label: '/ servex-case-study', prompt: 'How did GLYNNE transform catalog operations for SERVEX US?' }
     ]
   },
   en: {
-    tag: "AXGLYNNE // ARCHITECTURE ADVISOR",
-    title: "Enterprise AI Reasoning",
-    description: "Ask AX directly about B2B automation, open-weights models, or custom QLoRA deployment.",
-    placeholder: 'Ask AX about architecture, open models, or automation...',
+    tag: "AXGLYNNE // AI ARCHITECTURE ASSISTANT",
+    title: "Meet AX — GLYNNE's AI Architecture Assistant",
+    description: "Explore GLYNNE's engineering approach, discover our technology, and learn how intelligent systems can transform your business operations. AX provides an initial technical orientation and helps identify potential automation opportunities.",
+    placeholder: 'Ask AX about GLYNNE engineering, automation opportunities, or our technology...',
     tags: [
       { label: '/ enterprise-b2b', prompt: 'How does GLYNNE automate mission-critical workflows under deterministic control?' },
-      { label: '/ open-weights', prompt: 'How can I download and run local GGUF weights from the Model Library?' },
-      { label: '/ qlora-training', prompt: 'How do I fine-tune a custom model on private documents with QLoRA?' }
+      { label: '/ harness-architecture', prompt: 'How does GLYNNE HARNESS connect business data, tools, and operational rules?' },
+      { label: '/ servex-case-study', prompt: 'How did GLYNNE transform catalog operations for SERVEX US?' }
     ]
   }
 };
@@ -605,6 +605,55 @@ export default function LinPromptSection({
               {tag.label}
             </button>
           ))}
+        </div>
+
+        {/* Guidance Badges & Engineering Review Note */}
+        <div style={{
+          display: 'flex',
+          flexDirection: 'column',
+          alignItems: 'center',
+          gap: '8px',
+          marginTop: '14px',
+        }}>
+          <div style={{
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            flexWrap: 'wrap',
+            gap: '8px',
+            fontFamily: "'SF Mono', Monaco, monospace",
+            fontSize: '10.5px',
+            letterSpacing: '0.08em',
+            textTransform: 'uppercase',
+            color: isDark ? '#a1a1aa' : '#52525b',
+          }}>
+            <span style={{
+              padding: '3px 10px',
+              borderRadius: '4px',
+              border: isDark ? '1px solid rgba(255,255,255,0.12)' : '1px solid rgba(0,0,0,0.1)',
+              backgroundColor: isDark ? 'rgba(255,255,255,0.03)' : 'rgba(0,0,0,0.02)',
+            }}>
+              AI-powered assistant
+            </span>
+            <span style={{
+              padding: '3px 10px',
+              borderRadius: '4px',
+              border: isDark ? '1px solid rgba(255,255,255,0.12)' : '1px solid rgba(0,0,0,0.1)',
+              backgroundColor: isDark ? 'rgba(255,255,255,0.03)' : 'rgba(0,0,0,0.02)',
+            }}>
+              Initial technical guidance
+            </span>
+          </div>
+          <p style={{
+            margin: 0,
+            fontSize: '11.5px',
+            lineHeight: 1.5,
+            color: isDark ? 'rgba(255,255,255,0.5)' : 'rgba(0,0,0,0.52)',
+            maxWidth: '580px',
+            textAlign: 'center',
+          }}>
+            AX provides preliminary guidance. Technical assessments and project proposals are subject to engineering review.
+          </p>
         </div>
       </div>
     </section>

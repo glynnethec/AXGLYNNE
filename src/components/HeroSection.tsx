@@ -25,7 +25,7 @@ export default function HeroSection() {
       >
         {/* Small Tag */}
         <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '12px', fontWeight: 500, color: '#8f8f96', letterSpacing: '0.15em', textTransform: 'uppercase' }}>
-          <span style={{ fontSize: '16px' }}>⬡</span> AXGLYNNE (GLYNNE S.A.S.) · ENTERPRISE AI ENGINEERING & OPEN-WEIGHTS
+          <span style={{ fontSize: '16px' }}>⬡</span> AXGLYNNE (GLYNNE S.A.S.) · ENTERPRISE SYSTEMS &amp; AI ENGINEERING
         </div>
 
         {/* Big Headline */}
@@ -39,7 +39,7 @@ export default function HeroSection() {
           letterSpacing: '-0.02em',
           maxWidth: '1100px'
         }}>
-          The bridge between advanced AI and your business operations
+          Engineering Intelligence. Transforming Business Operations.
         </h1>
 
         {/* Paragraph */}
@@ -51,14 +51,26 @@ export default function HeroSection() {
           color: isDark ? '#a1a1aa' : '#86868b',
           fontWeight: 300,
           letterSpacing: '0.01em',
-          maxWidth: '900px'
+          maxWidth: '860px'
         }}>
-          We engineer deterministic AI systems that automate mission-critical enterprise operations—connecting your ERPs, databases, and complex catalogs with governed MCP agents, private QLoRA-adapted open-weights models, and sovereign deployment.
+          GLYNNE designs and engineers intelligent software systems that automate complex business operations, connect enterprise technologies, and turn specialized knowledge into scalable digital solutions.
         </p>
 
-        {/* Text Links */}
-        <div style={{ display: 'flex', gap: '32px', marginTop: '24px', flexWrap: 'wrap', justifyContent: 'center', alignItems: 'center' }}>
-          <Link href="/TrainModel" style={{
+        <p style={{
+          margin: '-8px 0 0 0',
+          textAlign: 'center',
+          fontSize: '13px',
+          fontWeight: 500,
+          letterSpacing: '0.06em',
+          textTransform: 'uppercase',
+          color: isDark ? 'rgba(255,255,255,0.72)' : 'rgba(17,17,17,0.72)',
+        }}>
+          Human-led engineering. AI-powered execution. Built for business.
+        </p>
+
+        {/* Three Enterprise Actions */}
+        <div style={{ display: 'flex', gap: '32px', marginTop: '20px', flexWrap: 'wrap', justifyContent: 'center', alignItems: 'center' }}>
+          <Link href="#glynne-methodology-banner" style={{
             display: 'inline-flex',
             alignItems: 'center',
             gap: '8px',
@@ -72,10 +84,10 @@ export default function HeroSection() {
             onMouseOver={(e) => { e.currentTarget.style.opacity = '0.7'; }}
             onMouseOut={(e) => { e.currentTarget.style.opacity = '1'; }}
           >
-            Explore Fine-Tuning Studio <span style={{ fontSize: '15px' }}>→</span>
+            Explore Enterprise Solutions <span style={{ fontSize: '15px' }}>→</span>
           </Link>
 
-          <Link href="/ia_vailable" style={{
+          <Link href="#technology-capabilities" style={{
             display: 'inline-flex',
             alignItems: 'center',
             gap: '8px',
@@ -89,7 +101,7 @@ export default function HeroSection() {
             onMouseOver={(e) => { e.currentTarget.style.opacity = '0.7'; e.currentTarget.style.color = isDark ? '#ffffff' : '#111111'; }}
             onMouseOut={(e) => { e.currentTarget.style.opacity = '1'; e.currentTarget.style.color = isDark ? '#a1a1aa' : '#666666'; }}
           >
-            Explore AI Models & Benchmarks <span style={{ fontSize: '15px' }}>→</span>
+            Discover Our Technology <span style={{ fontSize: '15px' }}>→</span>
           </Link>
 
           <Link href="/Servex_solution" style={{
@@ -106,7 +118,7 @@ export default function HeroSection() {
             onMouseOver={(e) => { e.currentTarget.style.opacity = '0.7'; e.currentTarget.style.color = isDark ? '#ffffff' : '#111111'; }}
             onMouseOut={(e) => { e.currentTarget.style.opacity = '1'; e.currentTarget.style.color = isDark ? '#a1a1aa' : '#666666'; }}
           >
-            Enterprise Case Study (SERVEX) <span style={{ fontSize: '15px' }}>→</span>
+            View SERVEX Case Study <span style={{ fontSize: '15px' }}>→</span>
           </Link>
         </div>
       </div>

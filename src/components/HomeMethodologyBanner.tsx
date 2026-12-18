@@ -352,9 +352,7 @@ export default function HomeMethodologyBanner() {
               fontWeight: 300,
             }}
           >
-            Standalone chatbots don&apos;t transform an enterprise. At <strong>GLYNNE</strong> we build the architecture
-            behind AI: operational audits, deterministic MCP tools, private QLoRA models, and
-            cloud or on-premise deployment.
+            <strong style={{ color: '#ffffff' }}>GLYNNE HARNESS</strong> is our proprietary engineering approach to building controlled AI execution environments. It connects models, business data, software tools, and operational rules through structured workflows, validation mechanisms, and permission-based execution—an internal architecture engineered for your enterprise rather than a generic off-the-shelf tool.
           </p>
 
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px' }}>
@@ -420,23 +418,23 @@ export default function HomeMethodologyBanner() {
         {[
           {
             icon: <FiCompass size={16} color="#ffffff" />,
-            title: '01. Operational Process Audit',
-            desc: 'We map your real-world ERP, database, and XML workflows before writing a single prompt—identifying deterministic boundaries and human-in-the-loop checkpoints.',
-          },
-          {
-            icon: <FiShield size={16} color="#ffffff" />,
-            title: '02. Deterministic MCP Tool Harness',
-            desc: 'Instead of letting LLMs guess raw mutations, GLYNNE wraps models inside strict Model Context Protocol tools with schema validation and rollback safety.',
+            title: '01. Process Intelligence',
+            desc: 'We audit your real-world ERP, database, and operational workflows before writing a single prompt—mapping deterministic boundaries and human-in-the-loop checkpoints.',
           },
           {
             icon: <FiCpu size={16} color="#ffffff" />,
-            title: '03. Private QLoRA Adaptation',
-            desc: 'Fine-tune open-weights models on your proprietary manuals and catalogs using 4-bit QLoRA—retaining full ownership of your datasets and custom adapters.',
+            title: '02. Tool Orchestration',
+            desc: 'Connects models, enterprise software tools, and business data through structured Model Context Protocol (MCP) pipelines engineered for each operational domain.',
+          },
+          {
+            icon: <FiShield size={16} color="#ffffff" />,
+            title: '03. Deterministic Validation',
+            desc: 'Every action passes strict schema verification, comparative pre-audits, and programmatic guardrails before any mutation touches production systems.',
           },
           {
             icon: <FiServer size={16} color="#ffffff" />,
-            title: '04. Cloud or Air-Gapped Deployment',
-            desc: 'Deploy orchestrated inference on dedicated NVIDIA H100 SXM5 bare-metal clusters or export GGUF weights to run completely on-premise.',
+            title: '04. Governed Execution',
+            desc: 'Permission-based execution with full auditability, role isolation, and flexible deployment across private cloud or on-premise infrastructure.',
           },
         ].map((item, idx) => (
           <div

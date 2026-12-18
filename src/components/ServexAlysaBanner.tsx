@@ -228,7 +228,7 @@ export default function ServexAlysaBanner() {
                 color: textColor,
               }}
             >
-              Revolutionizing Enterprise Catalog Engineering with a Purpose-Built AI Harness
+              Real Engineering. Measurable Business Impact.
             </h2>
 
             <p
@@ -242,14 +242,8 @@ export default function ServexAlysaBanner() {
                 maxWidth: '820px',
               }}
             >
-              For years, the contract furniture industry relied on slow, error-prone manual edits inside massive{' '}
-              <code style={{ fontSize: '0.9em', color: textColor }}>.db3</code> databases and OFDA XML trees where a
-              single misplaced tag broke Configura CET compilation. GLYNNE changed that paradigm: we engineered{' '}
-              <strong style={{ color: textColor, fontWeight: 500 }}>SERVEXcopilot</strong> and{' '}
-              <strong style={{ color: textColor, fontWeight: 500 }}>ALYSA</strong> around a deterministic{' '}
-              <strong style={{ color: textColor, fontWeight: 500 }}>MCP Tool Harness</strong>—wrapping AI inside strict
-              software governance so teams audit, transform, and certify entire catalogs in{' '}
-              <strong style={{ color: textColor, fontWeight: 500 }}>minutes instead of 3 weeks</strong>.
+              <strong style={{ color: textColor, fontWeight: 500 }}>SERVEXCOPILOT × ALYSA</strong> demonstrates how GLYNNE transforms complex catalog management operations through specialized AI agents, custom software architecture, and controlled automation workflows—replacing manual{' '}
+              <code style={{ fontSize: '0.9em', color: textColor }}>.db3</code> and OFDA XML edits with governed execution.
             </p>
           </div>
 
@@ -330,6 +324,56 @@ export default function ServexAlysaBanner() {
             }
           }
         `}</style>
+
+        {/* 02.5 MEASURABLE BUSINESS IMPACT INDICATORS */}
+        <div
+          style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))',
+            gap: '1rem',
+          }}
+        >
+          {[
+            { metric: '3 weeks → minutes', label: 'Documented Workflow Turnaround' },
+            { metric: '44+ SKUs', label: 'Published Test Case' },
+            { metric: '4 deliverables', label: 'XML, XLSX, CSV & PDF' },
+            { metric: '90%+ automation', label: 'Documented Pipeline Coverage' },
+          ].map((stat) => (
+            <div
+              key={stat.metric}
+              style={{
+                backgroundColor: cardBg,
+                border: `1px solid ${borderLine}`,
+                borderRadius: '4px',
+                padding: '1rem 1.25rem',
+                display: 'flex',
+                flexDirection: 'column',
+                gap: '4px',
+              }}
+            >
+              <span
+                style={{
+                  fontFamily: monoFont,
+                  fontSize: 'clamp(16px, 1.8vw, 22px)',
+                  fontWeight: 600,
+                  color: textColor,
+                  letterSpacing: '-0.02em',
+                }}
+              >
+                {stat.metric}
+              </span>
+              <span
+                style={{
+                  fontSize: '12px',
+                  color: subtextColor,
+                  fontWeight: 300,
+                }}
+              >
+                {stat.label}
+              </span>
+            </div>
+          ))}
+        </div>
 
         {/* 03. 4-CARD ARCHITECTURE GRID */}
         <div

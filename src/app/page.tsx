@@ -8,6 +8,8 @@ import HeroSection from '@/components/HeroSection';
 import LinPromptSection from '@/components/LinPromptSection';
 import HomeMethodologyBanner from '@/components/HomeMethodologyBanner';
 import ServexAlysaBanner from '@/components/ServexAlysaBanner';
+import HomeCapabilitiesOverview from '@/components/HomeCapabilitiesOverview';
+import HomeEngineeringTrustSection from '@/components/HomeEngineeringTrustSection';
 import HomeNvidiaInfraSection from '@/components/HomeNvidiaInfraSection';
 import HomeAxFitBanner from '@/components/HomeAxFitBanner';
 import HomeAiOfflineBanner from '@/components/HomeAiOfflineBanner';
@@ -50,6 +52,9 @@ export default function Home() {
         {/* 2.5 SERVEX × ALYSA MARKETING BANNER */}
         <ServexAlysaBanner />
 
+        {/* OUR TECHNOLOGY & ENGINEERING CAPABILITIES (3 BLOCKS + 4 TECH MODULES) */}
+        <HomeCapabilitiesOverview />
+
         {/* GRAPHITE PLATFORM SHOWCASE SECTION */}
         <GraphitePlatformSection />
 
@@ -64,6 +69,9 @@ export default function Home() {
 
         {/* GLYNNE AI-OFFLINE PROMO BANNER */}
         <HomeAiOfflineBanner />
+
+        {/* OUR ENGINEERING MODEL & ENTERPRISE TRUST */}
+        <HomeEngineeringTrustSection />
 
         {/* ORB SECTION (VOICE CALL) */}
         <div className="home-section-container home-orb-wrapper" style={{
@@ -187,19 +195,30 @@ export default function Home() {
           {/* Text and Button on the left */}
           <div className="banner-text-container" style={{ position: 'relative', zIndex: 2, display: 'flex', flexDirection: 'column', height: '100%', justifyContent: 'center' }}>
             <h2 className="banner-title" style={{
-              fontSize: 'clamp(50px, 8vw, 120px)',
-              fontWeight: 600,
+              fontSize: 'clamp(40px, 6.2vw, 88px)',
+              fontWeight: 500,
               color: isDark ? '#ffffff' : '#111111',
-              lineHeight: 1.0,
-              margin: '0 0 60px 0',
+              lineHeight: 1.04,
+              margin: '0 0 24px 0',
               letterSpacing: '-0.03em',
-              maxWidth: '70vw'
+              maxWidth: '72vw'
             }}>
-              Deploy governed AI<br />in your enterprise.
+              Have a Complex Business Process to Automate?
             </h2>
 
-            {/* Outline Button */}
-            <div className="banner-button-container" style={{ display: 'flex', gap: '16px' }}>
+            <p style={{
+              fontSize: 'clamp(15px, 1.4vw, 19px)',
+              lineHeight: 1.6,
+              color: isDark ? '#a1a1aa' : '#52525b',
+              fontWeight: 300,
+              maxWidth: '640px',
+              margin: '0 0 40px 0'
+            }}>
+              Let&apos;s identify the operational bottleneck and engineer a solution around your business.
+            </p>
+
+            {/* Primary & Secondary CTAs */}
+            <div className="banner-button-container" style={{ display: 'flex', gap: '16px', flexWrap: 'wrap' }}>
               <Link
                 href="/contact"
                 style={{
@@ -210,7 +229,7 @@ export default function Home() {
                   border: isDark ? '1px solid #ffffff' : '1px solid #111111',
                   fontSize: '13px',
                   fontWeight: 600,
-                  letterSpacing: '0.1em',
+                  letterSpacing: '0.08em',
                   textTransform: 'uppercase',
                   cursor: 'pointer',
                   display: 'inline-block',
@@ -220,7 +239,30 @@ export default function Home() {
                 onMouseOver={(e) => { e.currentTarget.style.opacity = '0.85'; }}
                 onMouseOut={(e) => { e.currentTarget.style.opacity = '1'; }}
               >
-                Discuss Your System
+                Schedule an Engineering Assessment
+              </Link>
+
+              <Link
+                href="/Servex_solution"
+                style={{
+                  padding: '16px 32px',
+                  borderRadius: '999px',
+                  backgroundColor: 'transparent',
+                  color: isDark ? '#ffffff' : '#111111',
+                  border: isDark ? '1px solid rgba(255,255,255,0.28)' : '1px solid rgba(0,0,0,0.24)',
+                  fontSize: '13px',
+                  fontWeight: 500,
+                  letterSpacing: '0.08em',
+                  textTransform: 'uppercase',
+                  cursor: 'pointer',
+                  display: 'inline-block',
+                  textDecoration: 'none',
+                  transition: 'all 0.3s ease'
+                }}
+                onMouseOver={(e) => { e.currentTarget.style.opacity = '0.75'; }}
+                onMouseOut={(e) => { e.currentTarget.style.opacity = '1'; }}
+              >
+                Explore Our Work
               </Link>
             </div>
           </div>
