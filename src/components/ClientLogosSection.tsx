@@ -16,12 +16,6 @@ export default function ClientLogosSection() {
       height: 48
     },
     {
-      name: 'CUN',
-      src: '/LogosClientes/CUN.svg',
-      alt: 'Corporación Unificada Nacional CUN - Educational Institution',
-      height: 56
-    },
-    {
       name: 'El Sol',
       src: '/LogosClientes/Logo_el_sol.webp',
       alt: 'El Sol - Enterprise Business Client',
@@ -35,9 +29,10 @@ export default function ClientLogosSection() {
     },
     {
       name: 'AXGLYNNE',
-      src: '/logos/GLYNNE.png',
+      src: '/logos/GLYNNE.svg',
       alt: 'AXGLYNNE Enterprise AI Infrastructure Emblem',
-      height: 48
+      height: 36,
+      invertOnly: true
     },
   ];
 
@@ -100,8 +95,12 @@ export default function ClientLogosSection() {
           box-shadow: ${isDark ? '0 16px 36px rgba(0,0,0,0.6)' : '0 16px 36px rgba(0,0,0,0.06)'};
           border-color: ${isDark ? 'rgba(255, 255, 255, 0.25)' : 'rgba(0, 0, 0, 0.12)'};
         }
-        .logo-card-item:hover img {
+        .logo-card-item:hover img.standard-logo {
           filter: ${isDark ? 'brightness(0) invert(1) opacity(1)' : 'brightness(0) opacity(1)'} !important;
+          transform: scale(1.05);
+        }
+        .logo-card-item:hover img.invert-only-logo {
+          filter: ${isDark ? 'invert(1) opacity(1)' : 'opacity(1)'} !important;
           transform: scale(1.05);
         }
         .mobile-carousel {
@@ -134,11 +133,14 @@ export default function ClientLogosSection() {
               <img 
                 src={logo.src} 
                 alt={logo.alt} 
+                className={logo.invertOnly ? 'invert-only-logo' : 'standard-logo'}
                 style={{ 
                   maxHeight: logo.height + 'px', 
                   maxWidth: '140px', 
                   objectFit: 'contain', 
-                  filter: isDark ? 'brightness(0) invert(1) opacity(0.75)' : 'grayscale(100%) brightness(0.2) opacity(0.7)', 
+                  filter: logo.invertOnly
+                    ? (isDark ? 'invert(1) opacity(0.85)' : 'opacity(0.85)')
+                    : (isDark ? 'brightness(0) invert(1) opacity(0.75)' : 'grayscale(100%) brightness(0.2) opacity(0.7)'), 
                   transition: 'all 0.3s ease' 
                 }} 
               />
@@ -182,7 +184,15 @@ export default function ClientLogosSection() {
                 key={`img-${currentIndex}`}
                 src={logos[currentIndex].src} 
                 alt={logos[currentIndex].alt} 
-                style={{ maxHeight: logos[currentIndex].height + 'px', maxWidth: '140px', objectFit: 'contain', filter: isDark ? 'brightness(0) invert(1) opacity(0.9)' : 'brightness(0) opacity(0.85)', animation: 'fadeIn 0.3s ease' }} 
+                style={{
+                  maxHeight: logos[currentIndex].height + 'px',
+                  maxWidth: '140px',
+                  objectFit: 'contain',
+                  filter: logos[currentIndex].invertOnly
+                    ? (isDark ? 'invert(1) opacity(0.95)' : 'opacity(0.9)')
+                    : (isDark ? 'brightness(0) invert(1) opacity(0.9)' : 'brightness(0) opacity(0.85)'),
+                  animation: 'fadeIn 0.3s ease'
+                }} 
               />
             </div>
             
