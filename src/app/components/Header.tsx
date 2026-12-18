@@ -100,6 +100,27 @@ const NAV_CATEGORIES: NavCategory[] = [
     ]
   },
   {
+    id: 'paquetes',
+    label: 'Paquetes',
+    icon: <FaCubes size={13} />,
+    items: [
+      {
+        href: '/AXfit_hardware_evaluator',
+        label: 'glynne-ax-fit · Hardware Evaluator',
+        badge: 'PYPI CLI',
+        desc: 'Inspect your CPU, RAM, GPU/VRAM, and memory bandwidth to see which open-weights LLMs and GGUF quantizations fit locally.',
+        icon: <FaBolt size={14} />
+      },
+      {
+        href: '/AX_ai_offline',
+        label: 'glynne-ai-offline · Local AI CLI',
+        badge: '100% OFFLINE',
+        desc: 'Install with pip/pipx and run one command (glynne-ai) to auto-select, download, and chat with a private AI model without internet.',
+        icon: <FaRobot size={14} />
+      }
+    ]
+  },
+  {
     id: 'solutions',
     label: 'Solutions & Cases',
     icon: <FaCubes size={13} />,

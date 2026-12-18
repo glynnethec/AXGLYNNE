@@ -51,9 +51,6 @@ export default function Home() {
         {/* GRAPHITE PLATFORM SHOWCASE SECTION */}
         <GraphitePlatformSection />
 
-        {/* NVIDIA DIRECT COMPUTE & ACCELERATED INFRASTRUCTURE (APIs & FINE-TUNING) */}
-        <HomeNvidiaInfraSection />
-
         {/* AX-FIT HARDWARE EVALUATOR PROMO BANNER */}
         <HomeAxFitBanner />
 
@@ -84,6 +81,9 @@ export default function Home() {
         }}>
           <HomeAuditSection />
         </div>
+
+        {/* NVIDIA DIRECT COMPUTE & ACCELERATED INFRASTRUCTURE (APIs & FINE-TUNING) */}
+        <HomeNvidiaInfraSection />
 
         {/* 4. HOW IS AI CONTROLLED? */}
         <WorkflowDiagram />
