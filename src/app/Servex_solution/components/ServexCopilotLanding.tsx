@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useEffect, useRef, useState } from 'react';
+import Link from 'next/link';
 import { AbsoluteFill } from 'remotion';
 import { Player, Thumbnail } from '@remotion/player';
 import { useTheme } from '@/lib/ThemeContext';
@@ -337,16 +338,16 @@ export default function ServexCopilotLanding() {
 
         <h1
           style={{
-            fontSize: 'clamp(32px, 5vw, 66px)',
+            fontSize: 'clamp(32px, 5vw, 62px)',
             fontWeight: 400,
             letterSpacing: '-0.03em',
-            lineHeight: 1.05,
+            lineHeight: 1.06,
             margin: 0,
             maxWidth: '1120px',
             color: textMain,
           }}
         >
-          Legacy CET tools hit a wall. GLYNNE built the AI harness that automates over 90% of the work.
+          Engineering Intelligent Automation for Complex Enterprise Catalog Operations.
         </h1>
 
         <p
@@ -359,8 +360,41 @@ export default function ServexCopilotLanding() {
             color: textMuted,
           }}
         >
-          Across the contract furniture industry where <strong style={{ color: textMain, fontWeight: 500 }}>SERVEX US (servex-us.com)</strong> operates, massive catalog updates have always been trapped in obsolete, manual .db3 tools and fragile OFDA XML trees. GLYNNE did not patch the workflow—we engineered an end-to-end process management platform and deterministic <strong style={{ color: textMain, fontWeight: 500 }}>MCP Tool Harness</strong> so an AI model (<strong style={{ color: textMain, fontWeight: 500 }}>ALYSA</strong>) executes the entire operational pipeline autonomously.
+          GLYNNE designed and developed a specialized AI-powered engineering system for <strong style={{ color: textMain, fontWeight: 500 }}>SERVEX US</strong>, transforming complex catalog workflows involving CET, DB3 databases, and OFDA XML structures into controlled, automated operations.
         </p>
+
+        {/* Project Identification Bar */}
+        <div
+          style={{
+            width: '100%',
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(190px, 1fr))',
+            gap: '12px',
+            marginTop: '8px',
+            padding: '18px 22px',
+            borderRadius: '18px',
+            border: `1px solid ${borderSubtle}`,
+            backgroundColor: cardSurface,
+            textAlign: 'left',
+          }}
+        >
+          {[
+            { k: 'Client', v: 'SERVEX US' },
+            { k: 'Industry', v: 'Contract Furniture & Catalog Management' },
+            { k: 'Solution', v: 'SERVEXCOPILOT × ALYSA' },
+            { k: 'Engineering Partner', v: 'GLYNNE S.A.S.' },
+            { k: 'Scope', v: 'Custom AI Automation & Enterprise Software' },
+          ].map((meta) => (
+            <div key={meta.k} style={{ display: 'flex', flexDirection: 'column', gap: '3px' }}>
+              <span style={{ fontFamily: monoFont, fontSize: '10px', letterSpacing: '0.12em', textTransform: 'uppercase', color: textMuted }}>
+                {meta.k}
+              </span>
+              <span style={{ fontSize: '13.5px', fontWeight: 500, color: textMain }}>
+                {meta.v}
+              </span>
+            </div>
+          ))}
+        </div>
 
         <div
           className="glynne-cta-row"
@@ -421,22 +455,22 @@ export default function ServexCopilotLanding() {
           {[
             {
               metric: '>90%',
-              label: 'Process Automated',
-              detail: 'Eliminates repetitive row-by-row .db3 editing and manual XML tag validation.',
+              label: 'Automation Coverage',
+              detail: 'Eliminates repetitive row-by-row .db3 editing and manual XML tag validation across the defined workflow scope.',
             },
             {
-              metric: '100%',
-              label: 'Safe Catalog Guarantee',
-              detail: 'Deterministic MCP parsers verify every cross-reference before XML injection.',
+              metric: 'Schema-Checked',
+              label: 'Structural Validation',
+              detail: 'Deterministic MCP parsers verify cross-references and integrity rules before XML injection.',
             },
             {
               metric: 'Hours → Min',
-              label: 'Turnaround Velocity',
-              detail: 'Massive price, suffix, and option updates executed across thousands of SKUs in seconds.',
+              label: 'Processing Time',
+              detail: 'Massive price, suffix, and option updates executed across catalog hierarchies in minutes.',
             },
             {
               metric: '4 Artifacts',
-              label: 'Instant Deliverables',
+              label: 'Generated Deliverables',
               detail: 'Production .XML, working .XLSX, client .CSV changelog, and 8-page executive .PDF.',
             },
           ].map((kpi) => (
@@ -479,6 +513,20 @@ export default function ServexCopilotLanding() {
             </div>
           ))}
         </div>
+
+        <p
+          style={{
+            margin: '-8px 0 0 0',
+            fontSize: '12px',
+            fontWeight: 300,
+            color: textMuted,
+            maxWidth: '820px',
+            textAlign: 'center',
+            lineHeight: 1.5,
+          }}
+        >
+          Note: Automation coverage measured across the defined workflow scope. Actual results depend on catalog structure, operation type, and validation requirements.
+        </p>
       </section>
 
       {/* 2. FULL-BLEED 100VW DARK BRANDING BANNER — THE HARNESS ARCHITECTURE */}
@@ -522,10 +570,10 @@ export default function ServexCopilotLanding() {
                 />
               </div>
               <div style={{ padding: '0 4px' }}>
-                <div style={{ fontFamily: monoFont, fontSize: '11px', color: '#71717a', marginBottom: '4px' }}>01 / SPECIALIZED AI WORKFORCE</div>
+                <div style={{ fontFamily: monoFont, fontSize: '11px', color: '#71717a', marginBottom: '4px' }}>01 / SPECIALIZED AI AGENT</div>
                 <div style={{ fontSize: '17px', fontWeight: 500, color: '#ffffff' }}>Meet ALYSA — Built for SERVEX</div>
                 <p style={{ fontSize: '13.5px', color: '#a1a1aa', margin: '6px 0 0 0', lineHeight: 1.55 }}>
-                  Trained around real Configura CET &amp; OFDA XML constraints to replace exhausting manual catalog maintenance.
+                  ALYSA is a specialized AI agent developed for SERVEX&apos;s catalog engineering workflows. It interprets operational instructions and coordinates controlled tools to analyze, transform, and validate catalog data under predefined business rules.
                 </p>
               </div>
             </div>
@@ -541,9 +589,9 @@ export default function ServexCopilotLanding() {
               </div>
               <div style={{ padding: '0 4px' }}>
                 <div style={{ fontFamily: monoFont, fontSize: '11px', color: '#71717a', marginBottom: '4px' }}>02 / PROPRIETARY MCP HARNESS</div>
-                <div style={{ fontSize: '17px', fontWeight: 500, color: '#ffffff' }}>Zero-Hallucination Execution</div>
+                <div style={{ fontSize: '17px', fontWeight: 500, color: '#ffffff' }}>Controlled Tool Execution &amp; Deterministic Validation</div>
                 <p style={{ fontSize: '13.5px', color: '#a1a1aa', margin: '6px 0 0 0', lineHeight: 1.55 }}>
-                  Multi-model reasoning wired directly to exact XML parsers, pricing math engines, and schema validators.
+                  AI-generated instructions are translated into structured tool operations. Critical transformations are executed through predefined rules, validated inputs, schema checks, and controlled software functions. AI interprets instructions and proposes actions; the software tool harness executes authorized operations.
                 </p>
               </div>
             </div>
@@ -561,9 +609,58 @@ export default function ServexCopilotLanding() {
                 <div style={{ fontFamily: monoFont, fontSize: '11px', color: '#71717a', marginBottom: '4px' }}>03 / CLOSED-LOOP PIPELINE</div>
                 <div style={{ fontSize: '17px', fontWeight: 500, color: '#ffffff' }}>Unpack. Audit. Mutate. Compile.</div>
                 <p style={{ fontSize: '13.5px', color: '#a1a1aa', margin: '6px 0 0 0', lineHeight: 1.55 }}>
-                  From raw OFDA XML upload to production-ready CET file—without opening a single legacy desktop interface.
+                  From raw OFDA XML upload to validated deliverables—without opening a single legacy desktop interface.
                 </p>
               </div>
+            </div>
+          </div>
+
+          {/* ALYSA Operational Workflow (6 Steps) */}
+          <div
+            style={{
+              padding: '24px',
+              borderRadius: '16px',
+              border: '1px solid rgba(255,255,255,0.1)',
+              backgroundColor: 'rgba(255,255,255,0.02)',
+              display: 'flex',
+              flexDirection: 'column',
+              gap: '16px',
+            }}
+          >
+            <div style={{ fontFamily: monoFont, fontSize: '11px', letterSpacing: '0.14em', color: '#a1a1aa', textTransform: 'uppercase' }}>
+              ALYSA — OPERATIONAL WORKFLOW
+            </div>
+            <div
+              style={{
+                display: 'grid',
+                gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))',
+                gap: '12px',
+              }}
+            >
+              {[
+                '01. Understand operational instructions',
+                '02. Analyze catalog structures and data',
+                '03. Execute authorized MCP tools',
+                '04. Apply business rules and calculations',
+                '05. Validate generated structures',
+                '06. Prepare reports and deliverables',
+              ].map((step) => (
+                <div
+                  key={step}
+                  style={{
+                    padding: '12px 14px',
+                    borderRadius: '8px',
+                    border: '1px solid rgba(255,255,255,0.09)',
+                    backgroundColor: 'rgba(255,255,255,0.03)',
+                    fontFamily: monoFont,
+                    fontSize: '12px',
+                    color: '#e4e4e7',
+                    lineHeight: 1.45,
+                  }}
+                >
+                  {step}
+                </div>
+              ))}
             </div>
           </div>
         </div>
@@ -779,6 +876,89 @@ export default function ServexCopilotLanding() {
             </p>
           </div>
         </div>
+
+        {/* Before GLYNNE vs With GLYNNE (DB3 & OFDA XML Diagram) */}
+        <div
+          className="glynne-grid-2-equal"
+          style={{
+            marginTop: '8px',
+          }}
+        >
+          <div
+            style={{
+              padding: '24px',
+              borderRadius: '20px',
+              border: `1px solid ${borderSubtle}`,
+              backgroundColor: cardSurface,
+              display: 'flex',
+              flexDirection: 'column',
+              gap: '12px',
+            }}
+          >
+            <div style={{ fontFamily: monoFont, fontSize: '11px', letterSpacing: '0.14em', color: textMuted, textTransform: 'uppercase' }}>
+              BEFORE GLYNNE
+            </div>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+              {[
+                'Manual DB3 editing',
+                'Manual XML modifications',
+                'Repetitive validation',
+              ].map((step, i) => (
+                <div
+                  key={step}
+                  style={{
+                    padding: '10px 14px',
+                    borderRadius: '8px',
+                    border: `1px solid ${borderSubtle}`,
+                    fontFamily: monoFont,
+                    fontSize: '12.5px',
+                    color: textMuted,
+                  }}
+                >
+                  0{i + 1}. {step}
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div
+            style={{
+              padding: '24px',
+              borderRadius: '20px',
+              border: `1px solid ${borderSubtle}`,
+              backgroundColor: cardSurface,
+              display: 'flex',
+              flexDirection: 'column',
+              gap: '12px',
+            }}
+          >
+            <div style={{ fontFamily: monoFont, fontSize: '11px', letterSpacing: '0.14em', color: textMain, textTransform: 'uppercase', fontWeight: 600 }}>
+              WITH GLYNNE
+            </div>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+              {[
+                'Catalog ingestion',
+                'AI-assisted data transformation',
+                'Rule-based validation',
+                'Reviewed deliverables',
+              ].map((step, i) => (
+                <div
+                  key={step}
+                  style={{
+                    padding: '10px 14px',
+                    borderRadius: '8px',
+                    border: `1px solid ${borderSubtle}`,
+                    fontFamily: monoFont,
+                    fontSize: '12.5px',
+                    color: textMain,
+                  }}
+                >
+                  0{i + 1}. {step}
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
       </section>
 
       {/* 6. CRUCIAL LIVE PROCESS #2 & #3 — MASS EDITS & CERTIFIED INJECTION */}
@@ -817,7 +997,44 @@ export default function ServexCopilotLanding() {
               44+ SKUs repriced across complex filters in seconds.
             </h2>
             <p style={{ fontSize: '15px', fontWeight: 300, lineHeight: 1.65, margin: 0, color: textMuted }}>
-              ALYSA chains MCP filters (-FG suffix → +8%, &gt;$600 threshold → +$3 USD) directly over the live catalog matrix—guaranteeing exact math and full visibility on every modified List Price and Option Price.
+              ALYSA chains MCP filters (-FG suffix → +8%, &gt;$600 threshold → +$3 USD) directly over the live catalog matrix—maintaining exact math, full change logging, and clear visibility on every modified List Price and Option Price.
+            </p>
+
+            {/* 44+ SKU Rule Breakdown */}
+            <div
+              style={{
+                display: 'grid',
+                gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',
+                gap: '8px',
+                marginTop: '4px',
+              }}
+            >
+              {[
+                { label: 'Suffix filter', op: 'Select SKUs ending in -FG (44+ SKUs affected)' },
+                { label: 'Percentage adjustment', op: 'Increase base & option price by +8%' },
+                { label: 'Price threshold', op: 'Apply additional +$3 adjustment over $600' },
+                { label: 'Validation & Log', op: 'Compare initial vs. final values + audit log' },
+              ].map((row) => (
+                <div
+                  key={row.label}
+                  style={{
+                    padding: '10px 12px',
+                    borderRadius: '10px',
+                    border: `1px solid ${borderSubtle}`,
+                    backgroundColor: isDark ? 'rgba(255,255,255,0.02)' : 'rgba(0,0,0,0.02)',
+                  }}
+                >
+                  <div style={{ fontFamily: monoFont, fontSize: '10.5px', color: textMain, fontWeight: 600, textTransform: 'uppercase' }}>
+                    {row.label}
+                  </div>
+                  <div style={{ fontSize: '12px', color: textMuted, marginTop: '3px', lineHeight: 1.4 }}>
+                    {row.op}
+                  </div>
+                </div>
+              ))}
+            </div>
+            <p style={{ margin: 0, fontSize: '11.5px', color: textMuted, fontStyle: 'italic' }}>
+              Demonstration of a specific business rule configuration for this workflow—not a universal rule across all catalogs.
             </p>
           </div>
         </div>
@@ -833,13 +1050,13 @@ export default function ServexCopilotLanding() {
         >
           <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
             <span style={{ fontFamily: monoFont, fontSize: '11px', letterSpacing: '0.14em', color: textMuted, textTransform: 'uppercase' }}>
-              07 // LIVE PROCESS — ZERO-RISK XML CERTIFICATION
+              07 // LIVE PROCESS — XML STRUCTURAL VALIDATION
             </span>
             <h2 style={{ fontSize: 'clamp(24px, 2.8vw, 36px)', fontWeight: 400, letterSpacing: '-0.02em', lineHeight: 1.15, margin: 0, color: textMain }}>
-              Audited, verified, and 100% Safe Catalog certified.
+              XML Structural Validation &amp; Pre-Compilation Checks
             </h2>
             <p style={{ fontSize: '15px', fontWeight: 300, lineHeight: 1.65, margin: 0, color: textMuted }}>
-              Before touching the production XML, SERVEXcopilot runs a Pre-Audit diff modal and <code style={{ fontFamily: monoFont }}>/executeProcess</code> discrepancy check—certifying structural integrity so CET Designer builds never break.
+              Generated XML files undergo structural validation, cross-reference checks, and predefined integrity rules before delivery via <code style={{ fontFamily: monoFont }}>/executeProcess</code> and Pre-Audit diff review. Final compatibility should be confirmed in the target CET environment.
             </p>
             <div style={{ borderRadius: '14px', overflow: 'hidden', border: `1px solid ${borderSubtle}`, marginTop: '6px' }}>
               <SceneSnapshot
@@ -968,6 +1185,75 @@ export default function ServexCopilotLanding() {
           </div>
         </div>
 
+        {/* 7.5 BUSINESS IMPACT & OPERATIONAL RESULTS (BEFORE / AFTER) */}
+        <div
+          style={{
+            padding: '36px',
+            borderRadius: '24px',
+            border: `1px solid ${borderSubtle}`,
+            backgroundColor: cardSurface,
+            display: 'flex',
+            flexDirection: 'column',
+            gap: '20px',
+          }}
+        >
+          <div>
+            <span style={{ fontFamily: monoFont, fontSize: '11px', letterSpacing: '0.16em', color: textMuted, textTransform: 'uppercase' }}>
+              09 // BUSINESS IMPACT &amp; OPERATIONAL RESULTS
+            </span>
+            <h3 style={{ fontSize: 'clamp(22px, 2.8vw, 34px)', fontWeight: 400, letterSpacing: '-0.02em', margin: '8px 0 0 0', color: textMain }}>
+              Documented Workflow Transformation (Before vs. After)
+            </h3>
+          </div>
+
+          <div style={{ overflowX: 'auto' }}>
+            <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', fontSize: '13.5px' }}>
+              <thead>
+                <tr style={{ borderBottom: `1px solid ${borderSubtle}` }}>
+                  <th style={{ padding: '12px 14px', fontFamily: monoFont, fontSize: '11px', color: textMuted, textTransform: 'uppercase' }}>Operational Dimension</th>
+                  <th style={{ padding: '12px 14px', fontFamily: monoFont, fontSize: '11px', color: textMuted, textTransform: 'uppercase' }}>Before GLYNNE</th>
+                  <th style={{ padding: '12px 14px', fontFamily: monoFont, fontSize: '11px', color: textMain, textTransform: 'uppercase' }}>With SERVEXCOPILOT × ALYSA</th>
+                </tr>
+              </thead>
+              <tbody>
+                {[
+                  {
+                    dim: 'Processing Time',
+                    before: 'Multi-hour / multi-week manual catalog cycles',
+                    after: 'Minutes per automated catalog execution',
+                  },
+                  {
+                    dim: 'Catalog Scope (Published Test Case)',
+                    before: 'Manual row-by-row .db3 & XML inspection',
+                    after: '44+ SKUs updated across chained filter rules',
+                  },
+                  {
+                    dim: 'Generated Deliverables',
+                    before: 'Fragmented manual file exports',
+                    after: '4 structured deliverables (.XML, .XLSX, .CSV, .PDF)',
+                  },
+                  {
+                    dim: 'Automated Operations',
+                    before: 'Manual tag edits & spreadsheet formulas',
+                    after: '90%+ workflow coverage within defined scope',
+                  },
+                  {
+                    dim: 'Human Interventions',
+                    before: 'Repetitive manual entry on every SKU & node',
+                    after: 'Rule review, Pre-Audit approval & final CET verification',
+                  },
+                ].map((row) => (
+                  <tr key={row.dim} style={{ borderBottom: `1px solid ${borderSubtle}` }}>
+                    <td style={{ padding: '13px 14px', fontWeight: 500, color: textMain }}>{row.dim}</td>
+                    <td style={{ padding: '13px 14px', color: textMuted, fontWeight: 300 }}>{row.before}</td>
+                    <td style={{ padding: '13px 14px', color: textMain, fontWeight: 400 }}>{row.after}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
         <div
           style={{
             padding: '52px 32px',
@@ -982,20 +1268,18 @@ export default function ServexCopilotLanding() {
           }}
         >
           <span style={{ fontFamily: monoFont, fontSize: '11px', letterSpacing: '0.16em', color: textMuted, textTransform: 'uppercase' }}>
-            GLYNNE — REDEFINING ENTERPRISE INDUSTRIES
+            GLYNNE — CUSTOM ENTERPRISE AUTOMATION
           </span>
           <h3 style={{ fontSize: 'clamp(26px, 3.4vw, 42px)', fontWeight: 400, letterSpacing: '-0.025em', margin: 0, maxWidth: '860px', color: textMain }}>
-            When an industry hits a manual ceiling, GLYNNE builds the AI system that breaks it.
+            Facing Complex Catalog or Data Operations?
           </h3>
           <p style={{ fontSize: '15.5px', fontWeight: 300, maxWidth: '720px', lineHeight: 1.65, margin: 0, color: textMuted }}>
-            SERVEXcopilot proves what happens when deep domain engineering meets a deterministic AI tool harness: over 90% automation, zero compromise on precision, and a new operational standard for the contract furniture ecosystem.
+            GLYNNE engineers specialized automation systems for businesses dealing with complex data structures, legacy software, and repetitive operational workflows.
           </p>
           <div className="glynne-cta-row" style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '14px', marginTop: '8px' }}>
-            <a
+            <Link
               className="glynne-cta-btn"
-              href="https://servexcopilot.com"
-              target="_blank"
-              rel="noopener noreferrer"
+              href="/contact"
               style={{
                 padding: '15px 30px',
                 borderRadius: '999px',
@@ -1006,11 +1290,11 @@ export default function ServexCopilotLanding() {
                 textDecoration: 'none',
               }}
             >
-              Launch servexcopilot.com →
-            </a>
+              Discuss Your Automation Project →
+            </Link>
             <a
               className="glynne-cta-btn"
-              href="https://servex-us.com"
+              href="https://servexcopilot.com"
               target="_blank"
               rel="noopener noreferrer"
               style={{
@@ -1024,7 +1308,7 @@ export default function ServexCopilotLanding() {
                 textDecoration: 'none',
               }}
             >
-              Explore servex-us.com →
+              Launch servexcopilot.com →
             </a>
           </div>
         </div>
