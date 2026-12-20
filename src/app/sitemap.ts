@@ -15,6 +15,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { route: '/ia_vailable', priority: 0.90, changeFrequency: 'daily' as const },
     { route: '/AX_chat_public', priority: 0.90, changeFrequency: 'weekly' as const },
     { route: '/AX_voice', priority: 0.85, changeFrequency: 'weekly' as const },
+    { route: '/claude-free', priority: 0.90, changeFrequency: 'weekly' as const },
+    { route: '/AX_ai_offline', priority: 0.90, changeFrequency: 'weekly' as const },
+    { route: '/AXfit_hardware_evaluator', priority: 0.90, changeFrequency: 'weekly' as const },
     { route: '/docs', priority: 0.85, changeFrequency: 'weekly' as const },
 
     // TIER 2: Technical Specs, Security, Leadership & Institutional

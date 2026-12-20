@@ -13,6 +13,7 @@ import HomeEngineeringTrustSection from '@/components/HomeEngineeringTrustSectio
 import HomeNvidiaInfraSection from '@/components/HomeNvidiaInfraSection';
 import HomeAxFitBanner from '@/components/HomeAxFitBanner';
 import HomeAiOfflineBanner from '@/components/HomeAiOfflineBanner';
+import HomeClaudeFreeBanner from '@/components/HomeClaudeFreeBanner';
 import GraphitePlatformSection from '@/components/GraphitePlatformSection';
 import UncommonlyGoodResultsSection from '@/components/UncommonlyGoodResultsSection';
 import GridAnalyticsSection from '@/components/GridAnalyticsSection';
@@ -69,6 +70,9 @@ export default function Home() {
 
         {/* GLYNNE AI-OFFLINE PROMO BANNER */}
         <HomeAiOfflineBanner />
+
+        {/* GLYNNE CLAUDE FREE PROMO BANNER */}
+        <HomeClaudeFreeBanner />
 
         {/* OUR ENGINEERING MODEL & ENTERPRISE TRUST */}
         <HomeEngineeringTrustSection />

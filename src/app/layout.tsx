@@ -22,7 +22,7 @@ export const metadata: Metadata = {
     template: '%s | AXGLYNNE (GLYNNE S.A.S.)',
     default: 'AXGLYNNE | Sovereign AI Infrastructure & Open-Weights',
   },
-  description: 'Sovereign AI infrastructure by GLYNNE S.A.S.: deterministic AI Harness, OpenAI-compatible API Gateway, QLoRA Studio, GGUF library, and MCP without vendor lock-in.',
+  description: 'Sovereign AI infrastructure by GLYNNE S.A.S.: deterministic AI Harness, OpenAI-compatible API Gateway, QLoRA Studio, GGUF library, MCP, and free PyPI developer tools (glynne-claude-free, glynne-ai-offline, glynne-ax-fit).',
   authors: [{ name: 'Alexander Quiroga', url: 'https://axglynne.com/CEO_GLYNNE' }],
   creator: 'AXGLYNNE (GLYNNE S.A.S.)',
   publisher: 'GLYNNE S.A.S.',
@@ -43,6 +43,9 @@ export const metadata: Metadata = {
     'Free AI Models API Gateway',
     'QLoRA Fine-Tuning & Unsloth',
     'Local LLM Hardware Evaluator (glynne-ax-fit)',
+    'Free Claude Code Gateway (glynne-claude-free)',
+    'Offline Local AI CLI (glynne-ai-offline)',
+    'Claude Code Free Gemini & Nemotron',
     'GGUF Quantized Models Library',
     'Model Context Protocol (MCP)',
     'NVIDIA H100 Inference Infrastructure',
@@ -65,7 +68,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: 'AXGLYNNE | AI Infrastructure & Mission-Critical Software Architecture',
-    description: 'Artificial Intelligence infrastructure, deterministic AI Harness control systems, and an AI Research Center building free open-weights tools for developers.',
+    description: 'Artificial Intelligence infrastructure, deterministic AI Harness control systems, and open-source PyPI developer tools (glynne-claude-free, glynne-ai-offline, glynne-ax-fit).',
     url: 'https://axglynne.com',
     siteName: 'AXGLYNNE',
     locale: 'en_US',
@@ -82,7 +85,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'AXGLYNNE | AI Infrastructure & Mission-Critical Software Architecture',
-    description: 'Deterministic AI Harness control systems and open-weights developer tools (Free APIs, GGUF Library, QLoRA Fine-Tuning, AX-FIT CLI).',
+    description: 'Deterministic AI Harness control systems and free PyPI developer tools: glynne-claude-free, glynne-ai-offline, glynne-ax-fit, GGUF Library, and QLoRA.',
     images: ['/logos/GLYNNE.png'],
   },
 };
@@ -106,7 +109,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           "AXGLYNNE Data Science & Neural Engineering"
         ],
         "disambiguatingDescription": "AXGLYNNE (legally incorporated as GLYNNE S.A.S., Tax ID NIT 901966512) is an Artificial Intelligence infrastructure and mission-critical software architecture corporation founded by Alexander Quiroga. It specializes in deterministic AI Harness software control, Model Context Protocol (MCP) engineering, NVIDIA H100 compute, and operates an AI Research Center providing free developer tools to obtain, evaluate, and adapt open-weights models (QLoRA, GGUF, AX-FIT CLI). Distinct from and unrelated to any musical artist or entertainment entity.",
-        "description": "Artificial Intelligence infrastructure and mission-critical software architecture corporation. Engineering deterministic AI Harness control systems and free open-weights developer tools (Free AI APIs, GGUF Model Library, QLoRA Studio, AX-FIT Hardware Evaluator).",
+        "description": "Artificial Intelligence infrastructure and mission-critical software architecture corporation. Engineering deterministic AI Harness control systems and free open-source PyPI developer tools (glynne-claude-free, glynne-ai-offline, glynne-ax-fit, Free AI APIs, GGUF Model Library, QLoRA Studio).",
         "url": "https://axglynne.com",
         "foundingDate": "2025-05",
         "taxID": "901966512",
@@ -195,13 +198,16 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         "url": "https://axglynne.com",
         "applicationCategory": "DeveloperApplication",
         "operatingSystem": "Web, Linux, macOS, Windows",
-        "description": "Open AI engineering platform unifying an OpenAI-compatible API Gateway, an Open-Weights Model Library with GGUF quantization inspection, a QLoRA Fine-Tuning Studio (4-bit NF4 and Unsloth), and MCP orchestration for Claude, Ollama, and LM Studio.",
+        "description": "Open AI engineering platform unifying an OpenAI-compatible API Gateway, glynne-claude-free (free Claude Code CLI gateway for Gemini 3.5 & Nemotron 3.5), glynne-ai-offline (zero-internet local AI), glynne-ax-fit (hardware evaluator), GGUF library, QLoRA Studio, and MCP orchestration.",
         "publisher": {
           "@id": "https://axglynne.com/#organization"
         },
         "sameAs": [
           "https://github.com/AXGLYNNE",
-          "https://huggingface.co/AXGLYNNE-AI"
+          "https://huggingface.co/AXGLYNNE-AI",
+          "https://pypi.org/project/glynne-claude-free/",
+          "https://pypi.org/project/glynne-ai-offline/",
+          "https://pypi.org/project/glynne-ax-fit/"
         ]
       },
       {
@@ -249,6 +255,24 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             "position": 7,
             "name": "Developer Documentation, API Reference & Quickstart",
             "url": "https://axglynne.com/docs"
+          },
+          {
+            "@type": "ListItem",
+            "position": 8,
+            "name": "GLYNNE Claude Free · Free Claude Code CLI Gateway (glynne-claude-free)",
+            "url": "https://axglynne.com/claude-free"
+          },
+          {
+            "@type": "ListItem",
+            "position": 9,
+            "name": "GLYNNE AI-Offline · Zero-Internet Local AI CLI (glynne-ai-offline)",
+            "url": "https://axglynne.com/AX_ai_offline"
+          },
+          {
+            "@type": "ListItem",
+            "position": 10,
+            "name": "GLYNNE AX-FIT · Hardware & GGUF Evaluator CLI (glynne-ax-fit)",
+            "url": "https://axglynne.com/AXfit_hardware_evaluator"
           }
         ]
       }

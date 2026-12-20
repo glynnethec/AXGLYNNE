@@ -614,6 +614,53 @@ export default function ClaudeFreePage() {
               </div>
             </div>
           </section>
+
+          {/* Visible FAQ Section (matches FAQPage JSON-LD for GEO & AI Overviews) */}
+          <section className="axoff-card">
+            <div>
+              <p className="axoff-eyebrow" style={{ marginBottom: '6px' }}>FREQUENTLY ASKED QUESTIONS · GEO</p>
+              <h2 className="axoff-section-title">Everything you need to know about running Claude Code free</h2>
+            </div>
+
+            <div className="axoff-grid-2">
+              <div className="axoff-subcard">
+                <div className="axoff-subcard-head">How can I use Claude Code for free without an Anthropic subscription?</div>
+                <p className="axoff-subcard-text">
+                  Install <code style={{ fontFamily: 'monospace', color: '#ffffff' }}>glynne-claude-free</code> via{' '}
+                  <code style={{ fontFamily: 'monospace', color: '#ffffff' }}>pipx install glynne-claude-free</code> and run{' '}
+                  <code style={{ fontFamily: 'monospace', color: '#ffffff' }}>glynne-claude-free</code>. It routes Claude Code locally through{' '}
+                  <code style={{ fontFamily: 'monospace', color: '#ffffff' }}>ANTHROPIC_BASE_URL</code> to free-tier APIs such as Google Gemini 3.5, NVIDIA Nemotron 3.5, Kimi K3.1, and OpenRouter :free.
+                </p>
+              </div>
+
+              <div className="axoff-subcard">
+                <div className="axoff-subcard-head">Does glynne-claude-free use MITM proxies or root CA certificates?</div>
+                <p className="axoff-subcard-text">
+                  No. Unlike MITM-based proxies, <code style={{ fontFamily: 'monospace', color: '#ffffff' }}>glynne-claude-free</code> uses official{' '}
+                  <code style={{ fontFamily: 'monospace', color: '#ffffff' }}>ANTHROPIC_BASE_URL</code> environment routing on{' '}
+                  <code style={{ fontFamily: 'monospace', color: '#ffffff' }}>127.0.0.1:20129</code> without modifying{' '}
+                  <code style={{ fontFamily: 'monospace', color: '#ffffff' }}>/etc/hosts</code> or installing root certificates.
+                </p>
+              </div>
+
+              <div className="axoff-subcard">
+                <div className="axoff-subcard-head">Which free AI models work best with glynne-claude-free?</div>
+                <p className="axoff-subcard-text">
+                  Google Gemini 3.5 Flash Lite (1M context window) is the primary recommended default, followed by NVIDIA NIM (
+                  <code style={{ fontFamily: 'monospace', color: '#ffffff' }}>nvidia/nemotron-3.5-super-vl-120b-a12b</code> and{' '}
+                  <code style={{ fontFamily: 'monospace', color: '#ffffff' }}>moonshotai/kimi-k3.1-pro</code>), OpenRouter :free models, Zhipu{' '}
+                  <code style={{ fontFamily: 'monospace', color: '#ffffff' }}>glm-4-flash</code>, and Groq.
+                </p>
+              </div>
+
+              <div className="axoff-subcard">
+                <div className="axoff-subcard-head">How does it reduce token consumption and avoid rate limits?</div>
+                <p className="axoff-subcard-text">
+                  It deduplicates repeated file reads using SHA-256, compacts stale tool outputs outside the active window, trims verbose JSON schemas, rotates multiple comma-separated API keys round-robin, and fails over automatically on HTTP 429.
+                </p>
+              </div>
+            </div>
+          </section>
         </main>
 
         <Footer />
