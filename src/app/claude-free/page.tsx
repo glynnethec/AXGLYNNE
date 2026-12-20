@@ -478,84 +478,72 @@ export default function ClaudeFreePage() {
               </div>
             </section>
 
-            {/* Terminal Preview */}
-            <section className="axoff-terminal">
-              <div className="axoff-terminal-head">
-                <div className="axoff-terminal-dots">
-                  <span style={{ background: '#ef4444' }} />
-                  <span style={{ background: '#eab308' }} />
-                  <span style={{ background: '#22c55e' }} />
-                  <span style={{ marginLeft: '8px', fontSize: '12px', fontFamily: 'monospace', color: '#71717a' }}>
-                    glynne-claude-free
-                  </span>
+            {/* Visual Architecture & Real-Time Flow Panel */}
+            <section className="axoff-card" style={{ justifyContent: 'space-between' }}>
+              <div>
+                <p className="axoff-eyebrow" style={{ marginBottom: '6px' }}>VISUAL ARCHITECTURE &amp; TELEMETRY</p>
+                <div className="axoff-subcard-head" style={{ fontSize: '17px' }}>
+                  <FiActivity size={17} />
+                  <span>Request Pipeline &amp; Live Savings</span>
+                </div>
+                <p className="axoff-subcard-text" style={{ marginTop: '6px' }}>
+                  Every Claude Code request passes through three local stages before reaching your free upstream API:
+                </p>
+              </div>
+
+              {/* Step-by-step Visual Flow */}
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', margin: '10px 0' }}>
+                <div style={{ background: '#0b0d12', border: '1px solid rgba(206,122,88,0.45)', borderRadius: '8px', padding: '12px 14px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                  <div>
+                    <div style={{ fontSize: '12px', fontWeight: 700, color: '#CE7A58' }}>1. CLAUDE CODE CLI</div>
+                    <div style={{ fontSize: '12px', color: '#d4d4d8' }}>Sends Anthropic <code style={{ fontFamily: 'monospace' }}>/v1/messages</code> + tools</div>
+                  </div>
+                  <span className="axoff-os-badge" style={{ borderColor: 'rgba(206,122,88,0.4)', color: '#CE7A58' }}>LOCAL</span>
                 </div>
 
-                <div className="axoff-tab-group">
-                  {(
-                    [
-                      { id: 'run', label: 'run' },
-                      { id: 'monitor', label: 'monitor' },
-                      { id: 'doctor', label: 'doctor' },
-                    ] as const
-                  ).map((tab) => (
-                    <button
-                      key={tab.id}
-                      type="button"
-                      onClick={() => setPreviewTab(tab.id)}
-                      className={`axoff-tab ${previewTab === tab.id ? 'axoff-tab-active' : ''}`}
-                    >
-                      {tab.label}
-                    </button>
-                  ))}
+                <div style={{ textAlign: 'center', color: '#71717a', fontSize: '12px' }}>↓</div>
+
+                <div style={{ background: '#0b0d12', border: '1px solid rgba(56,189,248,0.4)', borderRadius: '8px', padding: '12px 14px' }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '6px' }}>
+                    <span style={{ fontSize: '12px', fontWeight: 700, color: '#38bdf8' }}>2. GLYNNE GATEWAY (127.0.0.1:20129)</span>
+                    <span className="axoff-os-badge" style={{ borderColor: 'rgba(56,189,248,0.4)', color: '#38bdf8' }}>~1ms</span>
+                  </div>
+                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
+                    {['SHA-256 Dedup', 'Schema Diet', 'thought_signature', 'SSE Bridge'].map((tag) => (
+                      <span key={tag} style={{ fontSize: '11px', padding: '3px 8px', borderRadius: '999px', background: 'rgba(255,255,255,0.06)', color: '#e4e4e7' }}>
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+
+                <div style={{ textAlign: 'center', color: '#71717a', fontSize: '12px' }}>↓</div>
+
+                <div style={{ background: '#0b0d12', border: '1px solid rgba(34,197,94,0.4)', borderRadius: '8px', padding: '12px 14px' }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '6px' }}>
+                    <span style={{ fontSize: '12px', fontWeight: 700, color: '#22c55e' }}>3. AUTO-FAILOVER CASCADE</span>
+                    <span className="axoff-os-badge" style={{ borderColor: 'rgba(34,197,94,0.4)', color: '#22c55e' }}>200 OK</span>
+                  </div>
+                  <div style={{ fontSize: '12px', color: '#d4d4d8' }}>
+                    Gemini 3.5 → NVIDIA Nemotron 3.5 / Kimi → OpenRouter :free
+                  </div>
                 </div>
               </div>
 
-              <div className="axoff-terminal-body">
-                {previewTab === 'run' && (
-                  <>
-                    <div style={{ color: '#a1a1aa' }}>$ glynne-claude-free</div>
-                    <div style={{ color: '#38bdf8', fontWeight: 600, marginTop: '6px' }}>
-                      GLYNNE Claude Free v0.1.0 · Anthropic /v1/messages + OpenAI /v1/chat/completions
-                    </div>
-                    <div style={{ color: '#22c55e' }}>✓ gemini ACTIVO (1 key) · gemini-3.5-flash-lite</div>
-                    <div style={{ color: '#22c55e' }}>✓ nvidia ACTIVO (1 key) · nvidia/nemotron-3.5-super-vl-120b-a12b</div>
-                    <div style={{ color: '#d4d4d8', marginTop: '6px' }}>
-                      Gateway listo en http://127.0.0.1:20129/ · Abriendo Claude Code...
-                    </div>
-                    <div style={{ color: '#f59e0b', marginTop: '6px' }}>
-                      Claude Code · gemini/gemini-3.5-flash-lite · Tools ready
-                    </div>
-                  </>
-                )}
-
-                {previewTab === 'monitor' && (
-                  <>
-                    <div style={{ color: '#a1a1aa' }}>$ glynne-claude-free monitor</div>
-                    <div style={{ color: '#22c55e', fontWeight: 600, marginTop: '6px' }}>
-                      Google Gemini Hoy: 77 reqs · 2,009,461 tokens · 1 RPM · 64,606 TPM · Ahorrados: ~184,200
-                    </div>
-                    <div style={{ color: '#d4d4d8', marginTop: '6px' }}>
-                      22:07:24  gemini  gemini-3-flash-preview   200  5471ms  64049/557
-                    </div>
-                    <div style={{ color: '#eab308' }}>
-                      22:05:49  gemini  gemini-3.5-flash-lite    429   788ms  0/0 (auto-failover)
-                    </div>
-                    <div style={{ color: '#d4d4d8' }}>
-                      22:05:46  gemini  gemini-3.5-flash-lite    200  1180ms  63747/38
-                    </div>
-                  </>
-                )}
-
-                {previewTab === 'doctor' && (
-                  <>
-                    <div style={{ color: '#a1a1aa' }}>$ glynne-claude-free doctor</div>
-                    <div style={{ color: '#22c55e', marginTop: '6px' }}>✓ Sistema / Python : darwin · Python 3.15.3</div>
-                    <div style={{ color: '#22c55e' }}>✓ Claude Code CLI  : ~/.local/bin/claude</div>
-                    <div style={{ color: '#22c55e' }}>✓ Node / npm       : /opt/homebrew/bin/npm</div>
-                    <div style={{ color: '#22c55e' }}>✓ API gemini       : VÁLIDA · 1 llave(s) · HTTP 200</div>
-                    <div style={{ color: '#22c55e' }}>✓ API nvidia       : VÁLIDA · 1 llave(s) · HTTP 200</div>
-                  </>
-                )}
+              {/* Compact Visual Metrics Strip */}
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '10px' }}>
+                <div style={{ background: '#08080a', border: '1px solid rgba(255,255,255,0.12)', borderRadius: '8px', padding: '10px 12px' }}>
+                  <div style={{ fontSize: '11px', color: '#a1a1aa' }}>Context Window</div>
+                  <div style={{ fontSize: '18px', fontWeight: 700, color: '#ffffff', marginTop: '2px' }}>1M Tokens</div>
+                </div>
+                <div style={{ background: '#08080a', border: '1px solid rgba(255,255,255,0.12)', borderRadius: '8px', padding: '10px 12px' }}>
+                  <div style={{ fontSize: '11px', color: '#a1a1aa' }}>429 Recovery</div>
+                  <div style={{ fontSize: '18px', fontWeight: 700, color: '#22c55e', marginTop: '2px' }}>Instant</div>
+                </div>
+                <div style={{ background: '#08080a', border: '1px solid rgba(255,255,255,0.12)', borderRadius: '8px', padding: '10px 12px' }}>
+                  <div style={{ fontSize: '11px', color: '#a1a1aa' }}>MITM / Root CA</div>
+                  <div style={{ fontSize: '18px', fontWeight: 700, color: '#38bdf8', marginTop: '2px' }}>0% Needed</div>
+                </div>
               </div>
             </section>
           </div>
