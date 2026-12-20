@@ -117,6 +117,13 @@ const NAV_CATEGORIES: NavCategory[] = [
         badge: '100% OFFLINE',
         desc: 'Install with pip/pipx and run one command (glynne-ai) to auto-select, download, and chat with a private AI model without internet.',
         icon: <FaRobot size={14} />
+      },
+      {
+        href: '/claude-free',
+        label: 'glynne-claude-free · Free Claude Code',
+        badge: 'PYPI CLI',
+        desc: 'Run Claude Code CLI 100% free using Google Gemini 3.5, NVIDIA Nemotron 3.5, Kimi K3.1, and OpenRouter with automatic failover.',
+        icon: <FaBolt size={14} />
       }
     ]
   },
