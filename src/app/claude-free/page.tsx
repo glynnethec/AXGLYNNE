@@ -93,6 +93,17 @@ const PROVIDERS = [
   },
 ];
 
+const ENV_VARS = [
+  { key: 'GEMINI_API_KEY / GEMINI_API_KEYS', defaultVal: '(required or NVIDIA)', desc: 'One or multiple comma-separated Google AI Studio keys for round-robin rotation.' },
+  { key: 'NVIDIA_API_KEY / NVIDIA_API_KEYS', defaultVal: '(optional)', desc: 'NVIDIA NIM key(s) for Nemotron 3.5 Super, Kimi K3.1 Pro, Qwen Coder, and DeepSeek R1.' },
+  { key: 'OPENROUTER_API_KEY', defaultVal: '(optional)', desc: 'Fallback pool for :free models (qwen3-coder:free, deepseek-r1-0528:free).' },
+  { key: 'ZHIPU_API_KEY / GROQ_API_KEY', defaultVal: '(optional)', desc: 'Additional free-tier fallbacks (glm-4-flash, openai/gpt-oss-120b).' },
+  { key: 'GLYNNE_GATEWAY_PORT', defaultVal: '20129', desc: 'Local port for /v1/messages, /v1/chat/completions, and the web monitor.' },
+  { key: 'GLYNNE_COMPRESS_CONTEXT', defaultVal: 'true', desc: 'Enables SHA-256 history deduplication, sliding-window compaction, and schema diet.' },
+  { key: 'GLYNNE_MAX_TOOL_OUTPUT_CHARS', defaultVal: '12000', desc: 'Max chars retained per recent tool output while preserving error/traceback lines.' },
+  { key: 'GLYNNE_GATEWAY_API_KEY', defaultVal: '(none)', desc: 'Optional bearer/x-api-key secret to lock down the local gateway endpoints.' },
+];
+
 export default function ClaudeFreePage() {
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [previewTab, setPreviewTab] = useState<PreviewTab>('run');
@@ -149,47 +160,32 @@ export default function ClaudeFreePage() {
             </div>
           </div>
 
-          {/* Dual Brand Logo Strip: AXGLYNNE × Claude Code */}
-          <div
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              gap: '24px',
-              padding: '12px 0 0',
-            }}
-          >
-            <img
-              src="/logos/GLYNNE.svg"
-              alt="AXGLYNNE Logo"
-              style={{ height: '54px', width: 'auto', objectFit: 'contain' }}
-            />
-            <span style={{ color: 'rgba(255,255,255,0.35)', fontSize: '20px', fontWeight: 300 }}>×</span>
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              viewBox="0 0 120 90"
-              width="68"
-              height="51"
-              shapeRendering="crispEdges"
-              role="img"
-              aria-label="Claude Code Mascot Logo"
-            >
-              <rect x="20" y="10" width="80" height="50" fill="#CE7A58" />
-              <rect x="5" y="35" width="15" height="15" fill="#CE7A58" />
-              <rect x="100" y="35" width="15" height="15" fill="#CE7A58" />
-              <rect x="27" y="60" width="7" height="15" fill="#CE7A58" />
-              <rect x="40" y="60" width="7" height="15" fill="#CE7A58" />
-              <rect x="73" y="60" width="7" height="15" fill="#CE7A58" />
-              <rect x="86" y="60" width="7" height="15" fill="#CE7A58" />
-              <rect x="32" y="22" width="8" height="14" fill="#000000" />
-              <rect x="80" y="22" width="8" height="14" fill="#000000" />
-            </svg>
-          </div>
-
           {/* Hero */}
           <LinPromptSection
             hideCard={true}
             hideOrbCard={true}
+            topLogo={
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 120 90"
+                width="140"
+                height="105"
+                shapeRendering="crispEdges"
+                role="img"
+                aria-label="Claude Code Mascot Logo"
+                style={{ filter: 'drop-shadow(0 10px 28px rgba(206, 122, 88, 0.35))' }}
+              >
+                <rect x="20" y="10" width="80" height="50" fill="#CE7A58" />
+                <rect x="5" y="35" width="15" height="15" fill="#CE7A58" />
+                <rect x="100" y="35" width="15" height="15" fill="#CE7A58" />
+                <rect x="27" y="60" width="7" height="15" fill="#CE7A58" />
+                <rect x="40" y="60" width="7" height="15" fill="#CE7A58" />
+                <rect x="73" y="60" width="7" height="15" fill="#CE7A58" />
+                <rect x="86" y="60" width="7" height="15" fill="#CE7A58" />
+                <rect x="32" y="22" width="8" height="14" fill="#000000" />
+                <rect x="80" y="22" width="8" height="14" fill="#000000" />
+              </svg>
+            }
             customTitle="GLYNNE Claude Free"
             customDescription="All the power of Claude Code — 100% free, open source (MIT), and without Anthropic subscriptions. One command connects Claude Code CLI to Google Gemini 3.5, NVIDIA Nemotron 3.5, Kimi K3.1, OpenRouter :free, Zhipu, and Groq with automatic failover, token compression, and real-time monitoring."
             primaryButtonText="View on PyPI"
@@ -264,6 +260,111 @@ export default function ClaudeFreePage() {
                   <span>{label}</span>
                 </span>
               ))}
+            </div>
+          </section>
+
+          {/* Dark Theme Recreation of the Real Claude Code Console */}
+          <section className="axoff-card" style={{ padding: '24px' }}>
+            <div style={{ marginBottom: '12px' }}>
+              <p className="axoff-eyebrow" style={{ marginBottom: '6px' }}>LIVE CONSOLE PREVIEW · DARK THEME</p>
+              <h2 className="axoff-section-title">What you see when you run <code style={{ fontFamily: 'monospace', color: '#CE7A58' }}>glynne-claude-free</code></h2>
+              <p className="axoff-subcard-text">
+                The exact native Claude Code terminal interface opens automatically—connected to{' '}
+                <code style={{ fontFamily: 'monospace', color: '#ffffff' }}>gemini/gemini-3.5-flash-lite</code> in under 2 seconds,
+                with full file-editing, Bash, code review, and agentic capabilities.
+              </p>
+            </div>
+
+            <div
+              style={{
+                background: '#16181f',
+                border: '1px solid rgba(255,255,255,0.14)',
+                borderRadius: '10px',
+                padding: '18px 20px',
+                fontFamily: 'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace',
+                fontSize: '12px',
+                lineHeight: 1.55,
+                color: '#e4e4e7',
+                overflowX: 'auto',
+              }}
+            >
+              {/* Terracotta Welcome Box */}
+              <div
+                style={{
+                  border: '1px solid #CE7A58',
+                  borderRadius: '6px',
+                  display: 'grid',
+                  gridTemplateColumns: 'minmax(220px, 1fr) minmax(280px, 1.5fr)',
+                  gap: '16px',
+                  padding: '14px 16px',
+                  marginBottom: '14px',
+                  background: '#1b1d26',
+                }}
+              >
+                <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', textAlign: 'center', gap: '8px' }}>
+                  <div style={{ fontWeight: 700, color: '#ffffff' }}>Welcome back!</div>
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 120 90"
+                    width="48"
+                    height="36"
+                    shapeRendering="crispEdges"
+                    aria-label="Claude Code Mascot"
+                  >
+                    <rect x="20" y="10" width="80" height="50" fill="#CE7A58" />
+                    <rect x="5" y="35" width="15" height="15" fill="#CE7A58" />
+                    <rect x="100" y="35" width="15" height="15" fill="#CE7A58" />
+                    <rect x="27" y="60" width="7" height="15" fill="#CE7A58" />
+                    <rect x="40" y="60" width="7" height="15" fill="#CE7A58" />
+                    <rect x="73" y="60" width="7" height="15" fill="#CE7A58" />
+                    <rect x="86" y="60" width="7" height="15" fill="#CE7A58" />
+                    <rect x="32" y="22" width="8" height="14" fill="#000000" />
+                    <rect x="80" y="22" width="8" height="14" fill="#000000" />
+                  </svg>
+                  <div style={{ color: '#a1a1aa', fontSize: '11px' }}>
+                    gemini/gemini-3.5-flash-lite · API Usage Billing<br />
+                    ~/your-project
+                  </div>
+                </div>
+
+                <div style={{ borderLeft: '1px solid rgba(206, 122, 88, 0.35)', paddingLeft: '14px', fontSize: '11.5px' }}>
+                  <div style={{ color: '#CE7A58', fontWeight: 700 }}>Tips for getting started</div>
+                  <div style={{ color: '#d4d4d8', marginBottom: '8px' }}>
+                    Run /init to create a CLAUDE.md file with instructions for Claude
+                  </div>
+                  <div style={{ borderTop: '1px solid rgba(206, 122, 88, 0.25)', paddingTop: '8px', color: '#CE7A58', fontWeight: 700 }}>
+                    What&apos;s new
+                  </div>
+                  <div style={{ color: '#a1a1aa' }}>
+                    Native 1M-token context · Local gateway routing active · Multi-provider failover ready
+                  </div>
+                </div>
+              </div>
+
+              <div style={{ color: '#eab308', fontSize: '11px', marginBottom: '12px' }}>
+                ⚠ ANTHROPIC_API_KEY overriding saved Console key · routed locally via glynne-claude-free
+              </div>
+
+              <div style={{ background: '#262936', padding: '4px 8px', borderRadius: '4px', color: '#ffffff', marginBottom: '8px' }}>
+                &gt; hola claude
+              </div>
+              <div style={{ color: '#e4e4e7', marginBottom: '4px' }}>¡Hola! ¿En qué puedo ayudarte hoy?</div>
+              <div style={{ color: '#71717a', fontSize: '11px', marginBottom: '12px' }}>✻ Crunched for 1s</div>
+
+              <div style={{ background: '#262936', padding: '4px 8px', borderRadius: '4px', color: '#ffffff', marginBottom: '8px' }}>
+                &gt; dime en que me puedes ayudar?
+              </div>
+              <div style={{ color: '#e4e4e7', marginBottom: '8px' }}>
+                Puedo ayudarte en una gran variedad de tareas relacionadas con el desarrollo de software y la programación:
+              </div>
+              <div style={{ color: '#d4d4d8', paddingLeft: '6px' }}>
+                <div>1. <strong style={{ color: '#ffffff' }}>Escribir y editar código:</strong> Crear funcionalidades, corregir bugs y refactorizar en cualquier lenguaje.</div>
+                <div>2. <strong style={{ color: '#ffffff' }}>Revisar código:</strong> Analizar diffs para detectar errores de lógica o seguridad (<span style={{ color: '#38bdf8' }}>/code-review</span>).</div>
+                <div>3. <strong style={{ color: '#ffffff' }}>Explicar y documentar:</strong> Generar guías e inicializar <span style={{ color: '#38bdf8' }}>/init</span> en tu repositorio.</div>
+                <div>4. <strong style={{ color: '#ffffff' }}>Ejecutar comandos y pruebas:</strong> Correr tests locales e interactuar con Bash (<span style={{ color: '#38bdf8' }}>/run</span>, <span style={{ color: '#38bdf8' }}>/verify</span>).</div>
+                <div>5. <strong style={{ color: '#ffffff' }}>Investigar y buscar:</strong> Rastrear patrones, dependencias y arquitectura en todo el proyecto.</div>
+              </div>
+              <div style={{ color: '#71717a', fontSize: '11px', marginTop: '10px' }}>✻ Baked for 1s</div>
             </div>
           </section>
 
@@ -458,6 +559,73 @@ export default function ClaudeFreePage() {
               </div>
             </section>
           </div>
+
+          {/* Complete Technical Reference: Architecture, Env Vars & Security */}
+          <section className="axoff-card">
+            <div>
+              <p className="axoff-eyebrow" style={{ marginBottom: '6px' }}>COMPLETE TECHNICAL DOCUMENTATION</p>
+              <h2 className="axoff-section-title">Environment Variables, Architecture &amp; Security</h2>
+              <p className="axoff-subcard-text">
+                All configuration is stored locally in <code style={{ fontFamily: 'monospace', color: '#ffffff' }}>~/.glynne-claude-free/.env</code>{' '}
+                with <code style={{ fontFamily: 'monospace', color: '#ffffff' }}>0600</code> permissions on macOS/Linux.
+                No root CA certificates, no DNS hijacking, and zero external telemetry.
+              </p>
+            </div>
+
+            <div style={{ overflowX: 'auto' }}>
+              <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '13px' }}>
+                <thead>
+                  <tr style={{ borderBottom: '1px solid rgba(255,255,255,0.16)', textAlign: 'left', color: '#a1a1aa' }}>
+                    <th style={{ padding: '10px 12px' }}>Variable</th>
+                    <th style={{ padding: '10px 12px' }}>Default</th>
+                    <th style={{ padding: '10px 12px' }}>Purpose</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {ENV_VARS.map((ev) => (
+                    <tr key={ev.key} style={{ borderBottom: '1px solid rgba(255,255,255,0.08)' }}>
+                      <td style={{ padding: '11px 12px', fontFamily: 'monospace', color: '#38bdf8', fontSize: '12px' }}>{ev.key}</td>
+                      <td style={{ padding: '11px 12px', fontFamily: 'monospace', color: '#a1a1aa', fontSize: '12px' }}>{ev.defaultVal}</td>
+                      <td style={{ padding: '11px 12px', color: '#d4d4d8' }}>{ev.desc}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+
+            <div className="axoff-grid-3" style={{ marginTop: '8px' }}>
+              <div className="axoff-subcard">
+                <div className="axoff-subcard-head">
+                  <FiShield size={16} />
+                  <span>Zero MITM Architecture</span>
+                </div>
+                <p className="axoff-subcard-text">
+                  Uses official <code style={{ fontFamily: 'monospace', color: '#ffffff' }}>ANTHROPIC_BASE_URL</code> routing
+                  instead of installing root CA certificates or modifying <code style={{ fontFamily: 'monospace', color: '#ffffff' }}>/etc/hosts</code>.
+                </p>
+              </div>
+              <div className="axoff-subcard">
+                <div className="axoff-subcard-head">
+                  <FiTerminal size={16} />
+                  <span>Dual API Endpoints</span>
+                </div>
+                <p className="axoff-subcard-text">
+                  Exposes both <code style={{ fontFamily: 'monospace', color: '#ffffff' }}>/v1/messages</code> (Claude Code)
+                  and <code style={{ fontFamily: 'monospace', color: '#ffffff' }}>/v1/chat/completions</code> (Cursor, Cline, Codex) simultaneously.
+                </p>
+              </div>
+              <div className="axoff-subcard">
+                <div className="axoff-subcard-head">
+                  <FiPackage size={16} />
+                  <span>Clean Onboarding &amp; Reset</span>
+                </div>
+                <p className="axoff-subcard-text">
+                  Sets <code style={{ fontFamily: 'monospace', color: '#ffffff' }}>hasCompletedOnboarding</code> automatically
+                  and lets you wipe all keys anytime with <code style={{ fontFamily: 'monospace', color: '#ffffff' }}>glynne-claude-free reset -y</code>.
+                </p>
+              </div>
+            </div>
+          </section>
         </main>
 
         <Footer />

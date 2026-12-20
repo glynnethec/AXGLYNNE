@@ -11,6 +11,7 @@ interface LinPromptSectionProps {
   customDescription?: string;
   primaryButtonText?: string;
   primaryButtonUrl?: string;
+  topLogo?: React.ReactNode;
   lang?: 'es' | 'en';
 }
 
@@ -42,6 +43,7 @@ const LIN_PROMPT_TEXT = {
 export default function LinPromptSection({
   customTitle,
   customDescription,
+  topLogo,
   lang = 'en'
 }: LinPromptSectionProps = {}) {
   const t = LIN_PROMPT_TEXT[lang];
@@ -351,6 +353,12 @@ export default function LinPromptSection({
         zIndex: 5,
         boxSizing: 'border-box'
       }}>
+        {topLogo && (
+          <div style={{ marginBottom: '20px', display: 'flex', justifyContent: 'center' }}>
+            {topLogo}
+          </div>
+        )}
+
         {/* Tag matching Hero and other Home sections */}
         <div className="prompt-tag-badge" style={{
           display: 'flex',

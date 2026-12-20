@@ -131,6 +131,39 @@ export default function AssemblyDashboard() {
       details: 'Auto-installs optimal <=30% local model with Markdown graph memory, Code Mode sandbox, and clean uninstall.',
       metrics: { latency: '100% Local', security: 'Air-Gapped', status: 'Operational' },
       icon: <FiTerminal size={14} />
+    },
+    {
+      num: '006',
+      name: 'claude-free',
+      shortTitle: 'Claude Free CLI',
+      label: 'GLYNNE Claude Free · Free Claude Code Gateway',
+      tag: 'One-Command Claude Code · Gemini 3.5, Nemotron 3.5 & Kimi',
+      category: 'engines',
+      badge: 'FREE CLI',
+      desc: 'Run Claude Code CLI 100% free and open source using Google Gemini 3.5, NVIDIA Nemotron 3.5, and OpenRouter with automatic failover.',
+      model: 'glynne-claude-free',
+      details: 'Dual Anthropic/OpenAI local gateway with thought_signature bridge, token compression, and real-time monitor.',
+      metrics: { latency: 'Zero MITM', security: 'Local Proxy', status: 'Operational' },
+      icon: (
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 120 90"
+          width={18}
+          height={14}
+          shapeRendering="crispEdges"
+          aria-label="Claude Code Logo"
+        >
+          <rect x="20" y="10" width="80" height="50" fill="#CE7A58" />
+          <rect x="5" y="35" width="15" height="15" fill="#CE7A58" />
+          <rect x="100" y="35" width="15" height="15" fill="#CE7A58" />
+          <rect x="27" y="60" width="7" height="15" fill="#CE7A58" />
+          <rect x="40" y="60" width="7" height="15" fill="#CE7A58" />
+          <rect x="73" y="60" width="7" height="15" fill="#CE7A58" />
+          <rect x="86" y="60" width="7" height="15" fill="#CE7A58" />
+          <rect x="32" y="22" width="8" height="14" fill="#000000" />
+          <rect x="80" y="22" width="8" height="14" fill="#000000" />
+        </svg>
+      )
     }
   ];
 
