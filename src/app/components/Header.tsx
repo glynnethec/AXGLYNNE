@@ -123,7 +123,26 @@ const NAV_CATEGORIES: NavCategory[] = [
         label: 'glynne-claude-free · Free Claude Code',
         badge: 'PYPI CLI',
         desc: 'Run Claude Code CLI 100% free using Google Gemini 3.5, NVIDIA Nemotron 3.5, Kimi K3.1, and OpenRouter with automatic failover.',
-        icon: <FaBolt size={14} />
+        icon: (
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 120 90"
+            width={16}
+            height={12}
+            shapeRendering="crispEdges"
+            aria-label="Claude Code Logo"
+          >
+            <rect x="20" y="10" width="80" height="50" fill="#CE7A58" />
+            <rect x="5" y="35" width="15" height="15" fill="#CE7A58" />
+            <rect x="100" y="35" width="15" height="15" fill="#CE7A58" />
+            <rect x="27" y="60" width="7" height="15" fill="#CE7A58" />
+            <rect x="40" y="60" width="7" height="15" fill="#CE7A58" />
+            <rect x="73" y="60" width="7" height="15" fill="#CE7A58" />
+            <rect x="86" y="60" width="7" height="15" fill="#CE7A58" />
+            <rect x="32" y="22" width="8" height="14" fill="#000000" />
+            <rect x="80" y="22" width="8" height="14" fill="#000000" />
+          </svg>
+        )
       }
     ]
   },
