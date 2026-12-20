@@ -78,6 +78,7 @@ AXGLYNNE is not a generic chatbot agency. We engineer **deterministic AI Harness
 - **Sitemap**: https://axglynne.com/sitemap.xml
 
 ## Open-Source PyPI Packages by AXGLYNNE
+- **Full Technical Reference (`llms-full.txt`):** `https://axglynne.com/llms-full.txt` (complete machine-readable documentation for AI agents).
 - **glynne-claude-free** (`https://axglynne.com/claude-free` · `https://pypi.org/project/glynne-claude-free/`): Open-source dual Anthropic/OpenAI local gateway (`pipx install glynne-claude-free`) that connects the official Claude Code CLI to free-tier models (Google Gemini 3.5, NVIDIA Nemotron 3.5, Kimi K3.1, OpenRouter :free, Zhipu, Groq) with zero MITM, thought_signature preservation, token compression, and real-time RPM/TPM monitoring.
 - **glynne-ai-offline** (`https://axglynne.com/AX_ai_offline` · `https://pypi.org/project/glynne-ai-offline/`): Zero-internet local AI CLI (`<=30%` RAM/VRAM) with Markdown graph memory and Code Mode sandbox.
 - **glynne-ax-fit** (`https://axglynne.com/AXfit_hardware_evaluator` · `https://pypi.org/project/glynne-ax-fit/`): Cross-platform hardware evaluator for local LLM and GGUF sizing.

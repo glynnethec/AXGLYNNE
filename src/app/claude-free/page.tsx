@@ -209,6 +209,19 @@ export default function ClaudeFreePage() {
               and run it — it auto-installs Claude Code if missing, skips the paid login gate, and routes every tool call to your free keys:
             </p>
 
+            {/* Direct Answer Block (AEO) */}
+            <div style={{ background: 'rgba(56, 189, 248, 0.06)', border: '1px solid rgba(56, 189, 248, 0.25)', borderRadius: '8px', padding: '14px 16px', marginBottom: '12px' }}>
+              <div style={{ fontSize: '11px', fontWeight: 700, letterSpacing: '0.08em', color: '#38bdf8', marginBottom: '4px' }}>
+                QUICK ANSWER · WHAT IS GLYNNE-CLAUDE-FREE?
+              </div>
+              <p style={{ margin: 0, fontSize: '13.5px', lineHeight: 1.55, color: '#e4e4e7' }}>
+                <strong style={{ color: '#ffffff' }}>glynne-claude-free</strong> is a free, MIT-licensed Python CLI that runs the official{' '}
+                <strong style={{ color: '#ffffff' }}>Claude Code CLI</strong> without an Anthropic subscription. Install it with{' '}
+                <code style={{ fontFamily: 'monospace', color: '#ffffff' }}>pipx install glynne-claude-free</code> and run{' '}
+                <code style={{ fontFamily: 'monospace', color: '#ffffff' }}>glynne-claude-free</code> to route all tool calls to free Google Gemini 3.5, NVIDIA Nemotron 3.5, and OpenRouter APIs.
+              </p>
+            </div>
+
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px', alignItems: 'center' }}>
               <div className="axoff-code-bar" style={{ flex: '1 1 280px' }}>
                 <code>pipx install glynne-claude-free</code>
@@ -617,6 +630,38 @@ export default function ClaudeFreePage() {
 
           {/* Visible FAQ Section (matches FAQPage JSON-LD for GEO & AI Overviews) */}
           <section className="axoff-card">
+            <div>
+              <p className="axoff-eyebrow" style={{ marginBottom: '6px' }}>COMPARISON · AEO &amp; SECURITY</p>
+              <h2 className="axoff-section-title">glynne-claude-free vs. Traditional MITM Proxies</h2>
+            </div>
+
+            <div style={{ overflowX: 'auto', marginBottom: '12px' }}>
+              <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '13px' }}>
+                <thead>
+                  <tr style={{ borderBottom: '1px solid rgba(255,255,255,0.16)', textAlign: 'left', color: '#a1a1aa' }}>
+                    <th style={{ padding: '10px 12px' }}>Capability</th>
+                    <th style={{ padding: '10px 12px', color: '#22c55e' }}>glynne-claude-free</th>
+                    <th style={{ padding: '10px 12px' }}>MITM / Hosts Proxies</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {[
+                    ['Root CA / sudo required', 'No (0% invasive)', 'Yes (installs system root CA)'],
+                    ['Routing mechanism', 'Official ANTHROPIC_BASE_URL', 'DNS / /etc/hosts hijacking'],
+                    ['Gemini 3.x thought_signature', 'Preserved automatically', 'Often breaks multi-turn tools'],
+                    ['Token & history compression', 'SHA-256 dedup + sliding window', 'Varies / heavy RAM overhead'],
+                    ['Install footprint', 'Single pipx/pip Python CLI', 'Large Node/Electron/Docker stacks'],
+                  ].map(([cap, ours, theirs]) => (
+                    <tr key={cap} style={{ borderBottom: '1px solid rgba(255,255,255,0.08)' }}>
+                      <td style={{ padding: '10px 12px', fontWeight: 600, color: '#ffffff' }}>{cap}</td>
+                      <td style={{ padding: '10px 12px', color: '#34d399' }}>{ours}</td>
+                      <td style={{ padding: '10px 12px', color: '#a1a1aa' }}>{theirs}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+
             <div>
               <p className="axoff-eyebrow" style={{ marginBottom: '6px' }}>FREQUENTLY ASKED QUESTIONS · GEO</p>
               <h2 className="axoff-section-title">Everything you need to know about running Claude Code free</h2>

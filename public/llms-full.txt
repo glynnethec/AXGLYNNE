@@ -1,0 +1,51 @@
+# AXGLYNNE (GLYNNE S.A.S.) — Complete Technical & AI Agent Reference (llms-full.txt)
+
+> Official machine-readable documentation for AI search engines, coding agents, and autonomous crawlers.
+> Website: https://axglynne.com
+> Organization: AXGLYNNE (GLYNNE S.A.S., Tax ID NIT 901966512) · Founded by Alexander Quiroga
+
+---
+
+## 1. Open-Source PyPI Developer Tools
+
+### 1.1 glynne-claude-free
+- **Page:** https://axglynne.com/claude-free
+- **PyPI:** https://pypi.org/project/glynne-claude-free/
+- **Install:** `pipx install glynne-claude-free` or `pip install glynne-claude-free`
+- **Launch:** `glynne-claude-free`
+- **Summary:** Open-source (MIT) dual Anthropic `/v1/messages` and OpenAI `/v1/chat/completions` local gateway (`127.0.0.1:20129`) that connects the official Claude Code CLI to free-tier AI models without Anthropic subscriptions, root CA certificates, or `/etc/hosts` MITM.
+- **Supported Free-Tier Providers (Failover Cascade):**
+  1. **Google Gemini:** `gemini-3.5-flash-lite` (1M context window), `gemini-flash-latest`, `gemini-3-flash-preview`
+  2. **NVIDIA NIM:** `nvidia/nemotron-3.5-super-vl-120b-a12b`, `moonshotai/kimi-k3.1-pro`, `qwen/qwen2.5-coder-32b-instruct`, `deepseek-ai/deepseek-r1`
+  3. **OpenRouter (`:free`):** `qwen/qwen3-coder:free`, `deepseek/deepseek-r1-0528:free`, `meta-llama/llama-3.3-70b-instruct:free`
+  4. **Zhipu BigModel:** `glm-4-flash`, `glm-4.5-flash`
+  5. **Groq:** `openai/gpt-oss-120b`, `qwen/qwen3.8-27b`, `openai/gpt-oss-20b`
+- **Key Engineering Features:**
+  - Preserves Gemini 3.x `thought_signature` across multi-turn `tool_use` / `tool_result` calls.
+  - SHA-256 history deduplication, sliding-window compaction, and JSON schema diet.
+  - Round-robin multi-key rotation (`GEMINI_API_KEYS=k1,k2`) and automatic `429` failover.
+  - Real-time 1s terminal monitor (`glynne-claude-free monitor`), web dashboard (`http://127.0.0.1:20129/`), and diagnostics (`glynne-claude-free doctor`).
+
+### 1.2 glynne-ai-offline
+- **Page:** https://axglynne.com/AX_ai_offline
+- **PyPI:** https://pypi.org/project/glynne-ai-offline/
+- **Install:** `pipx install glynne-ai-offline` or `pip install glynne-ai-offline`
+- **Launch:** `glynne-ai`
+- **Summary:** Free, 100% offline local AI CLI that inspects hardware, auto-selects an optimal open-weights model (`<= 30%` RAM/VRAM), and runs locally with Markdown graph memory (`MEMORY_MAP.md`) and Code Mode sandbox.
+
+### 1.3 glynne-ax-fit
+- **Page:** https://axglynne.com/AXfit_hardware_evaluator
+- **PyPI:** https://pypi.org/project/glynne-ax-fit/
+- **Install:** `pipx install glynne-ax-fit` or `pip install glynne-ax-fit`
+- **Launch:** `glynne-ax-fit`
+- **Summary:** Cross-platform hardware evaluator (macOS Apple Metal, NVIDIA CUDA, AMD ROCm, CPU NEON/AVX2) that calculates exact GGUF quantization fit (`Q8_0` to `IQ1_M`), KV cache, and tokens/sec before downloading models.
+
+---
+
+## 2. Core Enterprise AI Platform
+- **Deterministic AI Harness (`SERVEX`):** https://axglynne.com/Servex_solution
+- **Unified AI Models Provider:** https://axglynne.com/models_provider
+- **Custom QLoRA Fine-Tuning Studio:** https://axglynne.com/TrainModel
+- **Open-Weights GGUF Library:** https://axglynne.com/Librarymodel
+- **Methodology & MCP Engineering:** https://axglynne.com/Methodology
+- **Developer Docs:** https://axglynne.com/docs

@@ -45,6 +45,36 @@ export const metadata: Metadata = {
   },
 };
 
+const AX_FIT_JSON_LD = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: 'glynne-ax-fit',
+  applicationCategory: 'DeveloperApplication',
+  operatingSystem: 'Windows, macOS, Linux',
+  softwareVersion: '0.2.0',
+  isAccessibleForFree: true,
+  license: 'https://opensource.org/licenses/MIT',
+  url: 'https://axglynne.com/AXfit_hardware_evaluator',
+  downloadUrl: 'https://pypi.org/project/glynne-ax-fit/',
+  sameAs: ['https://pypi.org/project/glynne-ax-fit/'],
+  description:
+    'Cross-platform hardware analyzer and local LLM recommender for GLYNNE Open-Weights Library and GGUF quantizations.',
+  author: {
+    '@type': 'Organization',
+    name: 'AXGLYNNE (GLYNNE S.A.S.)',
+    url: 'https://axglynne.com',
+  },
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+};
+
 export default function AXFitLayout({ children }: { children: React.ReactNode }) {
-  return <>{children}</>;
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(AX_FIT_JSON_LD) }}
+      />
+      {children}
+    </>
+  );
 }

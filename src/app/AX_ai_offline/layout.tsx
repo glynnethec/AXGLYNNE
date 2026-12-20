@@ -45,6 +45,36 @@ export const metadata: Metadata = {
   },
 };
 
+const AI_OFFLINE_JSON_LD = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: 'glynne-ai-offline',
+  applicationCategory: 'DeveloperApplication',
+  operatingSystem: 'Windows, macOS, Linux',
+  softwareVersion: '0.1.0',
+  isAccessibleForFree: true,
+  license: 'https://opensource.org/licenses/MIT',
+  url: 'https://axglynne.com/AX_ai_offline',
+  downloadUrl: 'https://pypi.org/project/glynne-ai-offline/',
+  sameAs: ['https://pypi.org/project/glynne-ai-offline/'],
+  description:
+    'Free zero-internet local AI CLI (<=30% RAM/VRAM) with Markdown graph memory, Code Mode sandbox, and native device tools.',
+  author: {
+    '@type': 'Organization',
+    name: 'AXGLYNNE (GLYNNE S.A.S.)',
+    url: 'https://axglynne.com',
+  },
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+};
+
 export default function AXAiOfflineLayout({ children }: { children: React.ReactNode }) {
-  return <>{children}</>;
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(AI_OFFLINE_JSON_LD) }}
+      />
+      {children}
+    </>
+  );
 }
