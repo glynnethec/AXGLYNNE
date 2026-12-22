@@ -210,7 +210,7 @@ export default function HomeNvidiaInfraSection() {
             letterSpacing: '-0.02em',
             color: textColor
           }}>
-            Direct AI Compute: API Inference and Fine-Tuning on NVIDIA Hardware
+            AI Orchestration Engineered for Certified NVIDIA Compute Providers
           </h2>
 
           {/* Subtitle / Narrative */}
@@ -222,12 +222,11 @@ export default function HomeNvidiaInfraSection() {
             fontWeight: 300,
             maxWidth: '860px'
           }}>
-            At GLYNNE, we don't rely on slow intermediaries or generic layers. Both real-time requests to our
+            At GLYNNE, we engineer and manage the software layer that gets the most out of top-tier compute providers. Both real-time requests to our
             <strong style={{ color: textColor, fontWeight: 500 }}> model APIs </strong>
             and enterprise
             <strong style={{ color: textColor, fontWeight: 500 }}> custom Fine-Tuning workflows </strong>
-            are orchestrated on dedicated <strong style={{ color: textColor, fontWeight: 600 }}>NVIDIA H100 SXM5</strong> bare-metal &amp; private-cloud clusters,
-            delivering minimal latency, predictable throughput, and secure data isolation.
+            are provisioned and orchestrated through certified <strong style={{ color: textColor, fontWeight: 600 }}>NVIDIA H100 SXM5</strong> cloud &amp; bare-metal compute providers—giving your company minimal latency, predictable throughput, and secure data isolation without managing physical hardware.
           </p>
         </div>
 

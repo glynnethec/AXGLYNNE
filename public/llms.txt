@@ -60,7 +60,7 @@ AXGLYNNE is not a generic chatbot agency. We engineer **deterministic AI Harness
 - **Developer Documentation & Quickstart**: https://axglynne.com/docs — API reference, MCP integration guides, and developer quickstarts.
 
 ## 5. Leadership & Research Direction
-**Alexander Quiroga** is the CEO, Software Architect, and Lead AI Engineering Researcher at AXGLYNNE. With over 9 years of international experience leading technological architecture in corporate and scientific environments, his research focuses on LLM fine-tuning, MCP agent protocols, and deep integration of AI models.
+**Alexander Quiroga** is the CEO and Lead AI Architect at AXGLYNNE, specializing in deterministic AI Harness systems, LLM fine-tuning, MCP agent protocols, and mission-critical enterprise AI architecture.
 - **CEO Profile**: https://axglynne.com/CEO_GLYNNE
 - **LinkedIn**: https://www.linkedin.com/in/alexander-quiroga-a992452b4/
 

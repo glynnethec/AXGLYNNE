@@ -185,7 +185,7 @@ export const StudioTimelineEndScene: React.FC = () => {
                     lineHeight: 1.5,
                   }}
                 >
-                  Founded by Alexander Quiroga with over 9 years of international
+                  Founded by Alexander Quiroga, specializing in high-impact AI architecture and
                   software architecture experience.
                 </div>
                 <div
