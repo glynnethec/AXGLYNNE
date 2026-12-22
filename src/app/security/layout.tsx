@@ -14,12 +14,12 @@ export const metadata: Metadata = {
     'Private Model Deployment Security'
   ],
   alternates: {
-    canonical: 'https://axglynne.com/Segurity',
+    canonical: 'https://axglynne.com/security',
   },
   openGraph: {
     title: 'Enterprise AI Security & Cryptographic Isolation | AXGLYNNE (GLYNNE S.A.S.)',
     description: 'Zero data retention, deterministic access control, full traceability, and air-gapped infrastructure for corporate AI deployments.',
-    url: 'https://axglynne.com/Segurity',
+    url: 'https://axglynne.com/security',
     siteName: 'AXGLYNNE',
     locale: 'en_US',
     type: 'website',
@@ -50,7 +50,7 @@ export default function SegurityLayout({ children }: { children: React.ReactNode
     "@type": "WebPage",
     "name": "AXGLYNNE Enterprise AI Security & Data Sovereignty Architecture",
     "description": "Comprehensive security architecture by AXGLYNNE (GLYNNE S.A.S.) guaranteeing cryptographic isolation, zero external training retention, role-based access control, and deterministic auditability.",
-    "url": "https://axglynne.com/Segurity",
+    "url": "https://axglynne.com/security",
     "publisher": {
       "@type": "Organization",
       "@id": "https://axglynne.com/#organization",

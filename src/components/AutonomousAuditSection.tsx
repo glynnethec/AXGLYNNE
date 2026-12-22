@@ -143,7 +143,7 @@ export default function AutonomousAuditSection() {
             <div className="mobile-btn-container" style={{ display: 'flex', gap: '16px', marginTop: '32px', flexWrap: 'wrap', justifyContent: 'flex-start' }}>
               <button 
                 className="responsive-btn"
-                onClick={() => router.push('/ia_vailable')}
+                onClick={() => router.push('/ai-available')}
                 style={{
                   padding: '14px 28px',
                   borderRadius: '999px',

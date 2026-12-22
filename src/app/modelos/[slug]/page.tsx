@@ -117,7 +117,7 @@ export default async function ModelDetailPage({ params }: PageProps) {
           color: '#111111'
         }}>
           <Link
-            href="/ia_vailable"
+            href="/ai-available"
             style={{
               display: 'inline-flex',
               alignItems: 'center',

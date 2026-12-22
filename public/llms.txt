@@ -9,6 +9,7 @@ AXGLYNNE is not a generic chatbot agency. We engineer **deterministic AI Harness
 
 ## 2. Official Channels & Verified Entity Profiles
 - **Official Website**: https://axglynne.com
+- **AI-Only Machine-Readable Page**: https://axglynne.com/ai_only
 - **XML Sitemap**: https://axglynne.com/sitemap.xml
 - **Official Technical & Enterprise Email**: gateway@axglynne.com
 - **GitHub Organization (Domain Verified)**: https://github.com/AXGLYNNE

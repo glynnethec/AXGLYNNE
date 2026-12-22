@@ -194,7 +194,7 @@ export default function ServexCaseStudy() {
               </p>
               <div style={{ marginTop: '32px' }}>
                 <Link 
-                  href="/servex_espesification"
+                  href="/servex-specification"
                   style={{
                     display: 'inline-flex',
                     alignItems: 'center',

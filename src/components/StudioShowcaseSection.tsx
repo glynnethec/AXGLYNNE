@@ -45,7 +45,7 @@ const SLIDES: SlideData[] = [
     title: 'Not every problem requires the largest model. Every team needs fast, sovereign access.',
     desc: 'Our vision is to scale enterprise profitability by bringing frontier AI infrastructure directly to developers and organizations. Compare real-time benchmarks across Llama 3.3, DeepSeek R1, Qwen 2.5, and AX 5.2, or download quantized .GGUF weights to run models locally and on air-gapped servers.',
     badge: '02 // OUR PLATFORM & CATALOG',
-    primaryCta: { label: 'Explore Model Directory', href: '/ia_vailable' },
+    primaryCta: { label: 'Explore Model Directory', href: '/ai-available' },
     secondaryCta: { label: 'Open-Weights Library •', href: '/Librarymodel' },
     cadLabel: 'NEURAL_FP8 // TENSOR',
     cadMetric: 'STREAM INFERENCE // ID: 94102',
@@ -58,7 +58,7 @@ const SLIDES: SlideData[] = [
     desc: 'Our mission is to eliminate technical friction and closed-vendor lock-in. We orchestrate inference and QLoRA fine-tuning on dedicated NVIDIA H100 SXM5 bare-metal and private-cloud clusters, alongside zero-trust MCP agent pipelines, so your enterprise can transform manual workflows into intelligent systems while retaining 100% data sovereignty.',
     badge: '03 // OUR MISSION & GOVERNANCE',
     primaryCta: { label: 'Enterprise Solutions', href: '/Servex_solution' },
-    secondaryCta: { label: 'Security & Governance •', href: '/Segurity' },
+    secondaryCta: { label: 'Security & Governance •', href: '/security' },
     cadLabel: 'VAULT_SXM // SECURE',
     cadMetric: 'CRYPTOGRAPHIC ENCLAVE // ID: 77204',
     cadCurve: 'TOTAL ISOLATION 100%'
@@ -268,7 +268,7 @@ export default function StudioShowcaseSection() {
               <nav style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
                 {[
                   { label: 'QLoRA Fine-Tuning Studio', href: '/TrainModel' },
-                  { label: 'AI Models & Benchmarks', href: '/ia_vailable' },
+                  { label: 'AI Models & Benchmarks', href: '/ai-available' },
                   { label: 'Enterprise Case (SERVEX)', href: '/Servex_solution' },
                   { label: 'Models Provider & Sub-APIs', href: '/models_provider' },
                   { label: 'Open-Weights GGUF Library', href: '/Librarymodel' },

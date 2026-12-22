@@ -27,7 +27,7 @@ const STATIC_CARDS = [
     id: 4,
     title: "Zero-Trust Security Architecture",
     description: "Inspect our cryptographic isolation, zero-data-retention protocols, and deterministic governance.",
-    path: "/Segurity"
+    path: "/security"
   }
 ];
 

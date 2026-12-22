@@ -106,7 +106,7 @@ export default function HomeThirdAuditSection() {
 
             <div style={{ display: 'flex', gap: '24px', marginTop: '24px', flexWrap: 'wrap', justifyContent: 'flex-start', alignItems: 'center' }}>
               <Link
-                href="/Segurity"
+                href="/security"
                 style={{
                   display: 'inline-flex',
                   alignItems: 'center',

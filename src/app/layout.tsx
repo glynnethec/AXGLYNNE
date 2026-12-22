@@ -224,7 +224,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             "@type": "ListItem",
             "position": 2,
             "name": "AI Models Directory & Inference Benchmarks (Llama, Qwen, DeepSeek, AX 5.2)",
-            "url": "https://axglynne.com/ia_vailable"
+            "url": "https://axglynne.com/ai-available"
           },
           {
             "@type": "ListItem",

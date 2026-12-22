@@ -142,7 +142,7 @@ export default function JigsawShowcaseSection() {
           {/* Right Navigation Links */}
           <nav style={{ display: 'flex', alignItems: 'center', gap: 'clamp(18px, 2.5vw, 32px)' }}>
             {[
-              { label: 'Base Models', href: '/ia_vailable' },
+              { label: 'Base Models', href: '/ai-available' },
               { label: 'NVIDIA Acceleration', href: '#nvidia-infrastructure' },
               { label: 'Control Panel', href: '/Create_you_GLYNNE_model' }
             ].map((link, i) => (

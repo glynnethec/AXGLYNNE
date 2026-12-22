@@ -318,7 +318,7 @@ export default function TrainModelHeroSection() {
               </button>
 
               <button
-                onClick={() => router.push('/ia_vailable')}
+                onClick={() => router.push('/ai-available')}
                 style={{
                   flex: 1,
                   padding: '16px 20px',

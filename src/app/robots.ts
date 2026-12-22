@@ -13,7 +13,7 @@ export default function robots(): MetadataRoute.Robots {
     rules: [
       {
         userAgent: '*',
-        allow: ['/', '/claude-free', '/AX_ai_offline', '/AXfit_hardware_evaluator', '/llms.txt', '/llms-full.txt'],
+        allow: ['/', '/ai_only', '/claude-free', '/AX_ai_offline', '/AXfit_hardware_evaluator', '/llms.txt', '/llms-full.txt'],
         disallow: DISALLOWED_PATHS,
       },
       // Explicit GEO allow-list for Generative AI & Search Crawlers
@@ -28,7 +28,7 @@ export default function robots(): MetadataRoute.Robots {
           'Google-Extended',
           'Applebot-Extended',
         ],
-        allow: ['/', '/claude-free', '/AX_ai_offline', '/AXfit_hardware_evaluator', '/docs', '/llms.txt', '/llms-full.txt'],
+        allow: ['/', '/ai_only', '/claude-free', '/AX_ai_offline', '/AXfit_hardware_evaluator', '/docs', '/llms.txt', '/llms-full.txt'],
         disallow: DISALLOWED_PATHS,
       },
     ],

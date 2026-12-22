@@ -365,7 +365,7 @@ export default function HomeNvidiaInfraSection() {
               </Link>
 
               <Link
-                href="/ia_vailable"
+                href="/ai-available"
                 style={{
                   display: 'inline-flex',
                   alignItems: 'center',
@@ -550,7 +550,7 @@ export default function HomeNvidiaInfraSection() {
             <div style={{ fontSize: '20px', fontWeight: 600, color: textColor, marginTop: '4px' }}>&lt; 15ms / tok</div>
             <div style={{ fontSize: '11px', color: subtextColor, marginTop: '4px', lineHeight: 1.45 }}>
               Llama-3.1-8B-Instruct (FP8), 512-tok prompt, concurrency=1 on provisioned H100 SXM5.{' '}
-              <Link href="/ia_vailable" style={{ color: textColor, textDecoration: 'underline' }}>Benchmarks →</Link>
+              <Link href="/ai-available" style={{ color: textColor, textDecoration: 'underline' }}>Benchmarks →</Link>
             </div>
           </div>
         </div>

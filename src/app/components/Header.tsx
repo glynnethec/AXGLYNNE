@@ -91,7 +91,7 @@ const NAV_CATEGORIES: NavCategory[] = [
         requiresAuth: true
       },
       {
-        href: '/ia_vailable',
+        href: '/ai-available',
         label: 'Model Catalog & Benchmarks',
         badge: 'PERFORMANCE MATRIX',
         desc: 'Benchmark latency, throughput, context windows, and VRAM footprints side by side to pick the exact engine for your workload.',

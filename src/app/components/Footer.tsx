@@ -109,7 +109,7 @@ export default function Footer() {
         <div className="footer-links-col">
           <h4 className="footer-title">Platform & Tools</h4>
           <Link href="/TrainModel" className="footer-link">QLoRA Fine-Tuning Studio</Link>
-          <Link href="/ia_vailable" className="footer-link">AI Models & Benchmarks</Link>
+          <Link href="/ai-available" className="footer-link">AI Models & Benchmarks</Link>
           <Link href="/Servex_solution" className="footer-link">Enterprise AI (SERVEX)</Link>
           <Link href="/models_provider" className="footer-link">Models Provider & Sub-APIs</Link>
           <Link href="/Librarymodel" className="footer-link">Open-Weights Library</Link>
@@ -122,7 +122,7 @@ export default function Footer() {
           <h4 className="footer-title">Company & Engineering</h4>
           <Link href="/Methodology" className="footer-link">AI Research Methodology</Link>
           <Link href="/docs" className="footer-link">Developer Documentation</Link>
-          <Link href="/Segurity" className="footer-link">Enterprise Security</Link>
+          <Link href="/security" className="footer-link">Enterprise Security</Link>
           <Link href="/About" className="footer-link">About AXGLYNNE</Link>
           <Link href="/CEO_GLYNNE" className="footer-link">CEO & Founder</Link>
           <Link href="/contact" className="footer-link">Contact Engineering</Link>

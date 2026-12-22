@@ -30,9 +30,9 @@ const INTERNAL_ROUTES = new Set([
   '/Methodology',
   '/Industries',
   '/About',
-  '/Segurity',
+  '/security',
   '/docs',
-  '/ia_vailable',
+  '/ai-available',
   '/contact',
 ]);
 

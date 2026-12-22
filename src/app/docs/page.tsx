@@ -84,7 +84,7 @@ Content-Type: application/json`,
     steps: [
       {
         title: 'Model Selection & Routing',
-        body: 'Compare latency, context window, and reasoning capabilities in /ia_vailable before binding a model ID to your Sub-API integration.',
+        body: 'Compare latency, context window, and reasoning capabilities in /ai-available before binding a model ID to your Sub-API integration.',
       },
       {
         title: 'Streaming Responses',

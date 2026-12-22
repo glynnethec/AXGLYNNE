@@ -21,12 +21,12 @@ export const metadata: Metadata = {
     'AXGLYNNE AI Directory'
   ],
   alternates: {
-    canonical: 'https://axglynne.com/ia_vailable',
+    canonical: 'https://axglynne.com/ai-available',
   },
   openGraph: {
     title: 'AI Models Directory & Benchmarks | AXGLYNNE',
     description: 'Structured catalog of language, vision, voice, and accelerated inference systems with benchmark comparisons.',
-    url: 'https://axglynne.com/ia_vailable',
+    url: 'https://axglynne.com/ai-available',
     siteName: 'AXGLYNNE',
     locale: 'en_US',
     type: 'website',
@@ -53,9 +53,9 @@ export default function IaAvailableLayout({ children }: { children: React.ReactN
     "@graph": [
       {
         "@type": "DataCatalog",
-        "@id": "https://axglynne.com/ia_vailable#catalog",
+        "@id": "https://axglynne.com/ai-available#catalog",
         "name": "AXGLYNNE AI Models Directory & Inference Benchmarks",
-        "url": "https://axglynne.com/ia_vailable",
+        "url": "https://axglynne.com/ai-available",
         "description": "Structured directory and technical benchmark catalog of open-weights and frontier Artificial Intelligence models (Llama 3.3 70B, DeepSeek R1, Qwen 2.5, Phi 3.5, AX 5.2, Whisper Large V3 Turbo) deployed on AXGLYNNE infrastructure.",
         "provider": {
           "@type": "Organization",
@@ -86,7 +86,7 @@ export default function IaAvailableLayout({ children }: { children: React.ReactN
             "@type": "ListItem",
             "position": 2,
             "name": "AI Models Directory & Benchmarks",
-            "item": "https://axglynne.com/ia_vailable"
+            "item": "https://axglynne.com/ai-available"
           }
         ]
       }

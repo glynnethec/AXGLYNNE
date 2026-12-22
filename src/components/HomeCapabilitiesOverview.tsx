@@ -89,7 +89,7 @@ export default function HomeCapabilitiesOverview() {
       icon: <FiBarChart2 size={15} color={textColor} />,
       title: 'Model Catalog & Benchmarks',
       desc: 'Compare open-weights reasoning, throughput, and hardware compatibility across verified enterprise benchmarks.',
-      href: '/ia_vailable',
+      href: '/ai-available',
     },
   ];
 

@@ -15,12 +15,12 @@ export const metadata: Metadata = {
     'AXGLYNNE Servex Solutions'
   ],
   alternates: {
-    canonical: 'https://axglynne.com/servex_espesification',
+    canonical: 'https://axglynne.com/servex-specification',
   },
   openGraph: {
     title: 'SERVEX Technical Specification | AXGLYNNE',
     description: 'Technical documentation of the AI ecosystem developed for SERVEX: XML matrix processing and autonomous workflow execution.',
-    url: 'https://axglynne.com/servex_espesification',
+    url: 'https://axglynne.com/servex-specification',
     siteName: 'AXGLYNNE',
     locale: 'en_US',
     type: 'article',
@@ -47,7 +47,7 @@ export default function ServexCaseStudyLayout({ children }: { children: React.Re
     "@type": "TechArticle",
     "headline": "SERVEX Technical Specification & AI Architecture",
     "description": "Detailed technical study on data processing algorithms and AI model integration for matrix catalog automation (CET Designer) at SERVEX.",
-    "url": "https://axglynne.com/servex_espesification",
+    "url": "https://axglynne.com/servex-specification",
     "author": {
       "@type": "Organization",
       "name": "AXGLYNNE",

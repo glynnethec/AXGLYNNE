@@ -617,7 +617,7 @@ export default function GridAnalyticsSection() {
           }}
         >
           <Link
-            href="/ia_vailable"
+            href="/ai-available"
             style={{
               display: 'inline-flex',
               alignItems: 'center',
