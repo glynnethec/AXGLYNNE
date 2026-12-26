@@ -33,7 +33,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { route: '/modelos', priority: 0.75, changeFrequency: 'weekly' as const },
     { route: '/integraciones', priority: 0.75, changeFrequency: 'monthly' as const },
     { route: '/caracteristicas', priority: 0.70, changeFrequency: 'monthly' as const },
-    { route: '/comparar', priority: 0.70, changeFrequency: 'monthly' as const },
     { route: '/industrias', priority: 0.70, changeFrequency: 'monthly' as const },
     { route: '/faq', priority: 0.70, changeFrequency: 'monthly' as const },
     { route: '/Support', priority: 0.65, changeFrequency: 'monthly' as const },
