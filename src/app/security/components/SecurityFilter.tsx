@@ -1,247 +1,210 @@
 'use client';
 
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useState } from 'react';
+import { FiFilter, FiUserCheck, FiKey, FiFileText, FiTerminal, FiActivity } from 'react-icons/fi';
+import { MONO_FONT, useSecurityThemeTokens } from './SecurityThemePrimitives';
+
+const LAYERS = [
+  {
+    id: '01',
+    tag: 'L1 // CONTEXT FIREWALL',
+    title: 'Context Minimization',
+    summary: 'Strips PII, internal credentials, and unrelated schemas before prompt assembly.',
+    rule: 'policy.context.scrub(payload, { allowlistOnly: true, maskSecrets: true })',
+    icon: <FiFilter size={17} />,
+  },
+  {
+    id: '02',
+    tag: 'L2 // FEDERATED IDENTITY',
+    title: 'Identity & Domain SSO',
+    summary: 'Validates collaborator domain tokens (@servex-us.com / corporate IdP) and session JWTs.',
+    rule: 'auth.sso.verify({ tenantIsolation: "strict", expireSeconds: 3600 })',
+    icon: <FiUserCheck size={17} />,
+  },
+  {
+    id: '03',
+    tag: 'L3 // LEAST PRIVILEGE',
+    title: 'System Access Scopes',
+    summary: 'Restricts which ERP endpoints, SQL tables, or XML trees a specific agent can touch.',
+    rule: 'acl.agentScope("catalog-compiler").allow(["XML.parse", "Matrix.diff"]).deny(["DB.drop"])',
+    icon: <FiKey size={17} />,
+  },
+  {
+    id: '04',
+    tag: 'L4 // POLICY ENGINE',
+    title: 'Hard-Coded Business Rules',
+    summary: 'Enforces deterministic bounds (0 negative prices, variance brackets, schema integrity).',
+    rule: 'heuristics.enforce({ allowNegativePrices: false, maxAutoDeltaPct: 8.0 })',
+    icon: <FiFileText size={17} />,
+  },
+  {
+    id: '05',
+    tag: 'L5 // TOOL SANDBOX',
+    title: 'Controlled Tool Invocation',
+    summary: 'Models emit typed JSON tool intents; deterministic software validates & executes them.',
+    rule: 'mcp.toolCall("injectXML", { requireHumanPreAudit: true, dryRunFirst: true })',
+    icon: <FiTerminal size={17} />,
+  },
+  {
+    id: '06',
+    tag: 'L6 // AUDIT LEDGER',
+    title: 'Cryptographic Traceability',
+    summary: 'Signs every execution snapshot with UTC timestamp, operator ID, and SHA-256 fingerprint.',
+    rule: 'audit.commit({ hash: "sha256", retainDiffLog: "csv+pdf", immutable: true })',
+    icon: <FiActivity size={17} />,
+  },
+];
 
 export default function SecurityFilter() {
-  const containerRef = useRef<HTMLDivElement>(null);
-  const [activeLayers, setActiveLayers] = useState({
-    center: false,
-    m1: false,
-    m2: false,
-    m3: false,
-    m4: false,
-    m5: false,
-    m6: false,
-    online: false
-  });
+  const [selectedId, setSelectedId] = useState('01');
+  const { textColor, subtextColor, borderLine, borderStrong, cardBg, surfaceElevated, terminalBg } =
+    useSecurityThemeTokens();
 
-  const modules = [
-    { id: '01', title: 'Context', desc: 'What information it can receive.' },
-    { id: '02', title: 'Identity', desc: 'Who or what agent is making the request.' },
-    { id: '03', title: 'Access', desc: 'Which systems it can access.' },
-    { id: '04', title: 'Policy', desc: 'What rules it must follow.' },
-    { id: '05', title: 'Action', desc: 'What operations it can execute.' },
-    { id: '06', title: 'Audit', desc: 'What occurred during the operation.' },
-  ];
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const [entry] = entries;
-        if (entry.isIntersecting) {
-          setTimeout(() => setActiveLayers(prev => ({ ...prev, center: true })), 300);
-          setTimeout(() => setActiveLayers(prev => ({ ...prev, m1: true, m2: true, m3: true, m4: true, m5: true, m6: true })), 1000);
-          setTimeout(() => setActiveLayers(prev => ({ ...prev, online: true })), 1700);
-        }
-      },
-      { threshold: 0.3 }
-    );
-
-    const currentContainer = containerRef.current;
-    if (currentContainer) {
-      observer.observe(currentContainer);
-    }
-
-    return () => {
-      if (currentContainer) observer.unobserve(currentContainer);
-    };
-  }, []);
+  const activeLayer = LAYERS.find((l) => l.id === selectedId) ?? LAYERS[0];
 
   return (
-    <section ref={containerRef} style={{
-      width: '100%',
-      padding: '120px 20px',
-      backgroundColor: 'transparent',
-      display: 'flex',
-      flexDirection: 'column',
-      alignItems: 'center',
-      position: 'relative',
-      zIndex: 10
-    }}>
+    <section
+      id="security-control-plane"
+      className="security-section-pad"
+      style={{
+        width: '100%',
+        boxSizing: 'border-box',
+        padding: '5rem clamp(20px, 4.5vw, 64px)',
+        borderBottom: `1px solid ${borderLine}`,
+        position: 'relative',
+        zIndex: 10,
+      }}
+    >
       <style>{`
-        .filter-sys-block {
-          width: 200px;
-          border: 1px solid rgba(0,0,0,0.1);
-          border-radius: 12px;
-          padding: 16px;
-          background: #ffffff;
-          text-align: center;
-          position: absolute;
-          z-index: 3;
-          font-family: monospace;
-          opacity: 0;
-          transform: translateY(20px);
-          transition: opacity 0.6s ease, transform 0.6s ease, box-shadow 0.6s ease;
+        .security-layers-grid {
+          display: grid;
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+          gap: 1rem;
         }
-
-        .filter-sys-block.active {
-          opacity: 1;
-          transform: translateY(0) translate(-50%, -50%);
-          box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+        @media (max-width: 960px) {
+          .security-layers-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+          }
         }
-
-        .filter-sys-block.online {
-          border-color: rgba(0, 0, 0, 0.3);
-          box-shadow: 0 0 20px rgba(0,0,0,0.05);
-        }
-
-        .filter-sys-title {
-          font-size: 14px;
-          font-weight: 600;
-          color: #111111;
-          margin-bottom: 8px;
-          text-transform: uppercase;
-        }
-
-        .filter-sys-desc {
-          font-size: 12px;
-          color: #86868b;
-        }
-
-        .filter-sys-number {
-          font-size: 10px;
-          color: #86868b;
-          font-weight: 600;
-          margin-bottom: 8px;
-          display: block;
-        }
-
-        .center-node {
-          position: absolute;
-          width: 140px;
-          height: 140px;
-          background-color: #111111;
-          border-radius: 50%;
-          display: flex;
-          justify-content: center;
-          align-items: center;
-          color: #ffffff;
-          font-weight: 600;
-          font-size: 18px;
-          letter-spacing: 0.1em;
-          box-shadow: 0 10px 30px rgba(0,0,0,0.2);
-          z-index: 2;
-          font-family: monospace;
-          opacity: 0;
-          transform: scale(0.8);
-          transition: opacity 0.6s ease, transform 0.6s ease, box-shadow 0.6s ease;
-        }
-
-        .center-node.active {
-          opacity: 1;
-          transform: scale(1);
-        }
-
-        .center-node.online {
-          box-shadow: 0 0 30px rgba(17,17,17,0.4);
-        }
-
-        .filter-line {
-          stroke: rgba(0,0,0,0.1);
-          stroke-width: 1;
-          stroke-dasharray: 4;
-          opacity: 0;
-          transition: opacity 0.8s ease;
-        }
-
-        .filter-line.active {
-          opacity: 1;
-        }
-
-        .filter-line.online {
-          stroke: rgba(0,0,0,0.3);
+        @media (max-width: 620px) {
+          .security-layers-grid {
+            grid-template-columns: 1fr;
+          }
         }
       `}</style>
 
-      <div style={{
-        maxWidth: '1000px',
-        width: '100%',
-        display: 'flex',
-        flexDirection: 'column',
-        alignItems: 'center',
-        textAlign: 'center'
-      }}>
-        
-        <h2 style={{
-          fontSize: 'clamp(28px, 4vw, 40px)',
-          fontWeight: 400,
-          color: '#111111',
-          letterSpacing: '-0.02em',
-          lineHeight: 1.1,
-          margin: '0 0 80px 0',
-          maxWidth: '800px'
-        }}>
-          A filter between intelligence and the enterprise.
-        </h2>
-
-        {/* GLYNNE Architecture Diagram */}
-        <div style={{
-          position: 'relative',
-          width: '100%',
-          maxWidth: '800px',
-          height: '600px',
-          display: 'flex',
-          justifyContent: 'center',
-          alignItems: 'center',
-          margin: '0 auto'
-        }}>
-          {/* Connecting Lines */}
-          <svg style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', pointerEvents: 'none', zIndex: 1 }}>
-             {/* Center coords are roughly 400, 300 */}
-             <circle cx="400" cy="300" r="180" fill="none" className={`filter-line ${activeLayers.m1 ? 'active' : ''} ${activeLayers.online ? 'online' : ''}`} />
-             {/* Lines to center */}
-             <line x1="400" y1="80" x2="400" y2="300" className={`filter-line ${activeLayers.m1 ? 'active' : ''} ${activeLayers.online ? 'online' : ''}`} />
-             <line x1="400" y1="520" x2="400" y2="300" className={`filter-line ${activeLayers.m1 ? 'active' : ''} ${activeLayers.online ? 'online' : ''}`} />
-             <line x1="120" y1="200" x2="400" y2="300" className={`filter-line ${activeLayers.m1 ? 'active' : ''} ${activeLayers.online ? 'online' : ''}`} />
-             <line x1="680" y1="200" x2="400" y2="300" className={`filter-line ${activeLayers.m1 ? 'active' : ''} ${activeLayers.online ? 'online' : ''}`} />
-             <line x1="120" y1="400" x2="400" y2="300" className={`filter-line ${activeLayers.m1 ? 'active' : ''} ${activeLayers.online ? 'online' : ''}`} />
-             <line x1="680" y1="400" x2="400" y2="300" className={`filter-line ${activeLayers.m1 ? 'active' : ''} ${activeLayers.online ? 'online' : ''}`} />
-          </svg>
-
-          {/* Center GLYNNE Node */}
-          <div className={`center-node ${activeLayers.center ? 'active' : ''} ${activeLayers.online ? 'online' : ''}`}>
-            GLYNNE
-          </div>
-
-          {/* Orbiting Modules */}
-          <div className={`filter-sys-block ${activeLayers.m1 ? 'active' : ''} ${activeLayers.online ? 'online' : ''}`} style={{ top: '10%', left: '50%' }}>
-            <span className="filter-sys-number">{modules[0].id}</span>
-            <div className="filter-sys-title">{modules[0].title}</div>
-            <div className="filter-sys-desc">{modules[0].desc}</div>
-          </div>
-
-          <div className={`filter-sys-block ${activeLayers.m2 ? 'active' : ''} ${activeLayers.online ? 'online' : ''}`} style={{ top: '30%', left: '15%' }}>
-            <span className="filter-sys-number">{modules[1].id}</span>
-            <div className="filter-sys-title">{modules[1].title}</div>
-            <div className="filter-sys-desc">{modules[1].desc}</div>
-          </div>
-
-          <div className={`filter-sys-block ${activeLayers.m3 ? 'active' : ''} ${activeLayers.online ? 'online' : ''}`} style={{ top: '30%', left: '85%' }}>
-            <span className="filter-sys-number">{modules[2].id}</span>
-            <div className="filter-sys-title">{modules[2].title}</div>
-            <div className="filter-sys-desc">{modules[2].desc}</div>
-          </div>
-
-          <div className={`filter-sys-block ${activeLayers.m4 ? 'active' : ''} ${activeLayers.online ? 'online' : ''}`} style={{ top: '70%', left: '15%' }}>
-            <span className="filter-sys-number">{modules[3].id}</span>
-            <div className="filter-sys-title">{modules[3].title}</div>
-            <div className="filter-sys-desc">{modules[3].desc}</div>
-          </div>
-
-          <div className={`filter-sys-block ${activeLayers.m5 ? 'active' : ''} ${activeLayers.online ? 'online' : ''}`} style={{ top: '70%', left: '85%' }}>
-            <span className="filter-sys-number">{modules[4].id}</span>
-            <div className="filter-sys-title">{modules[4].title}</div>
-            <div className="filter-sys-desc">{modules[4].desc}</div>
-          </div>
-
-          <div className={`filter-sys-block ${activeLayers.m6 ? 'active' : ''} ${activeLayers.online ? 'online' : ''}`} style={{ top: '90%', left: '50%' }}>
-            <span className="filter-sys-number">{modules[5].id}</span>
-            <div className="filter-sys-title">{modules[5].title}</div>
-            <div className="filter-sys-desc">{modules[5].desc}</div>
-          </div>
-
+      <div style={{ maxWidth: '1320px', margin: '0 auto', display: 'flex', flexDirection: 'column', gap: '2.5rem' }}>
+        <div style={{ maxWidth: '780px', display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
+          <span
+            style={{
+              fontFamily: MONO_FONT,
+              fontSize: '10.5px',
+              fontWeight: 700,
+              letterSpacing: '0.14em',
+              color: subtextColor,
+              textTransform: 'uppercase',
+            }}
+          >
+            01 // SIX-LAYER DETERMINISTIC CONTROL PLANE
+          </span>
+          <h2
+            style={{
+              margin: 0,
+              fontSize: 'clamp(24px, 3.2vw, 38px)',
+              fontWeight: 500,
+              letterSpacing: '-0.03em',
+              lineHeight: 1.15,
+              color: textColor,
+            }}
+          >
+            Every autonomous request passes six deterministic security gates.
+          </h2>
+          <p style={{ margin: 0, fontSize: '15px', lineHeight: 1.6, fontWeight: 300, color: subtextColor }}>
+            Select any layer below to inspect how GLYNNE HARNESS isolates context, verifies identity, enforces policy, and logs cryptographic proof before touching production data.
+          </p>
         </div>
 
+        {/* 6-Layer Interactive Grid */}
+        <div className="security-layers-grid">
+          {LAYERS.map((layer) => {
+            const isSelected = layer.id === selectedId;
+            return (
+              <button
+                key={layer.id}
+                type="button"
+                onClick={() => setSelectedId(layer.id)}
+                style={{
+                  textAlign: 'left',
+                  cursor: 'pointer',
+                  padding: '22px',
+                  borderRadius: '12px',
+                  border: `1px solid ${isSelected ? borderStrong : borderLine}`,
+                  backgroundColor: isSelected ? surfaceElevated : cardBg,
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: '10px',
+                  transition: 'border-color 0.2s ease, background-color 0.2s ease',
+                }}
+              >
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', color: textColor }}>
+                  <span
+                    style={{
+                      fontFamily: MONO_FONT,
+                      fontSize: '10px',
+                      fontWeight: 700,
+                      letterSpacing: '0.08em',
+                      color: isSelected ? textColor : subtextColor,
+                    }}
+                  >
+                    {layer.tag}
+                  </span>
+                  <span style={{ opacity: isSelected ? 1 : 0.7 }}>{layer.icon}</span>
+                </div>
+                <div style={{ fontSize: '16px', fontWeight: 600, color: textColor }}>{layer.title}</div>
+                <div style={{ fontSize: '13px', lineHeight: 1.55, color: subtextColor, fontWeight: 300 }}>
+                  {layer.summary}
+                </div>
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Active Layer Policy Inspector */}
+        <div
+          style={{
+            borderRadius: '12px',
+            border: `1px solid ${borderStrong}`,
+            backgroundColor: terminalBg,
+            color: '#f4f4f5',
+            padding: '18px 22px',
+            fontFamily: MONO_FONT,
+            display: 'flex',
+            flexWrap: 'wrap',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            gap: '14px',
+          }}
+        >
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
+            <span style={{ fontSize: '10px', color: '#a1a1aa', letterSpacing: '0.1em' }}>
+              ENFORCED GUARDRAIL // {activeLayer.tag}
+            </span>
+            <code style={{ fontSize: '12.5px', color: '#ffffff' }}>{activeLayer.rule}</code>
+          </div>
+          <span
+            style={{
+              fontSize: '10px',
+              fontWeight: 700,
+              padding: '5px 10px',
+              borderRadius: '999px',
+              border: '1px solid rgba(34, 197, 94, 0.45)',
+              color: '#4ade80',
+              backgroundColor: 'rgba(34, 197, 94, 0.1)',
+            }}
+          >
+            ENFORCEMENT: ACTIVE
+          </span>
+        </div>
       </div>
     </section>
   );

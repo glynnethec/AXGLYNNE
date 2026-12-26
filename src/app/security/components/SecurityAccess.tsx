@@ -1,272 +1,273 @@
 'use client';
 
-import React from 'react';
+import React, { useState } from 'react';
+import { FiAlertTriangle, FiCheck, FiX, FiShield } from 'react-icons/fi';
+import { MONO_FONT, useSecurityThemeTokens } from './SecurityThemePrimitives';
+
+const AGENT_PROFILES = [
+  {
+    id: 'servex-cet',
+    label: 'Servex CET Compiler',
+    domain: '@servex-us.com · Microsoft SSO',
+    perms: [
+      { scope: 'OFDA XML TREE', allow: ['Read Schema', 'Index SKUs'], deny: ['Alter .cmsym / Namespaces'] },
+      { scope: 'PRICE MATRIX', allow: ['Compare Diffs', 'Generate Audit CSV/PDF'], deny: ['Bypass Negative Check'] },
+      { scope: 'PRODUCTION XML', allow: ['Dry-Run Pre-Audit'], deny: ['Silent Overwrite Without Sign-Off'] },
+      { scope: 'AUTH TENANT', allow: ['Scoped Corporate SSO'], deny: ['Cross-Tenant Access'] },
+    ],
+    gatePrompt: 'injectXML("DWD.XML", { cells: 108 })',
+    gateRule: 'PRE-AUDIT MODAL -> Explicit Human Approval Required',
+  },
+  {
+    id: 'finance-op',
+    label: 'Finance Operator',
+    domain: 'corp-finance · OAuth2 + MFA',
+    perms: [
+      { scope: 'DATABASE', allow: ['Read Ledger'], deny: ['Raw Write / Drop'] },
+      { scope: 'CUSTOMER DATA', allow: ['Read Status'], deny: ['Bulk PII Export'] },
+      { scope: 'ERP', allow: ['Query PO', 'Draft Invoice'], deny: ['Delete Posted Entry'] },
+      { scope: 'TREASURY', allow: ['Verify Balance'], deny: ['Execute Wire Transfer'] },
+    ],
+    gatePrompt: 'ERP.issueRefund({ amountUsd: 5000 })',
+    gateRule: 'THRESHOLD > $1,000 -> Dual Human Sign-Off Required',
+  },
+  {
+    id: 'local-offline',
+    label: 'Offline Air-Gap Agent',
+    domain: 'Local Workstation · Zero Outbound Net',
+    perms: [
+      { scope: 'LOCAL FILESYSTEM', allow: ['Read Workspace Sandbox'], deny: ['Escape Root Path'] },
+      { scope: 'NETWORK EGRESS', allow: ['127.0.0.1 Inference Only'], deny: ['External Telemetry / Cloud API'] },
+      { scope: 'HARDWARE RAM/VRAM', allow: ['<= 30% Memory Guard'], deny: ['Unbounded OOM Allocation'] },
+      { scope: 'CODE SANDBOX', allow: ['Read-Only Inspect'], deny: ['Privilege Escalation'] },
+    ],
+    gatePrompt: 'sandbox.exec("rm -rf /outside_workspace")',
+    gateRule: 'SANDBOX BOUNDARY -> Automatically Denied at Kernel Layer',
+  },
+];
 
 export default function SecurityAccess() {
+  const [activeProfileId, setActiveProfileId] = useState('servex-cet');
+  const { textColor, subtextColor, borderLine, borderStrong, cardBg, surfaceElevated, terminalBg, accentBg, accentFg } =
+    useSecurityThemeTokens();
+
+  const profile = AGENT_PROFILES.find((p) => p.id === activeProfileId) ?? AGENT_PROFILES[0];
+
   return (
-    <section style={{
-      width: '100%',
-      padding: '120px 20px',
-      backgroundColor: 'transparent',
-      display: 'flex',
-      flexDirection: 'column',
-      alignItems: 'center',
-      position: 'relative',
-      zIndex: 10
-    }}>
-      
-      {/* SECTION 05: ACCESS CONTROL */}
-      <div style={{
-        maxWidth: '1200px',
+    <section
+      id="security-access"
+      className="security-section-pad"
+      style={{
         width: '100%',
-        display: 'flex',
-        flexWrap: 'wrap',
-        alignItems: 'center',
-        justifyContent: 'space-between',
-        marginBottom: '160px',
-        gap: '60px'
-      }}>
-        <div style={{ flex: '1 1 400px' }}>
-          <h2 style={{
-            fontSize: 'clamp(28px, 4vw, 40px)',
-            fontWeight: 400,
-            color: '#111111',
-            letterSpacing: '-0.02em',
-            lineHeight: 1.1,
-            margin: '0 0 24px 0'
-          }}>
-            Every agent needs exactly the capabilities it needs.
-          </h2>
-          <p style={{
-            fontSize: 'clamp(14px, 1.5vw, 16px)',
-            color: '#86868b',
-            fontWeight: 300,
-            lineHeight: 1.6,
-            margin: 0
-          }}>
-            A financial agent doesn't need access to the entire system. A support agent doesn't need to modify critical configurations. An operational agent can execute certain functions while others require authorization.
-          </p>
-        </div>
-        
-        {/* Dashboard Visual */}
-        <div style={{ flex: '1.2 1 500px' }}>
-          <div style={{
-            backgroundColor: '#ffffff',
-            borderRadius: '24px',
-            border: '1px solid rgba(0,0,0,0.05)',
-            boxShadow: '0 20px 40px rgba(0,0,0,0.04)',
-            padding: '32px',
-            fontFamily: 'monospace, ui-monospace, Menlo, Monaco',
-            fontSize: '13px',
-            color: '#333'
-          }}>
-            <div style={{ marginBottom: '24px', borderBottom: '1px solid #eee', paddingBottom: '12px' }}>
-              <span style={{ color: '#888' }}>AGENT: </span><strong style={{ fontSize: '15px' }}>Finance Operator</strong>
+        boxSizing: 'border-box',
+        padding: '5rem clamp(20px, 4.5vw, 64px)',
+        borderBottom: `1px solid ${borderLine}`,
+        position: 'relative',
+        zIndex: 10,
+      }}
+    >
+      <style>{`
+        .sec-access-layout {
+          display: grid;
+          grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.15fr);
+          gap: 2.5rem;
+          align-items: start;
+        }
+        .sec-perms-grid {
+          display: grid;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 12px;
+        }
+        @media (max-width: 960px) {
+          .sec-access-layout {
+            grid-template-columns: 1fr;
+          }
+        }
+        @media (max-width: 600px) {
+          .sec-perms-grid {
+            grid-template-columns: 1fr;
+          }
+        }
+      `}</style>
+
+      <div style={{ maxWidth: '1320px', margin: '0 auto', display: 'flex', flexDirection: 'column', gap: '2.5rem' }}>
+        <div className="sec-access-layout">
+          {/* Left: Explanation + Profile Switcher */}
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
+            <span
+              style={{
+                fontFamily: MONO_FONT,
+                fontSize: '10.5px',
+                fontWeight: 700,
+                letterSpacing: '0.14em',
+                color: subtextColor,
+                textTransform: 'uppercase',
+              }}
+            >
+              03 // LEAST-PRIVILEGE &amp; HUMAN-IN-THE-LOOP GATING
+            </span>
+            <h2
+              style={{
+                margin: 0,
+                fontSize: 'clamp(24px, 3.2vw, 38px)',
+                fontWeight: 500,
+                letterSpacing: '-0.03em',
+                lineHeight: 1.15,
+                color: textColor,
+              }}
+            >
+              Every agent receives only the exact capabilities its role requires.
+            </h2>
+            <p style={{ margin: 0, fontSize: '15px', lineHeight: 1.65, fontWeight: 300, color: subtextColor }}>
+              A catalog compiler never receives unrestricted SQL write credentials. A support advisor cannot modify billing thresholds. High-impact mutations pause at a mandatory Pre-Audit Modal until an authorized operator approves the cell-by-cell diff.
+            </p>
+
+            {/* Agent Selector Tabs */}
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', paddingTop: '6px' }}>
+              {AGENT_PROFILES.map((item) => {
+                const selected = item.id === activeProfileId;
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => setActiveProfileId(item.id)}
+                    style={{
+                      cursor: 'pointer',
+                      padding: '8px 14px',
+                      borderRadius: '999px',
+                      border: `1px solid ${selected ? borderStrong : borderLine}`,
+                      backgroundColor: selected ? accentBg : cardBg,
+                      color: selected ? accentFg : textColor,
+                      fontSize: '12px',
+                      fontWeight: 600,
+                    }}
+                  >
+                    {item.label}
+                  </button>
+                );
+              })}
             </div>
-            
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '24px' }}>
-              <div>
-                <div style={{ fontWeight: 600, marginBottom: '8px' }}>DATABASE</div>
-                <div style={{ color: '#34c759' }}>✓ Read</div>
-                <div style={{ color: '#ff3b30' }}>✕ Write</div>
+
+            {/* Dual Action Rule Summary */}
+            <div
+              style={{
+                padding: '18px 20px',
+                borderRadius: '12px',
+                border: `1px solid ${borderLine}`,
+                backgroundColor: cardBg,
+                display: 'flex',
+                flexDirection: 'column',
+                gap: '10px',
+              }}
+            >
+              <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontFamily: MONO_FONT, fontSize: '10.5px', fontWeight: 700, color: textColor }}>
+                <FiShield size={13} /> A DECISION NEVER AUTOMATICALLY BECOMES A MUTATION
               </div>
-              
-              <div>
-                <div style={{ fontWeight: 600, marginBottom: '8px' }}>CUSTOMER DATA</div>
-                <div style={{ color: '#34c759' }}>✓ Read</div>
-                <div style={{ color: '#ff3b30' }}>✕ Export</div>
-              </div>
-              
-              <div>
-                <div style={{ fontWeight: 600, marginBottom: '8px' }}>ERP</div>
-                <div style={{ color: '#34c759' }}>✓ Query</div>
-                <div style={{ color: '#34c759' }}>✓ Create Invoice</div>
-                <div style={{ color: '#ff3b30' }}>✕ Delete</div>
-              </div>
-              
-              <div>
-                <div style={{ fontWeight: 600, marginBottom: '8px' }}>PAYMENTS</div>
-                <div style={{ color: '#ff3b30' }}>✕ Execute</div>
+              <div style={{ fontSize: '13px', color: subtextColor, lineHeight: 1.55 }}>
+                Standard read-only queries execute immediately inside scoped sandboxes. Sensitive mutations (catalog XML commits, refunds, permission edits) freeze execution until deterministic validation and human verification both pass.
               </div>
             </div>
-            
-            <div style={{ 
-              marginTop: '32px', 
-              padding: '12px', 
-              backgroundColor: '#fff9e6', 
-              border: '1px solid #ffcc00', 
-              borderRadius: '8px',
-              display: 'flex',
-              alignItems: 'center',
-              gap: '8px',
-              color: '#997a00'
-            }}>
-              <span style={{ fontWeight: 700 }}>HIGH-RISK ACTIONS</span>
-              <span>→ Human approval required</span>
+          </div>
+
+          {/* Right: Interactive Agent Capability Card */}
+          <div
+            style={{
+              borderRadius: '14px',
+              border: `1px solid ${borderStrong}`,
+              backgroundColor: cardBg,
+              overflow: 'hidden',
+            }}
+          >
+            <div
+              style={{
+                padding: '14px 20px',
+                borderBottom: `1px solid ${borderLine}`,
+                backgroundColor: surfaceElevated,
+                display: 'flex',
+                flexWrap: 'wrap',
+                justifyContent: 'space-between',
+                alignItems: 'center',
+                gap: '8px',
+                fontFamily: MONO_FONT,
+              }}
+            >
+              <div>
+                <div style={{ fontSize: '10px', color: subtextColor }}>AGENT PROFILE</div>
+                <div style={{ fontSize: '14px', fontWeight: 700, color: textColor }}>{profile.label}</div>
+              </div>
+              <span
+                style={{
+                  fontSize: '10px',
+                  padding: '4px 9px',
+                  borderRadius: '4px',
+                  border: `1px solid ${borderLine}`,
+                  color: subtextColor,
+                }}
+              >
+                {profile.domain}
+              </span>
+            </div>
+
+            <div style={{ padding: '20px', display: 'flex', flexDirection: 'column', gap: '16px' }}>
+              <div className="sec-perms-grid">
+                {profile.perms.map((perm) => (
+                  <div
+                    key={perm.scope}
+                    style={{
+                      padding: '14px',
+                      borderRadius: '10px',
+                      border: `1px solid ${borderLine}`,
+                      backgroundColor: surfaceElevated,
+                      fontFamily: MONO_FONT,
+                      fontSize: '11.5px',
+                      display: 'flex',
+                      flexDirection: 'column',
+                      gap: '6px',
+                    }}
+                  >
+                    <div style={{ fontSize: '10px', fontWeight: 700, color: textColor, letterSpacing: '0.07em', marginBottom: '2px' }}>
+                      {perm.scope}
+                    </div>
+                    {perm.allow.map((a) => (
+                      <div key={a} style={{ display: 'flex', alignItems: 'center', gap: '6px', color: '#22c55e' }}>
+                        <FiCheck size={12} /> <span>{a}</span>
+                      </div>
+                    ))}
+                    {perm.deny.map((d) => (
+                      <div key={d} style={{ display: 'flex', alignItems: 'center', gap: '6px', color: '#ef4444' }}>
+                        <FiX size={12} /> <span>{d}</span>
+                      </div>
+                    ))}
+                  </div>
+                ))}
+              </div>
+
+              {/* Pre-Audit Gate Simulation */}
+              <div
+                style={{
+                  borderRadius: '10px',
+                  backgroundColor: terminalBg,
+                  padding: '14px 16px',
+                  border: '1px solid rgba(250, 204, 21, 0.35)',
+                  fontFamily: MONO_FONT,
+                  fontSize: '11px',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: '6px',
+                }}
+              >
+                <div style={{ display: 'flex', alignItems: 'center', gap: '7px', color: '#facc15', fontWeight: 700 }}>
+                  <FiAlertTriangle size={13} /> INTERCEPTED HIGH-RISK INTENT
+                </div>
+                <div style={{ color: '#e4e4e7' }}>
+                  intent: <code>{profile.gatePrompt}</code>
+                </div>
+                <div style={{ color: '#a1a1aa' }}>{profile.gateRule}</div>
+              </div>
             </div>
           </div>
         </div>
       </div>
-
-      {/* SECTION 06: CONTEXT FIREWALL */}
-      <div style={{
-        maxWidth: '900px',
-        width: '100%',
-        display: 'flex',
-        flexDirection: 'column',
-        alignItems: 'center',
-        textAlign: 'center',
-        marginBottom: '160px'
-      }}>
-        <h2 style={{
-          fontSize: 'clamp(28px, 4vw, 40px)',
-          fontWeight: 400,
-          color: '#111111',
-          letterSpacing: '-0.02em',
-          lineHeight: 1.1,
-          margin: '0 0 24px 0'
-        }}>
-          Information needs limits too.
-        </h2>
-
-        {/* Visual: Context Firewall */}
-        <div style={{
-          display: 'flex',
-          flexDirection: 'column',
-          alignItems: 'center',
-          width: '100%',
-          margin: '60px 0'
-        }}>
-          <div style={{
-            width: '100%',
-            maxWidth: '500px',
-            backgroundColor: '#e5e5e5',
-            borderRadius: '8px',
-            padding: '24px',
-            color: '#888',
-            fontFamily: 'monospace',
-            textAlign: 'left',
-            fontSize: '12px',
-            overflow: 'hidden',
-            whiteSpace: 'nowrap'
-          }}>
-            <div style={{ fontWeight: 600, color: '#333', marginBottom: '8px' }}>COMPANY DATA</div>
-            ██████████████████████████████████████████<br/>
-            ██████████████████████████████████████████<br/>
-            ██████████████████████████████████████████<br/>
-            ██████████████████████████████████████████<br/>
-            ██████████████████████████████████████████
-          </div>
-          
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', margin: '16px 0', fontSize: '11px', fontWeight: 600, color: '#111', letterSpacing: '0.05em' }}>
-            ↓ GLYNNE FILTERING ↓
-          </div>
-          
-          <div style={{
-            width: '260px',
-            backgroundColor: '#ffffff',
-            border: '1px solid rgba(0,0,0,0.1)',
-            borderRadius: '16px',
-            padding: '20px',
-            boxShadow: '0 10px 30px rgba(0,0,0,0.05)',
-            textAlign: 'left'
-          }}>
-            <h4 style={{ margin: '0 0 12px 0', fontSize: '14px', color: '#111' }}>Relevant Context</h4>
-            <ul style={{ margin: 0, padding: 0, listStyle: 'none', fontSize: '13px', color: '#666', display: 'flex', flexDirection: 'column', gap: '8px' }}>
-              <li>• Order #4812</li>
-              <li>• Customer status</li>
-              <li>• Product data</li>
-            </ul>
-          </div>
-
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', margin: '16px 0', fontSize: '11px', fontWeight: 600, color: '#888', letterSpacing: '0.05em' }}>
-            ↓ AI ENGINE ↓
-          </div>
-        </div>
-
-        <p style={{
-          fontSize: 'clamp(14px, 1.5vw, 16px)',
-          color: '#86868b',
-          fontWeight: 300,
-          lineHeight: 1.6,
-          margin: 0,
-          maxWidth: '700px'
-        }}>
-          AI doesn't need access to all available information. GLYNNE can act as a context firewall that limits what data reaches the model based on the task, the agent, and the defined policies.
-        </p>
-      </div>
-
-      {/* SECTION 07: CONTROLLED ACTION */}
-      <div style={{
-        maxWidth: '1200px',
-        width: '100%',
-        display: 'flex',
-        flexWrap: 'wrap',
-        alignItems: 'center',
-        justifyContent: 'space-between',
-        gap: '60px'
-      }}>
-        {/* Visual */}
-        <div style={{ flex: '1.2 1 500px', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-          
-          {/* Normal Action */}
-          <div style={{ display: 'flex', alignItems: 'center', marginBottom: '40px', width: '100%', maxWidth: '400px' }}>
-            <div style={{ flex: '0 0 60px', height: '60px', backgroundColor: '#fff', borderRadius: '50%', display: 'flex', justifyContent: 'center', alignItems: 'center', border: '1px solid #ddd', fontSize: '12px', fontWeight: 600 }}>AI</div>
-            <div style={{ flex: 1, height: '2px', backgroundColor: '#ddd', position: 'relative' }}>
-               <div style={{ position: 'absolute', top: '-24px', left: '50%', transform: 'translateX(-50%)', fontSize: '11px', color: '#666' }}>"Update Order"</div>
-            </div>
-            <div style={{ flex: '0 0 160px', backgroundColor: '#111', color: '#fff', borderRadius: '12px', padding: '16px', fontSize: '11px', display: 'flex', flexDirection: 'column', gap: '4px' }}>
-              <div style={{ fontWeight: 600, marginBottom: '4px' }}>GLYNNE CHECKS</div>
-              <div style={{ color: '#34c759' }}>✓ Identity</div>
-              <div style={{ color: '#34c759' }}>✓ Permission</div>
-              <div style={{ color: '#34c759' }}>✓ Policy</div>
-              <div style={{ color: '#34c759' }}>✓ Validation</div>
-            </div>
-            <div style={{ flex: 1, height: '2px', backgroundColor: '#ddd' }}></div>
-            <div style={{ flex: '0 0 60px', height: '60px', backgroundColor: '#e5e5ea', borderRadius: '8px', display: 'flex', justifyContent: 'center', alignItems: 'center', fontSize: '12px', fontWeight: 600 }}>ERP</div>
-          </div>
-
-          {/* Risky Action */}
-          <div style={{ display: 'flex', alignItems: 'center', width: '100%', maxWidth: '400px' }}>
-            <div style={{ flex: '0 0 60px', height: '60px', backgroundColor: '#fff', borderRadius: '50%', display: 'flex', justifyContent: 'center', alignItems: 'center', border: '1px solid #ddd', fontSize: '12px', fontWeight: 600 }}>AI</div>
-            <div style={{ flex: 1, height: '2px', backgroundColor: '#ddd', position: 'relative' }}>
-               <div style={{ position: 'absolute', top: '-24px', left: '50%', transform: 'translateX(-50%)', fontSize: '11px', color: '#ff3b30' }}>"Refund 5K"</div>
-            </div>
-            <div style={{ flex: '0 0 160px', backgroundColor: '#111', color: '#fff', borderRadius: '12px', padding: '16px', fontSize: '11px', display: 'flex', flexDirection: 'column', gap: '4px' }}>
-              <div style={{ fontWeight: 600, marginBottom: '4px' }}>GLYNNE CHECKS</div>
-              <div style={{ color: '#34c759' }}>✓ Permission</div>
-              <div style={{ color: '#34c759' }}>✓ Policy</div>
-              <div style={{ color: '#ffcc00' }}>⚠ High Risk</div>
-            </div>
-            <div style={{ flex: 1, height: '2px', backgroundColor: '#ffcc00', borderStyle: 'dashed' }}></div>
-            <div style={{ flex: '0 0 80px', height: '60px', backgroundColor: '#fff9e6', border: '1px solid #ffcc00', color: '#997a00', borderRadius: '8px', display: 'flex', justifyContent: 'center', alignItems: 'center', fontSize: '10px', fontWeight: 700, textAlign: 'center', padding: '4px' }}>HUMAN<br/>APPROVAL</div>
-          </div>
-
-        </div>
-
-        <div style={{ flex: '1 1 400px' }}>
-          <h2 style={{
-            fontSize: 'clamp(28px, 4vw, 40px)',
-            fontWeight: 400,
-            color: '#111111',
-            letterSpacing: '-0.02em',
-            lineHeight: 1.1,
-            margin: '0 0 24px 0'
-          }}>
-            A decision shouldn't automatically become an action.
-          </h2>
-          <p style={{
-            fontSize: 'clamp(14px, 1.5vw, 16px)',
-            color: '#86868b',
-            fontWeight: 300,
-            lineHeight: 1.6,
-            margin: 0
-          }}>
-            Every operation requested by an AI goes through GLYNNE's filters. If an action is standard, it proceeds to the software layer. If it involves high risk, critical configurations, or touches sensitive limits, the architecture forces a human-in-the-loop approval before executing.
-          </p>
-        </div>
-      </div>
-
     </section>
   );
 }

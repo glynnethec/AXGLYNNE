@@ -1,172 +1,215 @@
 'use client';
 
 import React from 'react';
+import Image from 'next/image';
+import Link from 'next/link';
+import { FiActivity, FiFileText, FiArrowUpRight } from 'react-icons/fi';
+import { MONO_FONT, useSecurityThemeTokens } from './SecurityThemePrimitives';
+
+const FLIGHT_EVENTS = [
+  { key: 'TIMESTAMP', val: '2026-12-26T18:14:09.412Z' },
+  { key: 'TENANT', val: 'SERVEX-US (@servex-us.com · Microsoft SSO)' },
+  { key: 'AGENT', val: 'ALYSA-XML-COMPILER-04' },
+  { key: 'MODEL', val: 'Sovereign Router (Verified Deterministic Path)' },
+  { key: 'CONTEXT', val: 'DWD.XML (7,771 lines · 68 SKUs · 95 FeatureRefs)' },
+  { key: 'MCP TOOL', val: 'injectXML({ approvedChanges: 108, dryRun: true })' },
+  { key: 'HEURISTICS', val: '100% Safe Catalog · 0 DOM Errors · 0 Negative Prices' },
+  { key: 'SHA-256', val: '8646280E5C6B9375F4A2019C8D77E112' },
+];
 
 export default function SecurityTraceability() {
+  const { textColor, subtextColor, borderLine, borderStrong, cardBg, surfaceElevated, terminalBg } =
+    useSecurityThemeTokens();
+
   return (
-    <section style={{
-      width: '100%',
-      padding: '120px 20px',
-      backgroundColor: 'transparent',
-      display: 'flex',
-      flexDirection: 'column',
-      alignItems: 'center',
-      position: 'relative',
-      zIndex: 10,
-      borderTop: '1px solid rgba(0,0,0,0.05)'
-    }}>
-      
-      {/* SECTION 08: TRACEABILITY */}
-      <div style={{
-        maxWidth: '1200px',
+    <section
+      id="security-traceability"
+      className="security-section-pad"
+      style={{
         width: '100%',
-        display: 'flex',
-        flexWrap: 'wrap-reverse',
-        alignItems: 'center',
-        justifyContent: 'space-between',
-        marginBottom: '160px',
-        gap: '60px'
-      }}>
-        {/* Visual: Flight Recorder Log */}
-        <div style={{ flex: '1.2 1 500px' }}>
-          <div style={{
-            backgroundColor: '#111111',
-            borderRadius: '16px',
-            padding: '32px',
-            color: '#34c759',
-            fontFamily: 'monospace, ui-monospace, Menlo, Monaco',
-            fontSize: '13px',
-            lineHeight: 1.8,
-            boxShadow: '0 20px 40px rgba(0,0,0,0.1)'
-          }}>
-            <div style={{ color: '#888', marginBottom: '16px' }}>09:42:18</div>
-            <div style={{ display: 'flex' }}><div style={{ width: '100px', color: '#888' }}>AGENT</div><div>Finance-01</div></div>
-            <div style={{ display: 'flex' }}><div style={{ width: '100px', color: '#888' }}>MODEL</div><div>GPT / Gemini / Llama</div></div>
-            <div style={{ display: 'flex' }}><div style={{ width: '100px', color: '#888' }}>CONTEXT</div><div>Invoice #4812</div></div>
-            <div style={{ display: 'flex' }}><div style={{ width: '100px', color: '#888' }}>TOOL</div><div>ERP.createInvoice</div></div>
-            <div style={{ display: 'flex' }}><div style={{ width: '100px', color: '#888' }}>POLICY</div><div>Finance.Write</div></div>
-            <div style={{ display: 'flex', marginTop: '16px' }}><div style={{ width: '100px', color: '#888' }}>STATUS</div><div style={{ color: '#ffcc00' }}>APPROVED</div></div>
-            <div style={{ display: 'flex' }}><div style={{ width: '100px', color: '#888' }}>RESULT</div><div>SUCCESS</div></div>
-            
-            {/* Blinking cursor */}
-            <div style={{ marginTop: '16px', width: '8px', height: '14px', backgroundColor: '#34c759', animation: 'console-blink 1s step-end infinite' }}></div>
-          </div>
-        </div>
-
-        {/* Text */}
-        <div style={{ flex: '1 1 400px' }}>
-          <h2 style={{
-            fontSize: 'clamp(28px, 4vw, 40px)',
-            fontWeight: 400,
-            color: '#111111',
-            letterSpacing: '-0.02em',
-            lineHeight: 1.1,
-            margin: '0 0 24px 0'
-          }}>
-            If AI acts, we must know what happened.
-          </h2>
-          <p style={{
-            fontSize: 'clamp(14px, 1.5vw, 16px)',
-            color: '#86868b',
-            fontWeight: 300,
-            lineHeight: 1.6,
-            margin: 0
-          }}>
-            Every critical interaction becomes an operation log: the agent used, the model making the decision, the specific context ingested, the tool selected, the authorization level, the exact action executed, and the final result. Total observability.
-          </p>
-        </div>
-      </div>
-
-      {/* SECTION 09: MODEL INDEPENDENCE */}
-      <div style={{
-        maxWidth: '900px',
-        width: '100%',
-        display: 'flex',
-        flexDirection: 'column',
-        alignItems: 'center',
-        textAlign: 'center'
-      }}>
-        <h2 style={{
-          fontSize: 'clamp(28px, 4vw, 40px)',
-          fontWeight: 400,
-          color: '#111111',
-          letterSpacing: '-0.02em',
-          lineHeight: 1.1,
-          margin: '0 0 24px 0'
-        }}>
-          The model can change. The architecture remains.
-        </h2>
-        <p style={{
-          fontSize: 'clamp(14px, 1.5vw, 16px)',
-          color: '#86868b',
-          fontWeight: 300,
-          lineHeight: 1.6,
-          margin: '0 0 60px 0',
-          maxWidth: '700px'
-        }}>
-          You can swap OpenAI for Gemini or Llama based on cost, speed, or capabilities. The enterprise architecture remains permanent, protecting your systems regardless of which intelligence engine is operating on top of it.
-        </p>
-
-        {/* Visual: Model Independence */}
-        <div style={{
-          display: 'flex',
-          flexDirection: 'column',
-          alignItems: 'center',
-          width: '100%',
-          maxWidth: '500px'
-        }}>
-          {/* Swappable Models */}
-          <div style={{ display: 'flex', gap: '16px', marginBottom: '24px' }}>
-            <div style={{ border: '1px solid rgba(0,0,0,0.1)', padding: '12px 24px', borderRadius: '8px', fontSize: '13px', fontWeight: 600, color: '#111', backgroundColor: '#fff' }}>OpenAI</div>
-            <div style={{ border: '1px solid #111', padding: '12px 24px', borderRadius: '8px', fontSize: '13px', fontWeight: 600, color: '#fff', backgroundColor: '#111' }}>Gemini</div>
-            <div style={{ border: '1px solid rgba(0,0,0,0.1)', padding: '12px 24px', borderRadius: '8px', fontSize: '13px', fontWeight: 600, color: '#111', backgroundColor: '#fff' }}>Llama</div>
-          </div>
-          
-          <div style={{ height: '30px', width: '2px', backgroundColor: '#111', marginBottom: '24px' }}></div>
-          
-          {/* GLYNNE Control */}
-          <div style={{
-            width: '100%',
-            backgroundColor: '#111111',
-            borderRadius: '16px',
-            padding: '24px',
-            color: '#fff',
-            display: 'flex',
-            justifyContent: 'center',
-            alignItems: 'center',
-            fontWeight: 500,
-            letterSpacing: '0.05em',
-            boxShadow: '0 10px 30px rgba(0,0,0,0.1)'
-          }}>
-            GLYNNE CONTROL LAYER
-          </div>
-
-          <div style={{ height: '30px', width: '2px', backgroundColor: 'rgba(0,0,0,0.1)', marginTop: '24px' }}></div>
-          
-          <div style={{ display: 'flex', justifyContent: 'space-between', width: '100%', maxWidth: '300px', borderTop: '2px solid rgba(0,0,0,0.1)', paddingTop: '12px' }}>
-            <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-               <div style={{ height: '12px', width: '2px', backgroundColor: 'rgba(0,0,0,0.1)', marginBottom: '8px' }}></div>
-               <div style={{ fontSize: '11px', fontWeight: 600, color: '#888' }}>ERP</div>
-            </div>
-            <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-               <div style={{ height: '12px', width: '2px', backgroundColor: 'rgba(0,0,0,0.1)', marginBottom: '8px' }}></div>
-               <div style={{ fontSize: '11px', fontWeight: 600, color: '#888' }}>CRM</div>
-            </div>
-            <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-               <div style={{ height: '12px', width: '2px', backgroundColor: 'rgba(0,0,0,0.1)', marginBottom: '8px' }}></div>
-               <div style={{ fontSize: '11px', fontWeight: 600, color: '#888' }}>API</div>
-            </div>
-          </div>
-        </div>
-
-      </div>
-
+        boxSizing: 'border-box',
+        padding: '5rem clamp(20px, 4.5vw, 64px)',
+        borderBottom: `1px solid ${borderLine}`,
+        position: 'relative',
+        zIndex: 10,
+      }}
+    >
       <style>{`
-        @keyframes console-blink {
-          0%, 100% { opacity: 1; }
-          50% { opacity: 0; }
+        .sec-trace-grid {
+          display: grid;
+          grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+          gap: 2.5rem;
+          align-items: start;
+        }
+        .sec-audit-thumbs {
+          display: grid;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 12px;
+        }
+        @media (max-width: 960px) {
+          .sec-trace-grid {
+            grid-template-columns: 1fr;
+          }
         }
       `}</style>
+
+      <div style={{ maxWidth: '1320px', margin: '0 auto', display: 'flex', flexDirection: 'column', gap: '2.5rem' }}>
+        <div className="sec-trace-grid">
+          {/* Left: Flight Recorder Cryptographic Log */}
+          <div
+            style={{
+              borderRadius: '14px',
+              border: `1px solid ${borderStrong}`,
+              backgroundColor: terminalBg,
+              color: '#e4e4e7',
+              overflow: 'hidden',
+              boxShadow: '0 24px 50px rgba(0, 0, 0, 0.25)',
+            }}
+          >
+            <div
+              style={{
+                padding: '12px 18px',
+                borderBottom: '1px solid rgba(255,255,255,0.12)',
+                backgroundColor: 'rgba(255,255,255,0.03)',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                fontFamily: MONO_FONT,
+                fontSize: '10px',
+              }}
+            >
+              <span style={{ display: 'inline-flex', alignItems: 'center', gap: '7px', color: '#ffffff', fontWeight: 700 }}>
+                <FiActivity size={13} color="#4ade80" /> IMMUTABLE FLIGHT RECORDER // PROC #8
+              </span>
+              <span style={{ color: '#4ade80' }}>STATUS: CERTIFIED</span>
+            </div>
+
+            <div
+              style={{
+                padding: '20px',
+                fontFamily: MONO_FONT,
+                fontSize: '11.5px',
+                lineHeight: 1.75,
+                display: 'flex',
+                flexDirection: 'column',
+                gap: '6px',
+              }}
+            >
+              {FLIGHT_EVENTS.map((ev) => (
+                <div
+                  key={ev.key}
+                  style={{
+                    display: 'grid',
+                    gridTemplateColumns: '110px 1fr',
+                    gap: '12px',
+                    borderBottom: '1px solid rgba(255,255,255,0.06)',
+                    paddingBottom: '5px',
+                  }}
+                >
+                  <span style={{ color: '#a1a1aa', fontSize: '10px' }}>{ev.key}</span>
+                  <span style={{ color: ev.key === 'HEURISTICS' ? '#4ade80' : '#ffffff', wordBreak: 'break-word' }}>
+                    {ev.val}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Right: Explanation + Real Audit Report Artifacts from public/audit-report-pages */}
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
+            <span
+              style={{
+                fontFamily: MONO_FONT,
+                fontSize: '10.5px',
+                fontWeight: 700,
+                letterSpacing: '0.14em',
+                color: subtextColor,
+                textTransform: 'uppercase',
+              }}
+            >
+              05 // FULL CRYPTOGRAPHIC TRACEABILITY &amp; DELIVERABLE PROOF
+            </span>
+            <h2
+              style={{
+                margin: 0,
+                fontSize: 'clamp(24px, 3.2vw, 38px)',
+                fontWeight: 500,
+                letterSpacing: '-0.03em',
+                lineHeight: 1.15,
+                color: textColor,
+              }}
+            >
+              If an AI agent acts, every single cell change is provable.
+            </h2>
+            <p style={{ margin: 0, fontSize: '15px', lineHeight: 1.65, fontWeight: 300, color: subtextColor }}>
+              Every production execution emits an immutable telemetry trace alongside client-ready deliverables: signed XML output, diff CSV log, and an 8-page executive audit PDF stamped with a SHA-256 fingerprint—as deployed in production for Servex US Partners.
+            </p>
+
+            {/* Real Audit PDF Page Previews */}
+            <div className="sec-audit-thumbs">
+              {[
+                { src: '/audit-report-pages/page-1.png', label: 'PAGE 01 // EXECUTIVE COVER' },
+                { src: '/audit-report-pages/page-7.png', label: 'PAGE 07 // SHA-256 AUDIT & QR' },
+              ].map((doc) => (
+                <div
+                  key={doc.src}
+                  style={{
+                    borderRadius: '10px',
+                    border: `1px solid ${borderLine}`,
+                    backgroundColor: cardBg,
+                    overflow: 'hidden',
+                  }}
+                >
+                  <div style={{ position: 'relative', width: '100%', aspectRatio: '4 / 3', backgroundColor: '#ffffff' }}>
+                    <Image
+                      src={doc.src}
+                      alt={doc.label}
+                      fill
+                      sizes="(max-width: 960px) 50vw, 240px"
+                      style={{ objectFit: 'cover', objectPosition: 'top center' }}
+                    />
+                  </div>
+                  <div
+                    style={{
+                      padding: '8px 10px',
+                      borderTop: `1px solid ${borderLine}`,
+                      backgroundColor: surfaceElevated,
+                      fontFamily: MONO_FONT,
+                      fontSize: '9.5px',
+                      fontWeight: 700,
+                      color: textColor,
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: '6px',
+                    }}
+                  >
+                    <FiFileText size={11} />
+                    <span>{doc.label}</span>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            <Link
+              href="/Servex_solution"
+              style={{
+                alignSelf: 'flex-start',
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '6px',
+                fontFamily: MONO_FONT,
+                fontSize: '11.5px',
+                fontWeight: 700,
+                color: textColor,
+                textDecoration: 'underline',
+              }}
+            >
+              <span>Inspect Production SERVEX Case Study</span>
+              <FiArrowUpRight size={13} />
+            </Link>
+          </div>
+        </div>
+      </div>
     </section>
   );
 }

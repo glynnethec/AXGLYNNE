@@ -1,153 +1,157 @@
 'use client';
 
 import React from 'react';
-import { useRouter } from 'next/navigation';
+import Link from 'next/link';
+import { FiArrowRight, FiArrowUpRight } from 'react-icons/fi';
+import { MONO_FONT, useSecurityThemeTokens } from './SecurityThemePrimitives';
 
 export default function SecurityClosing() {
-  const router = useRouter();
+  const { textColor, subtextColor, borderLine, borderStrong, cardBg, accentBg, accentFg } =
+    useSecurityThemeTokens();
 
   return (
-    <section style={{
-      width: '100%',
-      padding: '160px 20px',
-      backgroundColor: 'transparent',
-      display: 'flex',
-      flexDirection: 'column',
-      alignItems: 'center',
-      position: 'relative',
-      zIndex: 10
-    }}>
-      
-      {/* SECTION 11: THE PROPOSITION */}
-      <div style={{
-        maxWidth: '1000px',
+    <section
+      id="security-closing"
+      className="security-section-pad"
+      style={{
         width: '100%',
-        display: 'flex',
-        flexDirection: 'column',
-        alignItems: 'center',
-        textAlign: 'center',
-        marginBottom: '160px'
-      }}>
-        
-        <span style={{ fontSize: '12px', fontWeight: 600, color: '#86868b', letterSpacing: '0.1em', textTransform: 'uppercase', marginBottom: '24px' }}>
-          GLYNNE / AI SYSTEMS ARCHITECTURE
-        </span>
-
-        <h2 style={{
-          fontSize: 'clamp(28px, 4vw, 40px)',
-          fontWeight: 400,
-          color: '#111111',
-          letterSpacing: '-0.04em',
-          lineHeight: 1.1,
-          margin: '0 0 24px 0'
-        }}>
-          We don't build AI to access your enterprise.
-        </h2>
-
-        <p style={{
-          fontSize: 'clamp(16px, 2vw, 20px)',
-          color: '#111111',
-          fontWeight: 300,
-          lineHeight: 1.4,
-          margin: '0 0 80px 0',
-          maxWidth: '800px'
-        }}>
-          We build the infrastructure that allows AI to safely operate within it.
-        </p>
-
-        {/* Equation Visual */}
-        <div style={{
-          display: 'flex',
-          flexWrap: 'wrap',
-          alignItems: 'center',
-          justifyContent: 'center',
-          gap: '24px',
-          fontFamily: 'monospace, ui-monospace',
-          fontSize: '14px',
-          fontWeight: 600,
-          color: '#111',
-          letterSpacing: '0.05em'
-        }}>
-          <div style={{ padding: '12px 24px', border: '1px solid #111', borderRadius: '8px' }}>INTELLIGENCE</div>
-          <div style={{ color: '#888' }}>+</div>
-          <div style={{ padding: '12px 24px', backgroundColor: '#111', color: '#fff', borderRadius: '8px' }}>CONTROL</div>
-          <div style={{ color: '#888' }}>+</div>
-          <div style={{ padding: '12px 24px', border: '1px solid rgba(0,0,0,0.1)', borderRadius: '8px' }}>SOFTWARE</div>
-          <div style={{ color: '#888' }}>+</div>
-          <div style={{ padding: '12px 24px', border: '1px solid rgba(0,0,0,0.1)', borderRadius: '8px' }}>DATA</div>
-          <div style={{ color: '#111', fontSize: '20px' }}>=</div>
-          <div style={{ padding: '12px 24px', backgroundColor: '#f5f5f7', borderRadius: '8px', color: '#34c759' }}>AI SYSTEMS</div>
-        </div>
-
-      </div>
-
-      {/* SECTION 12: CLOSING */}
-      <div style={{
-        maxWidth: '800px',
-        width: '100%',
-        display: 'flex',
-        flexDirection: 'column',
-        alignItems: 'center',
-        textAlign: 'center',
-        paddingTop: '80px',
-        borderTop: '1px solid rgba(0,0,0,0.05)'
-      }}>
-        
-        <h2 style={{
-          fontSize: 'clamp(28px, 4vw, 40px)',
-          fontWeight: 400,
-          color: '#111111',
-          letterSpacing: '-0.02em',
-          lineHeight: 1.1,
-          margin: '0 0 32px 0'
-        }}>
-          Integrate intelligence. Maintain control.
-        </h2>
-
-        <p style={{
-          fontSize: 'clamp(14px, 1.5vw, 16px)',
-          color: '#86868b',
-          fontWeight: 300,
-          lineHeight: 1.6,
-          margin: '0 0 60px 0'
-        }}>
-          The next generation of software won't just be software with artificial intelligence. It will be infrastructure where models, agents, data, tools, and enterprise systems work together under a common control architecture.
-        </p>
-
-        <div style={{
+        boxSizing: 'border-box',
+        padding: '5.5rem clamp(20px, 4.5vw, 64px)',
+        position: 'relative',
+        zIndex: 10,
+      }}
+    >
+      <div
+        style={{
+          maxWidth: '1120px',
+          margin: '0 auto',
           display: 'flex',
           flexDirection: 'column',
-          gap: '8px',
-          fontSize: 'clamp(16px, 2vw, 20px)',
-          fontWeight: 400,
-          color: '#111111',
-          marginBottom: '60px'
-        }}>
-          <div>Intelligence to decide.</div>
-          <div>Software to execute.</div>
-          <div style={{ fontWeight: 600 }}>GLYNNE to control.</div>
+          alignItems: 'center',
+          textAlign: 'center',
+          gap: '2.5rem',
+        }}
+      >
+        <span
+          style={{
+            fontFamily: MONO_FONT,
+            fontSize: '10.5px',
+            fontWeight: 700,
+            letterSpacing: '0.14em',
+            color: subtextColor,
+            textTransform: 'uppercase',
+          }}
+        >
+          GLYNNE S.A.S. // AI SYSTEMS CONTROL ARCHITECTURE
+        </span>
+
+        <div style={{ maxWidth: '860px', display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+          <h2
+            style={{
+              margin: 0,
+              fontSize: 'clamp(28px, 3.8vw, 46px)',
+              fontWeight: 500,
+              letterSpacing: '-0.035em',
+              lineHeight: 1.1,
+              color: textColor,
+            }}
+          >
+            We don&apos;t build AI to take over your enterprise. We build the control plane that lets AI operate safely inside it.
+          </h2>
+          <p
+            style={{
+              margin: '0 auto',
+              maxWidth: '720px',
+              fontSize: 'clamp(14.5px, 1.4vw, 17px)',
+              lineHeight: 1.65,
+              fontWeight: 300,
+              color: subtextColor,
+            }}
+          >
+            Integrate reasoning, deterministic validation, and verifiable auditability under one unified architecture engineered by GLYNNE S.A.S.
+          </p>
         </div>
 
-        <button 
-          onClick={() => router.push('/contact')}
+        {/* Architectural Equation */}
+        <div
           style={{
-            padding: '16px 32px',
-            borderRadius: '999px',
-            backgroundColor: '#111111',
-            color: '#ffffff',
-            border: 'none',
-            fontSize: '15px',
-            fontWeight: 600,
-            cursor: 'pointer',
-            transition: 'all 0.2s ease',
-            boxShadow: '0 10px 20px rgba(0,0,0,0.1)'
+            width: '100%',
+            padding: '22px',
+            borderRadius: '14px',
+            border: `1px solid ${borderLine}`,
+            backgroundColor: cardBg,
+            display: 'flex',
+            flexWrap: 'wrap',
+            alignItems: 'center',
+            justifyContent: 'center',
+            gap: '12px',
+            fontFamily: MONO_FONT,
+            fontSize: '12px',
+            fontWeight: 700,
+            letterSpacing: '0.06em',
           }}
-          onMouseOver={(e) => { e.currentTarget.style.backgroundColor = '#333333'; e.currentTarget.style.transform = 'translateY(-2px)'; }}
-          onMouseOut={(e) => { e.currentTarget.style.backgroundColor = '#111111'; e.currentTarget.style.transform = 'translateY(0)'; }}
         >
-          Build your AI architecture →
-        </button>
+          <span style={{ padding: '10px 16px', borderRadius: '6px', border: `1px solid ${borderStrong}`, color: textColor }}>
+            INTELLIGENCE
+          </span>
+          <span style={{ color: subtextColor }}>+</span>
+          <span style={{ padding: '10px 16px', borderRadius: '6px', backgroundColor: accentBg, color: accentFg }}>
+            MCP CONTROL
+          </span>
+          <span style={{ color: subtextColor }}>+</span>
+          <span style={{ padding: '10px 16px', borderRadius: '6px', border: `1px solid ${borderLine}`, color: textColor }}>
+            DETERMINISTIC SOFTWARE
+          </span>
+          <span style={{ color: subtextColor }}>+</span>
+          <span style={{ padding: '10px 16px', borderRadius: '6px', border: `1px solid ${borderLine}`, color: textColor }}>
+            SOVEREIGN DATA
+          </span>
+          <span style={{ color: subtextColor, fontSize: '16px' }}>=</span>
+          <span style={{ padding: '10px 18px', borderRadius: '6px', border: '1px solid rgba(34,197,94,0.45)', backgroundColor: 'rgba(34,197,94,0.1)', color: '#22c55e' }}>
+            TRUSTED AI SYSTEMS
+          </span>
+        </div>
 
+        {/* Final Action Bar */}
+        <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '12px' }}>
+          <Link
+            href="/contact"
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '8px',
+              padding: '13px 24px',
+              borderRadius: '999px',
+              backgroundColor: accentBg,
+              color: accentFg,
+              fontSize: '13.5px',
+              fontWeight: 600,
+              textDecoration: 'none',
+            }}
+          >
+            <span>Schedule Enterprise Architecture Review</span>
+            <FiArrowRight size={14} />
+          </Link>
+
+          <Link
+            href="/AX_ai_offline"
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '8px',
+              padding: '13px 22px',
+              borderRadius: '999px',
+              border: `1px solid ${borderStrong}`,
+              color: textColor,
+              fontSize: '13.5px',
+              fontWeight: 500,
+              textDecoration: 'none',
+            }}
+          >
+            <span>Explore Air-Gapped Local AI</span>
+            <FiArrowUpRight size={14} />
+          </Link>
+        </div>
       </div>
     </section>
   );
