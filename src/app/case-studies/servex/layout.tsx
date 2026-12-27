@@ -17,12 +17,12 @@ export const metadata: Metadata = {
     'GLYNNE S.A.S. Case Study'
   ],
   alternates: {
-    canonical: 'https://axglynne.com/Servex_solution',
+    canonical: 'https://axglynne.com/case-studies/servex',
   },
   openGraph: {
     title: 'SERVEXCOPILOT × ALYSA · Production AI Harness Case Study for SERVEX US | AXGLYNNE',
     description: 'How GLYNNE S.A.S. (AXGLYNNE) engineered SERVEXCOPILOT (servexcopilot.com) for SERVEX US (servex-us.com): deterministic MCP tool harness, vectorized catalog matrix, and automated XML/XLSX/CSV/PDF deliverables.',
-    url: 'https://axglynne.com/Servex_solution',
+    url: 'https://axglynne.com/case-studies/servex',
     siteName: 'AXGLYNNE',
     locale: 'en_US',
     alternateLocale: ['es_CO', 'es_ES'],
@@ -50,11 +50,11 @@ export default function SolutionsLayout({ children }: { children: React.ReactNod
     "@graph": [
       {
         "@type": "TechArticle",
-        "@id": "https://axglynne.com/Servex_solution#article",
+        "@id": "https://axglynne.com/case-studies/servex#article",
         "headline": "SERVEXCOPILOT × ALYSA: Deterministic Enterprise AI Harness Engineered for SERVEX US (servex-us.com)",
         "name": "SERVEXCOPILOT Enterprise AI Case Study",
         "description": "Flagship production AI Harness system engineered by AXGLYNNE (GLYNNE S.A.S.) for SERVEX US (https://servex-us.com/) and deployed at https://servexcopilot.com/. Automates Configura CET Designer .db3 and OFDA XML catalog matrices with deterministic pre-audits, MCP tool orchestration, and Row-Level Security.",
-        "url": "https://axglynne.com/Servex_solution",
+        "url": "https://axglynne.com/case-studies/servex",
         "mainEntityOfPage": "https://servexcopilot.com/",
         "author": {
           "@type": ["Organization", "ProfessionalService"],
@@ -123,7 +123,7 @@ export default function SolutionsLayout({ children }: { children: React.ReactNod
             "@type": "ListItem",
             "position": 2,
             "name": "Enterprise AI Solutions & SERVEX",
-            "item": "https://axglynne.com/Servex_solution"
+            "item": "https://axglynne.com/case-studies/servex"
           }
         ]
       }

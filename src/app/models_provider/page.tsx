@@ -1022,22 +1022,26 @@ export default function ModelsProviderPage() {
 
   const [isAuthenticated, setIsAuthenticated] = useState(false);
 
-  // 🔒 DETECCIÓN DE SESIÓN (Requiere login para acceder a la herramienta del Panel)
+  // Check session state without blocking public SEO rendering; Sub-API creation and chat gate on login
   useEffect(() => {
     const checkAuth = async () => {
-      const user = await getCurrentUser();
-      if (!user) {
-        router.replace('/login');
-      } else {
-        setIsAuthenticated(true);
-        setCurrentUserObj(user);
-        if (user.email) {
-          setUserEmail(user.email);
+      try {
+        const user = await getCurrentUser();
+        if (user) {
+          setIsAuthenticated(true);
+          setCurrentUserObj(user);
+          if (user.email) {
+            setUserEmail(user.email);
+          }
+        } else {
+          setIsAuthenticated(false);
         }
+      } catch {
+        setIsAuthenticated(false);
       }
     };
     checkAuth();
-  }, [router]);
+  }, []);
 
   const [isLoadingDbKeys, setIsLoadingDbKeys] = useState(false);
   const [currentUserObj, setCurrentUserObj] = useState<any>(null);
@@ -1413,8 +1417,6 @@ run();`;
     "stream": false
   }'`;
   };
-
-  if (!isAuthenticated) return null;
 
   return (
     <BackgroundWrapper>

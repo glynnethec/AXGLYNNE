@@ -54,7 +54,7 @@ export default function PcCardSection() {
           }}>
             <button
               className="mobile-pccard-btn"
-              onClick={() => router.push('/Servex_solution')}
+              onClick={() => router.push('/case-studies/servex')}
               style={{
                 padding: '14px 28px',
                 borderRadius: '999px',

@@ -238,7 +238,7 @@ export default function AXFitHardwareEvaluatorPage() {
                   Download safely with auto-resume, export a ready-to-run{' '}
                   <code style={{ fontFamily: 'monospace', color: '#ffffff' }}>Modelfile</code>, or scale via{' '}
                   <Link href="/models_provider" style={{ color: '#ffffff', textDecoration: 'underline' }}>Unified API</Link>{' '}
-                  and <Link href="/TrainModel" style={{ color: '#ffffff', textDecoration: 'underline' }}>QLoRA Studio</Link>.
+                  and <Link href="/studio/qlora-fine-tuning" style={{ color: '#ffffff', textDecoration: 'underline' }}>QLoRA Studio</Link>.
                 </p>
               </div>
             </div>

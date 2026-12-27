@@ -475,24 +475,24 @@ export default function AboutManifesto() {
       {/* 5.5 Inserted GSAP Component */}
       <GsapCanvasSection />
 
-      {/* 6. Desde Bogotá */}
+      {/* 6. Headquarters & Origins */}
       <section className="glynne-section" style={{ paddingTop: '40px', paddingBottom: '40px' }}>
-        <div className="glynne-label">From Bogotá</div>
+        <div className="glynne-label">Headquarters &amp; Origins</div>
         <h2 className="glynne-title" style={{ fontSize: 'clamp(28px, 4vw, 40px)' }}>
-          Born in Colombia.<br />Built for anywhere.
+          Registered in Colombia.<br />Engineered for the World.
         </h2>
 
         <p className="glynne-text">
-          Glynne was born in Bogotá, Colombia, within a technological ecosystem that has allowed us to build, research, and work with projects of various scales.
+          GLYNNE S.A.S. (NIT 901966512) is legally domiciled at Carrera 2 A 1 24 Sur in Madrid, Cundinamarca (Bogotá metropolitan area, Colombia), operating within Colombia&apos;s enterprise engineering ecosystem.
         </p>
         <p className="glynne-text">
-          Our location defines our origin, but not our reach. We work remotely with companies and collaborators around the world, leveraging global technological infrastructure and development methodologies that allow us to build systems regardless of where the team or client is located.
+          Our headquarters defines our legal origin, not our reach. We deliver deterministic AI Harness systems and enterprise automation remotely for organizations in the United States, Latin America, and globally.
         </p>
 
         <div style={{ marginTop: '60px', fontFamily: 'monospace', fontSize: '18px', color: isDark ? '#ffffff' : '#111111', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '16px' }}>
-          <span>Bogotá, Colombia</span>
+          <span>Madrid, Cundinamarca (Bogotá Metro Area), Colombia</span>
           <span style={{ color: isDark ? '#52525b' : '#d2d2d7' }}>↓</span>
-          <span>THE WORLD</span>
+          <span>US · LATAM · GLOBAL</span>
         </div>
       </section>
 
@@ -525,6 +525,35 @@ export default function AboutManifesto() {
                 {m.desc}
               </p>
             </div>
+          ))}
+        </div>
+
+        {/* Corporate Verification & Independent Proof */}
+        <div style={{ marginTop: '36px', display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '12px' }}>
+          {[
+            { label: 'Legal Registry · NIT 901966512', href: 'https://www.informacolombia.com/directorio-empresas/informacion-empresa/glynne-sas' },
+            { label: 'Production Proof · servexcopilot.com', href: 'https://www.servexcopilot.com/' },
+            { label: 'Clutch Profile', href: 'https://clutch.co/profile/axglynne' },
+            { label: 'Crunchbase', href: 'https://www.crunchbase.com/organization/axglynne' },
+            { label: 'GitHub Organization', href: 'https://github.com/AXGLYNNE' },
+          ].map((v) => (
+            <a
+              key={v.href}
+              href={v.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{
+                fontFamily: 'monospace',
+                fontSize: '12px',
+                padding: '9px 14px',
+                borderRadius: '999px',
+                border: isDark ? '1px solid rgba(255,255,255,0.16)' : '1px solid rgba(0,0,0,0.14)',
+                color: isDark ? '#ffffff' : '#111111',
+                textDecoration: 'none',
+              }}
+            >
+              {v.label} ↗
+            </a>
           ))}
         </div>
       </section>

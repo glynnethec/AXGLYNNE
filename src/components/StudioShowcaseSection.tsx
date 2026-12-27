@@ -34,7 +34,7 @@ const SLIDES: SlideData[] = [
     desc: 'We are AXGLYNNE (GLYNNE S.A.S.), a technology corporation specializing in B2B process engineering and artificial intelligence to automate corporate operations. We provide both custom autonomous architectures and open-weights developer tools to integrate, fine-tune (QLoRA), and deploy foundation models with real operational impact.',
     badge: '01 // WHO WE ARE & HYBRID MODEL',
     primaryCta: { label: 'Deploy API Cluster', href: '/models_provider' },
-    secondaryCta: { label: 'Fine-Tune a Model •', href: '/TrainModel' },
+    secondaryCta: { label: 'Fine-Tune a Model •', href: '/studio/qlora-fine-tuning' },
     cadLabel: 'SCULPT_T-1 // CAD',
     cadMetric: 'MACHINE & SYSTEM // ID: 83991',
     cadCurve: 'CONTROLLED CURVES 92.8'
@@ -57,7 +57,7 @@ const SLIDES: SlideData[] = [
     title: 'Building the deterministic ecosystem that turns AI into auditable autonomy.',
     desc: 'Our mission is to eliminate technical friction and closed-vendor lock-in. We orchestrate inference and QLoRA fine-tuning on dedicated NVIDIA H100 SXM5 bare-metal and private-cloud clusters, alongside zero-trust MCP agent pipelines, so your enterprise can transform manual workflows into intelligent systems while retaining 100% data sovereignty.',
     badge: '03 // OUR MISSION & GOVERNANCE',
-    primaryCta: { label: 'Enterprise Solutions', href: '/Servex_solution' },
+    primaryCta: { label: 'Enterprise Solutions', href: '/case-studies/servex' },
     secondaryCta: { label: 'Security & Governance •', href: '/security' },
     cadLabel: 'VAULT_SXM // SECURE',
     cadMetric: 'CRYPTOGRAPHIC ENCLAVE // ID: 77204',
@@ -267,9 +267,9 @@ export default function StudioShowcaseSection() {
               {/* Vertical Nav Links */}
               <nav style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
                 {[
-                  { label: 'QLoRA Fine-Tuning Studio', href: '/TrainModel' },
+                  { label: 'QLoRA Fine-Tuning Studio', href: '/studio/qlora-fine-tuning' },
                   { label: 'AI Models & Benchmarks', href: '/ai-available' },
-                  { label: 'Enterprise Case (SERVEX)', href: '/Servex_solution' },
+                  { label: 'Enterprise Case (SERVEX)', href: '/case-studies/servex' },
                   { label: 'Models Provider & Sub-APIs', href: '/models_provider' },
                   { label: 'Open-Weights GGUF Library', href: '/Librarymodel' },
                   { label: 'Research Methodology', href: '/Methodology' },

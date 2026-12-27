@@ -75,7 +75,7 @@ const NAV_CATEGORIES: NavCategory[] = [
         requiresAuth: true
       },
       {
-        href: '/TrainModel',
+        href: '/studio/qlora-fine-tuning',
         label: 'Custom QLoRA Fine-Tuning Studio',
         badge: 'UP TO 90% SAVINGS',
         desc: 'Turn private company manuals and workflows into a 100% owned custom model—trained fast with 4-bit QLoRA and zero vendor lock-in.',
@@ -101,25 +101,25 @@ const NAV_CATEGORIES: NavCategory[] = [
   },
   {
     id: 'paquetes',
-    label: 'Paquetes',
+    label: 'Open-Source CLIs',
     icon: <FaCubes size={13} />,
     items: [
       {
-        href: '/AXfit_hardware_evaluator',
+        href: '/tools/glynne-ax-fit',
         label: 'glynne-ax-fit · Hardware Evaluator',
         badge: 'PYPI CLI',
         desc: 'Inspect your CPU, RAM, GPU/VRAM, and memory bandwidth to see which open-weights LLMs and GGUF quantizations fit locally.',
         icon: <FaBolt size={14} />
       },
       {
-        href: '/AX_ai_offline',
+        href: '/tools/glynne-ai-offline',
         label: 'glynne-ai-offline · Local AI CLI',
         badge: '100% OFFLINE',
         desc: 'Install with pip/pipx and run one command (glynne-ai) to auto-select, download, and chat with a private AI model without internet.',
         icon: <FaRobot size={14} />
       },
       {
-        href: '/claude-free',
+        href: '/tools/glynne-claude-free',
         label: 'glynne-claude-free · Free Claude Code',
         badge: 'PYPI CLI',
         desc: 'Run Claude Code CLI 100% free using Google Gemini 3.5, NVIDIA Nemotron 3.5, Kimi K3.1, and OpenRouter with automatic failover.',
@@ -152,10 +152,10 @@ const NAV_CATEGORIES: NavCategory[] = [
     icon: <FaCubes size={13} />,
     items: [
       {
-        href: '/Servex_solution',
-        label: 'Enterprise AI Solutions',
-        badge: 'HIGH IMPACT',
-        desc: 'Transform manual processes into high-efficiency automated pipelines that multiply team productivity.',
+        href: '/case-studies/servex',
+        label: 'Enterprise AI Solutions (SERVEX)',
+        badge: 'PRODUCTION CASE',
+        desc: 'Flagship deterministic AI Harness built for SERVEX US (servex-us.com) at servexcopilot.com, transforming multi-week XML workflows into minutes.',
         icon: <FaBriefcase size={14} />
       },
       {
@@ -203,6 +203,13 @@ const NAV_CATEGORIES: NavCategory[] = [
         badge: 'DEV HUB',
         desc: 'Quickstart guides, endpoints, and code examples to integrate our full suite of tools in minutes.',
         icon: <FaBook size={14} />
+      },
+      {
+        href: '/es',
+        label: 'Sitio en Español (LATAM / ES)',
+        badge: 'ESPAÑOL',
+        desc: 'Resumen corporativo, arquitectura AI Harness determinista, caso SERVEX y herramientas open-source en español.',
+        icon: <FaBuilding size={14} />
       }
     ]
   },

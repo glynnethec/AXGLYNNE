@@ -10,21 +10,9 @@ import HomeMethodologyBanner from '@/components/HomeMethodologyBanner';
 import ServexAlysaBanner from '@/components/ServexAlysaBanner';
 import HomeCapabilitiesOverview from '@/components/HomeCapabilitiesOverview';
 import HomeEngineeringTrustSection from '@/components/HomeEngineeringTrustSection';
-import HomeNvidiaInfraSection from '@/components/HomeNvidiaInfraSection';
-import HomeAxFitBanner from '@/components/HomeAxFitBanner';
-import HomeAiOfflineBanner from '@/components/HomeAiOfflineBanner';
-import HomeClaudeFreeBanner from '@/components/HomeClaudeFreeBanner';
-import GraphitePlatformSection from '@/components/GraphitePlatformSection';
-import UncommonlyGoodResultsSection from '@/components/UncommonlyGoodResultsSection';
-import GridAnalyticsSection from '@/components/GridAnalyticsSection';
-import HomeAuditSection from '@/components/HomeAuditSection';
 import ClientLogosSection from '@/components/ClientLogosSection';
-import HomeTaskAuditSection from '@/components/HomeTaskAuditSection';
-import HomeSecondAuditSection from '@/components/HomeSecondAuditSection';
-import HomeThirdAuditSection from '@/components/HomeThirdAuditSection';
 import WorkflowDiagram from '@/components/WorkflowDiagram';
 import OrbCardSection from '@/components/OrbCardSection';
-import VideoEcosystemSection from '@/components/VideoEcosystemSection';
 import Footer from '@/app/components/Footer';
 import { useTheme } from '@/lib/ThemeContext';
 
@@ -35,10 +23,10 @@ export default function Home() {
     <div className="home-root-shell" style={{ overflowX: 'hidden', width: '100%' }}>
       <SplashScreen />
       <BackgroundWrapper>
-        {/* 1. WHAT IS GLYNNE? */}
+        {/* 1. CORE POSITIONING: DETERMINISTIC AI HARNESS */}
         <HeroSection />
 
-        {/* 2. PROMPT INPUT SECTION (BLUEPRINT LIN PROMPT) */}
+        {/* 2. COMPACT INTERACTIVE PROMPT BAR */}
         <div style={{
           width: '100%',
           backgroundColor: 'transparent',
@@ -47,91 +35,34 @@ export default function Home() {
           <LinPromptSection hideCard={true} hideOrbCard={true} lang="en" />
         </div>
 
-        {/* WHAT WE DO & METHODOLOGY COMMERCIAL BANNER */}
+        {/* 3. METHODOLOGY: GLYNNE HARNESS (AUDIT BEFORE AI) */}
         <HomeMethodologyBanner />
 
-        {/* 2.5 SERVEX × ALYSA MARKETING BANNER */}
+        {/* 4. FLAGSHIP PRODUCTION PROOF: SERVEXCOPILOT × ALYSA (servex-us.com) */}
         <ServexAlysaBanner />
 
-        {/* OUR TECHNOLOGY & ENGINEERING CAPABILITIES (3 BLOCKS + 4 TECH MODULES) */}
+        {/* 5. EXECUTIVE DISTRIBUTOR TO DEDICATED SEO SILOS */}
         <HomeCapabilitiesOverview />
 
-        {/* GRAPHITE PLATFORM SHOWCASE SECTION */}
-        <GraphitePlatformSection />
+        {/* 6. DETERMINISTIC CONTROL LAYER DIAGRAM */}
+        <WorkflowDiagram />
 
-        {/* QLORA STUDIO SHOWCASE SECTION */}
-        <UncommonlyGoodResultsSection />
-
-        {/* OPEN WEIGHTS & TOTAL SOVEREIGNTY SECTION */}
-        <GridAnalyticsSection />
-
-        {/* AX-FIT HARDWARE EVALUATOR PROMO BANNER */}
-        <HomeAxFitBanner />
-
-        {/* GLYNNE AI-OFFLINE PROMO BANNER */}
-        <HomeAiOfflineBanner />
-
-        {/* GLYNNE CLAUDE FREE PROMO BANNER */}
-        <HomeClaudeFreeBanner />
-
-        {/* OUR ENGINEERING MODEL & ENTERPRISE TRUST */}
+        {/* 7. ENTERPRISE VERIFICATION, NIT, LEADERSHIP & CLIENT LOGOS */}
         <HomeEngineeringTrustSection />
+        <ClientLogosSection />
 
-        {/* ORB SECTION (VOICE CALL) */}
+        {/* 8. LIVE VOICE INTERFACE PREVIEW */}
         <div className="home-section-container home-orb-wrapper" style={{
           width: '80vw',
           maxWidth: '80vw',
-          minHeight: '60vh',
+          minHeight: '55vh',
           display: 'flex',
           alignItems: 'center',
-          margin: '4rem auto',
+          margin: '3.5rem auto',
           backgroundColor: 'transparent',
           padding: '0'
         }}>
           <OrbCardSection />
-        </div>
-
-        {/* NVIDIA DIRECT COMPUTE & ACCELERATED INFRASTRUCTURE (APIs & FINE-TUNING) */}
-        <HomeNvidiaInfraSection />
-
-        {/* 3. HOW DOES IT WORK? */}
-        <div className="home-section-container" style={{
-          width: '80vw',
-          maxWidth: '80vw',
-          margin: '4rem auto 0',
-          backgroundColor: 'transparent',
-          padding: '0'
-        }}>
-          <HomeAuditSection />
-        </div>
-
-        {/* 4. HOW IS AI CONTROLLED? */}
-        <WorkflowDiagram />
-
-        {/* 5. HOW IS THE SYSTEM BUILT? */}
-        <VideoEcosystemSection />
-
-        {/* 6. WHO BUILDS IT? & PROVEN AT */}
-        <div className="home-section-container" style={{
-          width: '80vw',
-          maxWidth: '80vw',
-          margin: '0 auto',
-          backgroundColor: 'transparent',
-          padding: '0'
-        }}>
-          <HomeThirdAuditSection />
-        </div>
-        <ClientLogosSection />
-
-        {/* 8. WHAT CAN I DO NEXT? */}
-        <div className="home-section-container" style={{
-          width: '80vw',
-          maxWidth: '80vw',
-          margin: '4rem auto 4rem',
-          backgroundColor: 'transparent',
-          padding: '0'
-        }}>
-          <HomeSecondAuditSection />
         </div>
 
         {/* Massive Impact Banner (Groq-style layout) */}
@@ -247,7 +178,7 @@ export default function Home() {
               </Link>
 
               <Link
-                href="/Servex_solution"
+                href="/case-studies/servex"
                 style={{
                   padding: '16px 32px',
                   borderRadius: '999px',

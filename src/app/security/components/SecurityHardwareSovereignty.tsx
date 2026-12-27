@@ -121,10 +121,10 @@ export default function SecurityHardwareSovereignty() {
                 Custom QLoRA 4-bit NF4 fine-tuning and FP8 inference run over isolated 80GB HBM3 partitions. Your weights, proprietary XML schemas, and training JSONL files never leak into shared public model weights.
               </p>
               <div style={{ display: 'flex', gap: '14px', paddingTop: '6px', fontFamily: MONO_FONT, fontSize: '11px' }}>
-                <Link href="/AX_ai_offline" style={{ color: textColor, textDecoration: 'underline', display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+                <Link href="/tools/glynne-ai-offline" style={{ color: textColor, textDecoration: 'underline', display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
                   Air-Gap CLI (glynne-ai-offline) <FiArrowUpRight size={12} />
                 </Link>
-                <Link href="/AXfit_hardware_evaluator" style={{ color: subtextColor, textDecoration: 'underline', display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+                <Link href="/tools/glynne-ax-fit" style={{ color: subtextColor, textDecoration: 'underline', display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
                   AX-FIT Hardware Eval <FiArrowUpRight size={12} />
                 </Link>
               </div>

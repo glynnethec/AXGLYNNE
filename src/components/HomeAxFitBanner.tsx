@@ -101,7 +101,7 @@ export default function HomeAxFitBanner() {
         >
           <div style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: '20px' }}>
             <Link
-              href="/AXfit_hardware_evaluator"
+              href="/tools/glynne-ax-fit"
               style={{
                 display: 'inline-flex',
                 alignItems: 'center',
@@ -542,7 +542,7 @@ export default function HomeAxFitBanner() {
           }}
         >
           <Link
-            href="/AXfit_hardware_evaluator"
+            href="/tools/glynne-ax-fit"
             style={{
               display: 'inline-flex',
               alignItems: 'center',

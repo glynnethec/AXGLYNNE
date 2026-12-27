@@ -100,7 +100,7 @@ export default function HomeAiOfflineBanner() {
         >
           <div style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: '20px' }}>
             <Link
-              href="/AX_ai_offline"
+              href="/tools/glynne-ai-offline"
               style={{
                 display: 'inline-flex',
                 alignItems: 'center',
@@ -238,7 +238,7 @@ export default function HomeAiOfflineBanner() {
             {/* CTA Buttons */}
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px', marginTop: '6px' }}>
               <Link
-                href="/AX_ai_offline"
+                href="/tools/glynne-ai-offline"
                 style={{
                   display: 'inline-flex',
                   alignItems: 'center',

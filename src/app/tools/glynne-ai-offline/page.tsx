@@ -100,7 +100,7 @@ export default function AXAiOfflinePage() {
               </a>
             </div>
 
-            <Link href="/AXfit_hardware_evaluator" className="axoff-cta-primary">
+            <Link href="/tools/glynne-ax-fit" className="axoff-cta-primary">
               <FiCpu size={14} />
               <span>AX-FIT Hardware Evaluator</span>
               <FiArrowUpRight size={13} />
@@ -204,7 +204,7 @@ export default function AXAiOfflinePage() {
                   <span>1. Smart Hardware Selection</span>
                 </div>
                 <p className="axoff-subcard-text">
-                  Powered by <Link href="/AXfit_hardware_evaluator" style={{ color: '#ffffff', textDecoration: 'underline' }}>glynne-ax-fit</Link>,
+                  Powered by <Link href="/tools/glynne-ax-fit" style={{ color: '#ffffff', textDecoration: 'underline' }}>glynne-ax-fit</Link>,
                   it inspects your CPU, RAM, and GPU, then lets you pick the best model using{' '}
                   <strong style={{ color: '#ffffff' }}>&le; 30% of your memory</strong> so your PC stays fast.
                 </p>

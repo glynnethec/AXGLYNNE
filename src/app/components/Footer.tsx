@@ -107,24 +107,25 @@ export default function Footer() {
 
         {/* Links Section */}
         <div className="footer-links-col">
-          <h4 className="footer-title">Platform & Tools</h4>
-          <Link href="/TrainModel" className="footer-link">QLoRA Fine-Tuning Studio</Link>
-          <Link href="/ai-available" className="footer-link">AI Models & Benchmarks</Link>
-          <Link href="/Servex_solution" className="footer-link">Enterprise AI (SERVEX)</Link>
-          <Link href="/models_provider" className="footer-link">Models Provider & Sub-APIs</Link>
+          <h4 className="footer-title">Platform &amp; Open-Source Silos</h4>
+          <Link href="/studio/qlora-fine-tuning" className="footer-link">QLoRA Fine-Tuning Studio</Link>
+          <Link href="/ai-available" className="footer-link">AI Models &amp; Benchmarks</Link>
+          <Link href="/case-studies/servex" className="footer-link">Enterprise AI (SERVEX)</Link>
+          <Link href="/models_provider" className="footer-link">Models Provider &amp; Sub-APIs</Link>
           <Link href="/Librarymodel" className="footer-link">Open-Weights Library</Link>
-          <Link href="/claude-free" className="footer-link">GLYNNE Claude Free CLI</Link>
-          <Link href="/AX_ai_offline" className="footer-link">GLYNNE AI-Offline CLI</Link>
-          <Link href="/AXfit_hardware_evaluator" className="footer-link">AX-FIT Hardware Evaluator</Link>
+          <Link href="/tools/glynne-claude-free" className="footer-link">glynne-claude-free CLI</Link>
+          <Link href="/tools/glynne-ai-offline" className="footer-link">glynne-ai-offline CLI</Link>
+          <Link href="/tools/glynne-ax-fit" className="footer-link">glynne-ax-fit Evaluator</Link>
         </div>
 
         <div className="footer-links-col">
-          <h4 className="footer-title">Company & Engineering</h4>
-          <Link href="/Methodology" className="footer-link">AI Research Methodology</Link>
+          <h4 className="footer-title">Company &amp; Engineering</h4>
+          <Link href="/Methodology" className="footer-link">AI Harness Methodology</Link>
           <Link href="/docs" className="footer-link">Developer Documentation</Link>
           <Link href="/security" className="footer-link">Enterprise Security</Link>
           <Link href="/About" className="footer-link">About AXGLYNNE</Link>
-          <Link href="/CEO_GLYNNE" className="footer-link">CEO & Founder</Link>
+          <Link href="/CEO_GLYNNE" className="footer-link">CEO &amp; Founder</Link>
+          <Link href="/es" className="footer-link">Sitio en Español (/es)</Link>
           <Link href="/contact" className="footer-link">Contact Engineering</Link>
         </div>
 

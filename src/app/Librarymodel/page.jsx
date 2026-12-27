@@ -252,18 +252,18 @@ export default function LibraryModelPage() {
   const [selectedCategory, setSelectedCategory] = useState('All');
   const [isAuthenticated, setIsAuthenticated] = useState(false);
 
-  // 🔒 DETECCIÓN DE SESIÓN (Requiere login para acceder a la herramienta del Panel)
+  // Check session state without blocking public SEO rendering; actions gate on login
   useEffect(() => {
     const checkAuth = async () => {
-      const user = await getCurrentUser();
-      if (!user) {
-        router.replace('/login');
-      } else {
-        setIsAuthenticated(true);
+      try {
+        const user = await getCurrentUser();
+        setIsAuthenticated(Boolean(user));
+      } catch {
+        setIsAuthenticated(false);
       }
     };
     checkAuth();
-  }, [router]);
+  }, []);
 
   // Modal de confirmación al intentar salir
   const [showExitModal, setShowExitModal] = useState(false);
@@ -344,8 +344,6 @@ export default function LibraryModelPage() {
     const matchesCategory = selectedCategory === 'All' || m.category === selectedCategory;
     return matchesSearch && matchesCategory;
   });
-
-  if (!isAuthenticated) return null;
 
   return (
     <>

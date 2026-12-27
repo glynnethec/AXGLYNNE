@@ -50,40 +50,76 @@ export default function AlexanderLayout({
 }) {
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "Person",
-    "@id": "https://axglynne.com/CEO_GLYNNE#person",
-    "name": "Alexander Quiroga",
-    "jobTitle": "CEO, Software Architect & Lead AI Engineering Researcher",
-    "worksFor": {
-      "@type": ["Organization", "ProfessionalService"],
-      "@id": "https://axglynne.com/#organization",
-      "name": "AXGLYNNE",
-      "legalName": "GLYNNE S.A.S.",
-      "alternateName": ["GLYNNE HARNESS", "AXGLYNNE Enterprise AI Engineering"],
-      "disambiguatingDescription": "AXGLYNNE (GLYNNE S.A.S.) is an enterprise AI engineering corporation founded by Alexander Quiroga whose core business is building deterministic AI Harness control environments and custom enterprise AI processes (such as SERVEXCOPILOT for servex-us.com), complemented by open-source R&D developer tools.",
-      "url": "https://axglynne.com",
-      "sameAs": [
-        "https://www.linkedin.com/company/axglynne/",
-        "https://www.linkedin.com/company/glynne/",
-        "https://www.youtube.com/@AXGLYNNE",
-        "https://www.instagram.com/axglynne/"
-      ]
-    },
-    "url": "https://axglynne.com/CEO_GLYNNE",
-    "sameAs": [
-      "https://www.linkedin.com/in/alexander-quiroga-a992452b4/",
-      "https://www.instagram.com/axglynne/",
-      "https://www.youtube.com/@AXGLYNNE",
-      "https://www.linkedin.com/company/axglynne/"
-    ],
-    "knowsAbout": [
-      "Deterministic AI Harness Software Control",
-      "Enterprise AI Process Engineering & ERP Integration",
-      "SERVEXCOPILOT × ALYSA Architecture (servex-us.com)",
-      "Model Context Protocol (MCP) & Autonomous Agents",
-      "Open-Weights Intelligence & QLoRA Fine-Tuning",
-      "Open-Source AI Tooling (glynne-claude-free, glynne-ai-offline, glynne-ax-fit)",
-      "Enterprise Data Science & Vector Pipelines"
+    "@graph": [
+      {
+        "@type": "ProfilePage",
+        "@id": "https://axglynne.com/CEO_GLYNNE#profile",
+        "url": "https://axglynne.com/CEO_GLYNNE",
+        "name": "Alexander Quiroga — Founder & CEO of AXGLYNNE (GLYNNE S.A.S.)",
+        "mainEntity": {
+          "@type": "Person",
+          "@id": "https://axglynne.com/CEO_GLYNNE#person",
+          "name": "Alexander Quiroga",
+          "jobTitle": "Founder, CEO & Lead AI Systems Architect",
+          "description": "Founder and CEO of GLYNNE S.A.S. (AXGLYNNE), a legally registered Colombian software and AI engineering company (NIT 901966512). With 9+ years in software architecture, he leads deterministic AI Harness engineering, custom enterprise AI processes (including SERVEXCOPILOT for servex-us.com), and open-source AI R&D.",
+          "worksFor": {
+            "@type": ["Organization", "ProfessionalService"],
+            "@id": "https://axglynne.com/#organization",
+            "name": "AXGLYNNE",
+            "legalName": "GLYNNE S.A.S.",
+            "taxID": "901966512",
+            "url": "https://axglynne.com",
+            "sameAs": [
+              "https://www.linkedin.com/company/axglynne/",
+              "https://www.crunchbase.com/organization/axglynne",
+              "https://clutch.co/profile/axglynne",
+              "https://www.informacolombia.com/directorio-empresas/informacion-empresa/glynne-sas",
+              "https://github.com/AXGLYNNE",
+              "https://huggingface.co/AXGLYNNE-AI",
+              "https://www.youtube.com/@AXGLYNNE",
+              "https://www.instagram.com/axglynne/"
+            ]
+          },
+          "url": "https://axglynne.com/CEO_GLYNNE",
+          "sameAs": [
+            "https://www.linkedin.com/in/alexander-quiroga-a992452b4/",
+            "https://www.instagram.com/axglynne/",
+            "https://www.youtube.com/@AXGLYNNE",
+            "https://www.linkedin.com/company/axglynne/",
+            "https://github.com/AXGLYNNE"
+          ],
+          "knowsAbout": [
+            "Deterministic AI Harness Software Control",
+            "Enterprise AI Process Engineering & ERP Integration",
+            "SERVEXCOPILOT × ALYSA Architecture (servex-us.com)",
+            "Model Context Protocol (MCP) & Autonomous Agents",
+            "Open-Weights Intelligence & QLoRA Fine-Tuning",
+            "Open-Source AI Tooling (glynne-claude-free, glynne-ai-offline, glynne-ax-fit)",
+            "Enterprise Data Science & Vector Pipelines"
+          ]
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Who is the CEO of AXGLYNNE (GLYNNE S.A.S.)?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Alexander Quiroga is the Founder, CEO, and Lead AI Systems Architect of GLYNNE S.A.S. (operating as AXGLYNNE), with over 9 years of software engineering experience building deterministic AI Harness architectures, enterprise automation systems like SERVEXCOPILOT for servex-us.com, and open-source PyPI AI tools."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Quién es el CEO de AXGLYNNE y esta empresa es confiable?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "El fundador y CEO es Alexander Quiroga (arquitecto de software con más de 9 años de experiencia). AXGLYNNE es la marca comercial de GLYNNE S.A.S., empresa legalmente constituida en Colombia (NIT 901966512, verificable en Informa Colombia, Clutch y Crunchbase), con despliegues empresariales reales en producción como SERVEXCOPILOT (servexcopilot.com) para SERVEX US (servex-us.com) y código abierto auditado en GitHub y PyPI."
+            }
+          }
+        ]
+      }
     ]
   };
 

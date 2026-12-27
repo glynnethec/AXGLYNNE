@@ -91,7 +91,7 @@ export default function ServexAlysaBanner() {
         >
           <div style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: '20px' }}>
             <Link
-              href="/Servex_solution"
+              href="/case-studies/servex"
               style={{
                 display: 'inline-flex',
                 alignItems: 'center',
@@ -249,7 +249,7 @@ export default function ServexAlysaBanner() {
 
           {/* Right Column: Large, Professional Servex Brand Showcase (Sin fondo) */}
           <Link
-            href="/Servex_solution"
+            href="/case-studies/servex"
             style={{
               display: 'flex',
               flexDirection: 'column',
@@ -446,7 +446,7 @@ export default function ServexAlysaBanner() {
           }}
         >
           <Link
-            href="/Servex_solution"
+            href="/case-studies/servex"
             style={{
               display: 'inline-flex',
               alignItems: 'center',

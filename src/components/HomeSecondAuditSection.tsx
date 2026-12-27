@@ -9,7 +9,7 @@ const STATIC_CARDS = [
     id: 1,
     title: "SERVEXCOPILOT × ALYSA (Production Case)",
     description: "Flagship deterministic AI Harness built for SERVEX US (servex-us.com) and deployed at servexcopilot.com.",
-    path: "/Servex_solution"
+    path: "/case-studies/servex"
   },
   {
     id: 2,
@@ -21,7 +21,7 @@ const STATIC_CARDS = [
     id: 3,
     title: "QLoRA Studio & Open-Weights Library",
     description: "Complementary R&D infrastructure to fine-tune open models and export sovereign GGUF weights.",
-    path: "/TrainModel"
+    path: "/studio/qlora-fine-tuning"
   },
   {
     id: 4,

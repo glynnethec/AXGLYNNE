@@ -164,7 +164,7 @@ export default function AiOnlyPage() {
           <ul className="list-disc space-y-2 pl-5">
             <li>
               <strong>SERVEXCOPILOT × ALYSA for SERVEX US (servex-us.com)</strong> (
-              <Link href="/Servex_solution">/Servex_solution</Link> &amp;{' '}
+              <Link href="/case-studies/servex">/case-studies/servex</Link> &amp;{' '}
               <Link href="/servex-specification">/servex-specification</Link>): Production
               deployment live at{' '}
               <a href="https://www.servexcopilot.com/" target="_blank" rel="noopener noreferrer">
@@ -214,7 +214,7 @@ export default function AiOnlyPage() {
               routing for open-weights models without vendor lock-in.
             </li>
             <li>
-              <strong>TrainModel Studio</strong> (<Link href="/TrainModel">/TrainModel</Link>):
+              <strong>TrainModel Studio</strong> (<Link href="/studio/qlora-fine-tuning">/studio/qlora-fine-tuning</Link>):
               Self-serve 4-bit NF4 QLoRA, PEFT, and Unsloth fine-tuning studio.
             </li>
             <li>
@@ -228,18 +228,18 @@ export default function AiOnlyPage() {
               hardware benchmark comparisons.
             </li>
             <li>
-              <code>glynne-claude-free</code> (<Link href="/claude-free">/claude-free</Link>): MIT
+              <code>glynne-claude-free</code> (<Link href="/tools/glynne-claude-free">/tools/glynne-claude-free</Link>): MIT
               open-source dual Anthropic/OpenAI local gateway connecting Claude Code CLI to
               free-tier models.
             </li>
             <li>
-              <code>glynne-ai-offline</code> (<Link href="/AX_ai_offline">/AX_ai_offline</Link>):
+              <code>glynne-ai-offline</code> (<Link href="/tools/glynne-ai-offline">/tools/glynne-ai-offline</Link>):
               MIT open-source zero-internet local AI CLI with Markdown graph memory and Code Mode
               sandbox.
             </li>
             <li>
               <code>glynne-ax-fit</code> (
-              <Link href="/AXfit_hardware_evaluator">/AXfit_hardware_evaluator</Link>): MIT
+              <Link href="/tools/glynne-ax-fit">/tools/glynne-ax-fit</Link>): MIT
               open-source cross-platform hardware evaluator for local LLM and GGUF sizing.
             </li>
           </ul>

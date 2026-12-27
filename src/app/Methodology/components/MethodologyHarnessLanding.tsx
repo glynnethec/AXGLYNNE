@@ -382,7 +382,7 @@ export default function MethodologyHarnessLanding() {
           </Link>
           <Link
             className="meth-cta-btn"
-            href="/Servex_solution"
+            href="/case-studies/servex"
             style={{
               padding: '15px 30px',
               borderRadius: '999px',
@@ -1930,7 +1930,7 @@ export default function MethodologyHarnessLanding() {
               </h2>
             </div>
             <Link
-              href="/Servex_solution"
+              href="/case-studies/servex"
               style={{
                 padding: '12px 24px',
                 borderRadius: '999px',
@@ -2040,7 +2040,7 @@ export default function MethodologyHarnessLanding() {
             </Link>
             <Link
               className="meth-cta-btn"
-              href="/Servex_solution"
+              href="/case-studies/servex"
               style={{
                 padding: '15px 30px',
                 borderRadius: '999px',

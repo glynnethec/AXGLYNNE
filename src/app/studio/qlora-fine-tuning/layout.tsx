@@ -15,12 +15,12 @@ export const metadata: Metadata = {
     'AXGLYNNE Open-Source R&D Tools'
   ],
   alternates: {
-    canonical: 'https://axglynne.com/TrainModel',
+    canonical: 'https://axglynne.com/studio/qlora-fine-tuning',
   },
   openGraph: {
     title: 'QLoRA Fine-Tuning & Model Studio | AXGLYNNE',
     description: 'Complementary R&D studio by AXGLYNNE (GLYNNE S.A.S.) to fine-tune open-weights models with 4-bit QLoRA and export sovereign GGUF weights.',
-    url: 'https://axglynne.com/TrainModel',
+    url: 'https://axglynne.com/studio/qlora-fine-tuning',
     siteName: 'AXGLYNNE',
     locale: 'en_US',
     type: 'website',
@@ -47,11 +47,11 @@ export default function TrainModelLayout({ children }: { children: React.ReactNo
     "@graph": [
       {
         "@type": ["WebApplication", "SoftwareApplication"],
-        "@id": "https://axglynne.com/TrainModel#software",
+        "@id": "https://axglynne.com/studio/qlora-fine-tuning#software",
         "name": "GLYNNE Train · QLoRA LLM Fine-Tuning & Model Alignment Studio",
         "applicationCategory": "DeveloperApplication",
         "operatingSystem": "Web Browser / Cloud NVIDIA H100 GPU Cluster",
-        "url": "https://axglynne.com/TrainModel",
+        "url": "https://axglynne.com/studio/qlora-fine-tuning",
         "description": "Complementary R&D studio by AXGLYNNE (GLYNNE S.A.S.) to fine-tune and adapt open-weights LLMs (Qwen 2.5, Llama 3.2, Phi 3.5) with 4-bit QLoRA and Unsloth for sovereign deployment inside deterministic enterprise AI Harness workflows.",
         "browserRequirements": "Requires JavaScript. Requires HTML5.",
         "provider": {
@@ -95,7 +95,7 @@ export default function TrainModelLayout({ children }: { children: React.ReactNo
             "@type": "ListItem",
             "position": 2,
             "name": "GLYNNE Train · LLM Fine-Tuning Studio",
-            "item": "https://axglynne.com/TrainModel"
+            "item": "https://axglynne.com/studio/qlora-fine-tuning"
           }
         ]
       }

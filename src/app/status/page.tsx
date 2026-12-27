@@ -41,10 +41,10 @@ export default function StatusPage() {
               display: 'inline-block',
               marginBottom: '16px'
             }}>
-              ● Todos los Sistemas Operativos
+              ● All Systems Operational
             </span>
             <h1 style={{ fontSize: 'clamp(32px, 5vw, 48px)', fontWeight: 700, letterSpacing: '-0.03em' }}>
-              Estado del Sistema AX GLYNNE
+              AXGLYNNE System Status
             </h1>
           </div>
 
@@ -57,7 +57,7 @@ export default function StatusPage() {
             boxShadow: '0 10px 30px rgba(0,0,0,0.03)',
             marginBottom: '60px'
           }}>
-            <h3 style={{ fontSize: '20px', fontWeight: 700, marginBottom: '24px' }}>Infraestructura de Inferencia y Servidores</h3>
+            <h3 style={{ fontSize: '20px', fontWeight: 700, marginBottom: '24px' }}>Inference Infrastructure &amp; Core Servers</h3>
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
               {SERVICES_STATUS.map((s, idx) => (
@@ -79,7 +79,7 @@ export default function StatusPage() {
                   </div>
 
                   <div style={{ display: 'flex', alignItems: 'center', gap: '24px', fontSize: '13px', color: '#666' }}>
-                    <span>Latencia: <strong style={{ color: '#111' }}>{s.latency}</strong></span>
+                    <span>Latency: <strong style={{ color: '#111' }}>{s.latency}</strong></span>
                     <span>Uptime: <strong style={{ color: '#10b981' }}>{s.uptime}</strong></span>
                   </div>
                 </div>

@@ -191,7 +191,7 @@ export default function SecurityTraceability() {
             </div>
 
             <Link
-              href="/Servex_solution"
+              href="/case-studies/servex"
               style={{
                 alignSelf: 'flex-start',
                 display: 'inline-flex',

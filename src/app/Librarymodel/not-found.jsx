@@ -155,7 +155,7 @@ export default function LibraryModelNotFound() {
               </Link>
 
               <Link
-                href="/TrainModel"
+                href="/studio/qlora-fine-tuning"
                 style={{
                   display: 'inline-flex',
                   alignItems: 'center',

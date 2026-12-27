@@ -77,7 +77,7 @@ export default function AlexanderQuirogaProfile() {
     {
       title: 'SERVEXCOPILOT × ALYSA',
       desc: 'Enterprise catalog automation and AI harness engineering.',
-      href: '/Servex_solution',
+      href: '/case-studies/servex',
       cta: 'View Case Study',
     },
     {
@@ -89,19 +89,19 @@ export default function AlexanderQuirogaProfile() {
     {
       title: 'GLYNNE Claude Free',
       desc: 'Open-source MIT gateway (glynne-claude-free) connecting Claude Code CLI to free-tier AI models.',
-      href: '/claude-free',
+      href: '/tools/glynne-claude-free',
       cta: 'View Documentation',
     },
     {
       title: 'AX-FIT',
       desc: 'Hardware evaluation for local AI and open-weights models.',
-      href: '/AXfit_hardware_evaluator',
+      href: '/tools/glynne-ax-fit',
       cta: 'View Documentation',
     },
     {
       title: 'GLYNNE AI-Offline',
       desc: 'Local AI execution and offline model deployment.',
-      href: '/AX_ai_offline',
+      href: '/tools/glynne-ai-offline',
       cta: 'View Documentation',
     },
   ];
@@ -113,13 +113,23 @@ export default function AlexanderQuirogaProfile() {
       primary: true,
     },
     {
-      href: 'https://www.linkedin.com/company/glynne/posts/',
-      label: 'GLYNNE LinkedIn',
+      href: 'https://www.linkedin.com/company/axglynne/',
+      label: 'AXGLYNNE LinkedIn',
       primary: false,
     },
     {
       href: 'https://github.com/AXGLYNNE',
       label: 'GitHub (AXGLYNNE)',
+      primary: false,
+    },
+    {
+      href: 'https://www.crunchbase.com/organization/axglynne',
+      label: 'Crunchbase',
+      primary: false,
+    },
+    {
+      href: 'https://clutch.co/profile/axglynne',
+      label: 'Clutch',
       primary: false,
     },
     {
@@ -308,7 +318,7 @@ export default function AlexanderQuirogaProfile() {
                   maxWidth: '680px',
                 }}
               >
-                Founder of GLYNNE S.A.S., leading the company&apos;s technology vision, software architecture, applied AI research, and development of intelligent enterprise systems.
+                Founder &amp; CEO of <strong style={{ color: textColor, fontWeight: 500 }}>GLYNNE S.A.S. (AXGLYNNE · NIT 901966512)</strong>, leading deterministic AI Harness engineering, custom enterprise AI processes (proven in production with SERVEXCOPILOT for servex-us.com), and our complementary open-source AI R&amp;D ecosystem.
               </p>
 
               <div className="ceo-social-row" style={{ display: 'flex', flexWrap: 'wrap', gap: '10px' }}>
@@ -369,7 +379,7 @@ export default function AlexanderQuirogaProfile() {
                 fontWeight: 300,
               }}
             >
-              <strong style={{ color: textColor, fontWeight: 500 }}>Alexander Quiroga</strong> is the founder and technology leader behind <strong style={{ color: textColor, fontWeight: 500 }}>GLYNNE S.A.S.</strong> With more than nine years of experience in software engineering, his work focuses on designing intelligent systems, developing specialized software architectures, and integrating artificial intelligence into complex business operations.
+              <strong style={{ color: textColor, fontWeight: 500 }}>Alexander Quiroga</strong> is the founder and technology leader behind <strong style={{ color: textColor, fontWeight: 500 }}>GLYNNE S.A.S. (NIT 901966512, Colombia)</strong>. With more than nine years of experience in software engineering, he leads the architecture of deterministic AI Harness systems and mission-critical enterprise automation—including <strong style={{ color: textColor, fontWeight: 500 }}>SERVEXCOPILOT × ALYSA</strong> in live production for US firm <strong style={{ color: textColor, fontWeight: 500 }}>SERVEX US (servex-us.com)</strong>.
             </p>
 
             <p
@@ -381,8 +391,74 @@ export default function AlexanderQuirogaProfile() {
                 fontWeight: 300,
               }}
             >
-              His engineering approach combines software architecture, automation, AI orchestration, and deterministic execution mechanisms to transform complex operational challenges into structured technological solutions. At GLYNNE, Alexander leads technical strategy, architecture design, applied AI research, and engineering direction.
+              His engineering model separates probabilistic language reasoning from deterministic software execution via Model Context Protocol (MCP) boundaries, strict schema validation, and human-in-the-loop checkpoints. Alongside enterprise delivery, he directs AXGLYNNE&apos;s open-source R&amp;D contributions (<code style={{ color: textColor }}>glynne-claude-free</code>, <code style={{ color: textColor }}>glynne-ai-offline</code>, and <code style={{ color: textColor }}>glynne-ax-fit</code>).
             </p>
+          </div>
+
+          {/* Verifiable Corporate & Institutional Trust Strip */}
+          <div
+            style={{
+              display: 'grid',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))',
+              gap: '1rem',
+              marginBottom: '44px',
+            }}
+          >
+            {[
+              {
+                label: 'LEGAL ENTITY (COLOMBIA)',
+                value: 'GLYNNE S.A.S. · NIT 901966512',
+                href: 'https://www.informacolombia.com/directorio-empresas/informacion-empresa/glynne-sas',
+                cta: 'Verify Registry',
+              },
+              {
+                label: 'PRODUCTION ENTERPRISE PROOF',
+                value: 'SERVEXCOPILOT (servex-us.com)',
+                href: 'https://www.servexcopilot.com/',
+                cta: 'Inspect Live System',
+              },
+              {
+                label: 'INDEPENDENT DIRECTORIES',
+                value: 'Clutch · Crunchbase · HuggingFace',
+                href: 'https://clutch.co/profile/axglynne',
+                cta: 'View Clutch Profile',
+              },
+              {
+                label: 'VERIFIED OPEN-SOURCE CODE',
+                value: 'GitHub & 3 MIT PyPI Packages',
+                href: 'https://github.com/AXGLYNNE',
+                cta: 'Inspect GitHub',
+              },
+            ].map((item) => (
+              <a
+                key={item.label}
+                href={item.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{
+                  backgroundColor: cardBg,
+                  border: `1px solid ${borderLine}`,
+                  borderRadius: '4px',
+                  padding: '16px 18px',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  justifyContent: 'space-between',
+                  gap: '8px',
+                  textDecoration: 'none',
+                }}
+              >
+                <span style={{ fontFamily: monoFont, fontSize: '10px', letterSpacing: '0.12em', color: subtextColor }}>
+                  {item.label}
+                </span>
+                <span style={{ fontSize: '13.5px', fontWeight: 600, color: textColor }}>
+                  {item.value}
+                </span>
+                <span style={{ fontFamily: monoFont, fontSize: '11px', color: subtextColor, display: 'inline-flex', alignItems: 'center', gap: '5px' }}>
+                  <span>{item.cta}</span>
+                  <FiArrowUpRight size={11} />
+                </span>
+              </a>
+            ))}
           </div>
 
           {/* Engineering Beyond Code (Philosophy) */}
@@ -627,8 +703,11 @@ export default function AlexanderQuirogaProfile() {
           >
             {[
               { label: 'GitHub Repositories (AXGLYNNE)', href: 'https://github.com/AXGLYNNE' },
+              { label: 'PyPI: glynne-claude-free', href: 'https://pypi.org/project/glynne-claude-free/' },
               { label: 'PyPI: glynne-ax-fit', href: 'https://pypi.org/project/glynne-ax-fit/' },
               { label: 'PyPI: glynne-ai-offline', href: 'https://pypi.org/project/glynne-ai-offline/' },
+              { label: 'Hugging Face (AXGLYNNE-AI)', href: 'https://huggingface.co/AXGLYNNE-AI' },
+              { label: 'Corporate Registry (NIT 901966512)', href: 'https://www.informacolombia.com/directorio-empresas/informacion-empresa/glynne-sas' },
               { label: 'Demo Videos (YouTube)', href: 'https://www.youtube.com/@AXGLYNNE' },
             ].map((ext) => (
               <a
@@ -689,7 +768,7 @@ export default function AlexanderQuirogaProfile() {
           {/* Action Links to Platform & Case Study */}
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px' }}>
             <Link
-              href="/Servex_solution"
+              href="/case-studies/servex"
               style={{
                 display: 'inline-flex',
                 alignItems: 'center',

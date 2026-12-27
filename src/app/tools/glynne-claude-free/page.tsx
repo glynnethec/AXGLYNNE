@@ -21,7 +21,7 @@ import {
   FiActivity,
   FiLayers,
 } from 'react-icons/fi';
-import '../AX_ai_offline/AXOffline.css';
+import '../glynne-ai-offline/AXOffline.css';
 
 type PreviewTab = 'run' | 'monitor' | 'doctor';
 
@@ -148,11 +148,11 @@ export default function ClaudeFreePage() {
             </div>
 
             <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
-              <Link href="/AX_ai_offline" className="axoff-pill-btn">
+              <Link href="/tools/glynne-ai-offline" className="axoff-pill-btn">
                 <span>glynne-ai-offline</span>
                 <FiArrowUpRight size={12} />
               </Link>
-              <Link href="/AXfit_hardware_evaluator" className="axoff-cta-primary">
+              <Link href="/tools/glynne-ax-fit" className="axoff-cta-primary">
                 <FiCpu size={14} />
                 <span>AX-FIT Evaluator</span>
                 <FiArrowUpRight size={13} />
@@ -359,23 +359,23 @@ export default function ClaudeFreePage() {
               </div>
 
               <div style={{ background: '#262936', padding: '4px 8px', borderRadius: '4px', color: '#ffffff', marginBottom: '8px' }}>
-                &gt; hola claude
+                &gt; hello claude
               </div>
-              <div style={{ color: '#e4e4e7', marginBottom: '4px' }}>¡Hola! ¿En qué puedo ayudarte hoy?</div>
+              <div style={{ color: '#e4e4e7', marginBottom: '4px' }}>Hello! How can I help with your repository today?</div>
               <div style={{ color: '#71717a', fontSize: '11px', marginBottom: '12px' }}>✻ Crunched for 1s</div>
 
               <div style={{ background: '#262936', padding: '4px 8px', borderRadius: '4px', color: '#ffffff', marginBottom: '8px' }}>
-                &gt; dime en que me puedes ayudar?
+                &gt; what can you help me with in this repo?
               </div>
               <div style={{ color: '#e4e4e7', marginBottom: '8px' }}>
-                Puedo ayudarte en una gran variedad de tareas relacionadas con el desarrollo de software y la programación:
+                I can assist across the full software engineering lifecycle:
               </div>
               <div style={{ color: '#d4d4d8', paddingLeft: '6px' }}>
-                <div>1. <strong style={{ color: '#ffffff' }}>Escribir y editar código:</strong> Crear funcionalidades, corregir bugs y refactorizar en cualquier lenguaje.</div>
-                <div>2. <strong style={{ color: '#ffffff' }}>Revisar código:</strong> Analizar diffs para detectar errores de lógica o seguridad (<span style={{ color: '#38bdf8' }}>/code-review</span>).</div>
-                <div>3. <strong style={{ color: '#ffffff' }}>Explicar y documentar:</strong> Generar guías e inicializar <span style={{ color: '#38bdf8' }}>/init</span> en tu repositorio.</div>
-                <div>4. <strong style={{ color: '#ffffff' }}>Ejecutar comandos y pruebas:</strong> Correr tests locales e interactuar con Bash (<span style={{ color: '#38bdf8' }}>/run</span>, <span style={{ color: '#38bdf8' }}>/verify</span>).</div>
-                <div>5. <strong style={{ color: '#ffffff' }}>Investigar y buscar:</strong> Rastrear patrones, dependencias y arquitectura en todo el proyecto.</div>
+                <div>1. <strong style={{ color: '#ffffff' }}>Write &amp; edit code:</strong> Implement features, fix bugs, and refactor in any language.</div>
+                <div>2. <strong style={{ color: '#ffffff' }}>Review diffs:</strong> Audit logic, edge cases, and security (<span style={{ color: '#38bdf8' }}>/code-review</span>).</div>
+                <div>3. <strong style={{ color: '#ffffff' }}>Explain &amp; document:</strong> Generate guides and initialize <span style={{ color: '#38bdf8' }}>/init</span> across your repo.</div>
+                <div>4. <strong style={{ color: '#ffffff' }}>Run commands &amp; tests:</strong> Execute test suites and Bash commands (<span style={{ color: '#38bdf8' }}>/run</span>, <span style={{ color: '#38bdf8' }}>/verify</span>).</div>
+                <div>5. <strong style={{ color: '#ffffff' }}>Search &amp; trace:</strong> Inspect patterns, dependencies, and system architecture.</div>
               </div>
               <div style={{ color: '#71717a', fontSize: '11px', marginTop: '10px' }}>✻ Baked for 1s</div>
             </div>

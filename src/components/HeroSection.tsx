@@ -104,7 +104,7 @@ export default function HeroSection() {
             Discover Our Technology <span style={{ fontSize: '15px' }}>→</span>
           </Link>
 
-          <Link href="/Servex_solution" style={{
+          <Link href="/case-studies/servex" style={{
             display: 'inline-flex',
             alignItems: 'center',
             gap: '8px',

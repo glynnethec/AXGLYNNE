@@ -56,6 +56,11 @@ export const metadata: Metadata = {
   ],
   alternates: {
     canonical: 'https://axglynne.com',
+    languages: {
+      en: 'https://axglynne.com',
+      es: 'https://axglynne.com/es',
+      'x-default': 'https://axglynne.com',
+    },
   },
   robots: {
     index: true,
@@ -140,7 +145,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           {
             "@type": "WebPage",
             "name": "SERVEXCOPILOT × ALYSA — Production AI Harness Case Study for SERVEX US (servex-us.com)",
-            "url": "https://axglynne.com/Servex_solution",
+            "url": "https://axglynne.com/case-studies/servex",
             "description": "Flagship production deployment built by GLYNNE S.A.S. (AXGLYNNE) for SERVEX US (servex-us.com), live at servexcopilot.com, automating complex Configura CET Designer and OFDA XML catalogs via deterministic MCP harnesses."
           },
           {
@@ -272,7 +277,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             "@type": "ListItem",
             "position": 1,
             "name": "SERVEXCOPILOT × ALYSA · Enterprise AI Harness Case Study (servex-us.com)",
-            "url": "https://axglynne.com/Servex_solution"
+            "url": "https://axglynne.com/case-studies/servex"
           },
           {
             "@type": "ListItem",
@@ -302,7 +307,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             "@type": "ListItem",
             "position": 6,
             "name": "GLYNNE Train · Custom QLoRA LLM Fine-Tuning Studio (R&D Platform)",
-            "url": "https://axglynne.com/TrainModel"
+            "url": "https://axglynne.com/studio/qlora-fine-tuning"
           },
           {
             "@type": "ListItem",
@@ -313,8 +318,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           {
             "@type": "ListItem",
             "position": 8,
-            "name": "AI Models Directory & Inference Benchmarks",
-            "url": "https://axglynne.com/ai-available"
+            "name": "AXGLYNNE en Español (Procesos AI Harness & Caso SERVEX)",
+            "url": "https://axglynne.com/es"
           },
           {
             "@type": "ListItem",
@@ -326,7 +331,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             "@type": "ListItem",
             "position": 10,
             "name": "Open-Source PyPI Tools (glynne-claude-free, glynne-ai-offline, glynne-ax-fit)",
-            "url": "https://axglynne.com/claude-free"
+            "url": "https://axglynne.com/tools/glynne-claude-free"
           }
         ]
       }

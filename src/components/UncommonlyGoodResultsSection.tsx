@@ -88,7 +88,7 @@ export default function UncommonlyGoodResultsSection() {
         >
           <div style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: '20px' }}>
             <Link
-              href="/TrainModel"
+              href="/studio/qlora-fine-tuning"
               style={{
                 display: 'inline-flex',
                 alignItems: 'center',
@@ -202,7 +202,7 @@ export default function UncommonlyGoodResultsSection() {
 
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px', marginTop: '6px' }}>
               <Link
-                href="/TrainModel"
+                href="/studio/qlora-fine-tuning"
                 style={{
                   display: 'inline-flex',
                   alignItems: 'center',

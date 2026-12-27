@@ -334,7 +334,7 @@ export default function HomeNvidiaInfraSection() {
               </Link>
 
               <Link
-                href="/TrainModel"
+                href="/studio/qlora-fine-tuning"
                 style={{
                   display: 'inline-flex',
                   alignItems: 'center',
@@ -394,7 +394,7 @@ export default function HomeNvidiaInfraSection() {
               </Link>
 
               <Link
-                href="/Servex_solution"
+                href="/case-studies/servex"
                 style={{
                   display: 'inline-flex',
                   alignItems: 'center',

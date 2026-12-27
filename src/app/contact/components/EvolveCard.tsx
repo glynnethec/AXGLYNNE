@@ -74,7 +74,7 @@ export default function EvolveCard() {
           }}>
             <button
               className="responsive-btn"
-              onClick={() => router.push('/Servex_solution')}
+              onClick={() => router.push('/case-studies/servex')}
               style={{
                 padding: '14px 28px',
                 borderRadius: '999px',

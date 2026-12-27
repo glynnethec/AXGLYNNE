@@ -446,7 +446,7 @@ export default function IndustriesPage() {
 
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px' }}>
               <Link
-                href="/Servex_solution"
+                href="/case-studies/servex"
                 style={{
                   display: 'inline-flex',
                   alignItems: 'center',

@@ -134,7 +134,7 @@ export default function SecurityClosing() {
           </Link>
 
           <Link
-            href="/AX_ai_offline"
+            href="/tools/glynne-ai-offline"
             style={{
               display: 'inline-flex',
               alignItems: 'center',

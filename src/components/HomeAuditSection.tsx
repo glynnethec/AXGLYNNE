@@ -118,7 +118,7 @@ export default function HomeAuditSection() {
 
             <div style={{ display: 'flex', gap: '24px', marginTop: '24px', flexWrap: 'wrap', justifyContent: 'flex-start', alignItems: 'center' }}>
               <span
-                onClick={() => router.push('/Servex_solution')}
+                onClick={() => router.push('/case-studies/servex')}
                 style={{
                   display: 'inline-flex',
                   alignItems: 'center',

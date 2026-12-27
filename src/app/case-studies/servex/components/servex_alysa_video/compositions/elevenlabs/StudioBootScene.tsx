@@ -329,7 +329,7 @@ export const StudioBootScene: React.FC = () => {
             <div style={{ fontSize: 13, color: "#6B7280" }}>
               Verified session:{" "}
               <span style={{ color: "#111111", fontWeight: 600 }}>
-                ax@glynne.com
+                gateway@axglynne.com
               </span>
             </div>
           </div>

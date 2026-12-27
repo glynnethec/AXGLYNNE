@@ -35,7 +35,7 @@ export default function HomeCapabilitiesOverview() {
         'AI Harness Architecture',
         'Enterprise Integrations',
       ],
-      href: '/Servex_solution',
+      href: '/case-studies/servex',
       cta: 'Explore Enterprise Systems',
     },
     {
@@ -48,7 +48,7 @@ export default function HomeCapabilitiesOverview() {
         'Open-Weights',
         'Private AI Infrastructure',
       ],
-      href: '/TrainModel',
+      href: '/studio/qlora-fine-tuning',
       cta: 'Explore AI Infrastructure',
     },
     {
@@ -61,7 +61,7 @@ export default function HomeCapabilitiesOverview() {
         'glynne-ax-fit (AX-FIT)',
         'MIT PyPI Packages',
       ],
-      href: '/claude-free',
+      href: '/tools/glynne-claude-free',
       cta: 'Explore Open-Source Tools',
     },
   ];
@@ -77,7 +77,7 @@ export default function HomeCapabilitiesOverview() {
       icon: <FiSliders size={15} color={textColor} />,
       title: 'Custom QLoRA Fine-Tuning Studio',
       desc: 'Adapt open-weights models on your enterprise manuals and data while retaining dataset and adapter ownership.',
-      href: '/TrainModel',
+      href: '/studio/qlora-fine-tuning',
     },
     {
       icon: <FiDatabase size={15} color={textColor} />,
@@ -90,6 +90,24 @@ export default function HomeCapabilitiesOverview() {
       title: 'Model Catalog & Benchmarks',
       desc: 'Compare open-weights reasoning, throughput, and hardware compatibility across verified enterprise benchmarks.',
       href: '/ai-available',
+    },
+    {
+      icon: <FiTerminal size={15} color={textColor} />,
+      title: 'glynne-claude-free (PyPI CLI)',
+      desc: 'Use Claude Code CLI free with Gemini 3.5, Nemotron 3.5 & OpenRouter :free with zero MITM.',
+      href: '/tools/glynne-claude-free',
+    },
+    {
+      icon: <FiTerminal size={15} color={textColor} />,
+      title: 'glynne-ai-offline (PyPI CLI)',
+      desc: 'Run local LLMs 100% offline in Python with auto hardware sizing (<=30% RAM/VRAM).',
+      href: '/tools/glynne-ai-offline',
+    },
+    {
+      icon: <FiTerminal size={15} color={textColor} />,
+      title: 'glynne-ax-fit (PyPI CLI)',
+      desc: 'Calculate exact GGUF VRAM requirements and tokens/sec before downloading open-weights models.',
+      href: '/tools/glynne-ax-fit',
     },
   ];
 

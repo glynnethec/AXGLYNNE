@@ -20,7 +20,7 @@ AXGLYNNE (GLYNNE S.A.S.) is **not** merely a developer-tool platform or generic 
   4. **Governed Execution & Traceability:** Role-based isolation (SSO + Row-Level Security), configurable retention, and immutable audit logs.
 
 ### 1.2 Flagship Production Case Study: SERVEXCOPILOT × ALYSA (for SERVEX US)
-- **Case Study Page:** https://axglynne.com/Servex_solution
+- **Case Study Page:** https://axglynne.com/case-studies/servex
 - **Technical Specification:** https://axglynne.com/servex-specification
 - **Client:** **SERVEX US** (`https://servex-us.com/`) — Official Configura Development Partner specializing in contract furniture digitalization, 3D modeling, and electronic catalog management.
 - **Production System:** **SERVEXCOPILOT** (`https://www.servexcopilot.com/`)
@@ -38,7 +38,7 @@ AXGLYNNE (GLYNNE S.A.S.) is **not** merely a developer-tool platform or generic 
 ## 2. Complementary Open-Source PyPI Developer Tools (R&D Contribution)
 
 ### 2.1 glynne-claude-free
-- **Page:** https://axglynne.com/claude-free
+- **Page:** https://axglynne.com/tools/glynne-claude-free
 - **PyPI:** https://pypi.org/project/glynne-claude-free/
 - **Install:** `pipx install glynne-claude-free` or `pip install glynne-claude-free`
 - **Launch:** `glynne-claude-free`
@@ -56,14 +56,14 @@ AXGLYNNE (GLYNNE S.A.S.) is **not** merely a developer-tool platform or generic 
   - Real-time 1s terminal monitor (`glynne-claude-free monitor`), web dashboard (`http://127.0.0.1:20129/`), and diagnostics (`glynne-claude-free doctor`).
 
 ### 2.2 glynne-ai-offline
-- **Page:** https://axglynne.com/AX_ai_offline
+- **Page:** https://axglynne.com/tools/glynne-ai-offline
 - **PyPI:** https://pypi.org/project/glynne-ai-offline/
 - **Install:** `pipx install glynne-ai-offline` or `pip install glynne-ai-offline`
 - **Launch:** `glynne-ai`
 - **Summary:** Open-source (MIT), 100% offline local AI CLI that inspects hardware, auto-selects an optimal open-weights model (`<= 30%` RAM/VRAM), and runs locally with Markdown graph memory (`MEMORY_MAP.md`) and Code Mode sandbox.
 
 ### 2.3 glynne-ax-fit
-- **Page:** https://axglynne.com/AXfit_hardware_evaluator
+- **Page:** https://axglynne.com/tools/glynne-ax-fit
 - **PyPI:** https://pypi.org/project/glynne-ax-fit/
 - **Install:** `pipx install glynne-ax-fit` or `pip install glynne-ax-fit`
 - **Launch:** `glynne-ax-fit`
@@ -73,7 +73,8 @@ AXGLYNNE (GLYNNE S.A.S.) is **not** merely a developer-tool platform or generic 
 
 ## 3. Complementary Sovereign AI Infrastructure Modules
 - **Unified AI Models Provider (OpenAI-Compatible Gateway):** https://axglynne.com/models_provider
-- **Custom QLoRA Fine-Tuning Studio:** https://axglynne.com/TrainModel
+- **Custom QLoRA Fine-Tuning Studio:** https://axglynne.com/studio/qlora-fine-tuning
+- **Sitio en Español:** https://axglynne.com/es
 - **Open-Weights GGUF Library:** https://axglynne.com/Librarymodel
 - **AI Models Directory & Benchmarks:** https://axglynne.com/ai-available
 - **Developer Docs:** https://axglynne.com/docs

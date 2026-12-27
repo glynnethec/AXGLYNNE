@@ -2565,7 +2565,7 @@ export default function CreateYourGlynneModelPage() {
                 </a>
 
                 <a
-                  href="https://axglynne.com/Servex_solution"
+                  href="https://axglynne.com/case-studies/servex"
                   target="_blank"
                   rel="noopener noreferrer"
                   style={{

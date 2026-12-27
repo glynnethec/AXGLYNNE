@@ -1,21 +1,20 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'GLYNNE Claude Free · Run Claude Code Free with Gemini 3.5 & Nemotron | AXGLYNNE',
+  title: 'How to Use Claude Code CLI Free with Gemini & OpenRouter (glynne-claude-free)',
   description:
-    'Open-source MIT R&D contribution by AXGLYNNE (GLYNNE S.A.S.): install glynne-claude-free (pipx install glynne-claude-free) to run Claude Code CLI 100% free using Google Gemini 3.5, NVIDIA Nemotron 3.5, Kimi K3.1, OpenRouter :free, Zhipu, and Groq with zero MITM, token compression, and real-time monitoring.',
+    'How to use Claude Code CLI for free with Google Gemini 3.5, NVIDIA Nemotron 3.5, Kimi K3.1, and OpenRouter :free. Open-source MIT Python CLI (pipx install glynne-claude-free) by AXGLYNNE (GLYNNE S.A.S.) with zero MITM, token compression, and live monitoring.',
   keywords: [
+    'how to use claude code for free',
     'glynne-claude-free',
     'claude code free',
     'free claude code gateway',
     'claude code without subscription',
-    'claude code gratis',
     'anthropic to openai proxy',
     'gemini 3.5 claude code',
     'nvidia nemotron 3.5 claude code',
-    'kimi claude code',
+    'openrouter claude code free',
     'pipx install glynne-claude-free',
-    'pip install glynne-claude-free',
     'AXGLYNNE',
     'GLYNNE S.A.S.',
   ],
@@ -24,13 +23,13 @@ export const metadata: Metadata = {
   publisher: 'AXGLYNNE',
   category: 'Developer Tools',
   alternates: {
-    canonical: 'https://axglynne.com/claude-free',
+    canonical: 'https://axglynne.com/tools/glynne-claude-free',
   },
   openGraph: {
-    title: 'GLYNNE Claude Free · All the Power of Claude Code, 100% Free & Open Source',
+    title: 'How to Use Claude Code CLI Free with Gemini & OpenRouter | glynne-claude-free',
     description:
       'One command (glynne-claude-free) connects Claude Code CLI to free Gemini 3.5, NVIDIA Nemotron 3.5, Kimi K3.1, and OpenRouter APIs with zero MITM, automatic failover, and live token tracking.',
-    url: 'https://axglynne.com/claude-free',
+    url: 'https://axglynne.com/tools/glynne-claude-free',
     siteName: 'AXGLYNNE',
     locale: 'en_US',
     type: 'website',
@@ -61,14 +60,14 @@ const CLAUDE_FREE_GRAPH_JSON_LD = {
   '@graph': [
     {
       '@type': 'SoftwareApplication',
-      '@id': 'https://axglynne.com/claude-free#software',
+      '@id': 'https://axglynne.com/tools/glynne-claude-free#software',
       name: 'glynne-claude-free',
       applicationCategory: 'DeveloperApplication',
       operatingSystem: 'Windows, macOS, Linux',
       softwareVersion: '0.1.0',
       isAccessibleForFree: true,
       license: 'https://opensource.org/licenses/MIT',
-      url: 'https://axglynne.com/claude-free',
+      url: 'https://axglynne.com/tools/glynne-claude-free',
       downloadUrl: 'https://pypi.org/project/glynne-claude-free/',
       sameAs: ['https://pypi.org/project/glynne-claude-free/'],
       featureList: [

@@ -149,7 +149,7 @@ response = client.chat.completions.create(
       'Transform private corporate manuals, catalogs, and procedures into a 100% owned fine-tuned model using 4-bit QLoRA and Unsloth.',
     icon: <FiCpu size={16} />,
     ctaLabel: 'Open QLoRA Studio',
-    ctaHref: '/TrainModel',
+    ctaHref: '/studio/qlora-fine-tuning',
     highlights: [
       { label: 'Quantization', value: '4-bit QLoRA + Unsloth' },
       { label: 'Dataset Format', value: 'Automated JSONL' },
@@ -158,7 +158,7 @@ response = client.chat.completions.create(
     steps: [
       {
         title: '1. Define Identity & Rules',
-        body: 'Specify your model name, domain role, tone, and operational boundaries inside /Create_you_GLYNNE_model or /TrainModel.',
+        body: 'Specify your model name, domain role, tone, and operational boundaries inside /Create_you_GLYNNE_model or /studio/qlora-fine-tuning.',
       },
       {
         title: '2. Upload Private Knowledge',
@@ -208,7 +208,7 @@ ollama run ax-local`,
       'How GLYNNE prevents AI hallucinations in production systems—proven in SERVEXcopilot × ALYSA.',
     icon: <FiShield size={16} />,
     ctaLabel: 'View Servex Case Study',
-    ctaHref: '/Servex_solution',
+    ctaHref: '/case-studies/servex',
     highlights: [
       { label: 'Control Layer', value: 'MCP Tool Harness' },
       { label: 'Access Control', value: 'Supabase RLS + SSO' },
@@ -233,7 +233,7 @@ ollama run ax-local`,
       'MIT-licensed PyPI developer tools maintained by AXGLYNNE (GLYNNE S.A.S.) as our open-source contribution to sovereign AI.',
     icon: <FiTerminal size={16} />,
     ctaLabel: 'Explore glynne-claude-free',
-    ctaHref: '/claude-free',
+    ctaHref: '/tools/glynne-claude-free',
     highlights: [
       { label: 'Free Claude Code CLI', value: 'pipx install glynne-claude-free' },
       { label: 'Offline Local CLI', value: 'pipx install glynne-ai-offline' },
@@ -241,15 +241,15 @@ ollama run ax-local`,
     ],
     steps: [
       {
-        title: 'glynne-claude-free (/claude-free)',
+        title: 'glynne-claude-free (/tools/glynne-claude-free)',
         body: 'Dual Anthropic /v1/messages and OpenAI /v1/chat/completions local gateway (127.0.0.1:20129) connecting the official Claude Code CLI to free-tier APIs (Google Gemini 3.5, NVIDIA Nemotron 3.5, Kimi K3.1, OpenRouter :free, Zhipu, Groq) with zero MITM and token compression.',
       },
       {
-        title: 'glynne-ai-offline (/AX_ai_offline)',
+        title: 'glynne-ai-offline (/tools/glynne-ai-offline)',
         body: '100% offline local AI CLI (<=30% RAM/VRAM) with Markdown graph memory and Code Mode sandbox for air-gapped execution.',
       },
       {
-        title: 'glynne-ax-fit (/AXfit_hardware_evaluator)',
+        title: 'glynne-ax-fit (/tools/glynne-ax-fit)',
         body: 'Cross-platform hardware evaluator auditing CPU, RAM, GPU VRAM, and GGUF quantizations across macOS, Windows, and Linux.',
       },
     ],

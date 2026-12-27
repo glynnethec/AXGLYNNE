@@ -184,10 +184,10 @@ export default function HomeClaudeFreeBanner() {
             </div>
 
             <div style={{ background: '#262936', padding: '4px 8px', borderRadius: '4px', color: '#ffffff', marginBottom: '6px' }}>
-              &gt; hola claude — dime en qué me puedes ayudar
+              &gt; hello claude — what can you help with in this repo?
             </div>
             <div style={{ color: '#d4d4d8', lineHeight: 1.5, marginBottom: '8px' }}>
-              1. Escribir y editar código · 2. Revisar diffs · 3. Ejecutar Bash &amp; tests
+              1. Write &amp; edit code · 2. Review diffs · 3. Run Bash &amp; tests
             </div>
             <div style={{ color: '#71717a', fontSize: '11px', marginBottom: '12px' }}>✻ Baked for 1s</div>
 
@@ -307,7 +307,7 @@ export default function HomeClaudeFreeBanner() {
             {/* Action Buttons */}
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px', alignItems: 'center' }}>
               <Link
-                href="/claude-free"
+                href="/tools/glynne-claude-free"
                 style={{
                   display: 'inline-flex',
                   alignItems: 'center',
