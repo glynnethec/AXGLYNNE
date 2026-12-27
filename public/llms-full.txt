@@ -2,13 +2,42 @@
 
 > Official machine-readable documentation for AI search engines, coding agents, and autonomous crawlers.
 > Website: https://axglynne.com
-> Organization: AXGLYNNE (GLYNNE S.A.S., Tax ID NIT 901966512) · Founded by Alexander Quiroga
+> Legal Entity: GLYNNE S.A.S. (Tax ID NIT 901966512, Colombia) · Founded by Alexander Quiroga
 
 ---
 
-## 1. Open-Source PyPI Developer Tools
+## 1. Core Business Model: Deterministic AI Harness & Enterprise AI Process Engineering
 
-### 1.1 glynne-claude-free
+AXGLYNNE (GLYNNE S.A.S.) is **not** merely a developer-tool platform or generic chatbot agency. Its **core business model** is designing **deterministic AI Harness environments** and engineering **end-to-end custom AI processes** tailored to what each enterprise needs.
+
+### 1.1 What is GLYNNE HARNESS?
+- **Page:** https://axglynne.com/Methodology
+- **Security & Governance:** https://axglynne.com/security
+- **Core Principle:** Probabilistic language models should never act as unchecked administrators over enterprise databases or ERPs. GLYNNE wraps AI reasoning inside a **deterministic software harness**:
+  1. **Process Audit First:** Map real operational workflows, ERP/database schemas, and human-in-the-loop checkpoints before writing a prompt.
+  2. **Model Context Protocol (MCP) Tool Harness:** Models only invoke strictly scoped, deterministic software tools (parsers, math engines, validators, ERP connectors).
+  3. **Deterministic Validation & Pre-Audit:** Every AI-proposed change passes programmatic schema checks, structural diffs, and business-rule thresholds before touching production data.
+  4. **Governed Execution & Traceability:** Role-based isolation (SSO + Row-Level Security), configurable retention, and immutable audit logs.
+
+### 1.2 Flagship Production Case Study: SERVEXCOPILOT × ALYSA (for SERVEX US)
+- **Case Study Page:** https://axglynne.com/Servex_solution
+- **Technical Specification:** https://axglynne.com/servex-specification
+- **Client:** **SERVEX US** (`https://servex-us.com/`) — Official Configura Development Partner specializing in contract furniture digitalization, 3D modeling, and electronic catalog management.
+- **Production System:** **SERVEXCOPILOT** (`https://www.servexcopilot.com/`)
+- **Engineering Outcome:**
+  - Replaced multi-week manual `.db3` and Configura CET Designer / OFDA XML catalog maintenance with a deterministic MCP tool harness (**ALYSA**).
+  - Combines vectorized in-memory matrix manipulation, natural-language or spreadsheet-driven bulk SKU/pricing operations, comparative structural pre-audits before XML injection, and 4 automated production deliverables (`.XML`, `.XLSX`, `.CSV`, and `.PDF` executive audit report).
+  - Secured with `@servex-us.com` SSO and Row-Level Security (RLS).
+
+### 1.3 Resumen en Español (Modelo de Negocio vs. Ecosistema Open-Source)
+- **Negocio Principal (GLYNNE S.A.S. / AXGLYNNE):** Ingeniería de **procesos AI Harness deterministas** y desarrollo completo de **todos los procesos de IA que las empresas necesitan** (auditoría operativa, orquestación MCP, integración con ERPs/CRMs, automatización documental/catálogos y gobernanza en producción). Ejemplo real en producción: **SERVEXCOPILOT** (`servexcopilot.com`) desarrollado para **SERVEX US** (`servex-us.com`).
+- **Contribución Open-Source e I+D (Complemento):** Las herramientas gratuitas y paquetes PyPI (`glynne-claude-free`, `glynne-ai-offline`, `glynne-ax-fit`) junto con la Pasarela API, el Estudio QLoRA, la Biblioteca GGUF y el Catálogo de Modelos son la contribución de AXGLYNNE a la investigación abierta y soberanía de IA, respaldando la infraestructura técnica detrás de los proyectos empresariales.
+
+---
+
+## 2. Complementary Open-Source PyPI Developer Tools (R&D Contribution)
+
+### 2.1 glynne-claude-free
 - **Page:** https://axglynne.com/claude-free
 - **PyPI:** https://pypi.org/project/glynne-claude-free/
 - **Install:** `pipx install glynne-claude-free` or `pip install glynne-claude-free`
@@ -26,26 +55,28 @@
   - Round-robin multi-key rotation (`GEMINI_API_KEYS=k1,k2`) and automatic `429` failover.
   - Real-time 1s terminal monitor (`glynne-claude-free monitor`), web dashboard (`http://127.0.0.1:20129/`), and diagnostics (`glynne-claude-free doctor`).
 
-### 1.2 glynne-ai-offline
+### 2.2 glynne-ai-offline
 - **Page:** https://axglynne.com/AX_ai_offline
 - **PyPI:** https://pypi.org/project/glynne-ai-offline/
 - **Install:** `pipx install glynne-ai-offline` or `pip install glynne-ai-offline`
 - **Launch:** `glynne-ai`
-- **Summary:** Free, 100% offline local AI CLI that inspects hardware, auto-selects an optimal open-weights model (`<= 30%` RAM/VRAM), and runs locally with Markdown graph memory (`MEMORY_MAP.md`) and Code Mode sandbox.
+- **Summary:** Open-source (MIT), 100% offline local AI CLI that inspects hardware, auto-selects an optimal open-weights model (`<= 30%` RAM/VRAM), and runs locally with Markdown graph memory (`MEMORY_MAP.md`) and Code Mode sandbox.
 
-### 1.3 glynne-ax-fit
+### 2.3 glynne-ax-fit
 - **Page:** https://axglynne.com/AXfit_hardware_evaluator
 - **PyPI:** https://pypi.org/project/glynne-ax-fit/
 - **Install:** `pipx install glynne-ax-fit` or `pip install glynne-ax-fit`
 - **Launch:** `glynne-ax-fit`
-- **Summary:** Cross-platform hardware evaluator (macOS Apple Metal, NVIDIA CUDA, AMD ROCm, CPU NEON/AVX2) that calculates exact GGUF quantization fit (`Q8_0` to `IQ1_M`), KV cache, and tokens/sec before downloading models.
+- **Summary:** Open-source (MIT) cross-platform hardware evaluator (macOS Apple Metal, NVIDIA CUDA, AMD ROCm, CPU NEON/AVX2) that calculates exact GGUF quantization fit (`Q8_0` to `IQ1_M`), KV cache, and tokens/sec before downloading models.
 
 ---
 
-## 2. Core Enterprise AI Platform
-- **Deterministic AI Harness (`SERVEX`):** https://axglynne.com/Servex_solution
-- **Unified AI Models Provider:** https://axglynne.com/models_provider
+## 3. Complementary Sovereign AI Infrastructure Modules
+- **Unified AI Models Provider (OpenAI-Compatible Gateway):** https://axglynne.com/models_provider
 - **Custom QLoRA Fine-Tuning Studio:** https://axglynne.com/TrainModel
 - **Open-Weights GGUF Library:** https://axglynne.com/Librarymodel
-- **Methodology & MCP Engineering:** https://axglynne.com/Methodology
+- **AI Models Directory & Benchmarks:** https://axglynne.com/ai-available
 - **Developer Docs:** https://axglynne.com/docs
+- **Leadership (Alexander Quiroga, CEO):** https://axglynne.com/CEO_GLYNNE
+- **About GLYNNE S.A.S.:** https://axglynne.com/About
+- **Contact Engineering:** https://axglynne.com/contact

@@ -57,8 +57,8 @@ export default function Footer() {
             <Image src="/logos/GLYNNE.svg" alt="AXGLYNNE Enterprise AI Platform Footer Logo" width={48} height={48} className="footer-logo" />
           </div>
           <p className="footer-desc">
-            AXGLYNNE — Artificial Intelligence Infrastructure &amp; Mission-Critical Software Architecture.
-            AI Research Center building deterministic harnesses and open developer tools.
+            AXGLYNNE (GLYNNE S.A.S.) — Enterprise AI Process Engineering &amp; Deterministic AI Harness
+            Architecture (proven with SERVEXCOPILOT for servex-us.com), complemented by open-source AI R&amp;D tools.
           </p>
 
           <div className="footer-socials">

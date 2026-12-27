@@ -62,6 +62,7 @@ export default function HomeClaudeFreeBanner() {
 
   return (
     <section
+      id="glynne-claude-free"
       className="claudefree-banner-section"
       style={{
         width: '100%',

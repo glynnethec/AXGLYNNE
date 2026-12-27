@@ -2,18 +2,17 @@ import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://axglynne.com'),
-  title: 'Open-Weights AI Model Library',
-  description: 'Explore open-weights models: Download GGUF 4-bit, 8-bit QLoRA, and FP16 weights for offline, air-gapped enterprise deployment.',
+  title: 'Open-Weights AI Model Library (GGUF) · Sovereign R&D Stack',
+  description: 'Part of AXGLYNNE (GLYNNE S.A.S.) open-source R&D infrastructure: curated GGUF 4-bit, 8-bit, and FP16 open-weights models supporting air-gapped and sovereign enterprise AI Harness deployments.',
   keywords: [
     'Open-Weights AI Models',
-    'Offline AI Deployment',
-    'Air-Gapped AI Models',
     'GGUF Quantization Catalog',
+    'Air-Gapped AI Models',
+    'Offline AI Deployment',
     'Private Enterprise AI Weights',
     'Llama 3.3 70B Local Deployment',
     'Qwen 2.5 Coder Offline',
     'DeepSeek R1 Local Weights',
-    'On-Premise AI Models',
     'AXGLYNNE Model Library'
   ],
   alternates: {
@@ -21,7 +20,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: 'Open-Weights AI Model Library | AXGLYNNE',
-    description: 'Catalog of open-weights foundation models, GGUF adapters, and offline air-gapped runtimes for private enterprise data centers.',
+    description: 'Complementary open-weights GGUF repository maintained by AXGLYNNE (GLYNNE S.A.S.) for sovereign and air-gapped enterprise AI deployments.',
     url: 'https://axglynne.com/Librarymodel',
     siteName: 'AXGLYNNE',
     locale: 'en_US',
@@ -38,7 +37,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'Open-Weights AI Model Library | AXGLYNNE',
-    description: 'Catalog of open-weights models, GGUF adapters, and offline air-gapped runtimes for private enterprise data centers.',
+    description: 'Complementary GGUF open-weights catalog by AXGLYNNE (GLYNNE S.A.S.) for private and air-gapped AI deployments.',
     images: ['/logos/GLYNNE.svg'],
   },
   robots: {
@@ -55,7 +54,7 @@ export default function LibraryModelLayout({ children }: { children: React.React
         "@type": "DataCatalog",
         "@id": "https://axglynne.com/Librarymodel#library",
         "name": "AXGLYNNE Open-Weights & Air-Gapped AI Model Library",
-        "description": "Enterprise catalog of quantized GGUF (Q4_K_M, Q8_0, FP16) open-weights foundation models (Llama 3.3 70B, DeepSeek R1, Qwen 2.5 Coder, Mistral Large 2, Phi-4) ready for offline air-gapped corporate deployment.",
+        "description": "Complementary R&D catalog of quantized GGUF (Q4_K_M, Q8_0, FP16) open-weights models curated by AXGLYNNE (GLYNNE S.A.S.) to support private, air-gapped enterprise AI Harness deployments.",
         "provider": {
           "@type": "Organization",
           "@id": "https://axglynne.com/#organization",
@@ -63,8 +62,8 @@ export default function LibraryModelLayout({ children }: { children: React.React
           "legalName": "GLYNNE S.A.S.",
           "url": "https://axglynne.com",
           "sameAs": [
+            "https://www.linkedin.com/company/axglynne/",
             "https://www.linkedin.com/company/glynne/",
-            "https://www.linkedin.com/company/glynne/posts/",
             "https://www.youtube.com/@AXGLYNNE",
             "https://www.instagram.com/axglynne/",
             "https://www.linkedin.com/in/alexander-quiroga-a992452b4/",

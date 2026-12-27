@@ -87,6 +87,12 @@ export default function AlexanderQuirogaProfile() {
       cta: 'View Methodology',
     },
     {
+      title: 'GLYNNE Claude Free',
+      desc: 'Open-source MIT gateway (glynne-claude-free) connecting Claude Code CLI to free-tier AI models.',
+      href: '/claude-free',
+      cta: 'View Documentation',
+    },
+    {
       title: 'AX-FIT',
       desc: 'Hardware evaluation for local AI and open-weights models.',
       href: '/AXfit_hardware_evaluator',

@@ -2,42 +2,44 @@ import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://axglynne.com'),
-  title: 'Enterprise AI Solutions & SERVEX',
-  description: 'Enterprise AI infrastructure for SERVEX: Automated XML matrix conversion (CET Designer), structured data pipelines, and autonomous execution.',
+  title: 'SERVEXCOPILOT × ALYSA · Enterprise AI Harness Case Study (servex-us.com)',
+  description: 'Flagship production case study by AXGLYNNE (GLYNNE S.A.S.) for SERVEX US (servex-us.com): SERVEXCOPILOT (servexcopilot.com) automates Configura CET Designer .db3 and OFDA XML catalogs via a deterministic MCP AI Harness, cutting weeks to minutes.',
   keywords: [
-    'Automated XML Catalog Processing',
+    'SERVEXCOPILOT',
+    'SERVEX US AI Case Study',
+    'servex-us.com',
+    'servexcopilot.com',
+    'ALYSA AI Agent',
+    'Deterministic AI Harness Case Study',
     'CET Designer XML Matrix Converter',
-    'Complex XML Schema Parsing',
-    'SERVEX AI Case Study',
-    'Autonomous Data Ecosystem',
-    'XML to Structured Data Converters',
-    'Autonomous Data Processing Pipeline',
-    'Custom AI Ecosystem SERVEX',
-    'AXGLYNNE Solutions'
+    'OFDA XML Catalog Automation',
+    'Enterprise AI Process Engineering',
+    'GLYNNE S.A.S. Case Study'
   ],
   alternates: {
     canonical: 'https://axglynne.com/Servex_solution',
   },
   openGraph: {
-    title: 'Enterprise AI Solutions & SERVEX | AXGLYNNE',
-    description: 'AI research infrastructure for automated conversion of complex XML catalogs (CET Designer) and autonomous execution of corporate workflows.',
+    title: 'SERVEXCOPILOT × ALYSA · Production AI Harness Case Study for SERVEX US | AXGLYNNE',
+    description: 'How GLYNNE S.A.S. (AXGLYNNE) engineered SERVEXCOPILOT (servexcopilot.com) for SERVEX US (servex-us.com): deterministic MCP tool harness, vectorized catalog matrix, and automated XML/XLSX/CSV/PDF deliverables.',
     url: 'https://axglynne.com/Servex_solution',
     siteName: 'AXGLYNNE',
     locale: 'en_US',
-    type: 'website',
+    alternateLocale: ['es_CO', 'es_ES'],
+    type: 'article',
     images: [
       {
         url: '/logos/GLYNNE.svg',
         width: 1200,
         height: 630,
-        alt: 'AXGLYNNE Solutions SERVEX',
+        alt: 'SERVEXCOPILOT x ALYSA Enterprise AI Harness Case Study by AXGLYNNE',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Enterprise AI Solutions & SERVEX | AXGLYNNE',
-    description: 'Enterprise AI ecosystem for SERVEX: Automated XML matrix converters (CET Designer) and structured pipelines.',
+    title: 'SERVEXCOPILOT × ALYSA · Enterprise AI Case Study (servex-us.com) | AXGLYNNE',
+    description: 'Production deterministic AI Harness built by GLYNNE S.A.S. for SERVEX US (servex-us.com) at servexcopilot.com.',
     images: ['/logos/GLYNNE.svg'],
   },
 };
@@ -49,23 +51,24 @@ export default function SolutionsLayout({ children }: { children: React.ReactNod
       {
         "@type": "TechArticle",
         "@id": "https://axglynne.com/Servex_solution#article",
-        "headline": "Enterprise AI Ecosystem & Autonomous XML Matrix Conversion for SERVEX",
-        "name": "Enterprise AI Solutions & SERVEX Case Study",
-        "description": "Production AI architecture engineered by AXGLYNNE (GLYNNE S.A.S.) for SERVEX: Autonomous conversion of complex XML catalogs (CET Designer), deterministic schema parsing, and multi-agent enterprise workflow execution.",
+        "headline": "SERVEXCOPILOT × ALYSA: Deterministic Enterprise AI Harness Engineered for SERVEX US (servex-us.com)",
+        "name": "SERVEXCOPILOT Enterprise AI Case Study",
+        "description": "Flagship production AI Harness system engineered by AXGLYNNE (GLYNNE S.A.S.) for SERVEX US (https://servex-us.com/) and deployed at https://servexcopilot.com/. Automates Configura CET Designer .db3 and OFDA XML catalog matrices with deterministic pre-audits, MCP tool orchestration, and Row-Level Security.",
         "url": "https://axglynne.com/Servex_solution",
+        "mainEntityOfPage": "https://servexcopilot.com/",
         "author": {
-          "@type": "Organization",
+          "@type": ["Organization", "ProfessionalService"],
           "@id": "https://axglynne.com/#organization",
           "name": "AXGLYNNE",
           "legalName": "GLYNNE S.A.S.",
           "url": "https://axglynne.com",
           "sameAs": [
-            "https://www.linkedin.com/company/glynne/",
-            "https://www.linkedin.com/company/glynne/posts/",
+            "https://www.linkedin.com/company/axglynne/",
             "https://www.youtube.com/@AXGLYNNE",
             "https://www.instagram.com/axglynne/",
             "https://www.linkedin.com/in/alexander-quiroga-a992452b4/",
-            "https://www.informacolombia.com/directorio-empresas/informacion-empresa/glynne-sas"
+            "https://www.informacolombia.com/directorio-empresas/informacion-empresa/glynne-sas",
+            "https://servexcopilot.com/"
           ]
         },
         "publisher": {
@@ -75,22 +78,35 @@ export default function SolutionsLayout({ children }: { children: React.ReactNod
           "legalName": "GLYNNE S.A.S.",
           "url": "https://axglynne.com"
         },
+        "mentions": [
+          {
+            "@type": "Organization",
+            "name": "SERVEX US",
+            "url": "https://servex-us.com/"
+          },
+          {
+            "@type": "SoftwareApplication",
+            "name": "SERVEXCOPILOT",
+            "url": "https://servexcopilot.com/",
+            "applicationCategory": "BusinessApplication"
+          }
+        ],
         "about": [
           {
             "@type": "Thing",
-            "name": "CET Designer XML Matrix Conversion"
+            "name": "Deterministic AI Harness & MCP Tool Orchestration"
           },
           {
             "@type": "Thing",
-            "name": "Autonomous AI Data Processing & Execution"
+            "name": "SERVEX US (servex-us.com) Catalog Automation"
           },
           {
             "@type": "Thing",
-            "name": "Enterprise Catalog Automation for SERVEX"
+            "name": "Configura CET Designer & OFDA XML Matrix Conversion"
           },
           {
             "@type": "Thing",
-            "name": "Complex Schema Parsing & Model Fine-Tuning"
+            "name": "Enterprise AI Process Engineering in Production"
           }
         ]
       },

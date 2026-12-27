@@ -67,11 +67,11 @@ export default function HomeEngineeringTrustSection() {
     },
     {
       icon: <FiDownload size={15} color={textColor} />,
-      title: 'Downloadable Developer Tools',
-      desc: 'Installable PyPI packages including glynne-ax-fit and glynne-ai-offline for local hardware.',
-      href: '/AXfit_hardware_evaluator',
+      title: 'Downloadable Open-Source PyPI Tools',
+      desc: 'Installable MIT PyPI packages including glynne-claude-free, glynne-ai-offline, and glynne-ax-fit.',
+      href: '/claude-free',
       external: false,
-      cta: 'Explore Tools',
+      cta: 'Explore PyPI Tools',
     },
     {
       icon: <FiBookOpen size={15} color={textColor} />,

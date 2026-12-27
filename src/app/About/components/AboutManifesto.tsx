@@ -232,25 +232,25 @@ export default function AboutManifesto() {
         <div className="dual-engine-grid">
           <div className="dual-engine-card">
             <span style={{ fontFamily: 'monospace', fontSize: '11px', letterSpacing: '0.15em', textTransform: 'uppercase', color: isDark ? '#ffffff' : '#111111', opacity: 0.7 }}>
-              {"// 01 · THE ENTERPRISE CORE"}
+              {"// 01 · CORE BUSINESS MODEL"}
             </span>
             <h3 style={{ fontSize: '20px', fontWeight: 400, color: isDark ? '#ffffff' : '#111111', margin: 0, letterSpacing: '-0.01em' }}>
-              GLYNNE S.A.S.
+              GLYNNE S.A.S. — AI Harness &amp; Enterprise AI Processes
             </h3>
             <p style={{ fontSize: '14px', lineHeight: 1.6, color: isDark ? '#a1a1aa' : '#86868b', margin: 0, fontWeight: 300 }}>
-              Tailored software ecosystems for organizations. We engineer the underlying architecture, data pipelines, and validation guardrails required for intelligent systems to support back-office operations reliably.
+              Our primary business: designing deterministic AI Harness software environments and engineering every custom AI process enterprises need—proven in production with SERVEXCOPILOT (servexcopilot.com) for SERVEX US (servex-us.com).
             </p>
           </div>
 
           <div className="dual-engine-card">
             <span style={{ fontFamily: 'monospace', fontSize: '11px', letterSpacing: '0.15em', textTransform: 'uppercase', color: isDark ? '#ffffff' : '#111111', opacity: 0.7 }}>
-              {"// 02 · RESEARCH & COMMUNITY LAB"}
+              {"// 02 · COMPLEMENTARY OPEN-SOURCE R&D"}
             </span>
             <h3 style={{ fontSize: '20px', fontWeight: 400, color: isDark ? '#ffffff' : '#111111', margin: 0, letterSpacing: '-0.01em' }}>
-              AX GLYNNE
+              AX GLYNNE — Open-Source Contribution &amp; Developer Stack
             </h3>
             <p style={{ fontSize: '14px', lineHeight: 1.6, color: isDark ? '#a1a1aa' : '#86868b', margin: 0, fontWeight: 300 }}>
-              Our public technological frontier. We provide developers, researchers, and creators with open-weights repositories, QLoRA fine-tuning studios, and open-source developer tools.
+              Our contribution to AI R&amp;D and technological sovereignty: open-weights GGUF repositories, 4-bit QLoRA fine-tuning studio, OpenAI-compatible Sub-API gateway, and MIT-licensed PyPI tools (glynne-claude-free, glynne-ai-offline, glynne-ax-fit).
             </p>
           </div>
         </div>
@@ -512,6 +512,7 @@ export default function AboutManifesto() {
             { num: '04', title: 'GLYNNE HARNESS engineering', desc: 'Structured our proprietary methodology for governed, tool-based AI execution.' },
             { num: '05', title: 'Publication of AX-FIT', desc: 'Released glynne-ax-fit on PyPI as an open-source hardware & GGUF quantization evaluator.' },
             { num: '06', title: 'Publication of GLYNNE AI-Offline', desc: 'Released glynne-ai-offline on PyPI for local, air-gapped LLM execution.' },
+            { num: '07', title: 'Publication of GLYNNE Claude Free', desc: 'Released glynne-claude-free on PyPI (MIT) as a dual Anthropic/OpenAI local gateway connecting Claude Code CLI to free-tier models.' },
           ].map((m) => (
             <div key={m.num} className="dual-engine-card" style={{ padding: '24px' }}>
               <span style={{ fontFamily: 'monospace', fontSize: '11px', letterSpacing: '0.12em', color: isDark ? '#ffffff' : '#111111', opacity: 0.65 }}>

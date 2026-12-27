@@ -1,4 +1,5 @@
 import React from 'react';
+import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import Header from '@/app/components/Header';
@@ -92,6 +93,17 @@ const MODELS_DATA: Record<string, {
 
 interface PageProps {
   params: Promise<{ slug: string }>;
+}
+
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+  const { slug } = await params;
+  const model = MODELS_DATA[slug];
+  if (!model) return {};
+  return {
+    title: `${model.name} · R&D Model Specification`,
+    description: `${model.description} Evaluated and supported in AXGLYNNE (GLYNNE S.A.S.) sovereign AI R&D stack.`,
+    alternates: { canonical: `https://axglynne.com/modelos/${slug}` },
+  };
 }
 
 export default async function ModelDetailPage({ params }: PageProps) {

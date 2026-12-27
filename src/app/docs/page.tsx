@@ -225,6 +225,39 @@ ollama run ax-local`,
       },
     ],
   },
+  {
+    id: 'open-source-clis',
+    tag: '07 // OPEN-SOURCE PYPI CLIS (R&D)',
+    title: 'glynne-claude-free, glynne-ai-offline & glynne-ax-fit',
+    subtitle:
+      'MIT-licensed PyPI developer tools maintained by AXGLYNNE (GLYNNE S.A.S.) as our open-source contribution to sovereign AI.',
+    icon: <FiTerminal size={16} />,
+    ctaLabel: 'Explore glynne-claude-free',
+    ctaHref: '/claude-free',
+    highlights: [
+      { label: 'Free Claude Code CLI', value: 'pipx install glynne-claude-free' },
+      { label: 'Offline Local CLI', value: 'pipx install glynne-ai-offline' },
+      { label: 'Hardware Evaluator', value: 'pipx install glynne-ax-fit' },
+    ],
+    steps: [
+      {
+        title: 'glynne-claude-free (/claude-free)',
+        body: 'Dual Anthropic /v1/messages and OpenAI /v1/chat/completions local gateway (127.0.0.1:20129) connecting the official Claude Code CLI to free-tier APIs (Google Gemini 3.5, NVIDIA Nemotron 3.5, Kimi K3.1, OpenRouter :free, Zhipu, Groq) with zero MITM and token compression.',
+      },
+      {
+        title: 'glynne-ai-offline (/AX_ai_offline)',
+        body: '100% offline local AI CLI (<=30% RAM/VRAM) with Markdown graph memory and Code Mode sandbox for air-gapped execution.',
+      },
+      {
+        title: 'glynne-ax-fit (/AXfit_hardware_evaluator)',
+        body: 'Cross-platform hardware evaluator auditing CPU, RAM, GPU VRAM, and GGUF quantizations across macOS, Windows, and Linux.',
+      },
+    ],
+    codeTitle: 'Install AXGLYNNE Open-Source PyPI CLIs',
+    codeSnippet: `pipx install glynne-claude-free
+pipx install glynne-ai-offline
+pipx install glynne-ax-fit`,
+  },
 ];
 
 export default function DocsPage() {

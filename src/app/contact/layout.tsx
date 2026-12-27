@@ -2,27 +2,27 @@ import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://axglynne.com'),
-  title: 'Contact AI Engineering & Research',
-  description: 'Contact AXGLYNNE AI research and engineering team for private model fine-tuning, MCP agent workflows, and technical consultations.',
+  title: 'Contact AXGLYNNE Engineering · AI Harness & Enterprise AI Assessment',
+  description: 'Schedule an engineering assessment with AXGLYNNE (GLYNNE S.A.S.) for deterministic AI Harness systems, custom enterprise AI processes, MCP workflows, and sovereign private deployment.',
   keywords: [
     'Contact AXGLYNNE',
-    'AI Research Consultation',
-    'LLM Fine-Tuning Sales',
-    'Open Weights AI Quote',
+    'GLYNNE S.A.S. Engineering Assessment',
+    'Enterprise AI Harness Consultation',
+    'Custom Enterprise AI Process Development',
     'MCP Agent Protocol Integration',
-    'AI Process Optimization Consultation',
-    'AXGLYNNE Contact Us',
-    'AXGLYNNE Engineering Team'
+    'SERVEXCOPILOT Engineering Team',
+    'Sovereign AI Deployment Quote'
   ],
   alternates: {
     canonical: 'https://axglynne.com/contact',
   },
   openGraph: {
-    title: 'Contact AI Engineering & Research | AXGLYNNE',
-    description: 'Speak directly with our AI research and engineering team: Consultation on open-weights models, MCP agent systems, and private deployment.',
+    title: 'Contact AXGLYNNE Engineering · AI Harness & Enterprise AI | AXGLYNNE',
+    description: 'Book an engineering assessment for deterministic AI Harness systems, custom enterprise AI process automation, and sovereign infrastructure.',
     url: 'https://axglynne.com/contact',
     siteName: 'AXGLYNNE',
     locale: 'en_US',
+    alternateLocale: ['es_CO', 'es_ES'],
     type: 'website',
     images: [
       {
@@ -35,8 +35,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Contact AI Engineering & Research | AXGLYNNE',
-    description: 'Schedule a technical research consultation for custom LLM fine-tuning, MCP agent integration, and private deployment.',
+    title: 'Contact AXGLYNNE Engineering · AI Harness & Enterprise AI',
+    description: 'Schedule an enterprise assessment for deterministic AI Harness systems and custom AI process engineering.',
     images: ['/logos/GLYNNE.svg'],
   },
 };
@@ -45,19 +45,20 @@ export default function ContactLayout({ children }: { children: React.ReactNode 
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "ContactPage",
-    "name": "AXGLYNNE Contact & Technical Research Consultation",
-    "description": "Official contact page for AI research consultation, open-weights model fine-tuning (QLoRA), MCP agent architectures, and private deployment.",
+    "name": "AXGLYNNE Contact & Enterprise AI Engineering Assessment",
+    "description": "Official contact page for deterministic AI Harness engineering, custom enterprise AI processes, MCP orchestration, and private deployment.",
     "url": "https://axglynne.com/contact",
     "mainEntity": {
-      "@type": "Organization",
+      "@type": ["Organization", "ProfessionalService"],
+      "@id": "https://axglynne.com/#organization",
       "name": "AXGLYNNE",
       "legalName": "GLYNNE S.A.S.",
-      "alternateName": ["AXGLYNNE Frontier AI Labs", "AXGLYNNE Open-Weights AI Research"],
+      "alternateName": ["GLYNNE HARNESS", "AXGLYNNE Enterprise AI Engineering"],
       "url": "https://axglynne.com",
       "email": "gateway@axglynne.com",
       "sameAs": [
+        "https://www.linkedin.com/company/axglynne/",
         "https://www.linkedin.com/company/glynne/",
-        "https://www.linkedin.com/company/glynne/posts/",
         "https://www.youtube.com/@AXGLYNNE",
         "https://www.instagram.com/axglynne/",
         "https://www.linkedin.com/in/alexander-quiroga-a992452b4/",

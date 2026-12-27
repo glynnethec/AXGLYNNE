@@ -54,14 +54,14 @@ export default function HomeCapabilitiesOverview() {
     {
       index: '03',
       icon: <FiTerminal size={16} color={textColor} />,
-      title: 'Developer Tools & Open Source',
+      title: 'Developer Tools & Open Source (R&D)',
       items: [
-        'AX-FIT',
-        'GLYNNE AI-Offline',
-        'Technical Tools',
-        'Open-Source Projects',
+        'glynne-claude-free',
+        'glynne-ai-offline',
+        'glynne-ax-fit (AX-FIT)',
+        'MIT PyPI Packages',
       ],
-      href: '/AXfit_hardware_evaluator',
+      href: '/claude-free',
       cta: 'Explore Open-Source Tools',
     },
   ];
@@ -157,7 +157,7 @@ export default function HomeCapabilitiesOverview() {
               color: textColor,
             }}
           >
-            Our Technology &amp; Engineering Capabilities
+            Core Enterprise AI Harness Business &amp; Open-Source R&amp;D Stack
           </h2>
 
           <p
@@ -167,11 +167,13 @@ export default function HomeCapabilitiesOverview() {
               lineHeight: 1.65,
               color: subtextColor,
               fontWeight: 300,
-              maxWidth: '760px',
+              maxWidth: '780px',
             }}
           >
-            Every enterprise engagement is backed by GLYNNE&apos;s full-stack engineering capabilities—spanning custom
-            automation systems, private AI infrastructure, and open-source developer tooling.
+            Our core business is engineering deterministic AI Harness systems and custom enterprise AI processes—like{' '}
+            <strong style={{ color: textColor, fontWeight: 500 }}>SERVEXCOPILOT for SERVEX US (servex-us.com)</strong>.
+            To advance sovereign AI research, we complement our B2B engineering with open-source developer tools and
+            public model infrastructure.
           </p>
         </div>
 

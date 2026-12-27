@@ -3,7 +3,7 @@ import type { Metadata } from 'next';
 export const metadata: Metadata = {
   title: 'AX-FIT Hardware Evaluator · Local LLM & GGUF Analyzer | AXGLYNNE',
   description:
-    'Free PyPI CLI (glynne-ax-fit) to audit your CPU, RAM, GPU VRAM, and memory bandwidth—match 30+ open-weights models and exact .gguf quantizations without OOM crashes.',
+    'Open-source MIT R&D contribution by AXGLYNNE (GLYNNE S.A.S.): free PyPI CLI (glynne-ax-fit) to audit CPU, RAM, GPU VRAM, and memory bandwidth—matching 30+ open-weights models and exact .gguf quantizations without OOM crashes.',
   keywords: [
     'glynne-ax-fit',
     'local LLM hardware evaluator',

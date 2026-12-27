@@ -3,7 +3,7 @@ import type { Metadata } from 'next';
 export const metadata: Metadata = {
   title: 'GLYNNE AI-Offline · Private Zero-Internet Local AI CLI | AXGLYNNE',
   description:
-    'Install with pip (glynne-ai-offline) and run one command (glynne-ai) to auto-select, download, and chat with a private open-weights AI model 100% offline (<=30% RAM/VRAM).',
+    'Open-source MIT R&D contribution by AXGLYNNE (GLYNNE S.A.S.): install glynne-ai-offline via pip and run glynne-ai to auto-select, download, and chat with a private open-weights AI model 100% offline (<=30% RAM/VRAM).',
   keywords: [
     'glynne-ai-offline',
     'offline AI CLI',

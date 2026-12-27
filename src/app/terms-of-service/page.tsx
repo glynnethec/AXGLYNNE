@@ -117,7 +117,7 @@ export default function TermsOfService() {
           <PolicyBrandBanner
             tagline="AXGLYNNE ENTERPRISE TERMS"
             desc1="Master Terms of Service, AI Governance, Intellectual Property, SLA, and Commercial Terms for the AXGLYNNE ecosystem operated by GLYNNE S.A.S."
-            desc2="Governing Unified AI Gateway, QLoRA Studio, AX Advisor, AX-FIT CLI, GLYNNE Harness, Open-Weights Library, Model Benchmarks, and SERVEXcopilot."
+            desc2="Governing GLYNNE Harness, SERVEXcopilot, Unified AI Gateway, QLoRA Studio, AX Advisor, Open-Weights Library, Model Benchmarks, and MIT Open-Source PyPI CLIs (glynne-claude-free, glynne-ai-offline, glynne-ax-fit)."
             desc3="Aligned with Colombian Law (Law 527 of 1999, Ley 1581 de 2012), ISO/IEC 27001, 27701, 42001, NIST AI RMF, and OWASP Top 10 for LLM Applications."
             titleLine1="Terms of"
             titleLine2="Service"
@@ -272,16 +272,16 @@ export default function TermsOfService() {
                   <h2>1. Scope, Eligibility &amp; Covered Platforms</h2>
                   <p><strong>1.1 Eligibility &amp; Authority.</strong> AXGLYNNE services are designed for corporate, institutional, and professional engineering use. By accepting these Terms or provisioning an account, you represent that you are at least eighteen (18) years of age and possess full legal authority to bind the represented organization.</p>
                   <h3>1.2 Covered Platforms &amp; Modules</h3>
-                  <p>These Terms govern all current and future modules within the AXGLYNNE suite, including:</p>
+                  <p>These Terms govern all enterprise services and complementary open-source R&amp;D modules within the AXGLYNNE suite, including:</p>
                   <ul style={{ paddingLeft: '20px', margin: '12px 0', display: 'flex', flexDirection: 'column', gap: '8px' }}>
+                    <li><strong>GLYNNE Harness (Core Enterprise Business):</strong> Deterministic execution runtime, tool-calling sandboxes, permission boundaries, and MCP/agentic orchestration infrastructure engineered for enterprise operations.</li>
+                    <li><strong>SERVEXcopilot (Flagship Enterprise Production Case):</strong> Specialized industrial and enterprise workflow copilot built for SERVEX US (<code>servex-us.com</code>) at <code>servexcopilot.com</code>, integrating ERP, CRM, and structured CET/XML automation pipelines.</li>
                     <li><strong>AX Advisor:</strong> Architectural intelligence, strategic diagnostics, and guided engineering advisory workflows.</li>
+                    <li><strong>Unified AI Gateway:</strong> Multi-provider routing, token metering, rate limiting, fallback orchestration, and OpenAI-compatible Sub-API enforcement APIs.</li>
                     <li><strong>QLoRA Studio:</strong> Managed dataset preparation, quantized low-rank adaptation (QLoRA) fine-tuning pipelines, evaluation harnesses, and adapter artifact management.</li>
-                    <li><strong>Unified AI Gateway:</strong> Multi-provider routing, token metering, rate limiting, fallback orchestration, and policy enforcement APIs.</li>
-                    <li><strong>Open-Weights Library:</strong> Curated registry of open-weights foundation models hosted or orchestrated for enterprise inference and customization.</li>
-                    <li><strong>Model Benchmarks:</strong> Standardized latency, throughput, accuracy, and cost-efficiency evaluation suites.</li>
-                    <li><strong>AX-FIT CLI:</strong> Command-line developer interface for local/CI integration, model deployment, and workspace synchronization.</li>
-                    <li><strong>GLYNNE Harness:</strong> Deterministic execution runtime, tool-calling sandboxes, permission boundaries, and MCP/agentic orchestration infrastructure.</li>
-                    <li><strong>SERVEXcopilot:</strong> Specialized industrial and enterprise workflow copilot integrating ERP, CRM, and structured XML/document automation pipelines.</li>
+                    <li><strong>Open-Weights Library:</strong> Curated registry of open-weights foundation models (GGUF, FP16, EXL2) hosted or orchestrated for enterprise inference and air-gapped deployment.</li>
+                    <li><strong>Model Benchmarks:</strong> Standardized latency, throughput, accuracy, and VRAM efficiency evaluation suites.</li>
+                    <li><strong>MIT Open-Source PyPI CLIs (R&amp;D Contribution):</strong> <code>glynne-claude-free</code> (dual Anthropic/OpenAI local gateway for Claude Code CLI), <code>glynne-ai-offline</code> (100% zero-internet local AI CLI), and <code>glynne-ax-fit</code> (AX-FIT CLI hardware and GGUF quantization evaluator), distributed under the MIT License.</li>
                   </ul>
                   <p><strong>1.3 Modifications to Services.</strong> GLYNNE may enhance, deprecate, or update platform modules for security, regulatory, or architectural reasons. Materially adverse changes to contracted enterprise capabilities will be communicated with reasonable advance notice.</p>
                 </section>
@@ -358,9 +358,9 @@ export default function TermsOfService() {
                   <h2>5. Intellectual Property &amp; Open-Weights Licensing</h2>
                   <p>Intellectual property rights across the AXGLYNNE ecosystem are strictly delineated across four distinct categories:</p>
                   <ul style={{ paddingLeft: '20px', margin: '12px 0', display: 'flex', flexDirection: 'column', gap: '10px' }}>
-                    <li><strong>(1) GLYNNE Proprietary Platform &amp; Harness Code:</strong> GLYNNE S.A.S. retains exclusive ownership of the AXGLYNNE platform, <code>Unified AI Gateway</code>, <code>QLoRA Studio</code> orchestration engine, <code>AX-FIT CLI</code>, <code>GLYNNE Harness</code>, <code>SERVEXcopilot</code> core architecture, UI/UX designs, benchmarks methodology, and pre-existing reusable libraries. No implied license or transfer of source code is granted beyond the subscription right to access the service.</li>
+                    <li><strong>(1) GLYNNE Proprietary Platform &amp; Harness Code:</strong> GLYNNE S.A.S. retains exclusive ownership of the AXGLYNNE platform, <code>GLYNNE Harness</code>, <code>SERVEXcopilot</code> core architecture, <code>Unified AI Gateway</code>, <code>QLoRA Studio</code> orchestration engine, UI/UX designs, benchmarks methodology, and pre-existing reusable libraries. No implied license or transfer of source code is granted beyond the subscription right to access the service.</li>
                     <li><strong>(2) Third-Party Licensed Technologies:</strong> Commercial APIs, cloud infrastructure, proprietary frontier models, and enterprise connectors integrated via the Gateway remain the intellectual property of their respective licensors and are governed by applicable pass-through terms.</li>
-                    <li><strong>(3) Open-Weights Models &amp; Attribution Rules:</strong> Models surfaced in the <code>Open-Weights Library</code> are governed by their respective upstream licenses, including <strong>MIT</strong>, <strong>Apache License 2.0</strong>, <strong>Meta Llama Community Licenses</strong>, and <strong>Alibaba Qwen Licenses</strong>. Clients deploying or redistributing fine-tuned derivatives must comply with all upstream commercial-use thresholds, acceptable-use restrictions, and mandatory attribution or notice requirements (e.g., &ldquo;Built with Llama&rdquo; or Apache <code>NOTICE</code> retention). GLYNNE makes no representation altering upstream open-weights license terms.</li>
+                    <li><strong>(3) Open-Weights Models, MIT Open-Source CLIs &amp; Attribution Rules:</strong> AXGLYNNE&apos;s public PyPI packages (<code>glynne-claude-free</code>, <code>glynne-ai-offline</code>, and <code>glynne-ax-fit</code>) are released under the <strong>MIT License</strong> as open-source R&amp;D contributions. Models surfaced in the <code>Open-Weights Library</code> are governed by their respective upstream licenses, including <strong>MIT</strong>, <strong>Apache License 2.0</strong>, <strong>Meta Llama Community Licenses</strong>, and <strong>Alibaba Qwen Licenses</strong>. Clients deploying or redistributing fine-tuned derivatives must comply with all upstream commercial-use thresholds, acceptable-use restrictions, and mandatory attribution or notice requirements (e.g., &ldquo;Built with Llama&rdquo; or Apache <code>NOTICE</code> retention). GLYNNE makes no representation altering upstream open-weights license terms.</li>
                     <li><strong>(4) Client-Supplied Data &amp; Custom Developments:</strong> Client retains full ownership of Client-supplied data, business logic, and any bespoke custom software deliverables expressly assigned to the Client under a paid SOW, excluding underlying GLYNNE background IP.</li>
                   </ul>
                 </section>

@@ -1,14 +1,14 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'AX Voice · Real-Time Voice Synthesis',
-  description: 'Zero-latency neural acoustic voice modulation for enterprise communications and autonomous AI.',
+  title: 'AX Voice · Real-Time Enterprise Voice AI Harness',
+  description: 'Zero-latency neural voice engine integrated into AXGLYNNE (GLYNNE S.A.S.) deterministic AI Harness workflows for enterprise communications and operational automation.',
   alternates: {
     canonical: 'https://axglynne.com/AX_voice',
   },
   openGraph: {
-    title: 'AX Voice · Real-Time Voice Synthesis | AXGLYNNE',
-    description: 'Zero-latency neural acoustic voice modulation for enterprise communications.',
+    title: 'AX Voice · Real-Time Enterprise Voice AI Harness | AXGLYNNE',
+    description: 'Zero-latency neural voice engine connected to deterministic AI Harness enterprise workflows by AXGLYNNE (GLYNNE S.A.S.).',
     url: 'https://axglynne.com/AX_voice',
     siteName: 'AXGLYNNE',
     locale: 'en_US',

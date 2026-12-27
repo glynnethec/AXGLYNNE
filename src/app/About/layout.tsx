@@ -2,30 +2,30 @@ import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://axglynne.com'),
-  title: 'About Us & Technological Vision',
-  description: 'Learn about AXGLYNNE: Pioneer organization in frontier AI research, open-weights model fine-tuning, autonomous MCP agents, and data science.',
+  title: 'About AXGLYNNE (GLYNNE S.A.S.) · Deterministic AI Harness & Enterprise AI',
+  description: 'Learn about AXGLYNNE (GLYNNE S.A.S.): core business engineering deterministic AI Harness systems and custom enterprise AI processes (proven with SERVEXCOPILOT for servex-us.com), complemented by open-source R&D tools.',
   keywords: [
     'About AXGLYNNE',
-    'AXGLYNNE Frontier AI Labs',
-    'GLYNNE S.A.S. Technology',
+    'GLYNNE S.A.S.',
+    'Deterministic AI Harness',
+    'Enterprise AI Process Engineering',
+    'SERVEXCOPILOT servex-us.com',
     'Alexander Quiroga CEO',
-    'Frontier AI Research',
-    'Open-Weights Intelligence',
-    'Model Re-training & Indoctrination',
-    'Specialized MCP Agent Systems',
-    'Data Science Optimization',
-    'Public AI Developer Tools',
-    'Latin America AI Research Lab'
+    'Model Context Protocol (MCP) Engineering',
+    'Custom Enterprise AI Systems',
+    'Open-Source AI R&D Contribution',
+    'Latin America AI Engineering Company'
   ],
   alternates: {
     canonical: 'https://axglynne.com/About',
   },
   openGraph: {
-    title: 'About Us & Technological Vision | AXGLYNNE',
-    description: 'Pioneer research organization: Custom model indoctrination (QLoRA, Unsloth), autonomous MCP agents, and advanced data science.',
+    title: 'About AXGLYNNE (GLYNNE S.A.S.) · Deterministic AI Harness & Enterprise AI',
+    description: 'Core B2B engineering of deterministic AI Harness systems and custom enterprise AI processes—proven with SERVEXCOPILOT for servex-us.com—backed by open-source AI R&D.',
     url: 'https://axglynne.com/About',
     siteName: 'AXGLYNNE',
     locale: 'en_US',
+    alternateLocale: ['es_CO', 'es_ES'],
     type: 'website',
     images: [
       {
@@ -38,8 +38,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'About Us & Technological Vision | AXGLYNNE',
-    description: 'Learn about AXGLYNNE: Frontier AI research, model fine-tuning (QLoRA, Unsloth), MCP agents, and developer tools.',
+    title: 'About AXGLYNNE (GLYNNE S.A.S.) · Deterministic AI Harness & Enterprise AI',
+    description: 'Deterministic AI Harness & custom enterprise AI process engineering (SERVEXCOPILOT for servex-us.com), complemented by open-source R&D tools.',
     images: ['/logos/GLYNNE.svg'],
   },
 };
@@ -49,14 +49,15 @@ export default function AboutLayout({ children }: { children: React.ReactNode })
     "@context": "https://schema.org",
     "@type": "AboutPage",
     "mainEntity": {
-      "@type": "Organization",
+      "@type": ["Organization", "ProfessionalService"],
+      "@id": "https://axglynne.com/#organization",
       "name": "AXGLYNNE",
       "legalName": "GLYNNE S.A.S.",
-      "alternateName": ["AXGLYNNE Frontier AI Labs", "AXGLYNNE Data Science & AI Engineering"],
-      "disambiguatingDescription": "AXGLYNNE (GLYNNE S.A.S.) is a pioneer technology and innovation organization specializing in frontier Artificial Intelligence research, Data Science, open-weights model re-training and indoctrination (QLoRA, Unsloth), Model Context Protocol (MCP) specialized agent workflows, RAG systems, and technical infrastructure founded by Alexander Quiroga.",
+      "alternateName": ["GLYNNE HARNESS", "AXGLYNNE Enterprise AI Engineering", "AXGLYNNE Data Science & AI Engineering"],
+      "disambiguatingDescription": "AXGLYNNE (GLYNNE S.A.S., NIT 901966512) is an enterprise software architecture and AI engineering company whose core business model is developing deterministic AI Harness systems and full-cycle custom AI processes for enterprises—proven in production with SERVEXCOPILOT (servexcopilot.com) for SERVEX US (servex-us.com). Its open-source tools (glynne-claude-free, glynne-ai-offline, glynne-ax-fit, QLoRA Studio, GGUF Library, and API Gateway) represent its R&D contribution to open AI.",
       "url": "https://axglynne.com",
       "inLanguage": ["en", "es"],
-      "description": "Pioneer technology research organization specializing in Frontier Artificial Intelligence, Data Science, and Autonomous Systems. We lead AI process optimization research, custom model re-training (QLoRA 4-bit/8-bit, Unsloth), specialized MCP agent architectures, and public developer tools for the global community.",
+      "description": "Enterprise AI engineering company (GLYNNE S.A.S.) building deterministic AI Harness control systems and turnkey enterprise AI workflows (SERVEXCOPILOT for servex-us.com), complemented by open-source developer tools and sovereign AI R&D.",
       "founder": {
         "@type": "Person",
         "name": "Alexander Quiroga",
@@ -68,22 +69,22 @@ export default function AboutLayout({ children }: { children: React.ReactNode })
         ]
       },
       "sameAs": [
+        "https://www.linkedin.com/company/axglynne/",
         "https://www.linkedin.com/company/glynne/",
-        "https://www.linkedin.com/company/glynne/posts/",
         "https://www.youtube.com/@AXGLYNNE",
         "https://www.instagram.com/axglynne/",
         "https://www.linkedin.com/in/alexander-quiroga-a992452b4/",
-        "https://www.informacolombia.com/directorio-empresas/informacion-empresa/glynne-sas"
+        "https://www.informacolombia.com/directorio-empresas/informacion-empresa/glynne-sas",
+        "https://servexcopilot.com/"
       ],
       "knowsAbout": [
-        "Frontier AI Process Optimization Research",
-        "Open-Weights Model Re-training & Indoctrination (QLoRA / Unsloth)",
+        "Deterministic AI Harness Software Control",
+        "Enterprise AI Process Engineering & ERP Integration",
+        "SERVEXCOPILOT × ALYSA Production AI Deployment (servex-us.com)",
         "Model Context Protocol (MCP) Process Engineering",
-        "Specialized Autonomous Agent Architectures",
-        "Advanced RAG Pipelines & Semantic Search",
-        "Data Science Development & Matrix Optimization",
-        "AI Model Curation & Benchmarking",
-        "Public AI Developer Tools"
+        "Open-Weights Model Re-training & Adaptation (QLoRA / Unsloth)",
+        "Open-Source AI Developer Tools (glynne-claude-free, glynne-ai-offline, glynne-ax-fit)",
+        "Advanced RAG Pipelines & Data Science Matrix Optimization"
       ]
     }
   };

@@ -2,16 +2,15 @@ import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://axglynne.com'),
-  title: 'SERVEX Technical Specification',
-  description: 'Technical specification for SERVEX: Automated XML matrix conversion (CET Designer), matrix data science, and autonomous process execution.',
+  title: 'SERVEXCOPILOT Technical Specification · Deterministic AI Harness (servex-us.com)',
+  description: 'Technical specification of SERVEXCOPILOT (servexcopilot.com), the deterministic MCP AI Harness engineered by AXGLYNNE (GLYNNE S.A.S.) for SERVEX US (servex-us.com) to govern CET Designer and OFDA XML catalog pipelines.',
   keywords: [
-    'SERVEX Technical Specification',
+    'SERVEXCOPILOT Technical Specification',
+    'SERVEX US servex-us.com',
+    'Deterministic AI Harness Architecture',
     'CET Designer XML Matrix Converter',
     'SERVEX Case Study',
-    'XML to Structured Data Converter',
-    'AI for BPO Process Optimization',
-    'Complex Catalog Automation',
-    'Servex AI Case Study',
+    'AI Governance & MCP Control Layer',
     'AXGLYNNE Servex Solutions'
   ],
   alternates: {

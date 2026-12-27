@@ -1,4 +1,5 @@
 import React from 'react';
+import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import Header from '@/app/components/Header';
@@ -118,6 +119,17 @@ const INDUSTRY_DATA: Record<string, {
 
 interface PageProps {
   params: Promise<{ slug: string }>;
+}
+
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+  const { slug } = await params;
+  const industry = INDUSTRY_DATA[slug];
+  if (!industry) return {};
+  return {
+    title: `${industry.title} · Deterministic AI Harness`,
+    description: `${industry.summary} Engineered by AXGLYNNE (GLYNNE S.A.S.) with deterministic AI Harness controls.`,
+    alternates: { canonical: `https://axglynne.com/industrias/${slug}` },
+  };
 }
 
 export default async function IndustryDetailPage({ params }: PageProps) {

@@ -94,7 +94,7 @@ export default function SecurityLayout({ children }: { children: React.ReactNode
             name: 'Can AXGLYNNE run completely offline in air-gapped environments?',
             acceptedAnswer: {
               '@type': 'Answer',
-              text: 'Yes. Through glynne-ai-offline and hardware-verified GGUF quantization via glynne-ax-fit, organizations can deploy sovereign open-weights models entirely inside private or air-gapped infrastructure with zero outbound network traffic.',
+              text: 'Yes. Through our open-source R&D tools glynne-ai-offline and hardware-verified GGUF quantization via glynne-ax-fit, organizations can deploy sovereign open-weights models entirely inside private or air-gapped infrastructure with zero outbound network traffic while preserving deterministic harness controls.',
             },
           },
         ],

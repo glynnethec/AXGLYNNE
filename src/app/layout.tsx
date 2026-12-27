@@ -20,37 +20,39 @@ export const metadata: Metadata = {
   applicationName: 'AXGLYNNE',
   title: {
     template: '%s | AXGLYNNE (GLYNNE S.A.S.)',
-    default: 'AXGLYNNE | Sovereign AI Infrastructure & Open-Weights',
+    default: 'AXGLYNNE (GLYNNE S.A.S.) | Deterministic AI Harness & Enterprise AI Engineering',
   },
-  description: 'Sovereign AI infrastructure by GLYNNE S.A.S.: deterministic AI Harness, OpenAI-compatible API Gateway, QLoRA Studio, GGUF library, MCP, and free PyPI developer tools (glynne-claude-free, glynne-ai-offline, glynne-ax-fit).',
+  description: 'GLYNNE S.A.S. (AXGLYNNE) engineers deterministic AI Harness architectures and custom enterprise AI processes (proven in production with SERVEXCOPILOT for servex-us.com), complemented by open-source PyPI developer tools (glynne-claude-free, glynne-ai-offline, glynne-ax-fit), QLoRA Studio, GGUF Library, and an OpenAI-compatible API Gateway as our R&D contribution.',
   authors: [{ name: 'Alexander Quiroga', url: 'https://axglynne.com/CEO_GLYNNE' }],
   creator: 'AXGLYNNE (GLYNNE S.A.S.)',
   publisher: 'GLYNNE S.A.S.',
-  category: 'AI Infrastructure, Mission-Critical Software & Research Center',
+  category: 'Enterprise AI Process Engineering, Deterministic AI Harness & Software Architecture',
   keywords: [
     'AXGLYNNE',
     'GLYNNE S.A.S.',
     'AX GLYNNE',
-    'AI Infrastructure Corporation',
+    'Deterministic AI Harness',
+    'AI Harness Engineering',
+    'Enterprise AI Process Engineering',
+    'Procesos AI Harness Deterministas',
+    'Ingeniería de Procesos con IA para Empresas',
+    'SERVEXCOPILOT',
+    'SERVEX US AI Case Study',
+    'servex-us.com AI Automation',
     'Mission-Critical Software Architecture',
-    'AI Harness Control Systems',
-    'Deterministic AI Engineering',
-    'AI Research Center for Developers',
+    'Model Context Protocol (MCP) Orchestration',
+    'Custom Enterprise AI Systems',
+    'B2B AI Automation & ERP Integration',
     'Sovereign AI Infrastructure',
+    'Open-Source AI R&D Contribution',
     'OpenAI-Compatible API Gateway',
-    'No Vendor Lock-In AI',
-    'Open-Weights Model Adaptation',
-    'Free AI Models API Gateway',
     'QLoRA Fine-Tuning & Unsloth',
-    'Local LLM Hardware Evaluator (glynne-ax-fit)',
-    'Free Claude Code Gateway (glynne-claude-free)',
-    'Offline Local AI CLI (glynne-ai-offline)',
-    'Claude Code Free Gemini & Nemotron',
     'GGUF Quantized Models Library',
-    'Model Context Protocol (MCP)',
+    'glynne-claude-free',
+    'glynne-ai-offline',
+    'glynne-ax-fit',
     'NVIDIA H100 Inference Infrastructure',
-    'Enterprise Data Sovereignty & Air-Gapped AI',
-    'SERVEXcopilot AI Harness'
+    'Enterprise Data Sovereignty & Air-Gapped AI'
   ],
   alternates: {
     canonical: 'https://axglynne.com',
@@ -67,25 +69,26 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: 'AXGLYNNE | AI Infrastructure & Mission-Critical Software Architecture',
-    description: 'Artificial Intelligence infrastructure, deterministic AI Harness control systems, and open-source PyPI developer tools (glynne-claude-free, glynne-ai-offline, glynne-ax-fit).',
+    title: 'AXGLYNNE (GLYNNE S.A.S.) | Deterministic AI Harness & Enterprise AI Engineering',
+    description: 'Core business: deterministic AI Harness control systems and full-cycle enterprise AI processes—proven in production with SERVEXCOPILOT (servexcopilot.com) for SERVEX US (servex-us.com)—complemented by open-source AI R&D tools.',
     url: 'https://axglynne.com',
     siteName: 'AXGLYNNE',
     locale: 'en_US',
+    alternateLocale: ['es_CO', 'es_ES'],
     type: 'website',
     images: [
       {
         url: '/logos/GLYNNE.png',
         width: 1200,
         height: 630,
-        alt: 'AXGLYNNE (GLYNNE S.A.S.) AI Infrastructure & Mission-Critical Software',
+        alt: 'AXGLYNNE (GLYNNE S.A.S.) Deterministic AI Harness & Enterprise AI Engineering',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'AXGLYNNE | AI Infrastructure & Mission-Critical Software Architecture',
-    description: 'Deterministic AI Harness control systems and free PyPI developer tools: glynne-claude-free, glynne-ai-offline, glynne-ax-fit, GGUF Library, and QLoRA.',
+    title: 'AXGLYNNE (GLYNNE S.A.S.) | Deterministic AI Harness & Enterprise AI Engineering',
+    description: 'We engineer deterministic AI Harness systems and custom enterprise AI processes (proven with SERVEXCOPILOT for servex-us.com), complemented by our open-source AI R&D tools.',
     images: ['/logos/GLYNNE.png'],
   },
 };
@@ -95,7 +98,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": ["Organization", "Corporation"],
+        "@type": ["Organization", "Corporation", "ProfessionalService"],
         "@id": "https://axglynne.com/#organization",
         "name": "AXGLYNNE",
         "legalName": "GLYNNE S.A.S.",
@@ -104,12 +107,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           "GLYNNE S.A.S.",
           "AX GLYNNE",
           "GLYNNE AI",
-          "AXGLYNNE Frontier AI Labs",
-          "AXGLYNNE Open-Weights AI Research",
+          "GLYNNE HARNESS",
+          "AXGLYNNE AI Engineering & Research",
           "AXGLYNNE Data Science & Neural Engineering"
         ],
-        "disambiguatingDescription": "AXGLYNNE (legally incorporated as GLYNNE S.A.S., Tax ID NIT 901966512) is an Artificial Intelligence infrastructure and mission-critical software architecture corporation founded by Alexander Quiroga. It specializes in deterministic AI Harness software control, Model Context Protocol (MCP) engineering, NVIDIA H100 compute, and operates an AI Research Center providing free developer tools to obtain, evaluate, and adapt open-weights models (QLoRA, GGUF, AX-FIT CLI). Distinct from and unrelated to any musical artist or entertainment entity.",
-        "description": "Artificial Intelligence infrastructure and mission-critical software architecture corporation. Engineering deterministic AI Harness control systems and free open-source PyPI developer tools (glynne-claude-free, glynne-ai-offline, glynne-ax-fit, Free AI APIs, GGUF Model Library, QLoRA Studio).",
+        "disambiguatingDescription": "AXGLYNNE (legally incorporated as GLYNNE S.A.S., Tax ID NIT 901966512) is an Enterprise AI Engineering and Mission-Critical Software Architecture corporation founded by Alexander Quiroga. Its core business model is designing deterministic AI Harness software control environments and building end-to-end custom AI processes for enterprises—proven in production with SERVEXCOPILOT x ALYSA (servexcopilot.com) for SERVEX US (servex-us.com). As an open-source contribution to AI R&D, AXGLYNNE also builds and publishes free developer infrastructure and PyPI tools (glynne-claude-free, glynne-ai-offline, glynne-ax-fit, QLoRA Studio, GGUF Library, and an OpenAI-compatible API Gateway). En español: empresa de ingeniería de software e IA que desarrolla procesos AI Harness deterministas y soluciones completas de IA empresarial, complementado con herramientas open-source de I+D.",
+        "description": "Enterprise AI Process Engineering & Deterministic AI Harness corporation (GLYNNE S.A.S.). Core business: designing deterministic AI Harness control environments and custom end-to-end AI processes for organizations (proven with SERVEXCOPILOT for servex-us.com). Complementary open-source R&D contribution: glynne-claude-free, glynne-ai-offline, glynne-ax-fit, QLoRA Studio, GGUF Library, and OpenAI-compatible API Gateway.",
         "url": "https://axglynne.com",
         "foundingDate": "2025-05",
         "taxID": "901966512",
@@ -128,16 +131,25 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           "https://huggingface.co/AXGLYNNE-AI",
           "https://www.linkedin.com/company/axglynne/",
           "https://www.youtube.com/@AXGLYNNE",
-          "https://www.instagram.com/glynneai",
+          "https://www.instagram.com/axglynne/",
           "https://www.linkedin.com/in/alexander-quiroga-a992452b4/",
-          "https://www.informacolombia.com/directorio-empresas/informacion-empresa/glynne-sas"
+          "https://www.informacolombia.com/directorio-empresas/informacion-empresa/glynne-sas",
+          "https://servexcopilot.com/"
         ],
-        "subjectOf": {
-          "@type": "WebPage",
-          "name": "AXGLYNNE Official YouTube Channel (@AXGLYNNE) — Enterprise AI, QLoRA Fine-Tuning & Open-Weights Models",
-          "url": "https://www.youtube.com/@AXGLYNNE",
-          "description": "Official video channel produced by AXGLYNNE (GLYNNE S.A.S.) covering LLM fine-tuning, NVIDIA H100 inference clusters, open-weights AI models, and autonomous enterprise agents."
-        },
+        "subjectOf": [
+          {
+            "@type": "WebPage",
+            "name": "SERVEXCOPILOT × ALYSA — Production AI Harness Case Study for SERVEX US (servex-us.com)",
+            "url": "https://axglynne.com/Servex_solution",
+            "description": "Flagship production deployment built by GLYNNE S.A.S. (AXGLYNNE) for SERVEX US (servex-us.com), live at servexcopilot.com, automating complex Configura CET Designer and OFDA XML catalogs via deterministic MCP harnesses."
+          },
+          {
+            "@type": "WebPage",
+            "name": "AXGLYNNE Official YouTube Channel (@AXGLYNNE) — Deterministic AI Harness, Enterprise AI & Open-Weights R&D",
+            "url": "https://www.youtube.com/@AXGLYNNE",
+            "description": "Official video channel produced by AXGLYNNE (GLYNNE S.A.S.) covering deterministic AI Harness systems, enterprise AI process engineering, LLM fine-tuning, and open-weights AI research."
+          }
+        ],
         "address": {
           "@type": "PostalAddress",
           "streetAddress": "Carrera 2 A 1 24 Sur",
@@ -161,44 +173,86 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           "url": "https://axglynne.com/CEO_GLYNNE",
           "sameAs": [
             "https://www.linkedin.com/in/alexander-quiroga-a992452b4/",
-            "https://www.instagram.com/glynneai",
+            "https://www.instagram.com/axglynne/",
             "https://www.youtube.com/@AXGLYNNE",
             "https://www.linkedin.com/company/axglynne/"
           ]
         },
         "knowsAbout": [
-          "Artificial Intelligence Infrastructure",
-          "Mission-Critical Software Architecture",
-          "AI Harness Software Control Systems",
+          "Deterministic AI Harness Software Control Systems",
+          "Enterprise AI Process Engineering & End-to-End Automation",
           "Model Context Protocol (MCP) Process Engineering",
+          "Mission-Critical Software Architecture & ERP Integration",
+          "Enterprise XML Matrix Automation (SERVEXCOPILOT for servex-us.com)",
+          "Artificial Intelligence Infrastructure & Data Sovereignty",
           "Open-Weights LLM Adaptation & Fine-Tuning (QLoRA, Unsloth)",
-          "Local Hardware Evaluation & GGUF Quantization (AX-FIT)",
+          "Local Hardware Evaluation & GGUF Quantization (glynne-ax-fit)",
+          "Open-Source AI Developer Tools (glynne-claude-free, glynne-ai-offline)",
           "NVIDIA H100 & GH100 Accelerated GPU Inference",
-          "Free AI Developer APIs & Sub-API Gateways",
-          "Enterprise XML Matrix Automation (SERVEXcopilot)",
-          "Advanced RAG Architectures & Row-Level Security (RLS)",
-          "Enterprise Data Sovereignty & Air-Gapped AI"
+          "Advanced RAG Architectures & Row-Level Security (RLS)"
         ]
+      },
+      {
+        "@type": "Service",
+        "@id": "https://axglynne.com/#core-service",
+        "name": "GLYNNE HARNESS — Deterministic AI Process Engineering & Custom Enterprise AI Systems",
+        "serviceType": "Enterprise AI Harness Architecture & Custom AI Process Development",
+        "provider": {
+          "@id": "https://axglynne.com/#organization"
+        },
+        "areaServed": ["US", "LATAM", "ES", "Global"],
+        "description": "Core business model of GLYNNE S.A.S. (AXGLYNNE): auditing operational workflows, engineering deterministic AI Harness execution environments with strict schema and permission boundaries, integrating Model Context Protocol (MCP) agents with ERPs/databases, and delivering turnkey production AI systems—proven in production with SERVEXCOPILOT (servexcopilot.com) for SERVEX US (servex-us.com).",
+        "hasOfferCatalog": {
+          "@type": "OfferCatalog",
+          "name": "Enterprise AI Engineering Services",
+          "itemListElement": [
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Deterministic AI Harness Architecture",
+                "description": "Controlled software execution environments wrapping LLMs with deterministic validation, MCP tool gating, and human-in-the-loop checkpoints."
+              }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "End-to-End Enterprise AI Process Engineering",
+                "description": "Custom AI systems tailored to each company's operations: catalog & XML/ERP pipelines, multi-agent QA, private RAG, voice/chat agents, and sovereign deployments."
+              }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Private Open-Weights Adaptation & Sovereign Deployment",
+                "description": "Custom 4-bit QLoRA alignment, GGUF quantization, and air-gapped or private-cloud LLM infrastructure without vendor lock-in."
+              }
+            }
+          ]
+        }
       },
       {
         "@type": "WebSite",
         "@id": "https://axglynne.com/#website",
         "url": "https://axglynne.com",
         "name": "AXGLYNNE",
-        "alternateName": ["GLYNNE S.A.S.", "AXGLYNNE Enterprise AI Platform"],
+        "alternateName": ["GLYNNE S.A.S.", "AXGLYNNE Enterprise AI Engineering"],
         "publisher": {
           "@id": "https://axglynne.com/#organization"
         },
-        "inLanguage": ["es", "en"]
+        "inLanguage": ["en", "es"]
       },
       {
         "@type": "SoftwareApplication",
         "@id": "https://axglynne.com/#software",
-        "name": "AXGLYNNE",
-        "url": "https://axglynne.com",
+        "name": "AXGLYNNE Open-Source & Sovereign AI R&D Ecosystem",
+        "url": "https://axglynne.com/models_provider",
         "applicationCategory": "DeveloperApplication",
         "operatingSystem": "Web, Linux, macOS, Windows",
-        "description": "Open AI engineering platform unifying an OpenAI-compatible API Gateway, glynne-claude-free (free Claude Code CLI gateway for Gemini 3.5 & Nemotron 3.5), glynne-ai-offline (zero-internet local AI), glynne-ax-fit (hardware evaluator), GGUF library, QLoRA Studio, and MCP orchestration.",
+        "isAccessibleForFree": true,
+        "description": "Complementary open-source R&D and public developer ecosystem maintained by AXGLYNNE (GLYNNE S.A.S.) to advance sovereign AI adoption: OpenAI-compatible API Gateway, QLoRA Fine-Tuning Studio, GGUF Model Library, Model Catalog, glynne-claude-free, glynne-ai-offline, and glynne-ax-fit.",
         "publisher": {
           "@id": "https://axglynne.com/#organization"
         },
@@ -217,62 +271,62 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           {
             "@type": "ListItem",
             "position": 1,
-            "name": "GLYNNE Train · Custom QLoRA LLM Fine-Tuning Studio",
-            "url": "https://axglynne.com/TrainModel"
-          },
-          {
-            "@type": "ListItem",
-            "position": 2,
-            "name": "AI Models Directory & Inference Benchmarks (Llama, Qwen, DeepSeek, AX 5.2)",
-            "url": "https://axglynne.com/ai-available"
-          },
-          {
-            "@type": "ListItem",
-            "position": 3,
-            "name": "Enterprise AI Solutions & SERVEX Case Study",
+            "name": "SERVEXCOPILOT × ALYSA · Enterprise AI Harness Case Study (servex-us.com)",
             "url": "https://axglynne.com/Servex_solution"
           },
           {
             "@type": "ListItem",
+            "position": 2,
+            "name": "GLYNNE HARNESS · Deterministic AI Methodology & MCP Engineering",
+            "url": "https://axglynne.com/Methodology"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Enterprise Security, Zero Retention & Deterministic MCP Governance",
+            "url": "https://axglynne.com/security"
+          },
+          {
+            "@type": "ListItem",
             "position": 4,
-            "name": "Unified AI Models Provider & Sub-API Gateway",
-            "url": "https://axglynne.com/models_provider"
+            "name": "About AXGLYNNE (GLYNNE S.A.S.) · Core Business & R&D Vision",
+            "url": "https://axglynne.com/About"
           },
           {
             "@type": "ListItem",
             "position": 5,
+            "name": "Unified AI Models Provider & Sub-API Gateway (R&D Platform)",
+            "url": "https://axglynne.com/models_provider"
+          },
+          {
+            "@type": "ListItem",
+            "position": 6,
+            "name": "GLYNNE Train · Custom QLoRA LLM Fine-Tuning Studio (R&D Platform)",
+            "url": "https://axglynne.com/TrainModel"
+          },
+          {
+            "@type": "ListItem",
+            "position": 7,
             "name": "Open-Weights AI Model Library (GGUF & Air-Gapped Runtimes)",
             "url": "https://axglynne.com/Librarymodel"
           },
           {
             "@type": "ListItem",
-            "position": 6,
-            "name": "Scientific AI Research & MCP Engineering Methodology",
-            "url": "https://axglynne.com/Methodology"
-          },
-          {
-            "@type": "ListItem",
-            "position": 7,
-            "name": "Developer Documentation, API Reference & Quickstart",
-            "url": "https://axglynne.com/docs"
-          },
-          {
-            "@type": "ListItem",
             "position": 8,
-            "name": "GLYNNE Claude Free · Free Claude Code CLI Gateway (glynne-claude-free)",
-            "url": "https://axglynne.com/claude-free"
+            "name": "AI Models Directory & Inference Benchmarks",
+            "url": "https://axglynne.com/ai-available"
           },
           {
             "@type": "ListItem",
             "position": 9,
-            "name": "GLYNNE AI-Offline · Zero-Internet Local AI CLI (glynne-ai-offline)",
-            "url": "https://axglynne.com/AX_ai_offline"
+            "name": "Developer Documentation, Harness & API Reference",
+            "url": "https://axglynne.com/docs"
           },
           {
             "@type": "ListItem",
             "position": 10,
-            "name": "GLYNNE AX-FIT · Hardware & GGUF Evaluator CLI (glynne-ax-fit)",
-            "url": "https://axglynne.com/AXfit_hardware_evaluator"
+            "name": "Open-Source PyPI Tools (glynne-claude-free, glynne-ai-offline, glynne-ax-fit)",
+            "url": "https://axglynne.com/claude-free"
           }
         ]
       }
@@ -293,7 +347,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <link rel="me" href="https://clutch.co/profile/axglynne" />
         <link rel="me" href="https://www.linkedin.com/company/axglynne/" />
         <link rel="me" href="https://www.youtube.com/@AXGLYNNE" />
-        <link rel="me" href="https://www.instagram.com/glynneai" />
+        <link rel="me" href="https://www.instagram.com/axglynne/" />
       </head>
       <body className="min-h-full flex flex-col">
         <script

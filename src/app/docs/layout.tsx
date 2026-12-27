@@ -2,23 +2,24 @@ import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://axglynne.com'),
-  title: 'Developer Documentation, API Reference & Quickstart',
-  description: 'Official technical documentation for AXGLYNNE (GLYNNE S.A.S.): OpenAI-compatible Sub-API endpoints, QLoRA fine-tuning guides, WebSocket voice streaming, and enterprise security.',
+  title: 'Developer Documentation, AI Harness & API Reference',
+  description: 'Official technical documentation for AXGLYNNE (GLYNNE S.A.S.): deterministic AI Harness & MCP architecture alongside OpenAI-compatible Sub-API endpoints, QLoRA fine-tuning guides, and real-time voice streaming.',
   keywords: [
     'AXGLYNNE Documentation',
+    'Deterministic AI Harness Architecture',
+    'MCP Tool Harness Guide',
     'GLYNNE S.A.S. API Reference',
-    'AXGLYNNE Quickstart Guide',
+    'SERVEXCOPILOT Architecture Docs',
     'OpenAI Compatible LLM Gateway',
     'QLoRA Fine-Tuning JSONL Format',
-    'AX Voice WebSocket API',
-    'Enterprise AI Developer Hub'
+    'AX Voice WebSocket API'
   ],
   alternates: {
     canonical: 'https://axglynne.com/docs',
   },
   openGraph: {
-    title: 'Developer Documentation & API Reference | AXGLYNNE (GLYNNE S.A.S.)',
-    description: 'Integrate AXGLYNNE open-weights LLMs, Sub-API gateways, QLoRA fine-tuning pipelines, and real-time voice agents into your enterprise stack.',
+    title: 'Developer Documentation, AI Harness & API Reference | AXGLYNNE (GLYNNE S.A.S.)',
+    description: 'Architecture reference for GLYNNE S.A.S. deterministic AI Harness & MCP systems, plus OpenAI-compatible Sub-APIs, QLoRA fine-tuning, and real-time voice agents.',
     url: 'https://axglynne.com/docs',
     siteName: 'AXGLYNNE',
     locale: 'en_US',
@@ -34,8 +35,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Developer Documentation & API Reference | AXGLYNNE',
-    description: 'Official API guides, QLoRA dataset specifications, and quickstart documentation for AXGLYNNE.',
+    title: 'Developer Documentation, AI Harness & API Reference | AXGLYNNE',
+    description: 'Deterministic AI Harness & MCP guides, API reference, and QLoRA dataset specifications by AXGLYNNE (GLYNNE S.A.S.).',
     images: ['/logos/GLYNNE.svg'],
   },
   robots: {

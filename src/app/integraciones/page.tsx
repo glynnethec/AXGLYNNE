@@ -7,7 +7,7 @@ import Footer from '@/app/components/Footer';
 import BackgroundWrapper from '@/components/BackgroundWrapper';
 import { FaWhatsapp, FaDatabase, FaPhoneAlt, FaCode, FaTerminal, FaPlug, FaArrowRight } from 'react-icons/fa';
 
-export const INTEGRATIONS = [
+const INTEGRATIONS = [
   {
     slug: 'whatsapp',
     name: 'WhatsApp Business AI',

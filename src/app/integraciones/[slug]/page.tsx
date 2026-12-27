@@ -1,4 +1,5 @@
 import React from 'react';
+import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import Header from '@/app/components/Header';
@@ -131,6 +132,17 @@ print(f"Job started with ID: {job.id}")`
 
 interface PageProps {
   params: Promise<{ slug: string }>;
+}
+
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+  const { slug } = await params;
+  const integration = INTEGRATION_DETAILS[slug];
+  if (!integration) return {};
+  return {
+    title: `${integration.name} · AI Harness Connector`,
+    description: `${integration.desc} Engineered for deterministic enterprise workflows by AXGLYNNE (GLYNNE S.A.S.).`,
+    alternates: { canonical: `https://axglynne.com/integraciones/${slug}` },
+  };
 }
 
 export default async function IntegrationDetailPage({ params }: PageProps) {

@@ -7,26 +7,26 @@ import { useTheme } from '@/lib/ThemeContext';
 const STATIC_CARDS = [
   {
     id: 1,
-    title: "QLoRA Fine-Tuning Studio",
-    description: "Adapt open-weights LLMs (Llama, Qwen, Phi) with your proprietary business datasets in minutes.",
-    path: "/TrainModel"
+    title: "SERVEXCOPILOT × ALYSA (Production Case)",
+    description: "Flagship deterministic AI Harness built for SERVEX US (servex-us.com) and deployed at servexcopilot.com.",
+    path: "/Servex_solution"
   },
   {
     id: 2,
-    title: "Models Provider & Sub-APIs",
-    description: "Generate isolated OpenAI-compatible Sub-API keys with custom RPM and token quotas on H100 GPUs.",
-    path: "/models_provider"
+    title: "GLYNNE HARNESS Methodology",
+    description: "How we audit business workflows and wrap AI inside deterministic MCP rules and validation gates.",
+    path: "/Methodology"
   },
   {
     id: 3,
-    title: "Open-Weights GGUF Library",
-    description: "Download quantized 4-bit/8-bit model weights for local, private cloud, or air-gapped deployment.",
-    path: "/Librarymodel"
+    title: "QLoRA Studio & Open-Weights Library",
+    description: "Complementary R&D infrastructure to fine-tune open models and export sovereign GGUF weights.",
+    path: "/TrainModel"
   },
   {
     id: 4,
-    title: "Zero-Trust Security Architecture",
-    description: "Inspect our cryptographic isolation, zero-data-retention protocols, and deterministic governance.",
+    title: "Models Provider & Zero-Trust Security",
+    description: "OpenAI-compatible Sub-APIs, cryptographic tenant isolation, and deterministic governance.",
     path: "/security"
   }
 ];

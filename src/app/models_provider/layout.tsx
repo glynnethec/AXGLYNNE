@@ -2,25 +2,25 @@ import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://axglynne.com'),
-  title: 'Unified Models Provider & Sub-APIs',
-  description: 'Connect and manage open-weights AI models via unified sub-API keys with high-performance inference and zero hardware overhead.',
+  title: 'Unified Models Provider & Sub-APIs · Sovereign R&D Gateway',
+  description: 'Part of AXGLYNNE (GLYNNE S.A.S.) complementary sovereign AI infrastructure: generate isolated OpenAI-compatible Sub-API keys to route open-weights models that power enterprise AI Harness workflows without vendor lock-in.',
   keywords: [
-    'AI Model Provider',
     'Unified AI API Gateway',
     'Sub-API Key Management',
-    'Open-Source Model Reseller',
+    'OpenAI-Compatible Open-Weights Gateway',
+    'AI Model Provider',
     'Qwen 2.5 API Gateway',
     'DeepSeek R1 Sub-APIs',
-    'Llama 3.3 70B Inferencia',
-    'Serverless Model Inferencia',
-    'AXGLYNNE Models Provider'
+    'Llama 3.3 70B Inference',
+    'AXGLYNNE Models Provider',
+    'GLYNNE S.A.S. AI Infrastructure'
   ],
   alternates: {
     canonical: 'https://axglynne.com/models_provider',
   },
   openGraph: {
     title: 'Unified Models Provider & Sub-APIs | AXGLYNNE',
-    description: 'Empower your enterprise projects with unified Sub-APIs connecting over 80+ open-source and frontier AI models with zero infrastructure hassle.',
+    description: 'Complementary sovereign AI routing layer by AXGLYNNE (GLYNNE S.A.S.): unified OpenAI-compatible Sub-APIs connecting open-weights models to enterprise applications.',
     url: 'https://axglynne.com/models_provider',
     siteName: 'AXGLYNNE',
     locale: 'en_US',
@@ -37,7 +37,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'Unified Models Provider & Sub-APIs | AXGLYNNE',
-    description: 'Empower your enterprise projects with unified Sub-APIs connecting over 80+ open-source AI models.',
+    description: 'Complementary OpenAI-compatible Sub-API gateway by AXGLYNNE (GLYNNE S.A.S.) for open-weights inference.',
     images: ['/logos/GLYNNE.svg'],
   },
   robots: {
@@ -56,7 +56,7 @@ export default function ModelsProviderLayout({ children }: { children: React.Rea
         "name": "AXGLYNNE Unified AI Models Provider & Sub-API Gateway",
         "applicationCategory": "DeveloperApplication",
         "operatingSystem": "Cloud NVIDIA H100 API Gateway",
-        "description": "Unified Multi-Model API Gateway by AXGLYNNE (GLYNNE S.A.S.) for generating isolated Sub-API keys with RPM and token quota controls to consume open-weights LLMs at ultra-low latency (<10ms/token).",
+        "description": "Complementary OpenAI-compatible API Gateway built by AXGLYNNE (GLYNNE S.A.S.) as part of its sovereign AI R&D infrastructure—generating isolated Sub-API keys with RPM and token quota controls to power AI Harness and developer workflows.",
         "provider": {
           "@type": "Organization",
           "@id": "https://axglynne.com/#organization",
@@ -64,8 +64,8 @@ export default function ModelsProviderLayout({ children }: { children: React.Rea
           "legalName": "GLYNNE S.A.S.",
           "url": "https://axglynne.com",
           "sameAs": [
+            "https://www.linkedin.com/company/axglynne/",
             "https://www.linkedin.com/company/glynne/",
-            "https://www.linkedin.com/company/glynne/posts/",
             "https://www.youtube.com/@AXGLYNNE",
             "https://www.instagram.com/axglynne/",
             "https://www.linkedin.com/in/alexander-quiroga-a992452b4/",

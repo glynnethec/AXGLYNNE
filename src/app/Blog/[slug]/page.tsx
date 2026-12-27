@@ -1,4 +1,5 @@
 import React from 'react';
+import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import Header from '@/app/components/Header';
@@ -71,6 +72,17 @@ AX GLYNNE implements a **Zero Data Retention** architecture and private models h
 
 interface PageProps {
   params: Promise<{ slug: string }>;
+}
+
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+  const { slug } = await params;
+  const post = BLOG_POSTS[slug];
+  if (!post) return {};
+  return {
+    title: post.title,
+    description: post.summary,
+    alternates: { canonical: `https://axglynne.com/Blog/${slug}` },
+  };
 }
 
 export default async function BlogPostDetailPage({ params }: PageProps) {

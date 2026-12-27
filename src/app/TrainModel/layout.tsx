@@ -2,30 +2,24 @@ import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://axglynne.com'),
-  title: 'LLM Fine-Tuning & Model Studio',
-  description: 'Fine-tune open-source AI models (Qwen 2.5, Llama 3.2, Phi 3.5) with QLoRA 4-bit/8-bit and Unsloth acceleration in minutes.',
+  title: 'QLoRA Fine-Tuning & Model Studio · Open-Weights R&D',
+  description: 'Part of AXGLYNNE (GLYNNE S.A.S.) complementary sovereign AI R&D stack: adapt open-source LLMs (Qwen 2.5, Llama 3.2, Phi 3.5) with 4-bit QLoRA and Unsloth so custom models can run inside deterministic enterprise AI Harness pipelines.',
   keywords: [
     'LLM Fine-Tuning Studio',
-    'Open Source Model Re-Training',
     'QLoRA 4-bit & 8-bit Quantization',
-    'LoRA Model Adaptation',
     'Unsloth Acceleration Kernels',
-    'AI Model Indoctrination',
+    'Open-Weights Model Adaptation',
+    'AI Harness Domain Adaptation',
     'Re-train Llama 3.2 & Qwen 2.5',
-    'AI Developer Playground',
-    'Fine-Tuning Interactive Platform',
     'Custom Dataset JSONL',
-    'Open Source AI Tools',
-    'Create Custom AI Model',
-    'Easy LLM Fine-Tuning Studio',
-    'Open Weights Intelligence'
+    'AXGLYNNE Open-Source R&D Tools'
   ],
   alternates: {
     canonical: 'https://axglynne.com/TrainModel',
   },
   openGraph: {
-    title: 'LLM Fine-Tuning & Model Studio | AXGLYNNE',
-    description: 'Interactive playground to fine-tune open-source AI models with QLoRA 4-bit, quantization, and fast inference testing.',
+    title: 'QLoRA Fine-Tuning & Model Studio | AXGLYNNE',
+    description: 'Complementary R&D studio by AXGLYNNE (GLYNNE S.A.S.) to fine-tune open-weights models with 4-bit QLoRA and export sovereign GGUF weights.',
     url: 'https://axglynne.com/TrainModel',
     siteName: 'AXGLYNNE',
     locale: 'en_US',
@@ -41,8 +35,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'LLM Fine-Tuning & Model Studio | AXGLYNNE',
-    description: 'Fine-tune open-source AI models effortlessly with QLoRA 4-bit/8-bit and custom JSONL datasets.',
+    title: 'QLoRA Fine-Tuning & Model Studio | AXGLYNNE',
+    description: 'Complementary open-weights QLoRA fine-tuning studio from AXGLYNNE (GLYNNE S.A.S.) R&D ecosystem.',
     images: ['/logos/GLYNNE.svg'],
   },
 };
@@ -58,7 +52,7 @@ export default function TrainModelLayout({ children }: { children: React.ReactNo
         "applicationCategory": "DeveloperApplication",
         "operatingSystem": "Web Browser / Cloud NVIDIA H100 GPU Cluster",
         "url": "https://axglynne.com/TrainModel",
-        "description": "Enterprise development platform by AXGLYNNE (GLYNNE S.A.S.) to fine-tune, align, and adapt open-weights Large Language Models (Qwen 2.5, Llama 3.2, Phi 3.5) using QLoRA 4-bit/8-bit quantization and Unsloth kernel acceleration.",
+        "description": "Complementary R&D studio by AXGLYNNE (GLYNNE S.A.S.) to fine-tune and adapt open-weights LLMs (Qwen 2.5, Llama 3.2, Phi 3.5) with 4-bit QLoRA and Unsloth for sovereign deployment inside deterministic enterprise AI Harness workflows.",
         "browserRequirements": "Requires JavaScript. Requires HTML5.",
         "provider": {
           "@type": "Organization",
@@ -67,8 +61,8 @@ export default function TrainModelLayout({ children }: { children: React.ReactNo
           "legalName": "GLYNNE S.A.S.",
           "url": "https://axglynne.com",
           "sameAs": [
+            "https://www.linkedin.com/company/axglynne/",
             "https://www.linkedin.com/company/glynne/",
-            "https://www.linkedin.com/company/glynne/posts/",
             "https://www.youtube.com/@AXGLYNNE",
             "https://www.instagram.com/axglynne/",
             "https://www.linkedin.com/in/alexander-quiroga-a992452b4/",

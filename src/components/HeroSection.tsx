@@ -25,7 +25,7 @@ export default function HeroSection() {
       >
         {/* Small Tag */}
         <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '12px', fontWeight: 500, color: '#8f8f96', letterSpacing: '0.15em', textTransform: 'uppercase' }}>
-          <span style={{ fontSize: '16px' }}>⬡</span> AXGLYNNE (GLYNNE S.A.S.) · ENTERPRISE SYSTEMS &amp; AI ENGINEERING
+          <span style={{ fontSize: '16px' }}>⬡</span> AXGLYNNE (GLYNNE S.A.S.) · DETERMINISTIC AI HARNESS &amp; ENTERPRISE AI SYSTEMS
         </div>
 
         {/* Big Headline */}
@@ -39,7 +39,7 @@ export default function HeroSection() {
           letterSpacing: '-0.02em',
           maxWidth: '1100px'
         }}>
-          Engineering Intelligence. Transforming Business Operations.
+          Deterministic AI Harness Engineering. Built for Real Enterprise Operations.
         </h1>
 
         {/* Paragraph */}
@@ -51,9 +51,9 @@ export default function HeroSection() {
           color: isDark ? '#a1a1aa' : '#86868b',
           fontWeight: 300,
           letterSpacing: '0.01em',
-          maxWidth: '860px'
+          maxWidth: '880px'
         }}>
-          GLYNNE designs and engineers intelligent software systems that automate complex business operations, connect enterprise technologies, and turn specialized knowledge into scalable digital solutions.
+          GLYNNE S.A.S. (AXGLYNNE) designs deterministic AI Harness architectures and builds custom end-to-end AI processes for enterprises—proven in production with SERVEXCOPILOT for servex-us.com—complemented by our open-source AI R&amp;D developer tools.
         </p>
 
         <p style={{
@@ -65,7 +65,7 @@ export default function HeroSection() {
           textTransform: 'uppercase',
           color: isDark ? 'rgba(255,255,255,0.72)' : 'rgba(17,17,17,0.72)',
         }}>
-          Human-led engineering. AI-powered execution. Built for business.
+          Deterministic software rules. AI-powered execution. Open-source R&amp;D backing enterprise scale.
         </p>
 
         {/* Three Enterprise Actions */}

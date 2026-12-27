@@ -50,15 +50,15 @@ export default function SupportPage() {
                 <div>
                   <strong style={{ display: 'block', fontSize: '16px', fontWeight: 500, marginBottom: '16px', color: isDark ? '#ffffff' : '#111111' }}>Documentation</strong>
                   <div style={{ color: isDark ? '#a1a1aa' : '#86868b', fontSize: 'clamp(14px, 1.5vw, 16px)', lineHeight: 1.6 }}>
-                    <a href="#" style={{ color: isDark ? '#ffffff' : 'inherit', textDecoration: 'underline' }}>View API Docs</a><br />
-                    <a href="#" style={{ color: isDark ? '#ffffff' : 'inherit', textDecoration: 'underline' }}>Integration Guides</a>
+                    <a href="/docs" style={{ color: isDark ? '#ffffff' : 'inherit', textDecoration: 'underline' }}>View API Docs</a><br />
+                    <a href="/integraciones" style={{ color: isDark ? '#ffffff' : 'inherit', textDecoration: 'underline' }}>Integration Guides</a>
                   </div>
                 </div>
 
                 <div>
                   <strong style={{ display: 'block', fontSize: '16px', fontWeight: 500, marginBottom: '16px', color: isDark ? '#ffffff' : '#111111' }}>Support Email</strong>
                   <div style={{ color: isDark ? '#a1a1aa' : '#86868b', fontSize: 'clamp(14px, 1.5vw, 16px)', lineHeight: 1.6 }}>
-                    support@glynne.com
+                    gateway@axglynne.com
                   </div>
                 </div>
               </div>

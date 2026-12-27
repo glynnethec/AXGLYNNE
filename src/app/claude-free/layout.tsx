@@ -3,7 +3,7 @@ import type { Metadata } from 'next';
 export const metadata: Metadata = {
   title: 'GLYNNE Claude Free · Run Claude Code Free with Gemini 3.5 & Nemotron | AXGLYNNE',
   description:
-    'Install glynne-claude-free (pipx install glynne-claude-free) to run the official Claude Code CLI 100% free and open source using Google Gemini 3.5, NVIDIA Nemotron 3.5, Kimi K3.1, OpenRouter :free, Zhipu, and Groq with zero MITM, token compression, and real-time monitoring.',
+    'Open-source MIT R&D contribution by AXGLYNNE (GLYNNE S.A.S.): install glynne-claude-free (pipx install glynne-claude-free) to run Claude Code CLI 100% free using Google Gemini 3.5, NVIDIA Nemotron 3.5, Kimi K3.1, OpenRouter :free, Zhipu, and Groq with zero MITM, token compression, and real-time monitoring.',
   keywords: [
     'glynne-claude-free',
     'claude code free',
