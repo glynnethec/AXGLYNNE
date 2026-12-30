@@ -29,7 +29,7 @@ export const metadata: Metadata = {
     type: 'article',
     images: [
       {
-        url: '/logos/GLYNNE.svg',
+        url: '/SERVEX/frames/frame-01-el-intro.jpg',
         width: 1200,
         height: 630,
         alt: 'SERVEXCOPILOT x ALYSA Enterprise AI Harness Case Study by AXGLYNNE',
@@ -40,7 +40,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'SERVEXCOPILOT × ALYSA · Enterprise AI Case Study (servex-us.com) | AXGLYNNE',
     description: 'Production deterministic AI Harness built by GLYNNE S.A.S. for SERVEX US (servex-us.com) at servexcopilot.com.',
-    images: ['/logos/GLYNNE.svg'],
+    images: ['/SERVEX/frames/frame-01-el-intro.jpg'],
   },
 };
 

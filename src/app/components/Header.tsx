@@ -295,14 +295,14 @@ export default function Header() {
   }, []);
 
   const handleMouseEnterCategory = (catId: string) => {
-    if (typeof window !== 'undefined' && window.innerWidth <= 900) return;
+    if (typeof window !== 'undefined' && window.innerWidth <= 1080) return;
     if (timeoutRef.current) clearTimeout(timeoutRef.current);
     setActiveTab(catId);
     setIsOpen(true);
   };
 
   const handleMouseLeaveHeader = () => {
-    if (typeof window !== 'undefined' && window.innerWidth <= 900) return;
+    if (typeof window !== 'undefined' && window.innerWidth <= 1080) return;
     timeoutRef.current = setTimeout(() => {
       setIsOpen(false);
     }, 350);
@@ -369,17 +369,18 @@ export default function Header() {
         .category-tab-btn {
           background: transparent;
           border: none;
-          padding: 8px 14px;
+          padding: 7px 11px;
           border-radius: 999px;
-          font-size: 13px;
+          font-size: clamp(12px, 0.95vw, 13px);
           font-weight: 500;
           color: #555;
           cursor: pointer;
-          display: flex;
+          display: inline-flex;
           align-items: center;
-          gap: 6px;
+          gap: 5px;
           transition: all 0.2s ease;
           white-space: nowrap;
+          flex-shrink: 0;
         }
 
         .category-tab-btn:hover, .category-tab-btn.active {
@@ -498,13 +499,17 @@ export default function Header() {
           color: #111111;
         }
 
-        @media (min-width: 901px) {
+        @media (min-width: 1081px) {
           .mobile-only-accordion {
             display: none !important;
           }
         }
 
-        @media (max-width: 900px) {
+        @media (max-width: 1080px) {
+          .fixed-header {
+            width: 92% !important;
+            min-width: 0 !important;
+          }
           .desktop-nav-categories {
             display: none !important;
           }
@@ -750,7 +755,7 @@ export default function Header() {
         onMouseLeave={handleMouseLeaveHeader}
       >
         {/* 1. Left: Logo */}
-        <div style={{ display: 'flex', alignItems: 'center' }}>
+        <div style={{ display: 'flex', alignItems: 'center', flexShrink: 0 }}>
           <Link href="/" style={{ display: 'flex', alignItems: 'center', cursor: 'pointer' }}>
             <Image
               src="/logos/GLYNNE.svg"
@@ -764,7 +769,7 @@ export default function Header() {
         </div>
 
         {/* 2. Center: Desktop Category Buttons */}
-        <div className="desktop-nav-categories" style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '4px' }}>
+        <div className="desktop-nav-categories" style={{ flex: '1 1 auto', minWidth: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '2px' }}>
           {NAV_CATEGORIES.map(cat => (
             <button
               key={cat.id}
@@ -779,8 +784,14 @@ export default function Header() {
                 }
               }}
             >
-              <span>{cat.label}</span>
-              <FaChevronDown size={10} style={{ transform: isOpen && activeTab === cat.id ? 'rotate(180deg)' : 'rotate(0deg)', transition: 'transform 0.2s ease', opacity: 0.6 }} />
+              <span>
+                {cat.id === 'paquetes' ? (
+                  <>Open-Source <span translate="no" className="notranslate">CLIs</span></>
+                ) : (
+                  cat.label
+                )}
+              </span>
+              <FaChevronDown size={10} style={{ transform: isOpen && activeTab === cat.id ? 'rotate(180deg)' : 'rotate(0deg)', transition: 'transform 0.2s ease', opacity: 0.6, flexShrink: 0 }} />
             </button>
           ))}
           <Link
@@ -793,33 +804,42 @@ export default function Header() {
           </Link>
         </div>
 
-        <nav className="nav-links">
-          <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
+        <nav className="nav-links" style={{ flexShrink: 0 }}>
+          <div style={{ display: 'flex', gap: '8px', alignItems: 'center', flexShrink: 0 }}>
 
             <Link
               href={isLoggedIn ? "/Panel" : "/login"}
               style={{
-                padding: isLoggedIn ? '0' : '0.4rem 1.2rem',
+                padding: isLoggedIn ? '0' : '0 1rem',
                 borderRadius: '999px',
                 backgroundColor: theme === 'dark' ? 'rgba(255, 255, 255, 0.12)' : 'rgba(255, 255, 255, 0.5)',
                 backdropFilter: 'blur(10px)',
                 WebkitBackdropFilter: 'blur(10px)',
                 color: theme === 'dark' ? '#ffffff' : '#111111',
                 border: theme === 'dark' ? '1px solid rgba(255, 255, 255, 0.15)' : '1px solid rgba(0,0,0,0.08)',
-                fontSize: '0.85rem',
+                fontSize: '0.82rem',
                 fontWeight: 500,
                 textDecoration: 'none',
                 transition: 'all 0.3s cubic-bezier(0.16, 1, 0.3, 1)',
-                display: 'flex',
+                display: 'inline-flex',
                 alignItems: 'center',
                 justifyContent: 'center',
+                whiteSpace: 'nowrap',
+                flexShrink: 0,
                 height: '34px',
                 width: isLoggedIn ? '34px' : 'auto',
-                minWidth: isLoggedIn ? '34px' : '80px',
+                minWidth: isLoggedIn ? '34px' : '84px',
                 boxShadow: '0 2px 10px rgba(0,0,0,0.02)'
               }}
             >
-              {isLoggedIn ? <FaUser size={13} color={theme === 'dark' ? '#ffffff' : '#333333'} /> : <span style={{ display: 'flex', alignItems: 'center', gap: '6px' }}><FaUser size={10} color={theme === 'dark' ? '#aaa' : '#888'} /> Log In</span>}
+              {isLoggedIn ? (
+                <FaUser size={13} color={theme === 'dark' ? '#ffffff' : '#333333'} />
+              ) : (
+                <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', whiteSpace: 'nowrap' }}>
+                  <FaUser size={10} color={theme === 'dark' ? '#aaa' : '#888'} style={{ flexShrink: 0 }} />
+                  <span>Log In</span>
+                </span>
+              )}
             </Link>
 
             <button className="mobile-menu-btn" onClick={toggleMobileMenu} aria-label="Toggle menu" style={{ color: isDark ? '#ffffff' : '#111111' }}>

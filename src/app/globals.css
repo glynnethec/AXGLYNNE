@@ -349,13 +349,15 @@ html[data-splash-skip="true"] .splash-screen {
   top: 18px;
   left: 50%;
   transform: translate(-50%, 0);
-  width: 92%;
-  max-width: 1200px;
+  width: fit-content;
+  min-width: min(92vw, 960px);
+  max-width: min(96vw, 1380px);
   height: 56px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 16px 0 24px;
+  gap: 12px;
+  padding: 0 14px 0 20px;
   z-index: 9999;
   background: rgba(255, 255, 255, 0.88);
   backdrop-filter: blur(20px);

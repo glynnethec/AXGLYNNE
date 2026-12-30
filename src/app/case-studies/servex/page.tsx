@@ -1,17 +1,14 @@
 'use client';
 
 import React from 'react';
-import BackgroundWrapper from '@/components/BackgroundWrapper';
 import Footer from '@/app/components/Footer';
-import SolutionsManifesto from './components/SolutionsManifesto';
+import ServexOfficialSite from './components/ServexOfficialSite';
 
-export default function SolutionsPage() {
+export default function ServexCaseStudyPage() {
   return (
-    <BackgroundWrapper>
-      <div className="hasely-solutions" style={{ minHeight: '100vh', width: '100%', overflowX: 'hidden' }}>
-        <SolutionsManifesto />
-        <Footer />
-      </div>
-    </BackgroundWrapper>
+    <div style={{ minHeight: '100vh', width: '100%', backgroundColor: '#070709' }}>
+      <ServexOfficialSite />
+      <Footer />
+    </div>
   );
 }
